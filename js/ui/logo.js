@@ -1,0 +1,2 @@
+// The StudyFox logo fox. Colors come from the tokens (--fox, --fox-cream, --fox-ink).
+export const logoSVG = (w = 30, h = 27) => `<svg width="${w}" height="${h}" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="var(--fox)"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="var(--fox-cream)"/><path d="M26.5 54h11L32 60z" fill="var(--fox-ink)"/><circle cx="23" cy="28" r="3" fill="var(--fox-ink)"/><circle cx="41" cy="28" r="3" fill="var(--fox-ink)"/></svg>`;

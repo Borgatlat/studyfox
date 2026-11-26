@@ -1,10 +1,12 @@
 // Supabase-backed sign-in (Google, Apple) and progress sync. No-ops when js/config.js is blank.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { DATA_MODE } from './data/mode.js';
 import { store } from './store.js';
 import { toast } from './util.js';
 import { takeAfterLogin } from './views/account.js';
 
-export const cloudEnabled = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+// Off in mock mode (js/data/mode.js): local development runs with device-only accounts and sample data.
+export const cloudEnabled = !!(SUPABASE_URL && SUPABASE_ANON_KEY) && DATA_MODE === 'live';
 let sb = null, pushTimer = null, ready = null;
 // Id of the account whose cloud copy has been downloaded and merged. Until then nothing is uploaded,
 // so a fresh device can never overwrite newer progress with its own blank or older copy.

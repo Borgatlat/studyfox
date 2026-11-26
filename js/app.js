@@ -7,19 +7,18 @@ import { homeView } from './views/home.js';
 import { loginView, signupView, settingsView, requireAgreement } from './views/account.js';
 import { initCloud } from './cloud.js';
 import { welcomeView, ageBlockedView, ageBlockedUntil, needsOnboarding } from './views/welcome.js';
-import { CREATOR, KOFI, SUPPORT_EMAIL } from './config.js';
 import { newsView, adminView, contactView, maintenanceHTML, fetchStatus } from './views/news.js';
-import { isAdmin, db, cloudEnabled } from './cloud.js';
-import { initContent, onContent } from './content/live.js';
-import { creditLine } from './content/people.js';
-import { socials } from './content/socials.js';
+import { isAdmin, db, cloudEnabled, cloudSignOut } from './cloud.js';
+import { initContent } from './content/live.js';
 import { checkAnnouncements } from './announce.js';
-import { captureRef, loadMember, myNumber, myAvatar } from './members.js';
-import { foxSVG, loadAvatarItems } from './avatar.js';
+import { captureRef, loadMember } from './members.js';
+import { loadAvatarItems } from './avatar.js';
 import { foxView } from './avatar-editor.js';
 import { applyA11y } from './a11y.js';
 import { applyAppearance } from './appearance.js';
 import { openShare } from './share.js';
+import { headerHTML, footerHTML, bindHeader } from './ui/shell.js';
+import { reveal } from './ui/reveal.js';
 
 // Pages other than the home page load on first visit, so the home page downloads and runs less code.
 function lazy(load, name) {
@@ -115,25 +114,8 @@ function applyTheme() {
   applyAppearance();
 }
 
-function navHTML(path) {
-  const u = store.user();
-  const group = (g, label) => `<a href="#${TAB_GROUPS[g][0][0]}" class="${TAB_GROUPS[g].some(([p]) => p === path) ? 'active' : ''}">${label}</a>`;
-  const link = (href, label) => `<a href="#${href}" class="${path === href || (href !== '/' && path.startsWith(href)) ? 'active' : ''}">${label}</a>`;
-  return `<div class="nav-inner">
-    <a href="#/" class="brand" aria-label="${BRAND} home"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"/><path d="M26.5 54h11L32 60z" fill="#1a1a1a"/><circle cx="23" cy="28" r="3" fill="#1a1a1a"/><circle cx="41" cy="28" r="3" fill="#1a1a1a"/></svg><span>Study<span class="brand-fox">Fox</span></span></a>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">${icon('menu')}</button>
-    <nav class="links" id="navLinks">
-      ${link(u ? '/home' : '/', 'Home')}<span class="nav-study">${link('/learn', `Courses`)}${link('/ap', `AP Practice`)}${group('SAT', `SAT &amp; ACT`)}${link('/flashcards', `Flashcards`)}</span>${link('/news', 'News')}${link('/about', 'About')}${u ? group('DASH', 'Dashboard') : ''}${admin ? link('/admin', 'Admin') : ''}
-    </nav>
-    <div class="nav-right">
-      <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">${icon('contrast')}</button>
-      ${u ? `<a class="nav-fox" href="#/fox" title="Your fox" aria-label="Your fox">${foxSVG(myAvatar(), { size: 30 })}</a>` : ''}
-      ${u && myNumber() ? `<a class="nav-no" href="#/settings" title="Your StudyFox student number">#${myNumber()}</a>` : ''}
-      <button class="btn sm ghost share-btn" id="shareBtn" title="Share" aria-label="Share">${icon('upload')}<span>Share</span></button>
-      ${u ? '' : `<a class="btn sm ghost" href="#/login">Log in</a><a class="btn sm primary" href="#/signup">Sign up free</a>`}
-    </div>
-  </div>`;
-}
+// Header and footer come from js/ui/shell.js.
+function navHTML(path) { return headerHTML(path, { admin }); }
 
 // Everything except these pages needs an account; guests are sent to sign in, then returned.
 // Related pages share one nav item and show as tabs: settings and support inside the dashboard,
@@ -196,7 +178,8 @@ function router() {
   try { cleanup = (tabGroup(m.pat) ? tabShell(main, m, tabGroup(m.pat)[1]) : m.view(main, m.params)) || null; }
   catch (e) { console.error(e); main.innerHTML = `<div class="page narrow"><h1>Something went wrong</h1><pre class="err">${esc(e.stack || e)}</pre><a class="btn" href="#/">Go home</a></div>`; }
   delete main.dataset.shell;
-  const title = { '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
+  reveal(main);
+  const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
 
@@ -211,46 +194,33 @@ function syncMember() {
   loadMember(db()).then((m) => { if (!m && store.user()?.id === u.id) { memberFor = null; setTimeout(syncMember, 15000); } });
 }
 
-// Social accounts from Admin console > Socials (content_settings.socials).
-const footSocials = () => socials().map((l) => `<a class="foot-soc" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.name)}" aria-label="StudyFox on ${esc(l.name)}">${icon(l.icon)}</a>`).join('');
-
 function boot() {
   captureRef();
   // Extra fox items added in Supabase (avatar_items). Only the fox page redraws when they arrive,
   // so nothing else (like a test in progress) is interrupted.
   if (cloudEnabled) loadAvatarItems(db()).then((n) => { if (n && /^#\/fox/.test(location.hash)) router(); });
-  const footer = `<footer class="site-foot"><div class="foot-inner">
-      <div class="foot-brand"><b>${BRAND}</b><p>Free study material for school and the SAT and ACT. No ads, no paywalls, no limits.</p>
-        <p class="foot-credit" id="footCredit"><a href="#/contributors">${esc(creditLine() || `Made by ${CREATOR}.`)}</a></p>
-        <div class="foot-socs"><span id="footSocials">${footSocials()}</span><a class="foot-soc" href="mailto:${SUPPORT_EMAIL}" title="Email support" aria-label="Email StudyFox support">${icon('mail')}</a><a class="foot-soc" href="${KOFI}" target="_blank" rel="noopener" title="Ko-fi" aria-label="Support StudyFox on Ko-fi">${icon('heart')}</a></div>
-        <a class="foot-ig" id="iosLink" href="#" target="_blank" rel="noopener" hidden>${icon('down')}Download on iOS</a>
-        <p class="foot-mail">Support: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div>
-      <nav class="foot-links" aria-label="Study guides"><a href="/courses/">All study guides</a><a href="/ap/">AP study guides</a><a href="/sat-act/">SAT &amp; ACT guides</a><a href="/flashcards/">Flashcard decks</a><a href="/sitemap/">Site map</a></nav>
-      <nav class="foot-links" aria-label="Footer"><a href="#/news">News</a><a href="#/about">About</a><a href="#/contributors">Contributors</a><a href="#/contact">Contact</a><a href="#/donate">Donate</a><a href="#/sponsor">Sponsor</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>
-      <p class="foot-legal">SAT®, AP®, and ACT® are trademarks of their respective owners, which are not affiliated with and do not endorse this site. Questions are original and generated for practice; scores are estimates.</p>
-      <p class="foot-legal foot-netlify"><a href="https://www.netlify.com" target="_blank" rel="noopener" aria-label="This site is powered by Netlify"><span>This site is powered by</span><img class="netlify-logo" src="/assets/other/netlify-logo.png" alt="Netlify" width="91" height="24"></a></p>
-    </div></footer>`;
   // index.html may already show the nav and home hero (data-shell); keep them and add the footer.
-  if ($('#main[data-shell]')) { $('#nav').removeAttribute('data-shell'); document.body.insertAdjacentHTML('beforeend', footer); }
-  else document.body.innerHTML = `<header id="nav" class="nav"></header><main id="main"></main>` + footer;
+  if ($('#main[data-shell]')) { $('#nav').removeAttribute('data-shell'); document.body.insertAdjacentHTML('beforeend', footerHTML()); }
+  else document.body.innerHTML = `<header id="nav" class="nav sfh"></header><main id="main"></main>` + footerHTML();
+  $('#nav').classList.add('sfh');
   applyTheme();
   applyA11y();
   initI18n();
   initCloud();
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('#shareBtn')) return openShare(store.user() ? 'streak' : 'site');
-    if (e.target.closest('#themeBtn')) {
+  bindHeader($('#nav'), {
+    onLang: (c) => { store.data().settings.lang = c; store.save(); },
+    onSignOut: async () => { if (store.user()?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; },
+    onInvite: () => openShare('invite'),
+    onShare: () => openShare(store.user() ? 'streak' : 'site'),
+    onTheme: () => {
       const s = store.data().settings;
       const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
       s.theme = dark ? 'light' : 'dark'; store.save(); applyTheme();
-    }
-    if (e.target.closest('#menuBtn')) document.body.classList.toggle('nav-open');
-    else if (e.target.closest('#navLinks a')) document.body.classList.remove('nav-open');
+    },
   });
   store.onChange(() => { applyTheme(); applyA11y(); const p = (location.hash.slice(1) || '/').split('?')[0]; if (!['/privacy', '/terms', '/login', '/signup', '/welcome'].includes(p)) requireAgreement(); if (needsOnboarding() && !['/welcome', '/privacy', '/terms'].includes(p)) location.replace('#/welcome'); $('#nav').innerHTML = navHTML((location.hash.slice(1) || '/').split('?')[0]); });
   store.onChange(syncMember);
   syncMember();
-  onContent(() => { const f = $('#footCredit a'); const t = creditLine(); if (f && t) f.textContent = t; const so = $('#footSocials'); if (so) so.innerHTML = footSocials(); });
   addEventListener('hashchange', router);
   // Courses, lessons, decks, and custom questions come from Supabase (editable in the admin console).
   // The saved copy shows immediately; if the server has newer content, redraw pages that show it.
@@ -263,9 +233,7 @@ function boot() {
   const refresh =() => Promise.all([fetchStatus().catch(() => null), isAdmin()]).then(([st, a]) => {
     const changed = !!st?.maintenance !== !!status?.maintenance || a !== admin;
     status = st; admin = a;
-    const ios = $('#iosLink');
-    if (st?.ios_app_url) ios.href = st.ios_app_url;
-    ios.hidden = !st?.ios_app_url;
+    // No App Store link anywhere in the redesign (ios_app_url is still kept in site_status).
     if (changed) router();
   });
   refresh();
