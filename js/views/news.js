@@ -1,5 +1,5 @@
 // News feed, admin console (posts + maintenance switch), and the contact page.
-import { icon, sticker } from '../icons.js';
+import { icon } from '../icons.js';
 import { $, esc, toast, timeAgo } from '../util.js';
 import { store } from '../store.js';
 import { db, isAdmin, cloudEnabled } from '../cloud.js';
@@ -8,6 +8,10 @@ import { CONTACT_EMAIL, SUPPORT_EMAIL, SUPPORT_FORM_URL, SITE_URL } from '../con
 import { setting } from '../content/settings.js';
 import { SOCIAL_PLATFORMS } from '../content/socials.js';
 import { initContent, invalidateContent } from '../content/live.js';
+import { foxSVG } from '../avatar.js';
+import { data, DATA_MODE } from '../data/index.js';
+import { goBtn } from '../ui/button.js';
+import { MOCK_NEWS } from '../data/mock.js';
 
 // Post bodies are plain text: escaped, then blank lines become paragraphs. Links can be written as
 // [link text](https://...) or pasted bare.
@@ -17,6 +21,7 @@ const body = (t) => esc(t).split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<b
 const date = (s) => new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
 export async function fetchNews(limit = 50) {
+  if (DATA_MODE === 'mock') return MOCK_NEWS.slice(0, limit);
   if (!cloudEnabled) return [];
   const c = await db();
   // select('*') so the feed works before and after supabase/announcements.sql adds the pop-up and push columns.
@@ -32,18 +37,30 @@ export async function fetchStatus() {
   return data;
 }
 
-// Posts without a photo get a colored cover so the feed never looks bare.
-const COVERS = [['#1f6b47', '#5fcf94', 'news'], ['#9a6200', '#f2b33d', 'star'], ['#21507a', '#5fa8e0', 'book'], ['#7a2f5a', '#e07ab0', 'heart'], ['#3d3a8a', '#8b86e8', 'trophy']];
-const cover = (n) => { const [c1, c2, ic] = COVERS[Number(n.id) % COVERS.length]; return `<div class="news-cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true">${icon(ic)}</div>`; };
-const postHTML = (n, admin) => `<article class="news-post card${n.pinned ? ' pinned' : ''}" id="post-${n.id}">
-  ${n.image_url ? `<img class="news-img" src="${esc(n.image_url)}" alt="" loading="lazy">` : cover(n)}
-  <div class="news-meta">${n.pinned ? `<span class="tag">Pinned</span>` : ''}${admin && n.popup ? `<span class="tag">${icon('megaphone')} Pop-up${n.popup_until ? ` until ${date(n.popup_until)}` : ''}</span>` : ''}${admin && n.notified_at ? `<span class="tag subtle">${icon('bell')} Pushed ${date(n.notified_at)}</span>` : ''}<time class="muted small" datetime="${esc(n.created_at)}">${date(n.created_at)}</time>
-    ${admin ? `<span class="grow"></span><button class="btn sm ghost" data-pin="${n.id}" data-on="${n.pinned ? 1 : 0}">${n.pinned ? 'Unpin' : 'Pin'}</button><button class="btn sm ghost" data-popup="${n.id}" data-on="${n.popup ? 1 : 0}">${n.popup ? 'Stop pop-up' : 'Pop up'}</button><button class="btn sm ghost" data-push="${n.id}">${icon('bell')} ${n.notified_at ? 'Push again' : 'Send push'}</button><button class="btn sm ghost danger-text" data-del="${n.id}">${icon('trash')} Delete</button>` : ''}</div>
-  <h2 class="h3">${esc(n.title)}</h2><div class="news-body">${body(n.body)}</div><div class="news-foot">${ctaHTML(n)}<button class="btn sm ghost news-share" data-share-post="${n.id}" data-title="${esc(n.title)}">${icon('upload')} Share</button></div></article>`;
+// Pinned posts without a photo get the canvas's green banner with students' foxes; other posts without
+// a photo have no cover.
+const CONFETTI = [[6, 18, 'fox', 20], [14, 62, 'tint-pink-ink', -30], [22, 30, 'tint-blue', 45], [34, 12, 'fox-cream', 10], [47, 70, 'fox', -15], [61, 14, 'tint-pink-ink', 35], [72, 64, 'fox-cream', -40], [80, 24, 'tint-blue', 15], [90, 56, 'fox', 60], [95, 12, 'tint-pink-ink', -20], [40, 40, 'tint-green', 25], [56, 44, 'fox-cream', -10]];
+const foxBanner = () => {
+  const foxes = data.sampleFoxes();
+  const order = [3, 1, 0, 2, 4].map((i) => foxes[i % foxes.length]);
+  return `<div class="nw-banner" aria-hidden="true">
+    <div class="nw-conf">${CONFETTI.map(([x, y, c, r]) => `<i style="left:${x}%;top:${y}%;background:var(--${c});transform:rotate(${r}deg)"></i>`).join('')}</div>
+    <div class="nw-row">${order.map((a, i) => `<span class="fox-ring nw-av" style="--s:${[92, 120, 160, 120, 92][i]}px">${foxSVG(a, { size: 160 })}</span>`).join('')}</div>
+  </div>`;
+};
+const coverHTML = (n) => (n.image_url ? `<img class="nw-img" src="${esc(n.image_url)}" alt="" loading="lazy">` : n.pinned ? foxBanner() : '');
+const postHTML = (n, admin) => `<article class="nw-post${n.pinned ? ' pinned' : ''}" id="post-${n.id}">
+  ${coverHTML(n)}
+  <div class="nw-in">
+    <div class="nw-meta">${n.pinned ? '<span class="tag">Pinned</span>' : ''}${admin && n.popup ? `<span class="tag">${icon('megaphone')} Pop-up${n.popup_until ? ` until ${date(n.popup_until)}` : ''}</span>` : ''}${admin && n.notified_at ? `<span class="tag plain">${icon('bell')} Pushed ${date(n.notified_at)}</span>` : ''}<time datetime="${esc(n.created_at)}">${date(n.created_at)}</time>
+      ${admin ? `<span class="grow"></span><button class="btn sm ghost" data-pin="${n.id}" data-on="${n.pinned ? 1 : 0}">${n.pinned ? 'Unpin' : 'Pin'}</button><button class="btn sm ghost" data-popup="${n.id}" data-on="${n.popup ? 1 : 0}">${n.popup ? 'Stop pop-up' : 'Pop up'}</button><button class="btn sm ghost" data-push="${n.id}">${icon('bell')} ${n.notified_at ? 'Push again' : 'Send push'}</button><button class="btn sm ghost danger-text" data-del="${n.id}">${icon('trash')} Delete</button>` : ''}</div>
+    <h2 class="sp-h2">${esc(n.title)}</h2><div class="nw-body">${body(n.body)}</div>
+    <div class="nw-foot">${ctaHTML(n)}<button class="nw-share" data-share-post="${n.id}" data-title="${esc(n.title)}">Share</button></div>
+  </div></article>`;
 
 // Optional button under an announcement. Site routes (#/learn/...) stay on the site; https links open a new tab.
 const ctaHref = (u) => (u.startsWith('/') ? `#${u}` : u);
-const ctaHTML = (n) => (n.cta_url ? `<p><a class="btn sm primary" href="${esc(ctaHref(n.cta_url))}"${/^https:/.test(n.cta_url) ? ' target="_blank" rel="noopener"' : ''}>${esc(n.cta_label || 'Open')}</a></p>` : '');
+const ctaHTML = (n) => (n.cta_url ? goBtn(esc(n.cta_label || 'Open'), { href: esc(ctaHref(n.cta_url)), tone: 'green', attrs: /^https:/.test(n.cta_url) ? 'target="_blank" rel="noopener"' : '' }) : '');
 
 // Form for writing a post; used on the news page and admin console.
 const composerHTML = (compact) => `<form class="card news-compose${compact ? ' compact' : ''}" data-compose>
@@ -146,15 +163,15 @@ async function wireComposer(root, onDone) {
 }
 
 export function newsView(root) {
-  root.innerHTML = `<div class="page narrow-wide news-page">
-    <div class="page-head"><span class="eyebrow">${icon('news')} News</span><h1>What's new on StudyFox</h1><p class="muted">New courses, features, and announcements.</p></div>
-    <div id="compose"></div><div id="feed"><p class="muted">Loading…</p></div></div>`;
+  root.innerHTML = `<main class="sf-wrap nw">
+    <header class="rise"><div class="sp-eyebrow">News</div><h1 class="sf-h1 nw-h1">Whatâ€™s new on StudyFox</h1><p class="sf-lead nw-lead">New courses, features, and announcements.</p></header>
+    <div id="compose"></div><div id="feed" class="nw-feed"><p class="sf-small">Loadingâ€¦</p></div></main>`;
   let admin = false;
   const draw = async () => {
     try {
       const list = await fetchNews();
-      $('#feed', root).innerHTML = list.length ? list.map((n) => postHTML(n, admin)).join('') : `<div class="card empty-note center"><div class="big-emoji">${sticker('mailbox')}</div><p class="muted">No news yet. Check back soon.</p></div>`;
-    } catch { $('#feed', root).innerHTML = `<p class="muted">News couldn't load. Try again in a minute.</p>`; }
+      $('#feed', root).innerHTML = list.length ? list.map((n) => postHTML(n, admin)).join('') : '<div class="sf-card nw-empty"><p class="sf-body">No news yet. Check back soon.</p></div>';
+    } catch { $('#feed', root).innerHTML = '<p class="sf-small">News couldnâ€™t load. Try again in a minute.</p>'; }
     // A shared link (#/news?post=12) scrolls to that post.
     const want = new URLSearchParams(location.hash.split('?')[1] || '').get('post');
     const el = want && root.querySelector(`#post-${CSS.escape(want)}`);
@@ -207,7 +224,7 @@ export function newsWidget(host) {
 }
 
 export function adminView(root) {
-  root.innerHTML = `<div class="page narrow-wide"><p class="muted">Checking access…</p></div>`;
+  root.innerHTML = `<div class="page narrow-wide"><p class="muted">Checking accessâ€¦</p></div>`;
   isAdmin().then(async (ok) => {
     if (!ok) { root.innerHTML = `<div class="page narrow"><h1>Admins only</h1><p class="muted">Sign in with an admin Google account to use the console.</p><a class="btn" href="#/dashboard">Back to dashboard</a></div>`; return; }
     const st = (await fetchStatus()) || { maintenance: false, message: '' };
