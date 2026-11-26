@@ -12,6 +12,8 @@ import { duoIcon } from '../ui/duo-icons.js';
 import { loadDesmos } from '../ui/desmos.js';
 import { dither } from '../ui/dither.js';
 import { bindPeekFox, peekFoxHTML } from '../ui/peek-fox.js';
+import { whileVisible, onceVisible } from '../ui/motion.js';
+import { fillBar, runFills } from '../ui/fill.js';
 
 const L = (i) => 'ABCDE'[i];
 /** Course count, read from the course list so it can't drift. */
@@ -46,7 +48,7 @@ const bankCounts = () => { let s = null; try { s = JSON.parse(localStorage.getIt
 
 function joinPill(n) {
   const foxes = data.sampleFoxes().slice(0, 3).map((a, i) => `<span class="fox-ring" style="z-index:${3 - i}">${foxSVG(a, { size: 44 })}</span>`).join('');
-  return `<a href="#/signup" class="sf-join rise d2" data-live="students-count"${n ? '' : ' hidden'}>
+  return `<a href="#/signup" class="sf-join rise d2${n ? '' : ' is-loading'}" data-live="students-count"${n ? '' : ' aria-hidden="true" tabindex="-1"'}>
     <span class="sf-join-stack" aria-hidden="true">${foxes}</span>
     <span class="sf-join-t"><b class="sf-join-n">${n.toLocaleString()}</b><span class="sf-join-l">students already study here. You’re next.</span></span></a>`;
 }
@@ -54,11 +56,11 @@ function joinPill(n) {
 const chip = ([name, ic], hidden) => `<a href="${subjectHref(name)}" class="sf-chip"${hidden ? ' tabindex="-1"' : ''}>${duoIcon(ic, 24)}${esc(name)}</a>`;
 
 function float(cls, r, ic, text, id = '') {
-  return `<div class="sf-float pop ${cls}" style="--r:${r}deg"${id ? ` id="${id}"` : ''}>${duoIcon(ic, 30)}<span>${text}</span></div>`;
+  return `<div class="sf-float ${cls}"style="--r:${r}deg"${id ? ` id="${id}"` : ''}>${duoIcon(ic, 30)}<span>${text}</span></div>`;
 }
 
 function stepCard(ic, n, title, body, art, tint) {
-  return `<div class="hm-step reveal"><div class="hm-step-art" style="--tint:var(--tint-${tint})">${art}</div>
+  return `<div class="hm-step reveal" data-delay="${(n - 1) * 60}"><div class="hm-step-art" style="--tint:var(--tint-${tint})">${art}</div>
     <div class="hm-step-t"><div class="hm-step-k">${duoIcon(ic, 30)}<span>Step ${n}</span></div><h3>${title}</h3><p>${body}</p></div></div>`;
 }
 
@@ -90,6 +92,7 @@ export function homeView(root) {
   const nStu = data.cachedStudentsCount();
   const signedIn = !!store.user();
   const streak = signedIn ? data.unlockProgress().streak : 0;
+  const fromShell = root.dataset.shell === 'home';
 
   root.innerHTML = `<div class="hm">
   <section class="sf-wrap hm-hero">
@@ -176,12 +179,14 @@ export function homeView(root) {
   </section>
   </div>`;
 
+  // First visit: index.html already painted the headline, subtext and button, so they don't animate in again.
+  if (fromShell) root.querySelectorAll('.hm-hero h1.rise, .hm-hero .hm-sub, .hm-hero .hm-ctas').forEach((e) => e.classList.remove('rise', 'd1', 'd2'));
   // Live student count: the saved number shows at once, then the fresh one.
   data.studentsCount().then((n) => {
     const pill = root.querySelector('.sf-join');
     if (!pill || !(n > 0)) return;
     pill.querySelector('.sf-join-n').textContent = n.toLocaleString();
-    pill.hidden = false;
+    pill.classList.remove('is-loading'); pill.removeAttribute('aria-hidden'); pill.removeAttribute('tabindex');
   });
 
   root.querySelector('#toTry').onclick = () => root.querySelector('#try').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -194,8 +199,19 @@ export function homeView(root) {
 
   const stopQ = sampleQuestion(root.querySelector('#qotd'), root);
   const stopDither = dither(root.querySelector('.dither-host'), { back: 'var(--green)', ink: 'var(--on-green)', mix: 0.26, shape: 'warp' });
-  const stopFox = bindPeekFox(root.querySelector('.sf-fox'));
-  return () => { stopQ(); stopDither(); stopFox(); };
+  const fox = root.querySelector('.sf-fox'), band = root.querySelector('.hm-band'), tryBand = root.querySelector('.hm-try-band');
+  const marquee = root.querySelector('.sf-marquee');
+  const stops = [
+    stopQ, stopDither, bindPeekFox(fox),
+    // Marquee runs only while you can see it.
+    whileVisible(marquee, (on) => marquee.classList.toggle('is-paused', !on)),
+    // Floating cards pop in once, when the sample question comes into view.
+    onceVisible(tryBand, () => tryBand.classList.add('is-in'), 0.3),
+    // The fox peeks up once the closing band is 30% visible, and blinks only while on screen.
+    onceVisible(band, () => fox.classList.add('is-peeked'), 0.3),
+    whileVisible(fox, (on) => fox.classList.toggle('blink-on', on)),
+  ];
+  return () => stops.forEach((s) => s());
 }
 
 /** The real SAT question of the day, in the canvas's question card. */
@@ -229,15 +245,16 @@ function sampleQuestion(el, root) {
         </div>
         <div class="hm-q-expl" aria-live="polite">
           <div class="hm-q-k">EXPLANATION</div>
-          ${!answered ? '<p class="hm-q-wait fade-in">Pick an answer. The explanation shows up here.</p>' : `<div class="fade-in">
-            <p class="hm-q-res ${right ? 'ok' : 'bad'}">${right ? `Correct. The answer is ${answerLabel}.` : `Not quite. The answer is ${answerLabel}.`}</p>
-            ${pct != null ? `<div class="hm-skill"><div class="hm-skill-h"><span>${esc(q.skill)}</span><b>${pct}%</b></div><div class="hm-skill-bar"><i style="width:${pct}%;background:var(${right ? '--green' : '--red'})"></i></div>
+          ${!answered ? '<p class="hm-q-wait">Pick an answer. The explanation shows up here.</p>' : `<div class="swap-in">
+            <p class="hm-q-res ${right ? 'ok' : 'bad'}">${right ? CHECK : CROSS} ${right ? `Correct. The answer is ${answerLabel}.` : `Not quite. The answer is ${answerLabel}.`}</p>
+            ${pct != null ? `<div class="hm-skill"><div class="hm-skill-h"><span>${esc(q.skill)}</span><b>${pct}%</b></div><div class="hm-skill-bar">${fillBar(before ?? pct, pct, `var(${right ? '--green' : '--red'})`)}</div>
               <div class="hm-skill-n">${before == null ? (store.user() ? 'Your accuracy on this skill.' : 'Sign up to keep this and track every skill.') : right ? `Up from ${before}%.` : `Down from ${before}%. ${store.user() ? 'Saved to your review set.' : ''}`}</div></div>` : ''}
             <div class="hm-expl">${tex(q.expl)}</div>
             <button type="button" class="hm-again" id="again">Try it again</button></div>`}
         </div>
       </div>`;
     if (calcOpen) mountCalc();
+    runFills(el);
   };
   const mountCalc = () => {
     const host = el.querySelector('#calcHost');

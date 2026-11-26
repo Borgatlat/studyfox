@@ -19,6 +19,8 @@ import { applyAppearance } from './appearance.js';
 import { openShare } from './share.js';
 import { headerHTML, footerHTML, bindHeader } from './ui/shell.js';
 import { reveal } from './ui/reveal.js';
+import { syncMotion } from './ui/motion.js';
+import { DATA_MODE } from './data/mode.js';
 
 // Pages other than the home page load on first visit, so the home page downloads and runs less code.
 function lazy(load, name) {
@@ -82,6 +84,8 @@ const aboutView = lazy(load_about, 'aboutView');
 const load_contributors = () => import('./views/contributors.js');
 const contributorsView = lazy(load_contributors, 'contributorsView');
 const sharersView = lazy(load_contributors, 'sharersView');
+// Development only: the motion review page (docs/STUDYFOX_ANIMATIONS.md).
+const devMotionView = lazy(() => import('./views/dev-motion.js'), 'devMotionView');
 
 export const BRAND = 'StudyFox';
 
@@ -135,7 +139,8 @@ function tabShell(main, m, tabs) {
   return r;
 }
 
-const PUBLIC = ['/', '/about', '/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/login', '/signup', '/privacy', '/terms', '/too-young'];
+if (DATA_MODE === 'mock') routes.push(['/dev/motion', devMotionView]);
+const PUBLIC = ['/dev/motion', '/', '/about','/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/login', '/signup', '/privacy', '/terms', '/too-young'];
 export const AFTER_LOGIN = 'sf_after_login';
 
 let cleanup = null;
@@ -204,7 +209,7 @@ function boot() {
   else document.body.innerHTML = `<header id="nav" class="nav sfh"></header><main id="main"></main>` + footerHTML();
   $('#nav').classList.add('sfh');
   applyTheme();
-  applyA11y();
+  applyA11y(); syncMotion();
   initI18n();
   initCloud();
   bindHeader($('#nav'), {
@@ -218,7 +223,7 @@ function boot() {
       s.theme = dark ? 'light' : 'dark'; store.save(); applyTheme();
     },
   });
-  store.onChange(() => { applyTheme(); applyA11y(); const p = (location.hash.slice(1) || '/').split('?')[0]; if (!['/privacy', '/terms', '/login', '/signup', '/welcome'].includes(p)) requireAgreement(); if (needsOnboarding() && !['/welcome', '/privacy', '/terms'].includes(p)) location.replace('#/welcome'); $('#nav').innerHTML = navHTML((location.hash.slice(1) || '/').split('?')[0]); });
+  store.onChange(() => { applyTheme(); applyA11y(); syncMotion(); const p = (location.hash.slice(1) || '/').split('?')[0]; if (!['/privacy', '/terms', '/login', '/signup', '/welcome'].includes(p)) requireAgreement(); if (needsOnboarding() && !['/welcome', '/privacy', '/terms'].includes(p)) location.replace('#/welcome'); $('#nav').innerHTML = navHTML((location.hash.slice(1) || '/').split('?')[0]); });
   store.onChange(syncMember);
   syncMember();
   addEventListener('hashchange', router);

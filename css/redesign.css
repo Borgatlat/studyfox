@@ -1,4 +1,5 @@
 @import url('home.css');
+@import url('dev-motion.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,
@@ -21,7 +22,10 @@
   --content: 1200px; --gutter: clamp(20px, 3vw, 40px);
   --font: 'Google Sans Flex', 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --serif: 'Source Serif 4', Georgia, serif; --hand: 'Kalam', cursive;
-  --ease: cubic-bezier(.22, 1, .36, 1);
+  /* motion (docs/STUDYFOX_ANIMATIONS.md) */
+  --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-fox: cubic-bezier(.3, 1.4, .5, 1); --ease: var(--ease-out);
+  --dur-fast: 150ms; --dur-base: 320ms; --dur-slow: 600ms;
+  --rise: 24px; --rise-hero: 16px; --rise-chip: 12px;
 
   /* Older names used across styles.css, mapped onto the new tokens. */
   --bg: var(--page); --surface: var(--card); --surface-2: var(--panel); --muted: var(--gray); --line-strong: var(--line-2);
@@ -72,18 +76,31 @@
 :root .card { border-color: transparent; border-radius: var(--r-tile); }
 :root .btn { border-radius: 999px; }
 
-/* ---------- Button: a pill whose corners square off and an arrow slides in on hover/focus ---------- */
-.go { display: inline-flex; align-items: center; justify-content: center; gap: 0; min-height: 44px; padding: 12px 20px; border: 0; border-radius: 22px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; cursor: pointer;
-  background: var(--ink); color: var(--page);
-  transition: border-radius .32s var(--ease), background-color .15s ease, color .15s ease, transform .1s ease-out; }
-.go:hover, .go:focus-visible { border-radius: 10px; }
-.go.lg { padding: 16px 28px; font-size: 17px; border-radius: 26px; }
+/* ---------- Button: a pill whose corners square off and an arrow slides in on hover/focus ----------
+   The arrow's room is reserved in the padding, so nothing shifts: the label and arrow move with
+   transform only, clipped by the pill. */
+.go { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border: 0; border-radius: 22px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none !important; white-space: nowrap; cursor: pointer;
+  background: var(--ink); color: var(--page); --arr: 12px; }
+.go.lg { padding: 16px 30px; font-size: 17px; border-radius: 26px; --arr: 16px; }
 .go.green { background: var(--green); color: var(--on-green); }
 .go.white { background: var(--card); color: var(--green); }
 .go.ghost { background: transparent; color: var(--ink); font-weight: 500; }
 .go:disabled { opacity: .5; cursor: not-allowed; }
-.go-arr { display: inline-flex; width: 0; margin-left: 0; opacity: 0; transform: translateX(-10px); overflow: hidden; transition: width .32s var(--ease), margin-left .32s var(--ease), opacity .2s ease, transform .32s var(--ease); }
-.go:hover .go-arr, .go:focus-visible .go-arr { width: 16px; margin-left: 8px; opacity: 1; transform: none; }
+.go-l { display: inline-block; }
+.go-arr { position: absolute; right: var(--arr); top: 50%; width: 16px; height: 16px; margin-top: -8px; display: flex; opacity: 0; }
+.go:focus-visible { border-radius: 10px; }
+.go:focus-visible .go-l { transform: translateX(-10px); }
+.go:focus-visible .go-arr { opacity: 1; }
+@media (hover: hover) {
+  .go:hover { border-radius: 10px; }
+  .go:hover .go-l { transform: translateX(-10px); }
+  .go:hover .go-arr { opacity: 1; }
+}
+html.motion-ok .go { transition: border-radius var(--dur-base) var(--ease-out), background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+html.motion-ok .go-l { transition: transform var(--dur-base) var(--ease-out); }
+html.motion-ok .go-arr { transform: translateX(-10px); transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+html.motion-ok .go:focus-visible .go-arr { transform: none; }
+@media (hover: hover) { html.motion-ok .go:hover .go-arr { transform: none; } }
 .link-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 10px; color: var(--green); font-size: 15px; font-weight: 600; text-decoration: none; }
 
 /* ---------- Card, Tag, SectionHeading ---------- */
@@ -110,27 +127,44 @@
 .shot-win img, .shot-win video { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) { .shot-panel { height: 320px; } }
 
-/* ---------- motion: sections fade up 24 px once ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-  .reveal.is-in { opacity: 1; transform: none; }
-  .rise { animation: sf-rise .6s var(--ease) both; } .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; }
-  @keyframes sf-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  .pop { animation: sf-pop .55s var(--ease) both; }
-  @keyframes sf-pop { from { opacity: 0; transform: translateY(12px) scale(.85) rotate(var(--r, 0deg)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
-  .fade-in { animation: sf-fade .2s ease-out both; } @keyframes sf-fade { from { opacity: 0; } to { opacity: 1; } }
-  .ul-draw { stroke-dasharray: 1; animation: sf-draw .7s var(--ease) .45s both; } @keyframes sf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-}
+/* ---------- motion (docs/STUDYFOX_ANIMATIONS.md) ----------
+   Everything below runs only under html.motion-ok. Without it (no JavaScript, reduced motion) every
+   element is simply in its final state. No scroll-driven animations anywhere. */
+/* Reveal: fade up 24 px once. reveal.js adds .is-in; .instant skips the entrance for content already on screen. */
+html.motion-ok .reveal:not(.is-in) { opacity: 0; transform: translateY(var(--rise)); }
+html.motion-ok .reveal.settle:not(.is-in) { transform: scale(1.03); }
+html.motion-ok .reveal { transition: opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms), transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms); }
+html.motion-ok .reveal.instant { transition: none; }
+/* Hero entrance on load: rise 16 px, staggered 60 ms. */
+html.motion-ok .rise { animation: sf-rise var(--dur-slow) var(--ease-out) both; }
+html.motion-ok .rise.d1 { animation-delay: 60ms; } html.motion-ok .rise.d2 { animation-delay: 120ms; } html.motion-ok .rise.d3 { animation-delay: 180ms; }
+@keyframes sf-rise { from { opacity: 0; transform: translateY(var(--rise-hero)); } to { opacity: 1; transform: none; } }
+/* Floating cards pop in once, keeping their tilt. */
+html.motion-ok .pop { animation: sf-pop 550ms var(--ease-out) both; }
+@keyframes sf-pop { from { opacity: 0; transform: translateY(var(--rise-chip)) scale(.85) rotate(var(--r, 0deg)); } to { opacity: 1; transform: rotate(var(--r, 0deg)); } }
+/* State swaps (an explanation appearing): 200 ms fade and scale .98 to 1. */
+html.motion-ok .swap-in { animation: sf-swap 200ms var(--ease-out) both; }
+@keyframes sf-swap { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+html.motion-ok .fade-in { animation: sf-fade var(--dur-fast) ease-out both; }
+@keyframes sf-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Hand-drawn underline: drawn already unless motion is on. */
+html.motion-ok .ul-draw { stroke-dasharray: 1; animation: sf-draw 700ms var(--ease-out) 450ms both; }
+@keyframes sf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Progress fill: scaleX from the start value to the end value (fill.js), 900 ms after 250 ms. */
+.fill-bar { display: block; width: 100%; height: 100%; border-radius: inherit; transform-origin: left center; transform: scaleX(var(--to, 0)); }
+html.motion-ok .fill-bar.from { transform: scaleX(var(--from, 0)); }
+html.motion-ok .fill-bar.go-fill { transition: transform 900ms var(--ease-out) 250ms; }
 
 /* ---------- Header (signed out and signed in) ---------- */
-#nav.sfh { position: sticky; top: 0; z-index: 40; height: auto; background: color-mix(in srgb, var(--page) 72%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid transparent; transition: border-color .2s; box-shadow: none; }
-#nav.sfh.scrolled { border-bottom-color: var(--line); }
+#nav.sfh { position: sticky; top: 0; z-index: 40; height: auto; background: color-mix(in srgb, var(--page) 72%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid transparent; box-shadow: none; }
+#nav.sfh.is-scrolled { border-bottom-color: var(--line); }
+html.motion-ok #nav.sfh { transition: border-color var(--dur-fast) ease; }
 @media (prefers-reduced-transparency: reduce) { #nav.sfh { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .sfh-in { max-width: var(--content); margin: 0 auto; min-height: 72px; padding: 0 var(--gutter); display: flex; align-items: center; gap: 32px; }
 .sfh-logo { display: flex; align-items: center; gap: 10px; flex: none; color: var(--ink) !important; text-decoration: none !important; font-weight: 650; font-size: 19px; letter-spacing: -.01em; }
 .sfh-logo svg { display: block; }
 .sfh-links { display: flex; gap: 28px; font-size: 15px; }
-.sfh-links a { color: var(--gray); text-decoration: none; padding: 10px 0; }
+.sfh-links a { color: var(--gray); text-decoration: none; padding: 10px 0; white-space: nowrap; }
 .sfh-links a:hover { color: var(--ink); }
 .sfh-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
 .sfh-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
@@ -154,7 +188,8 @@
 .sf-lang summary { list-style: none; }
 .sf-lang summary::-webkit-details-marker { display: none; }
 .sf-lang[open] summary { background: var(--hover); }
-.sf-lang-chev { transition: transform .2s; }
+html.motion-ok .sf-lang-chev { transition: transform var(--dur-fast) var(--ease-out); }
+html.motion-ok .sf-lang[open] .sf-lang-menu, html.motion-ok .sfh-drop:not([hidden]) { animation: sf-fade var(--dur-fast) ease-out both; }
 .sf-lang[open] .sf-lang-chev { transform: rotate(180deg); }
 .sf-lang-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 220px; max-height: min(420px, 70vh); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-pop); padding: 6px; z-index: 50; }
 .sf-lang-item, .sf-lang-all { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink) !important; text-decoration: none !important; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
@@ -164,8 +199,8 @@
 /* mobile nav sheet */
 .sfh-sheet { display: none; }
 @media (max-width: 1180px) { .sfh-links { gap: 20px; } }
-@media (max-width: 1100px) { .sfh-share-l { display: none; } }
-@media (max-width: 760px) {
+@media (max-width: 1100px) { .sfh-share-l, .sf-lang-label { display: none; } .sfh-in { gap: 20px; } }
+@media (max-width: 1000px) {
   .sfh-links { display: none; }
   .sfh-menu-btn { display: inline-flex; }
   body.nav-open .sfh-sheet { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--page); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 16px; }
@@ -205,7 +240,9 @@
 .faq2 button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 20px 0; border: 0; background: transparent; text-align: left; font: inherit; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); cursor: pointer; }
 .faq2 button:hover { color: var(--green); }
 .faq2 button > span { flex: 1 1 auto; }
-.faq2 button svg { flex: none; transition: transform .2s var(--ease); }
+.faq2 button svg { flex: none; }
+html.motion-ok .faq2 button svg { transition: transform var(--dur-fast) var(--ease-out); }
+html.motion-ok .faq2 p:not([hidden]) { animation: sf-fade var(--dur-fast) ease-out both; }
 .faq2 button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .faq2 p { margin: -6px 0 0; padding: 0 40px 22px 0; font-size: 16px; line-height: 1.6; color: var(--gray); }
-@media (prefers-reduced-motion: reduce) { .go, .go-arr, .faq2 button svg, .sf-lang-chev { transition: none; } }
+

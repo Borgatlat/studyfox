@@ -1,0 +1,25 @@
+/* /dev/motion review page (development only). */
+.dm { padding-top: 40px; padding-bottom: 80px; }
+.dm-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.dm-top .sf-body { margin-top: 8px; }
+.dm-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--card); font-weight: 600; cursor: pointer; }
+.dm-demo { margin-top: 24px; padding: 24px; background: var(--card); border-radius: var(--r-tile); }
+.dm-demo h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+.dm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.dm-head p { margin: 6px 0 0; max-width: 680px; color: var(--gray); font-size: 15px; line-height: 1.5; }
+.dm-body { margin-top: 20px; }
+.dm-stage { padding: 24px; border-radius: var(--r-sm); background: var(--page); display: flex; flex-direction: column; gap: 12px; }
+.dm-stage.center { align-items: center; text-align: center; }
+.dm-stage.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px; }
+.dm-card { padding: 20px; }
+.dm-green { display: inline-flex; padding: 16px; border-radius: 16px; background: var(--green); }
+.dm-band { min-height: 220px; }
+.dm-header { position: relative !important; }
+.dm-expl { border-radius: 12px; min-height: 140px; }
+.dm-lang { align-self: flex-start; }
+.dm-foxwrap { padding-top: 110px; overflow: hidden; border-radius: var(--r-sm); }
+.dm-foxband { margin-top: 0 !important; height: 120px; }
+.dm-later { margin: 12px 0 0; padding: 0; list-style: none; }
+.dm-later li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.dm-later span { color: var(--gray); }
+@media (max-width: 640px) { .dm-band .sf-float { display: flex !important; position: static; margin: 6px 0; } .dm-band { padding: 16px; } }

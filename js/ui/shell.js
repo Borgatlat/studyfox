@@ -88,7 +88,14 @@ export function footerHTML() {
 
 /** Wire up the header once: menus, language picks, the bottom line after scrolling. */
 export function bindHeader(nav, { onLang, onSignOut, onInvite, onShare, onTheme }) {
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 4), { passive: true });
+  // The bottom line fades in once the page scrolls: a 1 px sentinel at the top, watched by IntersectionObserver.
+  let s = document.getElementById('topSentinel');
+  if (!s) {
+    s = document.createElement('div'); s.id = 'topSentinel'; s.setAttribute('aria-hidden', 'true');
+    s.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none';
+    document.body.prepend(s);
+  }
+  new IntersectionObserver(([e]) => nav.classList.toggle('is-scrolled', !e.isIntersecting)).observe(s);
   const closeAll = (except) => {
     nav.querySelectorAll('details.sf-lang[open]').forEach((d) => d !== except && d.removeAttribute('open'));
     const m = nav.querySelector('#acctMenu'); if (m && except !== m) { m.hidden = true; nav.querySelector('#acctBtn')?.setAttribute('aria-expanded', 'false'); }

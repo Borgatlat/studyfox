@@ -10,8 +10,8 @@ export function goBtn(label, o = {}) {
   const id = o.id ? ` id="${o.id}"` : '';
   const extra = o.attrs ? ` ${o.attrs}` : '';
   return o.href != null
-    ? `<a class="${cls}" href="${o.href}"${id}${extra}>${label}${ARROW}</a>`
-    : `<button class="${cls}" type="${o.type || 'button'}"${id}${extra}>${label}${ARROW}</button>`;
+    ? `<a class="${cls}" href="${o.href}"${id}${extra}><span class="go-l">${label}</span>${ARROW}</a>`
+    : `<button class="${cls}" type="${o.type || 'button'}"${id}${extra}><span class="go-l">${label}</span>${ARROW}</button>`;
 }
 
 export const arrowIcon = (w = 16) => `<svg width="${w}" height="${w}" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8H13M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

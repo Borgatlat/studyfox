@@ -13,7 +13,7 @@ export const SECTIONS = [
 export const PEOPLE = {
   contributors: [
     { name: 'Daniel Johnson', section: 'creator', role: 'Creator', blurb: 'Built StudyFox so every student can prepare for school, AP exams, and the SAT and ACT for free.', url: 'https://johnsontexas.com', image_url: 'assets/creator-thumb.jpg', sort: 0 },
-    { name: 'Lucas Borgarello', section: 'contributor', role: 'Contributor', blurb: '', url: '', image_url: '', sort: 10 },
+    { name: 'Lucas Borgarello', section: 'contributor', role: 'Contributor', blurb: '', url: '', image_url: 'assets/shots/lucas-borgarello.jpg', sort: 10 },
     { name: 'Enrique Ortiz', section: 'contributor', role: 'Contributor', blurb: '', url: '', image_url: '', sort: 20 },
     { name: 'BetterU LLC', section: 'support', role: 'Support', blurb: '', url: 'https://betterullc.com', image_url: '', sort: 30 },
   ],

@@ -8,6 +8,7 @@ Where the redesign stands. Read with [STUDYFOX_REDESIGN.md](STUDYFOX_REDESIGN.md
 | --- | --- |
 | Foundation: tokens, fonts, header, footer, Button, data layer | done |
 | Homepage | done, checked at 1440 and 375 px |
+| Motion foundation and landing-page animations ([STUDYFOX_ANIMATIONS.md](STUDYFOX_ANIMATIONS.md)) | done in Chrome; Safari, Firefox and a real phone not tested yet |
 | About, News, Share, Make your fox, Sign up, Log in | next |
 
 ## How to run it locally
@@ -29,12 +30,30 @@ real Supabase project instead, and `?data=mock` to switch back (remembered on th
 - Homepage: the sample question is the real SAT question of the day (old behavior), answering it records
   the answer like before, and the Calculator button opens the real Desmos.
 
+## Motion
+
+- `index.html` sets `html.motion-ok` in `<head>` when JavaScript runs and reduced motion is off. Every hidden
+  starting state and every movement in CSS sits under that class, so without JavaScript, with the OS setting,
+  or with StudyFox's own Settings > Reduce motion, everything shows in its final state.
+- `js/ui/motion.js` (reduced-motion check that updates live, `whileVisible`, `onceVisible`), `reveal.js`
+  (one shared observer, once, 60 ms staggers, nothing above the fold animates in), `fill.js` (scaleX bars).
+- No scroll-driven CSS animations anywhere. The header line uses a top sentinel; the marquee and the fox's
+  blink pause when off-screen or in a hidden tab; the floating cards and the fox's peek run once when seen.
+- Button arrow: its room is reserved in the padding, so the label and arrow move with transform only.
+- **/dev/motion** (localhost only): every animation with Replay, plus a "Force reduced motion" toggle.
+- Not checked yet: Safari, Firefox, a real phone, Lighthouse CLS, slow-network throttling.
+
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode
   and Sign out now live in the account menu under the fox, so nothing disappeared.
-- **Phones:** the canvas hides the nav links below 760 px with no way to reach them, so there's a menu
-  button that opens them as a sheet. Below 480 px, Log in moves into that sheet.
+- **Phones and tablets:** the canvas hides the nav links below 760 px with no way to reach them, so there's a
+  menu button that opens them as a sheet. The links collapse below 1000 px (not 760), because between 760
+  and 1000 px the full header didn't fit. Below 1100 px Share and the language name show as icons only.
+  Below 480 px, Log in moves into the sheet.
+- **Lucas Borgarello's photo** is on his contributor card. That card comes from `js/content/people.js` until
+  the live site loads its own copy from Supabase (`contributors` table), so set his `image_url` there too
+  (Admin > Content > People and pages) or the live site will keep showing his initials.
 - **Invite friends** opens the existing share dialog's invite view until the Invite panel is built.
 - **Course count** is read from the course list, so it shows **49**, not 40. [CHECK] which is right.
 - **Desmos course link** on the homepage goes to the current calculator page until the course exists (Slice 2).
