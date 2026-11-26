@@ -13,6 +13,8 @@ import { db } from '../cloud.js';
 import { loadMember, referralUrl, updateMemberProfile, ordinal, myAvatar } from '../members.js';
 import { openShare } from '../share.js';
 import { foxSVG } from '../avatar.js';
+import { goBtn } from '../ui/button.js';
+import { pendingRef } from '../members.js';
 import { LOOK_OPTIONS } from '../test-look.js';
 
 // Where to go after signing in: the page a guest was bounced from, else the dashboard.
@@ -47,25 +49,30 @@ const wireLang = (root) => { $('#lang', root).onchange = (e) => { $('#profWrap',
 
 function authPage(root, mode) {
   const signup = mode === 'signup';
+  const invitedBy = signup ? pendingRef() : '';
   root.innerHTML = `
-  <div class="auth-wrap">
-    <div class="auth card">
-      <div class="auth-logo"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"/><path d="M26.5 54h11L32 60z" fill="#1a1a1a"/><circle cx="23" cy="28" r="3" fill="#1a1a1a"/><circle cx="41" cy="28" r="3" fill="#1a1a1a"/></svg></div>
-      <h1>${signup ? 'Create your free account' : 'Sign in'}</h1>
-      <p class="muted center">${signup ? 'Save your scores, mistakes, and flashcards. Free forever.' : 'Welcome back. Pick up where you left off.'}</p>
-      ${socialHTML()}
-      <form id="authForm" class="stack" novalidate>
-        ${signup ? '<label>Name<input name="name" autocomplete="name" required placeholder="Your first name"></label>' : ''}
+  <div class="au">
+    <main class="au-card">
+      <nav class="au-tabs" aria-label="Sign up or log in">
+        <a href="#/signup"${signup ? ' aria-current="page"' : ''}>Sign up</a><a href="#/login"${signup ? '' : ' aria-current="page"'}>Log in</a>
+      </nav>
+      ${invitedBy ? `<div class="au-invite"><span class="au-invite-n" aria-hidden="true">#${esc(invitedBy)}</span><span><b>A friend invited you.</b> Student #${esc(invitedBy)} shared StudyFox with you. Make your account and they get the credit.</span></div>` : ''}
+      <h1>${signup ? 'Make your free account' : 'Welcome back'}</h1>
+      <p class="au-sub">${signup ? 'It saves your progress, your streak and your review set. Free, no ads.' : 'Log in to pick up where you left off.'}</p>
+      <div class="au-sso">${PROVIDERS.map(([id, name, logo]) => `<button class="au-sso-btn" type="button" data-oauth="${id}">${logo}Continue with ${name}</button>`).join('')}</div>
+      <div class="au-or"><span>or</span></div>
+      <form id="authForm" class="au-form" novalidate>
+        ${signup ? '<label>First name<input name="name" autocomplete="given-name" required placeholder="Your first name"></label>' : ''}
         <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Password<input name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" placeholder="${signup ? PASSWORD_HINT : ''}"></label>
-        ${signup ? '' : '<button class="link-btn small" type="button" id="forgot">Forgot your password?</button>'}
-        <div class="form-err" id="err"></div>
-        <button class="btn primary block lg" type="submit">${signup ? 'Create account' : 'Sign in'}</button>
+        ${signup ? '' : '<button class="au-link" type="button" id="forgot">Forgot your password?</button>'}
+        <div class="form-err" id="err" role="alert"></div>
+        ${goBtn(signup ? 'Sign up with email' : 'Log in with email', { type: 'submit', tone: 'green', size: 'lg', cls: 'au-go' })}
       </form>
-      <p class="center small">${signup ? 'Already have an account? <a href="#/login">Sign in</a>' : 'New here? <a href="#/signup">Create a free account</a>'}</p>
-      ${agreeHTML(false)}
-      <p class="note">${cloudEnabled ? 'Every account, including email, saves your progress to the cloud so it syncs across devices and the StudyFox app.' : 'Email accounts are stored on this device only. Use <b>Settings → Export</b> to move your progress to another device.'}</p>
-    </div>
+      <p class="au-terms">By continuing you agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
+      ${cloudEnabled ? '' : '<p class="au-note">Running on this device only: accounts and progress stay in this browser.</p>'}
+    </main>
+    <p class="au-switch">${signup ? 'Already have an account?' : 'New to StudyFox?'} <a href="${signup ? '#/login' : '#/signup'}">${signup ? 'Log in' : 'Sign up free'}</a></p>
   </div>`;
   root.querySelectorAll('[data-oauth]').forEach((b) => b.addEventListener('click', async () => {
     const err = $('#err', root); err.textContent = '';
@@ -99,7 +106,7 @@ function authPage(root, mode) {
   // Email sign-up kill switch (admin console): hide the email form and point to the other sign-in options.
   if (signup && cloudEnabled) fetchStatus().then((st) => {
     if (st?.email_signup !== false || !$('#authForm', root)) return;
-    $('#authForm', root).outerHTML = `<div class="banner">Email sign-up is paused right now. Create your account with Google, Apple, or Microsoft above. Already have an email account? <a href="#/login">Sign in</a>.</div>`;
+    $('#authForm', root).outerHTML = `<div class="banner au-paused">Email sign-up is paused right now. Create your account with Google, Apple, or Microsoft above. Already have an email account? <a href="#/login">Sign in</a>.</div>`;
   }).catch(() => {});
   $('#forgot', root)?.addEventListener('click', async () => {
     const email = $('[name=email]', root).value.trim(), err = $('#err', root);

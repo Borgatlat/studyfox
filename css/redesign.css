@@ -1,5 +1,6 @@
 @import url('home.css');
 @import url('dev-motion.css');
+@import url('auth.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,
