@@ -1,0 +1,133 @@
+# Redesign notes
+
+Where the redesign stands. Read with [STUDYFOX_REDESIGN.md](STUDYFOX_REDESIGN.md) and [design/HANDOFF.md](design/HANDOFF.md).
+
+**Status:** Phase 1, step 1 (inventory and plan). No app code changed yet. Waiting for OK on the plan below.
+
+## How the app is built today
+
+- **Stack:** plain JavaScript ES modules, no framework. One page (`index.html`) with a hash router in `js/app.js` (`#/practice`, `#/learn/:course/:lesson`, ...). Views in `js/views/` render HTML strings. One stylesheet, `css/styles.css`. Netlify runs `tools/build-web.mjs` (esbuild) on deploy.
+- **Static SEO pages:** 375 generated `index.html` pages under `ap/`, `courses/`, `sat-act/`, `flashcards/`, `sitemap/`, built by `tools/build-seo.mjs` and styled by `css/seo.css`. Search engines land here, so they need the new look too.
+- **Data:** guests keep everything in localStorage (`js/store.js`). Signed-in students sync one JSON blob per user to the `progress` table (`js/cloud.js`). Content (courses, lessons, decks, questions) ships in `js/content/` and can be overridden from Supabase tables edited in the admin console.
+- **Supabase:** the live site is already connected to StudyFox's real project (`js/config.js`). This session can't reach it, and the project Claude can see is a different app; nothing here touches either.
+- **Phone app:** `mobile/` is an Expo app that shares `js/content/` and `js/gen/` with the website (`npm test` checks they still match). The redesign is web only, so those shared folders must keep working for it.
+
+## Inventory
+
+Plan key: **rebuild** = build from the canvas page; **restyle** = keep the feature and layout logic, apply new tokens and shared components using the closest canvas pattern; **keep** = leave as is for now.
+
+### Signed-out and account pages
+
+| Feature | Route | In the canvas? | Plan | Notes |
+| --- | --- | --- | --- | --- |
+| Homepage | `#/` (+ static hero in `index.html`) | yes (Main, Phone) | rebuild, Slice 1 | Fox peeking over the green band, student pill with three foxes, question of the day with Desmos. Static hero in `index.html` must be rewritten to match or the old one flashes first. |
+| About | `#/about` | yes (About, AboutPhone) | rebuild, Slice 1 | Top sharers (`top_sharers()` exists). Open item: Daniel's personal email. |
+| News | `#/news` | yes (News, NewsPhone) | rebuild, Slice 1 | Same `news` table. Admin status panel inside it stays (restyle). |
+| Share dialog | header Share button (`js/share.js`) | yes (Share, SharePhone) | rebuild, Slice 1 | Share cards with foil. |
+| Make your fox | `#/fox` | yes (FoxMaker, Phone) | rebuild, Slice 1 | Keep `js/avatar.js` renderer and `avatar_items` loader exactly. Add foil cards and earned-item locks. |
+| Sign up | `#/signup` | yes (SignUp, SignUpPhone, SignUpInvite) | rebuild, Slice 1 | Keep email kill switch, Google/Apple/Microsoft, password rules, ads conversion (on `openai-ads-pixel` branch). |
+| Log in | `#/login` | partly (same layout as Sign up) | rebuild, Slice 1 | Forgot-password flow stays. |
+| Language menu | header | yes (LanguageMenu, LanguagePhone) | rebuild, Slice 1 | Current language system (`js/i18n.js`) translates explanations with the browser Translator API or Google Translate. The menu will drive that, not a full site translation. [CHECK] what "More languages" opens. |
+| Onboarding | `#/welcome` | no | restyle | Age gate, terms, how-did-you-hear, referral, class code. Fires the ads conversion. |
+| Under 13 | `#/too-young` | no | restyle | |
+| Contributors, Top sharers list | `#/contributors`, `#/contributors/sharers` | no (sharers on About) | restyle | |
+| Contact / Support | `#/contact` | no | restyle | |
+| Donate | `#/donate` | no | restyle | Ko-fi link. |
+| Sponsor | `#/sponsor` | no | restyle | |
+| Privacy, Terms | `#/privacy`, `#/terms` | no | restyle | Text page pattern. |
+| Maintenance screen, announcements | app shell, `js/announce.js` | no | restyle | |
+
+### Signed-in student pages
+
+| Feature | Route | In the canvas? | Plan | Notes |
+| --- | --- | --- | --- | --- |
+| Student home / dashboard | `#/home`, `#/dashboard` | yes (Home, HomePhone) | rebuild, after Slice 3 | Not in any slice yet; see question 4. |
+| Invite friends | header (new) | yes (Invite, InvitePanel, InvitePhone) | rebuild with signed-in header | Uses existing referral numbers (`members.referred_by`). |
+| Settings | `#/settings` | yes (Settings, SettingsPhone) | rebuild, after Slice 3 | Keeps export, delete account (type DELETE), email prefs, leaderboard opt-out. |
+| Appearance and accessibility settings, dark mode | `js/appearance.js`, `js/a11y.js`, theme button | no | see question 5 | Canvas has no dark mode. |
+| Progress | none today | yes (Progress + 3 variants) | Phase 3 | New feature. |
+| Classes and study groups | `#/classes`, `#/classes/:id`, `#/join/:code` | no | restyle | Teacher codes, shared sets, class score. |
+| Student number badge | header | no | keep inside account menu | |
+
+### SAT and ACT
+
+| Feature | Route | In the canvas? | Plan | Notes |
+| --- | --- | --- | --- | --- |
+| SAT & ACT hub / question bank | `#/practice` | yes (SATHub, Phone) | rebuild, Slice 2 | |
+| Question player | inside practice, `js/qview.js`, `js/explain.js` | yes (QuestionPlayer, Exam, Phone) | rebuild, Slice 2 | Both looks; `js/test-look.js` already has a test-day look. |
+| Review / mistake log | `#/review` | yes (ReviewSet, Phone) | rebuild, Slice 2 | |
+| Practice tests list | `#/exams` | partly (SATHub) | rebuild, Slice 2 | |
+| Practice test runner | `#/test` | yes (PracticeTest, Math, Phone) | rebuild, Slice 2 | Focus page, minimal header. |
+| Score report | `#/results/:id` | yes (ScoreReport) | rebuild, Slice 2 | |
+| Speed rounds | `#/speed` | no | restyle | |
+| Hardest questions | `#/hardest` | no | restyle | |
+| Formulas | `#/formulas` | no | restyle | |
+| Calculator (Desmos) | `#/calculator` | partly (DesmosTry) | restyle | |
+| Desmos course | none today | yes (DesmosCourse, Phone, Regression, Solve, Library) | rebuild, Slice 2 | New. Needs the video zip (not received yet). |
+| Question of the day race | homepage card, `qotd_*` tables | partly (Main) | rebuild with homepage | |
+| ACT full practice test | none today | yes (ACTExam + 3 versions) | Phase 3 | New. |
+| Practice extras (hints, remix, check) | none today | yes (PracticeHint, Remix, Check) | [CHECK] | Remix and Ask StudyFox look AI-generated; see question 6. |
+
+### Classes, courses, flashcards
+
+| Feature | Route | In the canvas? | Plan | Notes |
+| --- | --- | --- | --- | --- |
+| Courses catalog | `#/learn` | yes (Courses, Phone) | rebuild, Slice 3 | "49 classes" becomes 40 courses, counted from data. [CHECK] the real count: canvas says 40, `js/content` and the homepage say 49. |
+| Course page | `#/learn/:course` | yes (CoursePage, PhysicsCourse, PhysicsCCourse) | rebuild, Slice 3 | |
+| Lesson player | `#/learn/:course/:lesson`, `js/views/lesson-player.js` | yes (Lesson, LessonProjectile, LessonCircular, LessonRolling, LessonPlates, ...) | rebuild, Slice 3 | One renderer, lessons as data. |
+| AP hub | `#/ap` | yes (APHub) | rebuild, Slice 3 | |
+| AP class | `#/ap/:course` | yes (APClass, Phone) | rebuild, Slice 3 | |
+| Flashcards library | `#/flashcards` | yes (Flashcards) | rebuild, Slice 3 | |
+| Flashcard set, edit, new | `#/flashcards/:id`, `/edit`, `/new` | partly (FlashcardMake) | restyle | |
+| Flashcard learn | `#/flashcards/:id/learn` | yes (FlashcardStudy, Phone) | rebuild, Slice 3 | Focus page. |
+| Flashcard test, match | `#/flashcards/:id/test`, `/match` | no | restyle | |
+| Shared deck import | `#/share/:data` | no | keep, restyle | URL must keep working (links already shared). |
+| Static SEO pages | `/ap/`, `/courses/`, `/sat-act/`, `/flashcards/`, `/sitemap/` | no | restyle with new header, footer, tokens | 375 pages; update `tools/build-seo.mjs` and `css/seo.css`. |
+
+### Canvas-only features (not in the app today)
+
+| Feature | Canvas pages | Plan | Notes |
+| --- | --- | --- | --- |
+| Krillian race | KrillianLobby, Join, Race | Phase 3 | Needs realtime multiplayer. |
+| Mock exam maker | MockUpload, Settings, Exam, Results, Library, Print | Phase 3 | Builds exams from uploaded photos: needs an AI service. |
+| Physics lab and sandbox | Lab*, PhysicsLab, PhysicsSandbox, Sandbox* | Phase 3 | Lesson sims are ported in Slice 3. |
+| Study plan, goal plan | StudyPlan, PlanSetup, PlanLesson, PlanPractice, Goal* | Phase 3 | |
+| Study guides | StudyGuide, GuideFromNotes, GuideReview, Print | Phase 3 | "From your notes" needs an AI service. |
+| Podcasts | Podcast* | Phase 3 | Needs text-to-speech and AI. |
+| Focus sessions | FocusSetup, FocusSession | Phase 3 | |
+| Ask StudyFox | Tutor*, RotationLessonAsk, PracticeQuestion | [CHECK] | An AI tutor: a paid service. Not peer tutoring, so allowed, but needs a decision. |
+| Worked free-response | WorkedFRQ | Slice 3 | Part of the lesson and question format. |
+| SAT Reading traps course | ReadingCourse, Drill, Types | Phase 2 | |
+
+### Admin (not shown to students)
+
+| Feature | Route | Plan | Notes |
+| --- | --- | --- | --- |
+| Admin console | `#/admin` | keep | Status, maintenance, email sign-up switch, announcements, push. Restyle last, if at all. |
+| Content editor | `#/admin/content` | keep | Courses, decks, settings, signup sources. |
+
+### Database (existing, all kept)
+
+`progress` (one JSON blob per student), `members` (student numbers, referrals), `avatar_items`, `reviews`, `classes`, `class_members`, `class_sets`, `email_subscribers`, `content_settings`, `signup_sources`, `contributors`, `site_pages`, `qotd_days`, `qotd_attempts`, `admins`, `news`, `site_status`, `courses`, `lessons`, `decks`, `questions`, `hidden_questions`, `ap_questions`, `match_scores`, `match_reports`, `match_blocks`, `user_count`, `push_tokens`.
+
+Existing functions that already cover the canvas's live values: `student_count()` (students-count), `top_sharers()` (top-sharers), `set_my_avatar()` and `member_cards()` (account-fox, foxes on About). Streak, questions answered and lessons finished are already computed from the `progress` blob (unlock-progress, share-card). So Slice 1 likely needs **no new migrations**.
+
+## Where the sources disagree
+
+| Topic | Instructions | Canvas | Going with |
+| --- | --- | --- | --- |
+| Cards | white, no border | Styles page: white, 1 px border and shadow; panel #f2f4f2 | Instructions (no border). [CHECK] whether the #f2f4f2 panel behind screenshots stays. |
+| Font label | Google Sans Flex | Styles page heading says "Type: Inter" but loads Google Sans Flex | Google Sans Flex. |
+| Motion | fade up 24 px | Styles page: pictures settle from 106% | Instructions. |
+| Env variables | `NEXT_PUBLIC_SUPABASE_URL` | n/a | No build-time env in this stack; the switch goes in `js/config.js`. |
+| Course count | 40 | 40 | [CHECK] against the real course data, which has 49. |
+
+## To apply when Supabase is connected
+
+None yet.
+
+## Still open
+
+- Desmos domain approval for studyfox.org and the local dev address.
+- `studyfox-video-source.zip` hasn't been added to the repo.
+- Everything under "Still open" in the handoff doc.
