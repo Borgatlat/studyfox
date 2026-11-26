@@ -1,3 +1,4 @@
+@import url('home.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,
@@ -91,7 +92,7 @@
 .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 13px; font-weight: 600; }
 .tag.red { background: var(--red-soft); color: var(--red); }
 .tag.plain { background: var(--panel); color: var(--gray-2); }
-.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--green); }
+:root .eyebrow { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; letter-spacing: .01em; text-transform: none; color: var(--green); }
 .sf-h1 { margin: 0; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.04; letter-spacing: -.04em; font-weight: 650; }
 .sf-h2 { margin: 0; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -.035em; font-weight: 650; }
 .sf-h3 { margin: 0; font-size: clamp(28px, 3vw, 42px); line-height: 1.08; letter-spacing: -.035em; font-weight: 650; }
@@ -176,7 +177,8 @@
   .sfh-in { gap: 10px; } .sfh-right { gap: 2px; }
   .sfh-share { display: none; } .sf-lang-chev { display: none; }
   .sfh-pill { padding: 0 10px; }
-  .sfh-login { padding-left: 10px; padding-right: 10px; }
+  .sfh-login { display: none; } /* Log in moves into the menu sheet */
+  .sfh-logo { font-size: 17px; gap: 8px; }
   .sfh-right .go { padding: 10px 14px; font-size: 14px; }
   .sf-lang-menu { position: fixed; left: 16px; right: 16px; top: 68px; width: auto; }
 }
@@ -202,6 +204,7 @@
 .faq2 > div { border-bottom: 1px solid var(--line); }
 .faq2 button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 20px 0; border: 0; background: transparent; text-align: left; font: inherit; font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); cursor: pointer; }
 .faq2 button:hover { color: var(--green); }
+.faq2 button > span { flex: 1 1 auto; }
 .faq2 button svg { flex: none; transition: transform .2s var(--ease); }
 .faq2 button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .faq2 p { margin: -6px 0 0; padding: 0 40px 22px 0; font-size: 16px; line-height: 1.6; color: var(--gray); }

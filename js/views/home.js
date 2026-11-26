@@ -1,170 +1,264 @@
-import { icon } from '../icons.js';
-import { foxSVG } from '../avatar.js';
+// Homepage for visitors (canvas: Main, Phone). Signed-in students land on their dashboard instead.
+// Live numbers come from the data layer; the sample question is the real SAT question of the day.
 import { tex, esc, checkSpr } from '../util.js';
 import { store } from '../store.js';
+import { foxSVG } from '../avatar.js';
 import { questionOfTheDay } from '../gen/index.js';
-import { L, tagLine } from '../qview.js';
-import { COURSES, SUBJECTS, lessonCount } from '../content/courses.js';
+import { COURSES } from '../content/courses.js';
 import { CREATOR } from '../config.js';
-import { newsWidget } from './news.js';
-import { db, cloudEnabled } from '../cloud.js';
+import { data } from '../data/index.js';
+import { goBtn, arrowIcon } from '../ui/button.js';
+import { duoIcon } from '../ui/duo-icons.js';
+import { loadDesmos } from '../ui/desmos.js';
+import { dither } from '../ui/dither.js';
+import { bindPeekFox, peekFoxHTML } from '../ui/peek-fox.js';
 
-export function qotdWidget(root, test) {
-  const q = questionOfTheDay(test);
-  let done = false;
-  const draw = (chosen) => {
-    const right = chosen != null && (q.type === 'spr' ? checkSpr(chosen, q.accept) : chosen === q.answer);
-    root.innerHTML = `
-      ${tagLine(q)}
-      ${q.passage ? `<div class="passage">${tex(q.passage)}</div>` : ''}
-      ${q.figure || ''}
-      <div class="stem">${tex(q.stem)}</div>
-      ${q.type === 'spr'
-        ? `<div class="row gap"><input class="spr-input" id="qdIn" placeholder="Your answer" ${done ? 'disabled' : ''} value="${esc(chosen ?? '')}"><button class="btn primary" id="qdGo" ${done ? 'disabled' : ''}>Check</button></div>`
-        : `<ol class="choices">${q.choices.map((c, i) => `<li class="${done && i === q.answer ? 'correct' : ''} ${done && i === chosen && !right ? 'wrong' : ''}"><button class="choice" data-c="${i}" ${done ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${tex(c)}</span></button></li>`).join('')}</ol>`}
-      ${done ? `<div class="feedback ${right ? 'ok' : 'bad'}"><b>${right ? 'Nice work!' : 'Not quite.'}</b> ${q.type === 'spr' ? `Answer: ${tex('$' + q.answerDisplay + '$')}` : `Answer: ${L(q.answer)}`}<div class="expl">${tex(q.expl)}</div></div>` : ''}`;
-  };
-  draw(null);
-  root.addEventListener('click', (e) => {
-    if (done) return;
-    const c = e.target.closest('[data-c]');
-    if (c) { done = true; const i = +c.dataset.c; store.recordAnswer(q, i === q.answer); store.save(); draw(i); }
-    if (e.target.id === 'qdGo') { const v = root.querySelector('#qdIn').value; if (!v) return; done = true; store.recordAnswer(q, checkSpr(v, q.accept)); store.save(); draw(v); }
-  });
+const L = (i) => 'ABCDE'[i];
+/** Course count, read from the course list so it can't drift. */
+export const courseCount = () => COURSES.length;
+
+// "What are you studying for?" chips: name, icon, where it goes.
+const SUBJECTS = [['SAT', 'sat'], ['ACT', 'test'], ['AP Biology', 'biology'], ['AP U.S. History', 'scroll'], ['AP Calculus AB', 'calculus'],
+  ['AP Chemistry', 'chemistry'], ['Algebra 1', 'formulas'], ['Algebra 2', 'formulas'], ['Geometry', 'formulas'],
+  ['Precalculus', 'precalc'], ['Statistics', 'statistics'], ['Chemistry', 'chemistry'], ['Physics', 'physics'], ['Biology', 'biology']];
+function subjectHref(name) {
+  if (name === 'SAT' || name === 'ACT') return '#/practice';
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const c = COURSES.find((x) => norm(x.title) === norm(name)) || COURSES.find((x) => norm(x.title).startsWith(norm(name)));
+  return c ? `#/learn/${c.id}` : name.startsWith('AP ') ? '#/ap' : '#/learn';
 }
 
-const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'scale', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
-// Subject rows list a few course names, then a count, so busy subjects stay readable.
-const tileList = (cs) => cs.slice(0, 3).map((c) => esc(c.title)).join(', ') + (cs.length > 3 ? `, and ${cs.length - 3} more` : '');
-
-// Courses shown in the hero list for visitors. Ids from js/content/courses.js; missing ids are skipped.
-const POPULAR = [['apush', 'AP', 'Periods 1 to 9, with practice by unit'], ['sat-math-algebra', 'SAT', 'Algebra and advanced math'], ['ap-bio', 'AP', 'All 8 units, cell biology to ecology'], ['act-english', 'ACT', 'Punctuation, grammar and style'], ['ap-psych', 'AP', 'Every unit of the new course'], ['how-to-learn', 'Tip', 'Study smarter in any class']];
-
-// A few students' foxes next to the student count (one fox when there's just one student).
-const JOIN_FOXES = [
-  { fur: 'orange', eyes: 'shiny', mouth: 'smile', shirt: 'oxford', color: 'sky', hat: 'none', glasses: 'round' },
-  { fur: 'cream', eyes: 'open', mouth: 'grin', shirt: 'hoodie', color: 'sage', hat: 'beanie', glasses: 'none' },
-  { fur: 'brown', eyes: 'wink', mouth: 'smile', shirt: 'polo', color: 'navy', hat: 'cap', glasses: 'none' },
+const FAQS = [
+  ['Is it really free?', 'Yes. Every course, flashcard set, practice question, and practice test is free. There are no ads, no premium tier, and no limits.'],
+  ['Do I need an account?', 'Yes, a free one, so your progress gets saved. Sign in with Google, Apple, or Microsoft to sync across devices, or use email to keep it on this device.'],
+  ['What subjects are covered?', 'Math from Algebra 1 through Calculus and Statistics, Biology, Chemistry, Physics, English, history, study skills, every AP course, and SAT and ACT prep.'],
+  ['Where do the SAT and ACT questions come from?', 'Math and science questions are generated from templates that follow each official skill. Reading and writing questions come from an original, hand-written bank. Nothing is copied from official tests, and scores are estimates.'],
+  ['Where is my data stored?', 'Every account, email, Google, or Apple, saves your progress to the cloud, so it syncs across your devices and the StudyFox app. You can also export a backup any time from Settings.'],
 ];
-const joinFoxes = (n) => (n === 1 ? JOIN_FOXES.slice(0, 1) : JOIN_FOXES).map((a) => foxSVG(a, { size: 40 })).join('');
 
-// On the first load index.html already shows the hero (data-shell). Build the rest of the page around it
-// instead of replacing it, so the browser doesn't count the headline as painted twice.
-function fill(root, html) {
-  const keep = root.dataset.shell === 'home' && root.querySelector('.hero2-copy');
-  delete root.dataset.shell;
-  const t = document.createElement('div');
-  t.innerHTML = html;
-  const fresh = t.querySelector('.hero2-copy'), norm = (e) => e.textContent.replace(/\s+/g, ' ').trim();
-  if (!keep || !fresh || norm(keep) !== norm(fresh)) { root.innerHTML = html; return; }
-  const hero = root.querySelector('section.hero2');
-  root.querySelector('.hx-pop')?.replaceWith(t.querySelector('.hx-pop'));
-  t.querySelector('section.hero2').remove();
-  hero.after(...t.childNodes);
+const CHECK = '<svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS = '<svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const CALC = '<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="1.5" width="11" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="4" width="6" height="3" fill="currentColor"/><circle cx="6.5" cy="10" r=".9" fill="currentColor"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="11.5" cy="10" r=".9" fill="currentColor"/><circle cx="6.5" cy="13" r=".9" fill="currentColor"/><circle cx="9" cy="13" r=".9" fill="currentColor"/><circle cx="11.5" cy="13" r=".9" fill="currentColor"/></svg>';
+const PLUS = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const NOTE_ARROW = '<svg width="70" height="34" viewBox="0 0 84 40" aria-hidden="true" style="display:block;flex:none;transform:scaleX(-1)"><path d="M78 6C62 30 32 36 8 26" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17 20 8 26l9 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const bankCounts = () => { let s = null; try { s = JSON.parse(localStorage.getItem('sf_bank_counts')); } catch {} return { sat: s?.sat || 1754, act: s?.act || 2312 }; };
+
+function joinPill(n) {
+  const foxes = data.sampleFoxes().slice(0, 3).map((a, i) => `<span class="fox-ring" style="z-index:${3 - i}">${foxSVG(a, { size: 44 })}</span>`).join('');
+  return `<a href="#/signup" class="sf-join rise d2" data-live="students-count"${n ? '' : ' hidden'}>
+    <span class="sf-join-stack" aria-hidden="true">${foxes}</span>
+    <span class="sf-join-t"><b class="sf-join-n">${n.toLocaleString()}</b><span class="sf-join-l">students already study here. You’re next.</span></span></a>`;
 }
+
+const chip = ([name, ic], hidden) => `<a href="${subjectHref(name)}" class="sf-chip"${hidden ? ' tabindex="-1"' : ''}>${duoIcon(ic, 24)}${esc(name)}</a>`;
+
+function float(cls, r, ic, text, id = '') {
+  return `<div class="sf-float pop ${cls}" style="--r:${r}deg"${id ? ` id="${id}"` : ''}>${duoIcon(ic, 30)}<span>${text}</span></div>`;
+}
+
+function stepCard(ic, n, title, body, art, tint) {
+  return `<div class="hm-step reveal"><div class="hm-step-art" style="--tint:var(--tint-${tint})">${art}</div>
+    <div class="hm-step-t"><div class="hm-step-k">${duoIcon(ic, 30)}<span>Step ${n}</span></div><h3>${title}</h3><p>${body}</p></div></div>`;
+}
+
+function feature({ ic, eyebrow, title, body, note, cta, href, tint, ink, shot, top }) {
+  return `<div class="hm-feat" style="top:${top}px">
+    <div class="hm-feat-t">
+      <div><div class="eyebrow">${duoIcon(ic, 32)}${eyebrow}</div><h2 class="sf-h3">${title}</h2></div>
+      <p class="sf-body">${body}</p>
+      ${note ? `<div class="hm-note">${`<span>${note}</span>`}${NOTE_ARROW}</div>` : ''}
+      <div>${goBtn(cta, { href })}</div>
+    </div>
+    <div class="shot-panel${shot.center ? ' center' : ''}" style="--tint:var(--tint-${tint});--ink:var(--tint-${ink || tint}-ink)">${shot.html}</div>
+  </div>`;
+}
+const win = (src, alt) => `<div class="shot-win"><img src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async"></div>`;
+
+const DESMOS_ART = `<div class="hm-desmos" role="img" aria-label="Desmos graph: y = 3(x − 2) and y = 2x + 7 cross at the point 13, 33">
+  <div class="hm-desmos-row"><i style="background:var(--desmos-red)"></i><span class="m"><i>y</i> = 3(<i>x</i> − 2)</span></div>
+  <div class="hm-desmos-row"><i style="background:var(--desmos-blue)"></i><span class="m"><i>y</i> = 2<i>x</i> + 7</span></div>
+  <svg viewBox="0 0 560 300" aria-hidden="true"><g stroke="var(--line-3)" stroke-width="1.5">${[0, 112, 168, 224, 280, 336, 392, 448, 504].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="300"/>`).join('')}${[272.7, 218.2, 190.9, 163.6, 136.4, 109.1, 81.8, 54.5, 27.3].map((y) => `<line x1="0" y1="${y}" x2="560" y2="${y}"/>`).join('')}</g>
+  <line x1="56" y1="0" x2="56" y2="300" stroke="var(--gray-2)" stroke-width="2"/><line x1="0" y1="245.5" x2="560" y2="245.5" stroke="var(--gray-2)" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="var(--gray)"><text x="168" y="263" text-anchor="middle">4</text><text x="280" y="263" text-anchor="middle">8</text><text x="392" y="263" text-anchor="middle">12</text><text x="504" y="263" text-anchor="middle">16</text><text x="49" y="195" text-anchor="end">10</text><text x="49" y="141" text-anchor="end">20</text><text x="49" y="86" text-anchor="end">30</text><text x="49" y="32" text-anchor="end">40</text></g>
+  <line x1="0" y1="310.9" x2="560" y2="-16.4" stroke="var(--desmos-red)" stroke-width="4"/><line x1="0" y1="229.1" x2="560" y2="10.9" stroke="var(--desmos-blue)" stroke-width="4"/>
+  <circle cx="420" cy="65.5" r="7" fill="var(--gray)" stroke="var(--card)" stroke-width="2.5"/><rect x="432" y="78" width="104" height="32" rx="6" fill="var(--card)" stroke="var(--line-2)"/><text x="484" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="var(--ink)">(13, 33)</text></svg></div>`;
 
 export function homeView(root) {
-  const u = store.user();
-  // Building the numbered bank generates thousands of questions, so the home page shows the counts saved
-  // the last time another page built it (js/gen/bank.js), or the current totals on a first visit.
-  let saved = null; try { saved = JSON.parse(localStorage.getItem('sf_bank_counts')); } catch {}
-  const nSat = saved?.sat || 1754, nAct = saved?.act || 2312;
-  let nStu = 0; try { nStu = +localStorage.getItem('sf_student_count') || 0; } catch {}
-  const ap = COURSES.filter((c) => /^AP /.test(c.title));
-  const apNames = [...new Set(ap.map((c) => c.title.replace(/^AP /, '').replace(/:.*$/, '').replace(/ and Composition$/, '').trim()))];
-  const cta = u ? '<a class="btn primary lg" href="#/dashboard">Go to your dashboard</a>' : '<a class="btn primary lg" href="#/signup">Start studying, it\'s free</a>';
-  const byId = Object.fromEntries(COURSES.map((c) => [c.id, c]));
-  const popular = POPULAR.filter(([id]) => byId[id]);
-  const html = `
-  <section class="hero2 hx">
-    <div class="hero2-inner">
-      <div class="hero2-copy">
-        <h1 class="hx-h1">Study every<br>class. <span>Free.</span></h1>
-        <p class="lead">Courses for ${COURSES.length} classes including every AP subject, flashcards, and a <span class="bank-n">${(nSat + nAct).toLocaleString()}</span>-question SAT and ACT bank. Built by a student, for students. No ads, ever.</p>
-        <div class="row gap wrap">${cta}<a class="btn lg ghost" href="#/learn">Browse courses</a></div>
-        <nav class="hx-links" aria-label="Explore StudyFox"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a></nav>
-        <p class="join-n"${nStu ? '' : ' hidden'}><span class="join-ic">${joinFoxes(nStu)}</span><span><b class="stu-n">${nStu.toLocaleString()}</b><span class="stu-l">${nStu === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.'}</span></span></p>
-        <a class="hx-netlify" href="https://www.netlify.com" target="_blank" rel="noopener"><span>Built with</span><span class="nl-mark" role="img" aria-label="Netlify"></span></a>
-      </div>
-      <div class="hx-pop">
-        <p class="hx-k">Popular right now</p>
-        ${popular.map(([id, tag, sub]) => `<a class="hx-row" href="#/learn/${id}"><span class="hx-tag hx-tag-${tag.toLowerCase()}">${icon(tag.toLowerCase())}<i>${tag}</i></span><span><b>${esc(byId[id].title.replace(/^AP /, ''))}</b><small>${sub}</small></span>${icon('arrow')}</a>`).join('')}
-        <a class="hx-all" href="#/learn">All ${COURSES.length} courses ${icon('arrow')}</a>
-      </div>
+  const { sat, act } = bankCounts();
+  const nCourses = courseCount();
+  const nStu = data.cachedStudentsCount();
+  const signedIn = !!store.user();
+  const streak = signedIn ? data.unlockProgress().streak : 0;
+
+  root.innerHTML = `<div class="hm">
+  <section class="sf-wrap hm-hero">
+    <h1 class="sf-h1 rise"><span class="hm-free">Free<svg viewBox="0 0 200 16" aria-hidden="true"><path class="ul-draw" d="M4 11C55 4 130 3 196 8" pathLength="1" stroke="var(--fox)" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span> SAT and ACT practice that actually explains the answers.</h1>
+    <p class="sf-lead hm-sub rise d1"><b>${(sat + act).toLocaleString()} questions</b> in the real test format, plus AP classes and a Desmos course, without ads or paywall.</p>
+    <div class="hm-ctas rise d2">${goBtn('Start practicing', { href: signedIn ? '#/practice' : '#/signup', tone: 'green', size: 'lg' })}
+      <button type="button" class="go ghost lg" id="toTry">Try the question below<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="margin-left:6px"><path d="M8 2.5V13M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <p class="sf-small hm-acct rise d2">Free account. Sign up with <b class="sf-b">Google, Apple, or Microsoft</b>.</p>
+    ${joinPill(nStu)}
+    <div class="hm-subjects rise d3">
+      <div class="hm-subjects-k">What are you studying for?</div>
+      <nav class="sf-marquee" aria-label="Pick what you're studying for"><div class="sf-track">
+        <div class="sf-group">${SUBJECTS.map((s) => chip(s)).join('')}</div>
+        <div class="sf-group sf-dup" aria-hidden="true">${SUBJECTS.map((s) => chip(s, true)).join('')}</div>
+      </div></nav>
+      <a href="#/learn" class="link-go">See all ${nCourses} courses${arrowIcon()}</a>
     </div>
   </section>
 
-  <section class="page home2 hx">
-    <p class="hx-facts">${COURSES.length} courses <i></i> ${lessonCount()} lessons <i></i> <span class="bank-n">${(nSat + nAct).toLocaleString()}</span> practice questions <i></i> 25+ languages <i></i> free for everyone</p>
-
-    <div class="hx-head"><h2>Try today's question.</h2><a href="#/practice">Open the SAT &amp; ACT bank ${icon('arrow')}</a></div>
-    <div class="hx-bento">
-      <div class="hx-t hx-q"><p class="hx-k">SAT question of the day</p><div id="hxQotd" class="qotd"></div></div>
-      <div class="hx-side"><a class="hx-t hx-acc" href="#/practice"><p class="hx-k">SAT &amp; ACT</p><div><h3>A numbered question bank</h3><p>Full timed tests and a mistake log that tracks what you miss.</p></div><div class="hx-nums"><span><b class="bank-sat">${nSat.toLocaleString()}</b>SAT questions</span><span><b class="bank-act">${nAct.toLocaleString()}</b>ACT questions</span></div></a>
-      <a class="hx-t" href="#/learn"><p class="hx-k">Courses</p><div><span class="hx-ic">${icon('book')}</span><h3>Short lessons</h3><p>Worked examples and a quick check at the end of each one.</p></div></a>
-      <a class="hx-t hx-cards" href="#/flashcards"><p class="hx-k">Flashcards</p><div class="hx-stack"><i></i><i></i><div><small>AP Biology · Unit 3</small>Where does the Krebs cycle happen?</div></div><p>Paste your notes and they become cards.</p></a>
-      <a class="hx-t hx-ap" href="#/ap"><p class="hx-k">AP Practice</p><div><h3>Every AP class, by unit</h3><div class="hx-chips">${apNames.slice(0, 12).map((t) => `<span>${esc(t)}</span>`).join('')}${apNames.length > 12 ? `<span class="hx-more">+${apNames.length - 12} more</span>` : ''}</div></div></a></div>
+  <section id="try" class="hm-try">
+    <div class="hm-try-band">
+      <div class="dither-host" aria-hidden="true"></div>
+      ${float('f1', -3, 'correct', 'Every answer explained')}
+      ${float('f2', 3, 'streak', streak ? `${streak}-day streak` : 'Keep a daily streak', 'streakFloat')}
+      ${float('f5', 2, 'mistakes', 'Misses saved to retry')}
+      ${float('f6', -2, 'desmos', 'Desmos calculator included')}
+      <div class="hm-glass"><div class="hm-q" id="qotd"></div></div>
     </div>
+  </section>
 
-    <div class="hx-head"><h2>Pick your subject.</h2><a href="#/learn">See every course ${icon('arrow')}</a></div>
-    <ul class="hx-subj">
-      ${SUBJECTS.map((sub) => {
-        const cs = COURSES.filter((c) => c.subject === sub);
-        return `<li><a href="#/learn?s=${encodeURIComponent(sub)}"><span class="subj-ic tone-${Math.max(0, SUBJECTS.indexOf(sub)) % 10}">${icon(SUBJECT_ICON[sub] || 'book')}</span><span><b>${esc(sub)}</b><small>${tileList(cs)}</small></span><em>${cs.length}</em></a></li>`;
-      }).join('')}
-    </ul>
-
-    <div id="newsSlot"></div>
-
-    <div class="hx-head"><h2>How it works.</h2></div>
-    <ol class="hx-steps">
-      <li><b>Pick a class.</b><span>Choose a course or your test. Lessons are short enough to finish between classes.</span></li>
-      <li><b>Practice.</b><span>Answer questions, drill flashcards, and take timed tests. Every answer is explained.</span></li>
-      <li><b>Fix your mistakes.</b><span>StudyFox saves what you miss and turns it into a review set.</span></li>
-    </ol>
-
-    <a class="hx-note note-from" href="#/about">
-      <img class="hx-face creator-pic" src="assets/creator-thumb.jpg" alt="${esc(CREATOR)}" width="96" height="96" loading="lazy">
-      <div><p>I built StudyFox because good study material shouldn't depend on what you can pay. There are no ads and no premium tier, and there won't be.</p>
-      <p class="hx-k">${esc(CREATOR)} · Founder</p><span class="hx-more">Read my story ${icon('arrow')}</span></div>
-    </a>
-
-    <div class="home2-bottom hx-faqwrap">
-      <div class="faq">
-        <h2>Questions</h2>
-        <details><summary>Is it really free?</summary><p>Yes. Every course, flashcard set, practice question, and practice test is free. There are no ads, no premium tier, and no limits.</p></details>
-        <details><summary>Do I need an account?</summary><p>A free account is needed to study, so your progress has somewhere to live. Sign in with Google, Apple, or Microsoft to sync across devices, or use email to keep it on this device.</p></details>
-        <details><summary>What subjects are covered?</summary><p>Math from Algebra 1 through Calculus and Statistics, Biology, Chemistry, Physics, English, history, study skills, every AP course, and SAT and ACT prep.</p></details>
-        <details><summary>Where do the SAT and ACT questions come from?</summary><p>Math and science questions are generated from templates that follow each official skill. Reading and writing questions come from an original, hand-written bank. Nothing is copied from official tests, and scores are estimates.</p></details>
-        <details><summary>Where is my data stored?</summary><p>Every account, email, Google, or Apple, saves your progress to the cloud, so it syncs across your devices and the StudyFox app. You can also export a backup any time from Settings.</p></details>
-      </div>
+  <section class="sf-wrap hm-sec">
+    <h2 class="sf-h2 center reveal">Pick a test. Practice. Fix your misses.</h2>
+    <p class="sf-lead center hm-sec-sub reveal">Works the same whether it's the SAT, the ACT, or AP Bio.</p>
+    <div class="hm-steps">
+      ${stepCard('sat', 1, 'Pick your test', `The SAT, the ACT, or any of our <b>${nCourses} courses</b>, all free.`, `<div class="hm-mini"><div class="hm-mini-k">What are you studying for?</div><div class="hm-mini-chips"><span class="on">${CHECK}SAT</span><span>ACT</span><span>AP Biology</span><span>AP U.S. History</span></div></div>`, 'green')}
+      ${stepCard('correct', 2, 'Practice and see why', 'Every answer comes with <b>a short explanation</b>, right or wrong.', `<div class="hm-mini hm-mini-ans"><div class="bad"><span>${CROSS}</span><span class="m">9</span></div><div class="ok"><span>${CHECK}</span><span class="m">13</span></div><div class="why"><b>Why:</b> distribute the 3 first, then solve.</div></div>`, 'yellow')}
+      ${stepCard('mistakes', 3, 'Retry what you missed', 'Anything you get wrong lands in <b>a review set</b> so you can come back to it.', `<div class="hm-mini hm-mini-rev"><div class="hm-mini-h"><b>Review set</b><span>2 questions</span></div><div class="row"><i></i><b>#205</b><span>Ratios and rates</span></div><div class="row"><i></i><b>#212</b><span>Linear equations</span></div><span class="retry">Retry 2</span></div>`, 'pink')}
     </div>
+  </section>
 
-    <div class="hx-final">
-      <h2>Start<br>studying.</h2>
-      ${u ? '<a class="btn lg" href="#/dashboard">Go to your dashboard</a>' : '<a class="btn lg" href="#/signup">Sign up free</a>'}
+  <section class="hm-quote">
+    <figure class="reveal">
+      <blockquote>“I went from <b>1150 to 1540</b> on the SAT and kept straight A's doing it. I joined StudyFox so every student has access to high quality Test Preparation”</blockquote>
+      <figcaption><img src="assets/shots/lucas-borgarello.jpg" alt="Lucas Borgarello" width="48" height="48" loading="lazy"><span><b>Lucas Borgarello</b><span>StudyFox team</span></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sf-wrap hm-sec" aria-label="Features">
+    ${feature({ ic: 'bank', eyebrow: 'Question bank', title: `${sat.toLocaleString()} SAT and ${act.toLocaleString()} ACT questions.`, body: 'Every one comes with <b>a worked explanation</b>, so you learn from your mistakes.', note: 'Even your wrong answer gets explained', cta: 'Start practicing', href: '#/practice', tint: 'green', top: 96, shot: { html: win('assets/shots/question-explained.jpg', 'StudyFox step-by-step explanation for a hard SAT question: why the picked answer, Exactly five, is tempting and why it is wrong, then the first step of the solution') } })}
+    ${feature({ ic: 'test', eyebrow: 'Practice tests', title: 'Take a full test before test day.', body: '<b>Adaptive SAT modules</b> and <b>full ACT sections</b>, timed and scored.', cta: 'Start practicing', href: '#/exams', tint: 'yellow', top: 116, shot: { html: win('assets/shots/practice-test.jpg', 'A StudyFox SAT practice test: Reading and Writing, Module 1, question 1, with the timer and answer choices') } })}
+    ${feature({ ic: 'desmos', eyebrow: 'Desmos for the SAT', title: 'Learn the calculator built into the SAT.', body: '<b>Eleven short lessons</b> on graphing your way through SAT math, so you can solve questions quickly.', note: 'Click where they cross', cta: 'Start the course', href: '#/calculator', tint: 'blue', top: 136, shot: { center: true, html: DESMOS_ART } })}
+    ${feature({ ic: 'mistakes', eyebrow: 'Mistake log', title: "See where you're losing points.", body: 'Every miss gets saved, and you can check your <b>accuracy for each skill</b>.', cta: 'Start practicing', href: '#/review', tint: 'pink', top: 156, shot: { html: win('assets/shots/review-set.jpg', 'StudyFox review set: practice 5 mistakes, a list of missed questions, and accuracy by skill') } })}
+  </section>
+
+  <section class="sf-wrap hm-sec">
+    <div class="hm-classes reveal">
+      <div><div class="eyebrow">${duoIcon('courses', 32)}AP, courses, and flashcards</div><h2 class="sf-h2">Studying for a class too?</h2>${goBtn('Browse classes', { href: '#/learn', cls: 'hm-classes-go' })}</div>
+      <p class="sf-lead"><b>${nCourses} courses</b> with short lessons, and <b>flashcards</b> made from your notes.</p>
     </div>
-  </section>`;
-  fill(root, html);
-  liveStudentCount(root);
-  qotdWidget(root.querySelector('#hxQotd'), 'SAT');
-  newsWidget(root.querySelector('#newsSlot'));
+    <div class="shot-panel settle hm-video reveal" style="--tint:var(--tint-purple)"><div class="shot-win"><video src="assets/shots/circular-motion.mp4" poster="assets/shots/circular-motion-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="The animated lesson video from AP Physics 1, 2.9 Circular Motion: a ball on a string moving in a circle at a steady speed, with its velocity arrow turning"></video></div></div>
+  </section>
+
+  <section class="sf-wrap hm-sec">
+    <div class="hm-creator reveal">
+      <img src="assets/shots/daniel-johnson.jpg" alt="${esc(CREATOR)}" width="120" height="120" loading="lazy">
+      <figure><blockquote>"I started StudyFox because most of the good prep was behind a paywall. If something's missing or broken, message me and I'll fix it."</blockquote><figcaption>${esc(CREATOR)}, creator of StudyFox</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sf-wrap hm-sec">
+    <div class="hm-faq">
+      <div class="reveal"><h2 class="sf-h2">Questions</h2><p class="sf-body">Something else on your mind? <a href="#/contact" class="hm-contact">Contact us</a></p></div>
+      <div class="faq2 reveal">${FAQS.map(([q, a], i) => `<div><button type="button" aria-expanded="${i === 0}" aria-controls="faq${i}"><span>${q}</span>${PLUS}</button><p id="faq${i}"${i === 0 ? '' : ' hidden'}>${a}</p></div>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="hm-band">
+    ${peekFoxHTML()}
+    <div class="sf-wrap hm-band-in reveal">
+      <h2>Try 10 questions tonight.</h2>
+      <p><b>Free</b>, with no ads and no paywall.</p>
+      ${goBtn('Start practicing', { href: signedIn ? '#/practice' : '#/signup', tone: 'white', size: 'lg' })}
+    </div>
+  </section>
+  </div>`;
+
+  // Live student count: the saved number shows at once, then the fresh one.
+  data.studentsCount().then((n) => {
+    const pill = root.querySelector('.sf-join');
+    if (!pill || !(n > 0)) return;
+    pill.querySelector('.sf-join-n').textContent = n.toLocaleString();
+    pill.hidden = false;
+  });
+
+  root.querySelector('#toTry').onclick = () => root.querySelector('#try').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  root.querySelector('.faq2').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    root.querySelectorAll('.faq2 button').forEach((x) => { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.hidden = true; });
+    b.setAttribute('aria-expanded', String(open)); b.nextElementSibling.hidden = !open;
+  });
+
+  const stopQ = sampleQuestion(root.querySelector('#qotd'), root);
+  const stopDither = dither(root.querySelector('.dither-host'), { back: 'var(--green)', ink: 'var(--on-green)', mix: 0.26, shape: 'warp' });
+  const stopFox = bindPeekFox(root.querySelector('.sf-fox'));
+  return () => { stopQ(); stopDither(); stopFox(); };
 }
 
-// "Join X other students": the total account count from Supabase (student_count RPC, anon-callable).
-// Shows the last count saved on this device right away, then updates; stays hidden if it can't load.
-async function liveStudentCount(root) {
-  if (!cloudEnabled) return;
-  try {
-    const sb = await db();
-    const { data, error } = await sb.rpc('student_count');
-    if (error || !(data > 0)) return;
-    try { localStorage.setItem('sf_student_count', String(data)); } catch {}
-    const el = root.querySelector('.join-n');
-    if (!el) return;
-    el.querySelector('.stu-n').textContent = data.toLocaleString();
-    el.querySelector('.join-ic').innerHTML = joinFoxes(data);
-    el.querySelector('.stu-l').textContent = data === 1 ? 'student already studies here. Join them.' : 'students already study here. Join them.';
-    el.hidden = false;
-  } catch {}
+/** The real SAT question of the day, in the canvas's question card. */
+function sampleQuestion(el, root) {
+  const q = questionOfTheDay('SAT');
+  const key = `${q.test}|${q.section}|${q.skill}`;
+  let picked = null, calcOpen = false, calc = null, before = null;
+  const skillPct = () => { const s = store.data().skillStats?.[key]; return s?.t ? Math.round((100 * s.c) / s.t) : null; };
+
+  const draw = () => {
+    const answered = picked != null;
+    const right = answered && (q.type === 'spr' ? checkSpr(picked, q.accept) : picked === q.answer);
+    const pct = skillPct();
+    const choices = q.type === 'spr'
+      ? `<form class="hm-spr" id="sprForm"><label class="vh" for="sprIn">Your answer</label><input id="sprIn" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${esc(picked ?? '')}"${answered ? ' disabled' : ''}>${goBtn('Check', { type: 'submit', tone: 'green', attrs: answered ? 'disabled' : '' })}</form>`
+      : `<div class="hm-choices">${q.choices.map((c, i) => {
+        const st = answered && i === q.answer ? 'right' : answered && i === picked ? 'wrong' : '';
+        const badge = st === 'right' ? CHECK : st === 'wrong' ? CROSS : L(i);
+        const sr = st === 'right' ? ' (correct answer)' : st === 'wrong' ? ' (your answer, wrong)' : '';
+        return `<button type="button" class="hm-choice ${st}" data-c="${i}"${answered ? ' aria-disabled="true"' : ''}><span class="hm-badge">${badge}</span><span class="hm-ctext">${tex(c)}</span><span class="vh">${sr}</span></button>`;
+      }).join('')}</div>`;
+    const answerLabel = q.type === 'spr' ? tex(`$${q.answerDisplay}$`) : `${L(q.answer)}`;
+    el.innerHTML = `
+      <div class="hm-q-bar"><b>${esc(q.domain)}</b><span>SAT ${q.section === 'math' ? 'Math' : 'Reading and Writing'}, ${esc(q.skill)}</span>
+        <button type="button" class="hm-qbtn${calcOpen ? ' on' : ''}" id="calcBtn" aria-pressed="${calcOpen}">${CALC}${calcOpen ? 'Hide calculator' : 'Calculator'}</button></div>
+      <div class="hm-q-body">
+        ${calcOpen ? `<div class="hm-calc"><div class="hm-calc-tip">Desmos is the same calculator you get on the digital SAT.</div><div class="hm-calc-host" id="calcHost"></div><div class="hm-calc-fail" id="calcFail" hidden>Desmos couldn’t load here. <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Open desmos.com/calculator</a>.</div></div>` : ''}
+        <div class="hm-q-main">
+          ${q.passage ? `<div class="hm-passage">${tex(q.passage)}</div>` : ''}${q.figure || ''}
+          <div class="hm-stem">${tex(q.stem)}</div>${choices}
+        </div>
+        <div class="hm-q-expl" aria-live="polite">
+          <div class="hm-q-k">EXPLANATION</div>
+          ${!answered ? '<p class="hm-q-wait fade-in">Pick an answer. The explanation shows up here.</p>' : `<div class="fade-in">
+            <p class="hm-q-res ${right ? 'ok' : 'bad'}">${right ? `Correct. The answer is ${answerLabel}.` : `Not quite. The answer is ${answerLabel}.`}</p>
+            ${pct != null ? `<div class="hm-skill"><div class="hm-skill-h"><span>${esc(q.skill)}</span><b>${pct}%</b></div><div class="hm-skill-bar"><i style="width:${pct}%;background:var(${right ? '--green' : '--red'})"></i></div>
+              <div class="hm-skill-n">${before == null ? (store.user() ? 'Your accuracy on this skill.' : 'Sign up to keep this and track every skill.') : right ? `Up from ${before}%.` : `Down from ${before}%. ${store.user() ? 'Saved to your review set.' : ''}`}</div></div>` : ''}
+            <div class="hm-expl">${tex(q.expl)}</div>
+            <button type="button" class="hm-again" id="again">Try it again</button></div>`}
+        </div>
+      </div>`;
+    if (calcOpen) mountCalc();
+  };
+  const mountCalc = () => {
+    const host = el.querySelector('#calcHost');
+    loadDesmos().then((D) => { if (!host.isConnected) return; calc?.destroy?.(); calc = D.GraphingCalculator(host, { keypad: true, settingsMenu: false, border: false, zoomButtons: true }); })
+      .catch(() => { const f = el.querySelector('#calcFail'); if (f) { f.hidden = false; host.hidden = true; } });
+  };
+  const answer = (v) => {
+    if (picked != null) return;
+    before = skillPct();
+    picked = v;
+    const right = q.type === 'spr' ? checkSpr(v, q.accept) : v === q.answer;
+    store.recordAnswer(q, right); store.save();
+    if (store.user()) { const s = root.querySelector('#streakFloat span'); const n = data.unlockProgress().streak; if (s && n) s.textContent = `${n}-day streak`; }
+    draw();
+  };
+  el.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-c]'); if (c) return answer(+c.dataset.c);
+    if (e.target.closest('#calcBtn')) { calcOpen = !calcOpen; if (!calcOpen) { calc?.destroy?.(); calc = null; } draw(); return; }
+    if (e.target.closest('#again')) { picked = null; before = null; draw(); }
+  });
+  el.addEventListener('submit', (e) => { e.preventDefault(); const v = el.querySelector('#sprIn').value.trim(); if (v) answer(v); });
+  draw();
+  return () => { calc?.destroy?.(); };
 }

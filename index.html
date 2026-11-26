@@ -37,32 +37,18 @@
   <link rel="modulepreload" href="js/app.js">
 </head>
 <body>
-  <!-- Static copy of the top of the home page for visitors who aren't signed in, so it shows before the app loads.
-       The app keeps this hero and builds the rest of the page around it (boot() in js/app.js, fill() in
-       js/views/home.js). If the hero text no longer matches, the app just redraws it. -->
-  <header id="nav" class="nav" data-shell><div class="nav-inner">
-    <a href="#/" class="brand" aria-label="StudyFox home"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"></path><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"></path><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"></path><path d="M26.5 54h11L32 60z" fill="#1a1a1a"></path><circle cx="23" cy="28" r="3" fill="#1a1a1a"></circle><circle cx="41" cy="28" r="3" fill="#1a1a1a"></circle></svg><span>Study<span class="brand-fox">Fox</span></span></a>
-    <button class="icon-btn menu-btn" aria-label="Menu"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-    <nav class="links">
-      <a href="#/" class="active">Home</a><span class="nav-study"><a href="#/learn">Courses</a><a href="#/ap">AP Practice</a><a href="#/practice">SAT &amp; ACT</a><a href="#/flashcards">Flashcards</a></span><a href="#/news">News</a><a href="#/about">About</a>
-    </nav>
-    <div class="nav-right">
-      <button class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path></svg></button>
-      <button class="btn sm ghost share-btn" title="Share" aria-label="Share"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v5.5h14V14"></path></svg><span>Share</span></button>
-      <a class="btn sm ghost" href="#/login">Log in</a><a class="btn sm primary" href="#/signup">Sign up free</a>
-    </div>
+  <!-- Static copy of the top of the home page for visitors who aren't signed in, so it shows before the app loads
+       (js/views/home.js draws the full page over it). The hidden nav keeps the static study guides linked for search engines. -->
+  <header id="nav" class="nav sfh" data-shell><div class="sfh-in">
+    <a href="#/" class="sfh-logo" aria-label="StudyFox home"><svg width="30" height="27" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="var(--fox)"></path><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="var(--fox-cream)"></path><path d="M26.5 54h11L32 60z" fill="var(--fox-ink)"></path><circle cx="23" cy="28" r="3" fill="var(--fox-ink)"></circle><circle cx="41" cy="28" r="3" fill="var(--fox-ink)"></circle></svg>StudyFox</a>
+    <nav class="sfh-links" aria-label="Main"><a href="#/practice">SAT &amp; ACT</a><a href="#/ap">AP</a><a href="#/learn">Courses</a><a href="#/flashcards">Flashcards</a><a href="#/news">News</a><a href="#/about">About</a></nav>
+    <div class="sfh-right"><a class="sfh-login" href="#/login">Log in</a><a class="go" href="#/signup">Sign up free</a></div>
   </div></header><main id="main" data-shell="home">
-  <section class="hero2 hx">
-    <div class="hero2-inner">
-      <div class="hero2-copy">
-        <h1 class="hx-h1">Study every<br>class. <span>Free.</span></h1>
-        <p class="lead">Courses for 49 classes including every AP subject, flashcards, and a <span class="bank-n">4,066</span>-question SAT and ACT bank. Built by a student, for students. No ads, ever.</p>
-        <div class="row gap wrap"><a class="btn primary lg" href="#/signup">Start studying, it's free</a><a class="btn lg ghost" href="#/learn">Browse courses</a></div>
-        <nav class="hx-links" aria-label="Explore StudyFox"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a></nav>
-        <a class="hx-netlify" href="https://www.netlify.com" target="_blank" rel="noopener"><span>Built with</span><span class="nl-mark" role="img" aria-label="Netlify"></span></a>
-      </div>
-      <div class="hx-pop" aria-hidden="true"></div>
-    </div>
+  <section class="sf-wrap hm-hero">
+    <h1 class="sf-h1">Free SAT and ACT practice that actually explains the answers.</h1>
+    <p class="sf-lead hm-sub"><b>4,066 questions</b> in the real test format, plus AP classes and a Desmos course, without ads or paywall.</p>
+    <div class="hm-ctas"><a class="go green lg" href="#/signup">Start practicing</a></div>
+    <nav class="vh" aria-label="Study guides"><a href="/courses/">All courses</a><a href="/ap/">AP classes</a><a href="/sat-act/">SAT &amp; ACT prep</a><a href="/flashcards/">Flashcards</a><a href="/sitemap/">Site map</a></nav>
   </section></main>
   <script>try { if (localStorage.getItem('fm_session') || !/^(#\/?)?$/.test(location.hash)) { document.getElementById('nav').remove(); document.getElementById('main').remove(); } } catch (e) {}</script>
   <noscript>StudyFox needs JavaScript to run.</noscript>

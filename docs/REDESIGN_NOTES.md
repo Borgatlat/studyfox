@@ -2,7 +2,45 @@
 
 Where the redesign stands. Read with [STUDYFOX_REDESIGN.md](STUDYFOX_REDESIGN.md) and [design/HANDOFF.md](design/HANDOFF.md).
 
-**Status:** Phase 1, step 1 (inventory and plan). No app code changed yet. Waiting for OK on the plan below.
+**Status:** Phase 1, Slice 1 in progress.
+
+| Step | State |
+| --- | --- |
+| Foundation: tokens, fonts, header, footer, Button, data layer | done |
+| Homepage | done, checked at 1440 and 375 px |
+| About, News, Share, Make your fox, Sign up, Log in | next |
+
+## How to run it locally
+
+Serve the folder (for example `python -m http.server 8080` in the repo) and open `http://localhost:8080`.
+On localhost the site runs in **mock** mode: accounts and progress stay on this device and public numbers
+(student count, top sharers) are samples from `js/data/mock.js`. Add `?data=live` to the address to use the
+real Supabase project instead, and `?data=mock` to switch back (remembered on this device).
+
+## Built so far
+
+- `css/redesign.css`: every color as a token (light and dark), mapped onto the old variable names so older
+  pages pick up the new look; shared styles for Button, Card, Tag, headings, ScreenshotTile, reveal motion,
+  header, footer and FAQ. `css/home.css`: the homepage.
+- `js/ui/`: `button.js` (pill with the sliding arrow), `shell.js` (header in both variants, language menu,
+  account menu, footer), `reveal.js`, `logo.js`, `duo-icons.js` (the canvas's 55 icons), `desmos.js`
+  (loads the calculator, fails with a message), `dither.js` (the still green dither), `peek-fox.js`.
+- `js/data/`: the data layer (`index.js` interface, `mock.js`, `live.js`, `mode.js`).
+- Homepage: the sample question is the real SAT question of the day (old behavior), answering it records
+  the answer like before, and the Calculator button opens the real Desmos.
+
+## Decisions made while building
+
+- **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode
+  and Sign out now live in the account menu under the fox, so nothing disappeared.
+- **Phones:** the canvas hides the nav links below 760 px with no way to reach them, so there's a menu
+  button that opens them as a sheet. Below 480 px, Log in moves into that sheet.
+- **Invite friends** opens the existing share dialog's invite view until the Invite panel is built.
+- **Course count** is read from the course list, so it shows **49**, not 40. [CHECK] which is right.
+- **Desmos course link** on the homepage goes to the current calculator page until the course exists (Slice 2).
+- **Icons and fox drawings** keep their own art palettes inside `duo-icons.js` and `avatar.js`; every
+  other color is a token.
+- **Search engines:** the static homepage shell keeps a hidden link list to the static study-guide pages.
 
 ## How the app is built today
 
