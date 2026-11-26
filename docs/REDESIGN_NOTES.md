@@ -9,7 +9,12 @@ Where the redesign stands. Read with [STUDYFOX_REDESIGN.md](STUDYFOX_REDESIGN.md
 | Foundation: tokens, fonts, header, footer, Button, data layer | done |
 | Homepage | done, checked at 1440 and 375 px |
 | Motion foundation and landing-page animations ([STUDYFOX_ANIMATIONS.md](STUDYFOX_ANIMATIONS.md)) | done in Chrome; Safari, Firefox and a real phone not tested yet |
-| About, News, Share, Make your fox, Sign up, Log in | next |
+| Sign up, Log in | done |
+| About | done |
+| News | done |
+| Make your fox (with foil cards) | done |
+| Share dialog | done |
+| Slice 1 review | waiting for your OK |
 
 ## How to run it locally
 
@@ -42,6 +47,23 @@ real Supabase project instead, and `?data=mock` to switch back (remembered on th
 - Button arrow: its room is reserved in the padding, so the label and arrow move with transform only.
 - **/dev/motion** (localhost only): every animation with Replay, plus a "Force reduced motion" toggle.
 - Not checked yet: Safari, Firefox, a real phone, Lighthouse CLS, slow-network throttling.
+
+## Slice 1 notes
+
+- **Sign up / Log in:** the canvas card and tabs. The canvas shows only an email field; the real flow still
+  needs first name and password, so those fields stay. The invite banner shows when a friend's referral
+  number is waiting (no names, since only the number is known). The site header stays on these pages.
+- **About:** text still comes from `site_pages` when it's set; each section's style picks the canvas layout.
+  Daniel's personal email is still shown, as on the live site today ([CHECK], open item in the handoff).
+- **News:** live posts. Pinned posts without a photo get the green fox banner. Admin tools unchanged.
+- **Make your fox:** picks preview right away; **Save fox** stores it. Unsaved changes are also saved when
+  you leave the page, because the old page saved every pick and nothing should be lost.
+- **Share dialog:** a native `<dialog>` (focus stays inside, Escape closes, focus returns). Signed-out
+  visitors only see the StudyFox card. The "My fox" card is web-only for now: the phone app shares
+  `js/share-text.js`, which wasn't changed. Image export (story, save) is the existing canvas drawing.
+- **Invite friends** still opens the Share dialog; the Invite panel from the canvas comes with the
+  signed-in pages.
+- Fixed: the app sometimes didn't start when the page's load event fired before the app's code ran.
 
 ## Decisions made while building
 

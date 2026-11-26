@@ -76,7 +76,8 @@ html.motion-ok .fm-big svg.swap { animation: sf-fade var(--dur-fast) ease-out bo
 .fm-note button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
 @media (max-width: 900px) {
-  .fm-grid { display: flex; flex-direction: column; }
+  .fm-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .fm-preview, .fm-pick, .fm-earn { width: 100%; min-width: 0; }
   .fm-side { display: contents; }
   .fm-preview { order: 1; } .fm-pick { order: 2; } .fm-earn { order: 3; }
 }

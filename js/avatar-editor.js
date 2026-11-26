@@ -163,7 +163,7 @@ export function foxView(root, client) {
       const r = defaultAvatar(Math.random().toString(36));
       a = { ...r, fur: a.fur }; note = null; drawCard(); drawOpts(); drawNote(); return;
     }
-    if (e.target.closest('#fmShare')) { if (dirty()) save(); openShare('streak'); }
+    if (e.target.closest('#fmShare')) { if (dirty()) save(); openShare('fox'); }
   });
 
   drawCard(); drawOpts(); drawNote(); drawGoals();

@@ -4,6 +4,7 @@
 @import url('about.css');
 @import url('news.css');
 @import url('fox.css');
+@import url('share.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,
@@ -235,6 +236,17 @@ html.motion-ok .sf-lang[open] .sf-lang-menu, html.motion-ok .sfh-drop:not([hidde
 .sff nav a { display: block; color: var(--gray); text-decoration: none; padding: 10px 0; }
 .sff nav a:hover { color: var(--ink); }
 .sff-legal { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; color: var(--gray); }
+
+/* ---------- Dialog (js/ui/dialog.js) ---------- */
+.sf-dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 32px); margin: auto; padding: clamp(20px, 3vw, 28px); border: 0; border-radius: var(--r-card); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(17, 22, 19, .25); overflow: auto; }
+.sf-dialog::backdrop { background: rgba(17, 22, 19, .32); }
+.sf-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+:root .sf-dialog-head h2 { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
+.sf-dialog-x { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--gray-2); cursor: pointer; }
+.sf-dialog-x:hover { background: var(--hover); }
+html.motion-ok .sf-dialog[open] { animation: sf-swap 200ms var(--ease-out) both; }
+html.motion-ok .sf-dialog[open]::backdrop { animation: sf-fade var(--dur-fast) ease-out both; }
+@media (max-width: 480px) { .sf-dialog { width: 100%; max-height: 100%; border-radius: var(--r-card) var(--r-card) 0 0; margin: auto 0 0; } }
 
 /* ---------- Fox (the existing renderer) ---------- */
 .fox-av { display: block; }

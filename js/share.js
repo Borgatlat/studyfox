@@ -1,11 +1,12 @@
 // Share sheet: pick what to share (streak, progress, or the site), then send it by text, email,
 // or as an Instagram story image in one of several designs. The story image is drawn on a canvas at 1080x1920.
-import { icon } from './icons.js';
-import { toast } from './util.js';
-import { modal } from './tools.js';
-import { SHARE_KINDS, shareMessage } from './share-text.js';
-import { referralUrl, myNumber, loadMember, ordinal, myAvatar } from './members.js';
-import { foxSVG } from './avatar.js';
+import { toast, esc } from './util.js';
+import { openDialog } from './ui/dialog.js';
+import { bindHolo } from './ui/holo.js';
+import { data } from './data/index.js';
+import { shareMessage } from './share-text.js';
+import { referralUrl, myNumber, loadMember, ordinal, myAvatar, foxStats, foxUnlocked } from './members.js';
+import { foxSVG, PARTS, isUnlocked } from './avatar.js';
 import { db } from './cloud.js';
 import { store } from './store.js';
 
@@ -67,7 +68,7 @@ const THEMES = [
 ];
 
 function drawCard(kind, themeId = 'paper', fox = null) {
-  const m = shareMessage(kind);
+  const m = typeof kind === 'string' ? shareMessage(kind) : kind;
   const t = THEMES.find((x) => x.id === themeId) || THEMES[0];
   const cv = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const g = cv.getContext('2d');
@@ -114,64 +115,110 @@ function wrap(g, text, x, y, max, lh) {
 }
 const toBlob = (cv) => new Promise((r) => cv.toBlob(r, 'image/png'));
 
+// What the preview card shows for each theme (the same designs the image export paints).
+const PREVIEW = {
+  paper: { bg: '#f3ecdf', ink: '#1d1d1b', soft: '#7a7266', accent: '#f2c14e', ring: '#ffffff' },
+  chalk: { bg: '#2f4a3a', ink: '#f4f1e8', soft: '#b9c8bd', accent: '#f2c14e', ring: '#f4f1e8' },
+  sticky: { bg: '#f6e27a', ink: '#1d1d1b', soft: '#6f6630', accent: '#e07a35', ring: '#ffffff' },
+  ink: { bg: '#1b2230', ink: '#f3f0e8', soft: '#a3abba', accent: '#8dbbe0', ring: '#f3f0e8' },
+  bold: { bg: '#f2c14e', ink: '#1d1d1b', soft: '#6b4f12', accent: '#1f6b47', ring: '#ffffff' },
+};
+const SVG = {
+  text: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4A1.5 1.5 0 0 1 2.5 13V6A1.5 1.5 0 0 1 4 4.5z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>',
+  email: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M3 5.5l7 5 7-5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>',
+  story: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="14" cy="6" r="1" fill="currentColor"/></svg>',
+  copy: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l3-3a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-3 3a3 3 0 0 0 4.2 4.2l1-1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
+  logo: '<svg width="18" height="16" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="var(--fox)"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="var(--fox-cream)"/></svg>',
+};
+
+/** What a card says: the shared wording (share-text.js), plus the fox card, which is web-only for now. */
+function cardFor(kind) {
+  const url = referralUrl(store.user() ? myNumber() : null);
+  const p = data.unlockProgress();
+  if (kind === 'fox') return { kicker: 'Meet my fox', big: 'I study on StudyFox', small: 'Make your own fox and study any class for free.', fox: true, foil: wearsEarned(),
+    title: 'Meet my fox', text: `I made my fox on StudyFox. Free courses, AP practice, and SAT and ACT prep: ${url}` };
+  const m = shareMessage(kind);
+  if (kind === 'streak') return { ...m, kicker: 'Study streak', big: `${p.streak} ${p.streak === 1 ? 'day' : 'days'}`, small: p.streak ? `${p.streak === 1 ? 'One day' : `${p.streak} days`} in a row on StudyFox. Come keep me company.` : 'Starting a study streak on StudyFox. Join me.', fox: true, foil: true };
+  if (kind === 'progress') return { ...m, kicker: 'My progress', big: `${p.questions.toLocaleString()} questions`, small: `${p.lessons} ${p.lessons === 1 ? 'lesson' : 'lessons'} finished. Every answer explained.`, fox: true, foil: true };
+  return { ...m, kicker: 'Study for free', big: 'StudyFox', small: 'Free courses, AP practice, SAT and ACT prep.', fox: false, foil: false };
+}
+function wearsEarned() {
+  const a = myAvatar(), s = foxStats(), had = foxUnlocked();
+  return Object.entries(PARTS).some(([k, list]) => { const it = list.find((x) => x.id === a[k]); return it?.unlock && isUnlocked(it, s, had); });
+}
+
+const KINDS_IN = [['fox', 'My fox'], ['streak', 'Streak'], ['progress', 'Progress'], ['site', 'StudyFox']];
+
+/** The Share dialog (canvas: Share). Signed-out visitors can share StudyFox itself. */
 export function openShare(start = 'streak') {
-  let kind = start, theme = 'paper', showFox = !!store.user();
+  const signedIn = !!store.user();
+  const kinds = signedIn ? KINDS_IN : [['site', 'StudyFox']];
+  let kind = kinds.some(([k]) => k === start) ? start : kinds[0][0], theme = 'paper', showFox = signedIn;
   try { const saved = localStorage.getItem('sf_share_theme'); if (THEMES.some((t) => t.id === saved)) theme = saved; } catch {}
   try { if (localStorage.getItem('sf_share_fox') === '0') showFox = false; } catch {}
-  // The fox as an image the canvas can draw (an SVG data URL doesn't taint the canvas).
+  // The fox as an image the export canvas can draw (an SVG data URL doesn't taint the canvas).
   const foxImg = new Image();
-  if (store.user()) foxImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(foxSVG(myAvatar(), { size: 400, bg: 'none' }));
-  const card = () => drawCard(kind, theme, showFox ? foxImg : null);
-  const m = modal(`<div class="share-sheet">
-      <div class="seg full" id="shKind">${SHARE_KINDS.map(([k, t]) => `<button data-k="${k}">${t}</button>`).join('')}</div>
-      <div class="share-preview"><img id="shImg" alt="Preview of the image you'll share"></div>
-      <div class="share-themes" id="shTheme" aria-label="Card design">${THEMES.map((t) => `<button data-t="${t.id}" class="sw-${t.id}" title="${t.name}"><span>${t.name}</span></button>`).join('')}</div>
-      ${store.user() ? '<label class="consent small"><input type="checkbox" id="shFox"> <span>Show my fox on the image</span></label>' : ''}
-      <div class="share-link" id="shLink"></div>
-      <p class="muted small" id="shText"></p>
-      <div class="share-actions">
-        <button class="btn" data-a="text">${icon('mail')} Text</button>
-        <button class="btn" data-a="email">${icon('mail')} Email</button>
-        <button class="btn" data-a="story">${icon('instagram')} Instagram story</button>
-        <button class="btn" data-a="copy">${icon('link')} Copy link</button>
-      </div>
-      <button class="link sm" data-a="save">${icon('down')} Save image</button>
-    </div>`, { title: 'Share' });
-  const el = m.el;
+  if (signedIn) foxImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(foxSVG(myAvatar(), { size: 400, bg: 'none' }));
+  const exportCard = () => { const c = cardFor(kind); return drawCard({ title: c.kicker, big: c.big.replace(/ (days?|questions)$/, ''), small: c.small, text: c.text }, theme, showFox && c.fox ? foxImg : null); };
+
+  const d = openDialog({ title: 'Share', cls: 'sh', body: `
+    ${kinds.length > 1 ? `<div class="sh-seg" role="tablist" aria-label="What to share">${kinds.map(([k, l]) => `<button type="button" role="tab" data-k="${k}">${l}</button>`).join('')}</div>` : ''}
+    <div class="sh-stage"><div class="sh-card holo" data-holo id="shCard" data-live="share-card"></div></div>
+    <div class="sh-themes" role="radiogroup" aria-label="Card color">${THEMES.map((t) => `<button type="button" role="radio" class="sh-theme" data-t="${t.id}"><span style="background:${PREVIEW[t.id].bg}"><i style="background:${PREVIEW[t.id].ink}"></i></span>${t.name}</button>`).join('')}</div>
+    ${signedIn ? '<label class="sh-foxopt"><input type="checkbox" id="shFox"> Show my fox on the card</label>' : ''}
+    <div class="sh-link" id="shLink"></div>
+    <p class="sh-msg" id="shText"></p>
+    <div class="sh-actions">
+      <button type="button" class="sh-act" data-a="text">${SVG.text}Text</button>
+      <button type="button" class="sh-act" data-a="email">${SVG.email}Email</button>
+      <button type="button" class="sh-act" data-a="story">${SVG.story}Instagram story</button>
+      <button type="button" class="sh-act" data-a="copy">${SVG.copy}<span>Copy link</span></button>
+    </div>
+    <button type="button" class="sh-save" data-a="save">Save image</button>` });
+  const el = d.el;
+  const stopHolo = bindHolo(el);
+
   const draw = () => {
-    el.querySelectorAll('[data-k]').forEach((b) => b.classList.toggle('on', b.dataset.k === kind));
-    el.querySelectorAll('[data-t]').forEach((b) => b.classList.toggle('on', b.dataset.t === theme));
-    el.querySelector('#shImg').src = card().toDataURL('image/png');
-    const fb = el.querySelector('#shFox'); if (fb) fb.checked = showFox;
-    el.querySelector('#shText').textContent = shareMessage(kind).text;
-    const no = store.user() ? myNumber() : null;
-    el.querySelector('#shLink').innerHTML = no
-      ? `<div><b>Your link</b> <span class="muted small">You're student #${no}, the ${ordinal(no)} to join. Friends who sign up with it get your number filled in.</span></div><code>${referralUrl(no).replace(/^https?:\/\//, '')}</code>`
-      : store.user()?.cloud ? '<span class="muted small">Loading your link…</span>' : '';
+    const c = cardFor(kind), pv = PREVIEW[theme] || PREVIEW.paper, no = signedIn ? myNumber() : null;
+    el.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === kind)));
+    el.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.t === theme)));
+    const card = el.querySelector('#shCard');
+    card.dataset.foil = String(!!c.foil);
+    card.style.cssText = `background:${pv.bg};color:${pv.ink}`;
+    card.innerHTML = `<div class="sh-top">${SVG.logo}<b>StudyFox</b></div>
+      ${c.fox && showFox ? `<div class="sh-fox" style="box-shadow:0 0 0 4px ${pv.ring}">${foxSVG(myAvatar(), { size: 96 })}</div>` : '<div class="sh-gap"></div>'}
+      <div class="sh-kicker" style="color:${pv.soft}">${esc(c.kicker)}</div><div class="sh-big">${esc(c.big)}</div><div class="sh-line" style="background:${pv.accent}"></div>
+      <div class="sh-small">${esc(c.small)}</div>
+      <div class="sh-foot"><b>${esc(referralUrl(no).replace(/^https?:\/\//, ''))}</b><span style="color:${pv.soft}">Free. No ads. No paywalls.</span></div>`;
+    const fb = el.querySelector('#shFox'); if (fb) { fb.checked = showFox; fb.closest('label').hidden = !c.fox; }
+    el.querySelector('#shText').textContent = c.text;
+    el.querySelector('#shLink').innerHTML = no ? `<b>Your link.</b> You're student #${no}, the ${ordinal(no)} to join. Friends who sign up with it get your number filled in.` : store.user()?.cloud ? 'Loading your link…' : '';
   };
   el.addEventListener('click', async (e) => {
     const k = e.target.closest('[data-k]'); if (k) { kind = k.dataset.k; return draw(); }
     const tb = e.target.closest('[data-t]'); if (tb) { theme = tb.dataset.t; try { localStorage.setItem('sf_share_theme', theme); } catch {} return draw(); }
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
-    const msg = shareMessage(kind);
-    if (a === 'text') location.href = `sms:?&body=${encodeURIComponent(msg.text)}`;
-    else if (a === 'email') location.href = `mailto:?subject=${encodeURIComponent('Check out StudyFox')}&body=${encodeURIComponent(msg.text)}`;
-    else if (a === 'copy') { try { await navigator.clipboard.writeText(referralUrl(store.user() ? myNumber() : null)); toast('Link copied.', 'good'); } catch { toast("Couldn't copy. Select the text above instead."); } }
-    else if (a === 'story' || a === 'save') {
-      const blob = await toBlob(card());
+    const c = cardFor(kind);
+    if (a === 'text') location.href = `sms:?&body=${encodeURIComponent(c.text)}`;
+    else if (a === 'email') location.href = `mailto:?subject=${encodeURIComponent('Check out StudyFox')}&body=${encodeURIComponent(c.text)}`;
+    else if (a === 'copy') {
+      try { await navigator.clipboard.writeText(referralUrl(signedIn ? myNumber() : null)); const s = e.target.closest('[data-a]').querySelector('span'); s.textContent = 'Link copied'; setTimeout(() => { s.textContent = 'Copy link'; }, 2000); }
+      catch { toast("Couldn't copy. Select the link on the card instead."); }
+    } else if (a === 'story' || a === 'save') {
+      const blob = await toBlob(exportCard());
       const file = new File([blob], `studyfox-${kind}.png`, { type: 'image/png' });
       if (a === 'story' && navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file], text: msg.text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+        try { await navigator.share({ files: [file], text: c.text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
       }
       const url = URL.createObjectURL(blob);
       Object.assign(document.createElement('a'), { href: url, download: file.name }).click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      if (a === 'story') toast('Image saved. Open Instagram, start a story, and pick it from your photos.');
+      toast(a === 'story' ? 'Image saved. Open Instagram, start a story, and pick it from your photos.' : 'Image saved.', 'good');
     }
   });
   el.querySelector('#shFox')?.addEventListener('change', (e) => { showFox = e.target.checked; try { localStorage.setItem('sf_share_fox', showFox ? '1' : '0'); } catch {} draw(); });
-  foxImg.onload = () => { if (el.isConnected) draw(); };
+  d.dialog.addEventListener('close', stopHolo);
   draw();
   if (store.user()?.cloud && !myNumber()) loadMember(db()).then(() => { if (el.isConnected) draw(); });
-  return m;
+  return d;
 }
