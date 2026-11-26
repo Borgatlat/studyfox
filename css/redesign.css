@@ -3,6 +3,7 @@
 @import url('auth.css');
 @import url('about.css');
 @import url('news.css');
+@import url('fox.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,
@@ -18,6 +19,8 @@
   --red: #b42318; --red-soft: #fcebe8; --ok-soft: #e6f2eb; --amber: #c2860b;
   --tint-green: #cdeedb; --tint-yellow: #fbe6a6; --tint-pink: #f9d3da; --tint-blue: #d3e6fa; --tint-purple: #e2d9f7;
   --tint-green-ink: #1f6b47; --tint-yellow-ink: #b0700a; --tint-pink-ink: #b42318; --tint-blue-ink: #2d70b3; --tint-purple-ink: #5b3eaa;
+  --foil-1: #ff8a8a; --foil-2: #ffd66b; --foil-3: #8affc1; --foil-4: #7cc8ff; --foil-5: #c49bff;
+  --foil-paper-1: #fbefc9; --foil-paper-2: #f1d894; --foil-badge: #f2c14e; --foil-badge-ink: #3a2a05;
   --desmos-red: #c74440; --desmos-blue: #2d70b3; --code-bg: #f4f6fa;
   --glass: rgba(255, 255, 255, .55); --glass-edge: rgba(255, 255, 255, .72); --hover: rgba(17, 22, 19, .06);
   --shadow-card: 0 12px 32px rgba(17, 22, 19, .06); --shadow-pop: 0 16px 40px rgba(17, 22, 19, .12); --shadow-win: 0 30px 70px rgba(17, 22, 19, .18), 0 0 0 1px rgba(17, 22, 19, .06);

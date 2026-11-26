@@ -215,7 +215,7 @@ function boot() {
   bindHeader($('#nav'), {
     onLang: (c) => { store.data().settings.lang = c; store.save(); },
     onSignOut: async () => { if (store.user()?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; },
-    onInvite: () => openShare('invite'),
+    onInvite: () => openShare('site'),
     onShare: () => openShare(store.user() ? 'streak' : 'site'),
     onTheme: () => {
       const s = store.data().settings;
@@ -250,5 +250,6 @@ function boot() {
   store.onChange(() => isAdmin().then((a) => { if (a !== admin) { admin = a; router(); } }));
 }
 
-if (window.katex) boot();
-else addEventListener('load', boot);
+// Start once KaTeX is ready. If the page already finished loading, the load event won't fire again.
+if (window.katex || document.readyState === 'complete') boot();
+else addEventListener('load', boot, { once: true });
