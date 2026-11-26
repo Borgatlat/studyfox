@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Animations only run when JavaScript is on and reduced motion is off (docs/STUDYFOX_ANIMATIONS.md). -->
+  <script>try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('sf_force_reduced_motion') !== '1') document.documentElement.classList.add('motion-ok'); } catch (e) {}</script>
   <title>StudyFox · Free Study Material for School</title>
   <meta name="description" content="Free study material for school by Daniel Johnson: courses in math, science, English, and history, plus AP courses from AP U.S. History and AP World History to AP Biology, AP Chemistry, AP Psychology, and AP Computer Science, with flashcards and free SAT and ACT prep.">
   <meta name="author" content="Daniel Johnson">
