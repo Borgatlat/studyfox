@@ -15,7 +15,7 @@
 
 /* ---------- tokens ---------- */
 :root:root {
-  --page: #ffffff; --card: #ffffff; --panel: #f2f4f2;
+  --page: #ffffff; --page-mkt: #f5f5f7; --card: #ffffff; --panel: #f2f4f2;
   --green: #1f6b47; --green-2: #155236; --green-soft: #e1efe6; --on-green: #ffffff;
   --ink: #111613; --ink-2: #2b322e; --gray: #5b635e; --gray-2: #3d4540; --gray-3: #8a918d;
   --line: #e1e4e2; --line-2: #d9ddda; --line-3: #edf0ee;
@@ -48,7 +48,7 @@
 /* Dark version of the same palette (the site has always offered dark mode). */
 @media (prefers-color-scheme: dark) {
   :root:root:not([data-theme="light"]) {
-    --page: #121513; --card: #1b1f1c; --panel: #222723;
+    --page: #121513; --page-mkt: #121513; --card: #1b1f1c; --panel: #222723;
     --green: #7cc79d; --green-2: #9ad6b3; --green-soft: #1f3328; --on-green: #0d1a12;
     --ink: #e7ebe8; --ink-2: #c7cdc9; --gray: #9aa39e; --gray-2: #b8bfbb; --gray-3: #7d8681;
     --line: #2b312d; --line-2: #363d38; --line-3: #252a26;
@@ -61,7 +61,7 @@
   }
 }
 :root:root[data-theme="dark"] {
-  --page: #121513; --card: #1b1f1c; --panel: #222723;
+  --page: #121513; --page-mkt: #121513; --card: #1b1f1c; --panel: #222723;
   --green: #7cc79d; --green-2: #9ad6b3; --green-soft: #1f3328; --on-green: #0d1a12;
   --ink: #e7ebe8; --ink-2: #c7cdc9; --gray: #9aa39e; --gray-2: #b8bfbb; --gray-3: #7d8681;
   --line: #2b312d; --line-2: #363d38; --line-3: #252a26;
@@ -267,3 +267,6 @@ html.motion-ok .faq2 p:not([hidden]) { animation: sf-fade var(--dur-fast) ease-o
 .faq2 button[aria-expanded="true"] svg { transform: rotate(45deg); }
 .faq2 p { margin: -6px 0 0; padding: 0 40px 22px 0; font-size: 16px; line-height: 1.6; color: var(--gray); }
 
+
+/* The signed-out pages (homepage, About, News, Make your fox, Share) sit on gray like the canvas; app pages are white. */
+body.page-mkt { --page: var(--page-mkt); --bg: var(--page-mkt); background: var(--page-mkt); }

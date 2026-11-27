@@ -150,6 +150,8 @@ let status = null, admin = false;
 function router() {
   // Practice screens turn on the test-day look themselves; every other page uses the normal one.
   document.body.classList.remove('look-digital', 'look-act');
+  // Signed-out pages sit on the gray marketing page color; app pages are white (canvas).
+  { const p = (location.hash.slice(1) || '/').split('?')[0]; document.body.classList.toggle('page-mkt', ['/about', '/news', '/contributors', '/contributors/sharers', '/fox', '/home'].includes(p) || (p === '/' && !store.user())); }
   const path = (location.hash.slice(1) || '/').split('?')[0];
   if (status?.maintenance && !admin && !['/login', '/admin', '/privacy', '/terms'].includes(path)) {
     if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
