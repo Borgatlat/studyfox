@@ -178,7 +178,7 @@ function router() {
   // Signed-in students land on their dashboard instead of the marketing page.
   const m = match(path === '/' && store.user() ? '/dashboard' : path) || match('/');
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
-  document.body.classList.remove('testing', 'nav-open');
+  document.body.classList.remove('testing', 'nav-open', 'focus-page');
   $('#nav').innerHTML = navHTML(path === '/' && store.user() ? '/dashboard' : path);
   // Swap in a fresh <main> so click handlers that views attach to it don't pile up across visits.
   const old = $('#main'), main = old.dataset.shell ? old : old.cloneNode(false);

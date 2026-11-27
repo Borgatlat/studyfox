@@ -155,7 +155,7 @@ export function mountLessonPlayer(host, opts) {
   function finishHTML() {
     const s = score();
     return `<div class="card center stack lp-done">
-      ${cfg.celebrate ? `<div class="lp-burst" aria-hidden="true">${sfIcon('race', 48)}</div>` : ''}
+      ${cfg.celebrate ? `<div class="lp-burst" aria-hidden="true">${sfIcon('correct', 64)}</div>` : ''}
       <h2>Lesson complete</h2>
       ${s.total ? `<p class="muted">${s.first} of ${s.total} questions right on the first try${s.right > s.first ? `, ${s.right - s.first} more after a retry` : ''}.</p>` : ''}
       ${opts.finishHTML || ''}
@@ -164,6 +164,7 @@ export function mountLessonPlayer(host, opts) {
 
   function draw() {
     calcs.forEach((c) => c?.destroy?.()); calcs.clear();
+    opts.onProgress?.(finished ? scr.length : cur, scr.length, steps);
     if (finished) { host.innerHTML = finishHTML(); return; }
     const dots = scr.length > 1 && steps ? `<div class="lp-dots" role="progressbar" aria-valuemin="1" aria-valuemax="${scr.length}" aria-valuenow="${cur + 1}" aria-label="Lesson progress">${scr.map((_, k) => `<i class="${k < cur ? 'done' : k === cur ? 'on' : ''}"></i>`).join('')}</div>` : '';
     host.innerHTML = steps

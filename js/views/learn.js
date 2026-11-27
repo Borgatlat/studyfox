@@ -142,25 +142,39 @@ export function lessonView(root, { course, lesson }) {
   const l = c.lessons[idx], prev = c.lessons[idx - 1], next = c.lessons[idx + 1];
   const key = `${c.id}/${l.id}`;
   const interactive = Array.isArray(l.blocks) && l.blocks.length;
-  const practice = l.practice ? `<div class="card practice-cta row between wrap gap"><div><b>Practice this skill</b><p class="muted small">${esc(l.practice.skills ? l.practice.skills.join(', ') : 'Mixed questions from this section')} · ${l.practice.test}</p></div><button class="btn" data-practice>Start 10 questions</button></div>` : '';
-  const finishHTML = `<div class="row gap center wrap">${next ? `<a class="btn primary" href="#/learn/${c.id}/${next.id}">Next: ${esc(next.title)} ${icon('right')}</a>` : `<a class="btn primary" href="#/learn/${c.id}">Back to ${esc(c.title)}</a>`}</div>${practice}`;
+  const practice = l.practice ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice this skill</b><span>${esc(l.practice.skills ? l.practice.skills.join(', ') : 'Mixed questions from this section')} · ${l.practice.test}</span></span></span><button type="button" class="go" data-practice>Start 10 questions</button></div>` : '';
+  const finishHTML = `<p class="ls-done-sub">That's <b>${doneCount(c) + (learned()[key] ? 0 : 1)} of ${c.lessons.length}</b> in ${esc(c.title)}.${next ? ` Up next: lesson ${idx + 2}, ${esc(next.title)}.` : ' You finished the course.'}</p>
+    <div class="ls-done-b">${next ? `<a class="go green lg" href="#/learn/${c.id}/${next.id}">Start lesson ${idx + 2}</a>` : `<a class="go green lg" href="#/learn">Find your next course</a>`}<a class="go ghost lg" href="#/learn/${c.id}">Back to ${esc(c.title)}</a></div>${practice}`;
 
+  // Focus page (canvas: Lesson): its own minimal header, no site nav. Close goes back to the course.
+  document.body.classList.add('focus-page');
   root.innerHTML = `
-  <div class="page narrow-wide lesson">
-    <div class="row between wrap gap">
-      <a class="small" href="#/learn/${c.id}">${icon('left')} ${esc(c.title)}</a>
-      <span class="muted small">Lesson ${idx + 1} of ${c.lessons.length} · ${l.mins} min${interactive ? ' · interactive' : ''}</span>
-    </div>
-    <h1>${esc(l.title)}</h1>
-    <div id="player"></div>
-    <div class="lesson-nav">
-      ${prev ? `<a class="btn ghost" href="#/learn/${c.id}/${prev.id}">${icon('left')} Previous lesson</a>` : '<span></span>'}
-      ${next ? `<a class="btn ghost" href="#/learn/${c.id}/${next.id}">Skip ahead ${icon('right')}</a>` : '<span></span>'}
-    </div>
+  <div class="ls">
+    <header class="ls-top"><div class="ls-top-in">
+      <a class="ls-x" href="#/learn/${c.id}" aria-label="Close lesson and go back to ${esc(c.title)}">${uiIcon('close', 20)}</a>
+      <div class="ls-t"><span>${esc(c.title)} <span aria-hidden="true">·</span> Lesson ${idx + 1} of ${c.lessons.length}</span><b>${esc(l.title)}</b></div>
+      <div class="ls-prog" id="lsProg" role="progressbar" aria-label="Lesson progress"></div>
+      <span class="ls-step" id="lsStep"></span>
+    </div></header>
+    <main class="ls-main">
+      <div id="player"></div>
+      <nav class="ls-skip" aria-label="Other lessons">
+        ${prev ? `<a href="#/learn/${c.id}/${prev.id}">${uiIcon('chevron-back')} Lesson ${idx}: ${esc(prev.title)}</a>` : '<span></span>'}
+        ${next ? `<a href="#/learn/${c.id}/${next.id}">Lesson ${idx + 2}: ${esc(next.title)} ${uiIcon('chevron-forward')}</a>` : '<span></span>'}
+      </nav>
+    </main>
   </div>`;
 
+  const onProgress = (cur, total, steps) => {
+    const bar = $('#lsProg', root), step = $('#lsStep', root);
+    if (!bar) return;
+    bar.hidden = !steps || total < 2;
+    bar.setAttribute('aria-valuemin', 1); bar.setAttribute('aria-valuemax', total); bar.setAttribute('aria-valuenow', Math.min(total, cur + 1));
+    bar.innerHTML = Array.from({ length: total }, (_, k) => `<i class="${k <= cur ? 'on' : ''}"></i>`).join('');
+    step.textContent = !steps || total < 2 ? `${l.mins} min` : cur >= total ? 'Done' : `Step ${cur + 1} of ${total}`;
+  };
   const stop = mountLessonPlayer($('#player', root), {
-    lesson: l, key, finishHTML,
+    lesson: l, key, finishHTML, onProgress,
     onFinish: (score) => {
       learned()[key] = Date.now();
       (store.data().lessonState ||= {})[key] = { screen: 0, ts: Date.now(), score };
@@ -173,5 +187,5 @@ export function lessonView(root, { course, lesson }) {
     launchPractice({ test: p.test, section: p.section, keys: keysFor(p.test, p.section, null, p.skills), count: 10, title: l.title });
   };
   root.addEventListener('click', onClick);
-  return () => { stop(); root.removeEventListener('click', onClick); };
+  return () => { stop(); root.removeEventListener('click', onClick); document.body.classList.remove('focus-page'); };
 }
