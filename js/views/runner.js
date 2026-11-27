@@ -9,6 +9,8 @@ import { ensureModule, scoreExam, isCorrect } from '../exams.js';
 import { toggleCalculator, destroyCalculator, openReference, modal } from '../tools.js';
 import { L, diffPill, choiceFeedbackHTML, choiceNoteHTML, whatWentWrongHTML } from '../qview.js';
 import { explainHelp, questionHelp } from '../i18n.js';
+import { choiceNotes } from '../explain.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
 
 let run = null;
 let timer = null;
@@ -76,11 +78,107 @@ export function runnerView(root) {
   if (timer) clearInterval(timer);
   timer = setInterval(() => { if (run.view !== 'break') tick(); else breakTick(); }, 1000);
 
+  // Practice sets use the StudyFox look (canvas: QuestionPlayer) unless the student switches to the
+  // test-day look. Full practice tests always use the exam-style screen.
+  const sfLook = () => run.kind === 'practice' && !ui.look;
   function render() {
     const m = mod();
+    document.body.classList.toggle('testing', !(sfLook() && run.view === 'q' && !m.break));
     if (m.break) return renderBreak(m);
     if (run.view === 'review') return renderCheck(m);
+    if (sfLook()) return renderSF(m);
     renderQ(m);
+  }
+
+  // ---------- StudyFox look ----------
+  function renderSF(m) {
+    const q = curQ();
+    const n = m.questions.length;
+    const isMath = q.section === 'math';
+    const chosen = m.answers[run.qi];
+    const marked = m.marked.includes(run.qi);
+    const elim = m.elim[run.qi] || [];
+    const checked = run.feedback && m.checked?.[run.qi];
+    const right = checked && isCorrect(q, chosen);
+    const answered = chosen != null && chosen !== '';
+    const no = bankNo(q.id);
+    const optKey = (i) => `${run.qi}:${i}`;
+    const optOn = q.type === 'mc' ? [0, 1, 2, 3, 4].find((i) => ui.opt === optKey(i)) ?? (answered && chosen !== q.answer ? chosen : q.answer) : null;
+    const notes = q.type === 'mc' ? choiceNotes(q) : [];
+    let answerArea;
+    if (q.type === 'spr') {
+      const val = chosen ?? '';
+      answerArea = `<div class="qp-spr"><label for="spr">Your answer</label><input id="spr" class="spr-input" inputmode="text" autocomplete="off" maxlength="6" placeholder="Type your answer" value="${esc(val)}" ${checked ? 'disabled' : ''}><span>Preview: <b id="sprPrev">${val && !isNaN(parseSpr(val)) ? esc(val) : '—'}</b></span></div>`;
+    } else {
+      answerArea = `<div class="qp-choices${ui.elimMode ? ' elim-on' : ''}" role="radiogroup" aria-label="Answer choices">${q.choices.map((c, i) => {
+        const st = checked ? (i === q.answer ? 'right' : i === chosen ? 'wrong' : '') : i === chosen ? 'on' : '';
+        const struck = elim.includes(i);
+        return `<div class="qp-ch-row"><button type="button" class="qp-ch ${st}${struck ? ' struck' : ''}" role="radio" aria-checked="${i === chosen}" ${checked ? `data-opt="${i}"` : `data-choice="${i}"`}><span class="qp-l">${L(i)}</span><span class="qp-t">${tex(c)}</span></button>${ui.elimMode && !checked ? `<button type="button" class="qp-x" data-strike="${i}" aria-label="${struck ? 'Undo crossing out' : 'Cross out'} ${L(i)}">${struck ? 'Undo' : `<s>${L(i)}</s>`}</button>` : ''}</div>`;
+      }).join('')}</div>`;
+    }
+    const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : [q.expl];
+    const expl = !checked ? '' : `<div class="qp-expl">
+      <div class="qp-expl-h"><h3>Step-by-step explanation</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? 'You got it right.' : answered ? `Not quite. The answer is ${q.type === 'spr' ? tex(`$${q.answerDisplay}$`) : L(q.answer)}.` : `The answer is ${q.type === 'spr' ? tex(`$${q.answerDisplay}$`) : L(q.answer)}.`}</span></div>
+      ${q.type === 'mc' ? `<div class="qp-tabs" role="tablist" aria-label="Answer choices">${q.choices.map((_, i) => `<button type="button" role="tab" data-opt="${i}" aria-selected="${optOn === i}">${L(i)}${i === q.answer ? ' (correct)' : i === chosen ? ' (yours)' : ''}</button>`).join('')}</div>
+      <div class="qp-opt">
+        <span class="qp-opt-l">${optOn === q.answer ? 'The correct answer' : optOn === chosen ? 'Your answer' : `Choice ${L(optOn)}`}</span>
+        <div class="qp-opt-c ${optOn === q.answer ? 'right' : 'wrong'}"><span class="qp-l">${L(optOn)}</span><span class="qp-t">${tex(q.choices[optOn])}</span></div>
+        ${optOn === q.answer ? `<div class="qp-why">${tex(notes[optOn]?.why || q.expl)}</div>`
+          : `${notes[optOn]?.tempt ? `<b class="qp-tempt">Why it's tempting</b><div class="qp-why">${tex(notes[optOn].tempt)}</div>` : ''}<b class="qp-wrong">Why it's wrong</b><div class="qp-why">${notes[optOn]?.why ? tex(notes[optOn].why) : "This isn't the answer. Work through the steps below and compare them with how you got this choice; the step where they differ is the mistake."}${notes[optOn]?.auto ? ' <span class="qp-auto">(detected from the numbers)</span>' : ''}</div>`}
+      </div>` : ''}
+      <ol class="qp-steps">${steps.map((s, i) => `<li><span class="dot${i === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${i + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${tex(s)}</div></li>`).join('')}</ol>
+      ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${tex(q.expl)}</div>` : ''}
+      <p class="qp-end">End of explanation</p>
+      ${right ? '' : whatWentWrongHTML(q.id)}${explainHelp(q.expl)}
+    </div>`;
+
+    tr.innerHTML = `
+    <div class="qp sf-wrap">
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/practice">SAT &amp; ACT</a><span aria-hidden="true">/</span><span>${esc(m.name)}</span><span aria-hidden="true">/</span><span aria-current="page">Question ${run.qi + 1} of ${n}</span></nav>
+      <div class="qp-meta">
+        ${run.showMeta ? `<span class="qp-level">${['', 'Easy', 'Medium', 'Hard'][q.difficulty] || ''}</span><span class="qp-skill">${esc(q.domain)} · ${esc(q.skill)}</span>` : ''}
+        ${no ? `<span class="qp-src">${q.test} question bank #${no}</span>` : ''}
+        <span class="qp-timer" title="Time on this set">${uiIcon('timer')} <span class="tr-timer">${fmtTime(m.timeLeft ?? m.elapsed ?? 0)}</span></span>
+        <div class="qb-seg sm qp-look" role="radiogroup" aria-label="Look"><button type="button" role="radio" aria-checked="true" aria-pressed="true">StudyFox</button><button type="button" role="radio" aria-checked="false" aria-pressed="false" data-act="look">Test day</button></div>
+      </div>
+      <section class="qp-card" aria-label="Question">
+        <div class="qp-top">
+          <b>Question ${run.qi + 1}</b>
+          <button type="button" class="qp-tool${marked ? ' on' : ''}" data-act="mark" aria-pressed="${marked}">${uiIcon('bookmark')}${marked ? 'Marked' : 'Mark for review'}</button>
+          <span class="grow"></span>
+          ${isMath ? `<button type="button" class="qp-tool" data-act="calc">${sfIcon('desmos', 24)}Desmos</button><button type="button" class="qp-tool" data-act="ref">${uiIcon('document-text')}Formulas</button>` : ''}
+          ${q.type === 'mc' && !checked ? `<button type="button" class="qp-tool${ui.elimMode ? ' on' : ''}" data-act="elim" aria-pressed="${ui.elimMode}" title="Cross out answers"><s>ABC</s></button>` : ''}
+          <button type="button" class="qp-tool" data-act="more" aria-label="More">⋯</button>
+        </div>
+        ${q.passage ? `<div class="qp-passage" id="passage">${(m.hl && m.hl[run.qi]) || tex(q.passage)}</div>` : ''}
+        ${q.figure || ''}
+        <div class="qp-stem">${tex(q.stem)}</div>
+        ${answerArea}
+        ${run.feedback && !checked ? `<div class="qp-act"><button type="button" class="go" data-act="check" ${answered ? '' : 'disabled'}>Check answer</button><span>${answered ? 'Check it, or change your pick first.' : 'Pick an answer to check it.'}</span><button type="button" class="qp-link" data-act="reveal">Show the answer</button></div>` : ''}
+        ${!run.feedback ? `<p class="qp-note">Answers and explanations come at the end of this set.</p>` : ''}
+        ${run.feedback ? questionHelp(q) : ''}
+        <div id="revealed"></div>
+        ${expl}
+      </section>
+      <div class="qp-foot">
+        <button type="button" class="go line" data-act="back" ${run.qi > 0 ? '' : 'disabled'}>Back</button>
+        <button type="button" class="qp-nav" data-act="nav" aria-expanded="${ui.navOpen}">Question ${run.qi + 1} of ${n} ${uiIcon('chevron-up')}</button>
+        <button type="button" class="go${run.qi === n - 1 ? ' green' : ''}" data-act="next">${run.qi === n - 1 ? 'Finish' : 'Next'}</button>
+        ${ui.navOpen ? navPopup(m) : ''}
+      </div>
+    </div>`;
+    const spr = $('#spr', tr);
+    if (spr) {
+      spr.addEventListener('input', () => {
+        const v = spr.value.replace(/[^0-9./-]/g, '');
+        if (v !== spr.value) spr.value = v;
+        m.answers[run.qi] = v;
+        $('#sprPrev', tr).textContent = v && !isNaN(parseSpr(v)) ? v : '—';
+        const cb = $('[data-act="check"]', tr); if (cb) cb.disabled = !v;
+        persist();
+      });
+      if (!checked) spr.focus();
+    }
   }
 
   // ---------- question screen ----------
@@ -291,6 +389,8 @@ export function runnerView(root) {
     const t = e.target;
     const go = t.closest('[data-go]');
     if (go) { run.qi = +go.dataset.go; run.view = 'q'; ui.navOpen = false; return render(); }
+    const op = t.closest('[data-opt]');
+    if (op) { ui.opt = `${run.qi}:${op.dataset.opt}`; return render(); }
     const pk = t.closest('[data-peek]');
     if (pk) { const k = `${run.qi}:${pk.dataset.peek}`; ui.peek = ui.peek === k ? null : k; return render(); }
     const ch = t.closest('[data-choice]');
