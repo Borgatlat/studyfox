@@ -1,15 +1,23 @@
-import { sticker, icon } from '../ui/icon-map.js';
-// Practice mode cards name a feature, so they use StudyFox icons.
-const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
-import { $, $$, esc, toast, newSeed, rng, timeAgo, DIFF_LABEL } from '../util.js';
+// SAT & ACT hub with the question bank (canvas: SATHub, SATHubPhone) and the Review set (canvas: ReviewSet).
+// Everything runs on real data: the question bank (js/gen/bank.js), what this student answered
+// (store.data().bank), their misses (store.data().mistakes) and per-skill accuracy (skillStats).
+import { esc, toast, newSeed, rng, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { taxonomy, SECTIONS, buildSet, regen } from '../gen/index.js';
 import { bank, bankNo } from '../gen/bank.js';
 import { startRun } from './runner.js';
 import { reviewHTML } from '../qview.js';
 import { classesBar } from '../studying.js';
+import { COURSES } from '../content/courses.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
 
 const SEC_PER_Q = { rw: 71, math: 95, english: 42, reading: 67, science: 60 };
+const DN = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
+const DL = { 1: 'E', 2: 'M', 3: 'H' };
+const STATUS = { new: 'Not done', miss: 'Incorrect', right: 'Correct' };
+const ORDERS = ['Normal', 'Random', 'Hardest first', 'Easiest first', 'Missed first'];
+const lessons = (id) => COURSES.find((c) => c.id === id)?.lessons.length || 0;
+const accTone = (p) => (p < 60 ? 'low' : p < 75 ? 'mid' : 'good');
 
 export function launchPractice({ test, section, keys, count = 10, difficulty = 'mixed', title, feedback = true, timed = false, questions }) {
   const qs = questions || buildSet({ test, keys, difficulty, count, seed: newSeed() });
@@ -20,181 +28,289 @@ export function launchPractice({ test, section, keys, count = 10, difficulty = '
   });
 }
 
-export function practiceView(root) {
-  const s = store.data().settings;
-  const st = { test: s.focus || 'SAT', section: null, diff: 'mixed', count: 10, mode: 'tutor', pool: 'new', off: new Set(), showAll: false };
-  const stats = store.data().skillStats;
-  const done = store.data().bank;
+// A set spread across skills, then in bank order so numbers read naturally.
+function spread(pool, n) {
+  const r = rng(newSeed());
+  const bySkill = {};
+  for (const x of r.shuffle([...pool])) (bySkill[x.skill] ||= []).push(x);
+  const lists = Object.values(bySkill), pick = [];
+  for (let i = 0; pick.length < n && lists.some((l) => l.length); i++) { const l = lists[i % lists.length]; if (l.length) pick.push(l.pop()); }
+  return pick.sort((a, b) => a.no - b.no);
+}
 
-  // Bank entries for the current section that match the selected skills and difficulty
-  const matching = () => bank(st.test).filter((e) => e.section === st.section && !st.off.has(`${e.domain}|${e.skill}`) && (st.diff === 'mixed' || e.difficulty === +st.diff));
+export function practiceView(root) {
+  const d = store.data();
+  const done = d.bank;
+  const st = {
+    test: d.settings.focus || 'SAT', section: null, menu: null, open: null, sel: new Set(),
+    diff: { 1: true, 2: true, 3: true }, status: { new: true, miss: true, right: true }, order: 'Normal', count: 10, mode: 'tutor',
+  };
   const status = (e) => (done[e.id] ? (done[e.id].c ? 'right' : 'miss') : 'new');
+  const match = (e) => st.diff[e.difficulty] && st.status[status(e)];
+  const ordered = (list) => {
+    const L = [...list];
+    if (st.order === 'Random') return rng(newSeed()).shuffle(L);
+    if (st.order === 'Hardest first') return L.sort((a, b) => b.difficulty - a.difficulty || a.no - b.no);
+    if (st.order === 'Easiest first') return L.sort((a, b) => a.difficulty - b.difficulty || a.no - b.no);
+    if (st.order === 'Missed first') return L.sort((a, b) => (status(b) === 'miss') - (status(a) === 'miss') || a.no - b.no);
+    return L;
+  };
+  const go = (questions, title, extra = {}) => {
+    if (!questions.length) return toast('No questions to start.');
+    launchPractice({ test: st.test, section: st.section, questions: questions.map((x) => regen(x.id)).filter(Boolean), title, ...extra });
+  };
 
   function draw() {
     const tax = taxonomy(st.test);
     if (!st.section || !tax[st.section]) st.section = Object.keys(tax)[0];
-    const doms = tax[st.section];
-    const all = bank(st.test);
-    const did = all.filter((e) => done[e.id]);
-    const right = did.filter((e) => done[e.id].c).length;
-    const secTotal = (k) => all.filter((e) => e.section === k).length;
-    const secDone = (k) => all.filter((e) => e.section === k && done[e.id]).length;
-    const list = matching();
-    const avail = list.filter((e) => st.pool === 'all' || (st.pool === 'new' ? !done[e.id] : status(e) === 'miss')).length;
-    const shown = st.showAll ? list : list.slice(0, 240);
-    const missed = all.filter((e) => e.section === st.section && status(e) === 'miss').length;
-    const hardNew = all.filter((e) => e.section === st.section && e.difficulty === 3 && !done[e.id]).length;
     const secName = SECTIONS[st.test][st.section];
-    const pct = all.length ? Math.round((100 * did.length) / all.length) : 0;
-    const quick = [
-      ['mixed', 'shuffle', 'Quick 10', `Mixed ${secName} questions you haven't done`],
-      ['hard', 'flame', 'Hard 10', `${hardNew} hard ones left in ${secName}`],
-      ['missed', 'target', 'Retry missed', missed ? `${missed} to get right this time` : 'Nothing missed yet'],
-      ['timed', 'timer', 'Timed 20', 'Test-day pacing, answers at the end'],
+    const sec = bank(st.test).filter((e) => e.section === st.section);
+    const isMath = st.section === 'math';
+    const skills = [];
+    for (const [dom, sk] of Object.entries(tax[st.section])) for (const name of Object.keys(sk)) {
+      const qs = sec.filter((e) => e.domain === dom && e.skill === name);
+      const right = qs.filter((e) => status(e) === 'right').length, miss = qs.filter((e) => status(e) === 'miss').length;
+      skills.push({ key: `${dom}|${name}`, dom, name, qs, total: qs.length, right, miss, tried: right + miss, matches: qs.filter(match) });
+    }
+    const ranked = skills.filter((k) => k.tried >= 8).sort((a, b) => a.right / a.tried - b.right / b.tried);
+    const W = ranked[0] && ranked[0].right / ranked[0].tried < 0.8 ? ranked[0] : null;
+    const filtered = Object.values(st.diff).some((v) => !v) || Object.values(st.status).some((v) => !v);
+    const pool = (st.sel.size ? skills.filter((k) => st.sel.has(k.key)) : skills).flatMap((k) => k.matches);
+    const dOn = [1, 2, 3].filter((k) => st.diff[k]), sOn = ['new', 'miss', 'right'].filter((k) => st.status[k]);
+    const cnt = (f) => sec.filter(f).length.toLocaleString();
+    const menus = [
+      { id: 'diff', name: 'Difficulty', value: dOn.length === 3 ? 'All' : dOn.map((k) => DN[k]).join(', ') || 'None', help: 'Pick one or more.', items: [1, 2, 3].map((k) => ({ k: `d${k}`, on: st.diff[k], label: DN[k], count: cnt((e) => e.difficulty === k) })) },
+      { id: 'status', name: 'Questions', value: sOn.length === 3 ? 'All' : sOn.map((k) => STATUS[k]).join(' + ') || 'None', help: 'Which questions to include.', items: ['new', 'miss', 'right'].map((k) => ({ k: `s${k}`, on: st.status[k], label: STATUS[k], count: cnt((e) => status(e) === k) })) },
+      { id: 'order', name: 'Order', value: st.order, help: 'The order questions come in when you practice.', radio: true, items: ORDERS.map((o) => ({ k: `o${o}`, on: st.order === o, label: o, count: '' })) },
     ];
+    const allSat = bank('SAT').length, allAct = bank('ACT').length;
+    const best = Math.max(0, ...Object.values(d.speed?.best || {}));
+
     root.innerHTML = `
-    <div class="page pq">
+    <div class="qb sf-wrap">
+      <div class="qb-head">
+        <div><h1 class="qb-h1">SAT &amp; ACT practice</h1><p class="sf-lead"><b>${allSat.toLocaleString()} SAT</b> and <b>${allAct.toLocaleString()} ACT</b> questions. Every answer explained.</p></div>
+        <div class="qb-ctas"><button type="button" class="go green" id="rand10">Practice 10 at random</button><a class="go" href="#/exams">Take a practice test</a></div>
+      </div>
       ${classesBar('practice')}
-      <header class="pq-head">
-        <div><h1>${st.test} practice</h1><p class="muted">${all.length.toLocaleString()} questions, each with a worked explanation.</p></div>
-        <div class="seg" id="testSeg">${['SAT', 'ACT'].map((t) => `<button data-t="${t}" class="${st.test === t ? 'on' : ''}">${t}</button>`).join('')}</div>
-      </header>
 
-      <div class="pq-stats">
-        <div class="pq-ring" style="--p:${pct}"><b>${pct}%</b></div>
-        <div><b>${did.length.toLocaleString()}</b><span>done</span></div>
-        <div><b>${right.toLocaleString()}</b><span>correct</span></div>
-        <div><b>${(did.length - right).toLocaleString()}</b><span>missed</span></div>
+      <section class="qb-sec">
+        <h2 class="qb-h2">Ways to get faster. <span>Pick one and start.</span></h2>
+        <div class="qb-rail">
+          <a class="qb-rt blue" href="#/learn/desmos"><div class="qb-rt-t"><b class="k">MATH</b><b>Solve it with Desmos</b><span>${lessons('desmos')} lessons. Each problem solved in Desmos and by hand.</span></div>
+            <svg viewBox="0 0 260 170" aria-hidden="true"><g stroke="#c9d6e6" stroke-width="1"><line x1="20" y1="120" x2="250" y2="120"/><line x1="110" y1="10" x2="110" y2="170"/></g><line x1="40" y1="165" x2="200" y2="15" stroke="#2d70b3" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="40" x2="240" y2="140" stroke="#c74440" stroke-width="3.5" stroke-linecap="round"/><circle cx="127.7" cy="83.8" r="6" fill="#111613"/><rect x="138" y="58" width="60" height="26" rx="8" fill="#fff"/><text x="168" y="76" text-anchor="middle" font-size="13" font-weight="650" fill="#111613">(3, 5)</text></svg></a>
+          <a class="qb-rt sand" href="#/learn/sat-rw"><div class="qb-rt-t"><b class="k">READING</b><b>Question types and traps</b><span>${lessons('sat-rw')} lessons. Name the trap, cross it out.</span></div>
+            <div class="qb-traps"><span class="x"><s>It proves that</s><em>Too extreme</em></span><span class="x"><s>The author hates</s><em>Not in text</em></span><span class="ok">The study suggests a possible link.</span></div></a>
+          <a class="qb-rt mint" href="#/hardest"><div class="qb-rt-t"><b class="k">HARD</b><b>The hardest questions</b><span>The ones most students miss, with the trap in each explained.</span></div>
+            <div class="qb-bars">${[30, 45, 60, 70, 80, 88, 100].map((h, i) => `<i style="height:${h}%" class="${i < 3 ? 'on' : ''}"></i>`).join('')}</div></a>
+          <a class="qb-rt paper" href="#/formulas"><div class="qb-rt-t"><b class="k">FORMULAS</b><b>Every formula on one sheet</b><span>The reference sheet plus the ones they don't give you.</span></div>
+            <div class="qb-sheet"><i></i><span>A = πr²</span><i></i><span>a² + b² = c²</span><i class="s"></i></div></a>
+          <a class="qb-rt ink" href="#/speed"><div class="qb-rt-t"><b class="k">AGAINST THE CLOCK</b><b>Speed rounds</b><span>Same questions, a running clock. ${best ? `Your best is <b>${best}</b>.` : 'Set your first score.'}</span></div>
+            <div class="qb-race">${[['Best', best, 'mint'], ['Last', d.speed?.runs?.[0]?.score || 0, 'fox'], ['To beat', best + 1, 'lilac']].map(([n, v, c]) => `<div><span><span>${n}</span><span>${v}</span></span><span class="qb-track"><i class="${c}" style="width:${Math.min(100, v * 6)}%"></i></span></div>`).join('')}</div></a>
+        </div>
+      </section>
+
+      <section class="qb-sec">
+        <h2 class="qb-h2">ACT. <span>A full practice test and the two lessons that pay off fastest.</span></h2>
+        <div class="qb-act">
+          <a class="qb-rt blue2 short" href="#/exams"><b class="k">FULL TEST</b><b>ACT practice tests</b><span>Written by StudyFox in the real test's format. Timed and scored.</span><span class="qb-chips"><i>Timed</i><i>Scored</i><i>Every answer explained</i></span></a>
+          <a class="qb-rt mint short" href="#/learn/act-english"><b class="k">ENGLISH</b><b>The rules that earn the points</b><span>Sentence boundaries, commas, agreement and concision.</span><span class="qb-chips"><i>${lessons('act-english')} lessons</i><i>Step by step</i></span></a>
+          <a class="qb-rt sand short" href="#/learn/act-reading"><b class="k">READING</b><b>Strategies that work under time</b><span>A plan per passage, the question types, and the traps.</span><span class="qb-chips"><i>${lessons('act-reading')} lessons</i><i>Traps</i></span></a>
+        </div>
+      </section>
+
+      <div class="qb-bank-h">
+        <h2 class="qb-h2 big">Question bank</h2>
+        <div class="qb-seg" role="group" aria-label="Test">${['SAT', 'ACT'].map((t) => `<button type="button" data-t="${t}" aria-pressed="${st.test === t}">${t}</button>`).join('')}</div>
+      </div>
+      <div class="qb-chipsrow" role="group" aria-label="Section">${Object.keys(tax).map((k) => `<button type="button" class="qb-chip" data-s="${k}" aria-pressed="${k === st.section}">${SECTIONS[st.test][k]}</button>`).join('')}</div>
+
+      <div class="qb-filters">
+        ${menus.map((m) => `<div class="qb-mi"><button type="button" class="qb-mbtn${st.menu === m.id ? ' open' : ''}${!['All', 'Normal'].includes(m.value) ? ' act' : ''}" data-menu="${m.id}" aria-expanded="${st.menu === m.id}"><span>${m.name}:</span> ${m.value} ${uiIcon('chevron-down')}</button>
+          ${st.menu === m.id ? `<div class="qb-pop" role="menu"><div class="qb-pop-h">${m.help}</div>${m.items.map((it) => `<button type="button" role="${m.radio ? 'menuitemradio' : 'menuitemcheckbox'}" aria-checked="${it.on}" data-f="${esc(it.k)}" class="${it.on ? 'on' : ''}"><span class="bx${m.radio ? ' r' : ''}">${it.on ? (m.radio ? '•' : '✓') : ''}</span><span class="l">${it.label}</span><span class="c">${it.count}</span></button>`).join('')}</div>` : ''}</div>`).join('')}
+        ${filtered ? '<button type="button" class="qb-clear" id="clearF">Clear filters</button>' : ''}
       </div>
 
-      <div class="tabs" id="secTabs">${Object.keys(tax).map((k) => `<button data-s="${k}" class="${k === st.section ? 'on' : ''}">${SECTIONS[st.test][k]} <span class="tab-count">${secDone(k)}/${secTotal(k)}</span></button>`).join('')}</div>
+      ${W ? `<div class="qb-weak">
+        <div class="qb-weak-t">
+          <span class="k">${sfIcon('mistakes', 24)} YOUR WEAKEST SKILL RIGHT NOW</span>
+          <b class="n">${esc(W.name)}</b>
+          <p>You got <b>${W.right} of ${W.tried}</b> right (${Math.round((100 * W.right) / W.tried)}%).${(() => { const byD = { 1: 0, 2: 0, 3: 0 }; W.qs.forEach((e) => { if (status(e) === 'miss') byD[e.difficulty]++; }); const top = [1, 2, 3].sort((a, b) => byD[b] - byD[a])[0]; return byD[top] ? ` Most of your misses (${byD[top]} of ${W.miss}) were ${DN[top].toLowerCase()} questions, so start there.` : ''; })()}</p>
+          ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).length ? `<p class="also">Also worth a look: ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).map((k) => `<button type="button" data-open="${esc(k.key)}">${esc(k.name)} · ${Math.round((100 * k.right) / k.tried)}%</button>`).join('')}</p>` : ''}
+        </div>
+        <div class="qb-weak-b"><button type="button" class="go red" data-weak="new">Practice 10 on this skill</button>${W.miss ? `<button type="button" class="go line" data-weak="miss">Redo my ${W.miss} mistake${W.miss === 1 ? '' : 's'}</button>` : ''}</div>
+      </div>` : ''}
 
-      <h2 class="pq-h">Start fast</h2>
-      <div class="pq-quick">${quick.map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'missed' && !missed ? 'disabled' : ''}><span class="pq-ic">${icon(PQ_SF[ic] || ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
-
-      <h2 class="pq-h">Build your own set</h2>
-      <div class="pq-build">
-        <section class="card pq-skills">
-          <div class="row between"><b>Skills</b><span class="row gap"><button class="link sm" id="allOn">All</button><button class="link sm" id="allOff">None</button></span></div>
-          ${Object.entries(doms).map(([dom, skills]) => {
-            const skillNames = Object.keys(skills);
-            const onCount = skillNames.filter((k) => !st.off.has(`${dom}|${k}`)).length;
-            return `<div class="pq-dom">
-              <label class="pq-dom-head"><input type="checkbox" data-dom="${esc(dom)}" ${onCount === skillNames.length ? 'checked' : ''} ${onCount && onCount < skillNames.length ? 'data-mixed="1"' : ''}><span>${esc(dom)}</span></label>
-              <div class="skills">${skillNames.map((sk) => {
-                const ss = stats[`${st.test}|${st.section}|${sk}`];
-                const acc = ss?.t ? Math.round((100 * ss.c) / ss.t) + '%' : '';
-                return `<label class="skill"><input type="checkbox" data-skill="${esc(dom)}|${esc(sk)}" ${st.off.has(`${dom}|${sk}`) ? '' : 'checked'}><span>${esc(sk)}</span>${acc ? `<span class="acc">${acc}</span>` : ''}</label>`;
-              }).join('')}</div>
-            </div>`;
-          }).join('')}
-        </section>
-        <aside class="card sticky pq-opts">
-          <div><span class="pq-lbl">Difficulty</span><div class="seg full" id="diffSeg">${['mixed', '1', '2', '3'].map((d) => `<button data-d="${d}" class="${st.diff === d ? 'on' : ''}">${d === 'mixed' ? 'Mixed' : DIFF_LABEL[d]}</button>`).join('')}</div></div>
-          <div><span class="pq-lbl">Questions</span><div class="seg full" id="poolSeg">${[['new', 'New'], ['miss', 'Missed'], ['all', 'Any']].map(([k, v]) => `<button data-p="${k}" class="${st.pool === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
-          <div><span class="pq-lbl">How many</span><div class="seg full" id="countSeg">${[5, 10, 20, 30].map((c) => `<button data-c="${c}" class="${st.count === c ? 'on' : ''}">${c}</button>`).join('')}</div></div>
-          <div><span class="pq-lbl">Mode</span><div class="seg full">${[['tutor', 'Tutor'], ['timed', 'Timed']].map(([k, v]) => `<button data-m="${k}" class="${st.mode === k ? 'on' : ''}">${v}</button>`).join('')}</div>
-            <p class="muted small pq-note">${st.mode === 'tutor' ? 'See each answer and explanation right away.' : `About ${Math.round((SEC_PER_Q[st.section] || 70) / 6) / 10} min per question. Answers at the end.`}</p></div>
-          <button class="btn primary lg block" id="go" ${avail ? '' : 'disabled'}>Start ${Math.min(st.count, avail) || ''} question${Math.min(st.count, avail) === 1 ? '' : 's'}</button>
-          <p class="muted small center pq-note">${avail} match these filters</p>
-        </aside>
+      <div class="qb-practice">
+        <div class="qb-practice-t"><b>${st.sel.size ? `Practice ${st.sel.size} selected skill${st.sel.size > 1 ? 's' : ''}` : 'Practice all topics'}</b><span>${st.sel.size ? '' : `All ${skills.length} skills in ${secName}. `}${pool.length.toLocaleString()} question${pool.length === 1 ? '' : 's'} match your filters${st.order !== 'Normal' ? `, ${st.order.toLowerCase()}` : ''}.</span></div>
+        <div class="qb-opts">
+          <div class="qb-seg sm" role="group" aria-label="How many">${[5, 10, 20, 30].map((c) => `<button type="button" data-c="${c}" aria-pressed="${st.count === c}">${c}</button>`).join('')}</div>
+          <div class="qb-seg sm" role="group" aria-label="Mode">${[['tutor', 'Tutor'], ['timed', 'Timed']].map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${st.mode === k}" title="${k === 'tutor' ? 'See each answer and explanation right away' : 'Test-day pacing, answers at the end'}">${v}</button>`).join('')}</div>
+        </div>
+        ${st.sel.size ? '<button type="button" class="qb-clear" id="clearSel">Clear selection</button>' : ''}
+        <button type="button" class="go${pool.length ? '' : ' off'}" id="go" ${pool.length ? '' : 'disabled'}>${pool.length ? 'Start practice' : 'No questions match'}</button>
       </div>
 
-      <details class="pq-browse" ${st.browse ? 'open' : ''}>
-        <summary><span><b>Browse by number</b><span class="muted small"> · ${list.length} ${esc(secName)} questions</span></span><span class="legend"><span><i class="lgd q-new"></i>Not done</span><span><i class="lgd q-right"></i>Correct</span><span><i class="lgd q-miss"></i>Missed</span></span></summary>
-        <div class="qgrid">${shown.map((e) => `<button class="qn q-${status(e)}" data-no="${e.no}" title="${esc(e.skill)} · ${DIFF_LABEL[e.difficulty]}">${e.no}</button>`).join('')}</div>
-        ${list.length > shown.length ? `<div class="center"><button class="btn" id="showAll">Show all ${list.length}</button></div>` : ''}
-      </details>
+      <div class="qb-th"><span class="t">Topic</span><span class="qb-col">Progress <span class="lg"><i class="r"></i>right</span><span class="lg"><i class="w"></i>wrong</span></span><span class="qb-acc">Accuracy</span></div>
+      ${Object.keys(tax[st.section]).map((dom) => `<section class="qb-dom"><h3>${esc(dom)}</h3>
+        ${skills.filter((k) => k.dom === dom).map((k) => {
+          const on = st.sel.has(k.key), open = st.open === k.key, acc = k.tried >= 3 ? Math.round((100 * k.right) / k.tried) : null;
+          const tiles = open ? ordered(k.matches).slice(0, 48) : [];
+          return `<div class="qb-skill">
+            <div class="qb-skill-r">
+              <button type="button" role="checkbox" class="qb-box${on ? ' on' : ''}" aria-checked="${on}" aria-label="Select ${esc(k.name)}" data-sel="${esc(k.key)}">${on ? '✓' : ''}</button>
+              <button type="button" class="qb-skill-n" data-open="${esc(k.key)}" aria-expanded="${open}"><span>${esc(k.name)}</span>${W && W.key === k.key ? '<em>WEAK SPOT</em>' : ''}${filtered ? `<small>${k.matches.length} match</small>` : ''}<small class="qb-m">${k.tried}/${k.total} done</small></button>
+              <div class="qb-col"><span class="qb-prog"><i class="r" style="width:${k.total ? (100 * k.right) / k.total : 0}%"></i><i class="w" style="width:${k.total ? (100 * k.miss) / k.total : 0}%"></i></span><span class="n">${k.tried}/${k.total}</span></div>
+              <span class="qb-acc ${acc == null ? '' : accTone(acc)}">${acc == null ? '—' : acc + '%'}</span>
+            </div>
+            ${open ? `<div class="qb-tiles">
+              <div class="qb-legend"><span>Showing ${tiles.length} of ${k.matches.length} matching questions, ${st.order.toLowerCase()} order.</span><span><i class="right"></i>Correct</span><span><i class="miss"></i>Incorrect</span><span><i class="new"></i>Not done</span><span>E / M / H = difficulty</span></div>
+              ${tiles.length ? `<div class="qb-grid">${tiles.map((e) => `<button type="button" class="qb-q ${status(e)}" data-no="${e.no}" aria-label="Question ${e.no}, ${DN[e.difficulty]}, ${STATUS[status(e)].toLowerCase()}">${e.no}<span>${DL[e.difficulty]}</span></button>`).join('')}</div>` : '<p>No questions match these filters. Try adding a difficulty or "Not done".</p>'}
+              <button type="button" class="qb-mini" data-skill10="${esc(k.key)}">Practice 10 from this skill</button>
+            </div>` : ''}
+          </div>`;
+        }).join('')}
+      </section>`).join('')}
     </div>`;
-    $$('[data-mixed]', root).forEach((c) => (c.indeterminate = true));
   }
 
   root.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-t],[data-s],[data-d],[data-c],[data-p],[data-m],[data-quick],[data-no],#go,#allOn,#allOff,#showAll');
-    if (!t) return;
+    const t = e.target.closest('button,[data-t]');
+    if (!t || !root.contains(t)) return;
+    const tax = taxonomy(st.test);
     const secName = SECTIONS[st.test][st.section];
-    if (t.dataset.no) {
-      const ent = bank(st.test)[+t.dataset.no - 1];
-      return launchPractice({ test: st.test, section: st.section, questions: [regen(ent.id)], title: `${st.test} question #${ent.no}`, feedback: true });
+    const sec = () => bank(st.test).filter((x) => x.section === st.section);
+    if (t.id === 'rand10') {
+      const all = bank(st.test), fresh = all.filter((x) => !done[x.id]);
+      const pick = rng(newSeed()).shuffle([...(fresh.length ? fresh : all)]).slice(0, 10);
+      const bySec = {}; pick.forEach((x) => (bySec[x.section] ||= []).push(x));
+      const [s0] = Object.keys(bySec).sort((a, b) => bySec[b].length - bySec[a].length);
+      st.section = s0 || st.section;
+      return go(pick.filter((x) => x.section === st.section), `${st.test} random 10`);
     }
-    if (t.dataset.t) { st.test = t.dataset.t; st.section = null; st.off.clear(); st.showAll = false; }
-    else if (t.dataset.s) { st.section = t.dataset.s; st.off.clear(); st.showAll = false; }
-    else if (t.dataset.d) st.diff = t.dataset.d;
+    if (t.dataset.no) { const ent = bank(st.test)[+t.dataset.no - 1]; return go([ent], `${st.test} question #${ent.no}`); }
+    if (t.dataset.t) { st.test = t.dataset.t; st.section = null; st.sel.clear(); st.open = null; st.menu = null; }
+    else if (t.dataset.s) { st.section = t.dataset.s; st.sel.clear(); st.open = null; st.menu = null; }
+    else if (t.dataset.menu) st.menu = st.menu === t.dataset.menu ? null : t.dataset.menu;
+    else if (t.dataset.f) {
+      const f = t.dataset.f, k = f.slice(1);
+      if (f[0] === 'd') st.diff[k] = !st.diff[k];
+      else if (f[0] === 's') st.status[k] = !st.status[k];
+      else { st.order = k; st.menu = null; }
+    }
+    else if (t.id === 'clearF') { st.diff = { 1: true, 2: true, 3: true }; st.status = { new: true, miss: true, right: true }; st.order = 'Normal'; st.menu = null; }
+    else if (t.id === 'clearSel') st.sel.clear();
+    else if (t.dataset.sel) st.sel.has(t.dataset.sel) ? st.sel.delete(t.dataset.sel) : st.sel.add(t.dataset.sel);
+    else if (t.dataset.open) { st.open = st.open === t.dataset.open ? null : t.dataset.open; st.menu = null; }
     else if (t.dataset.c) st.count = +t.dataset.c;
-    else if (t.dataset.p) st.pool = t.dataset.p;
     else if (t.dataset.m) st.mode = t.dataset.m;
-    else if (t.dataset.quick) {
-      const q = t.dataset.quick, sec = bank(st.test).filter((x) => x.section === st.section);
-      const pool = q === 'missed' ? sec.filter((x) => status(x) === 'miss') : sec.filter((x) => !done[x.id] && (q !== 'hard' || x.difficulty === 3));
-      const n = q === 'timed' ? 20 : 10;
-      const src = pool.length ? pool : sec.filter((x) => q !== 'hard' || x.difficulty === 3);
-      const pick = rng(newSeed()).shuffle([...src]).slice(0, n).sort((a, b) => a.no - b.no);
-      if (!pick.length) return toast('No questions to start.');
-      const label = { mixed: 'quick set', hard: 'hard set', missed: 'missed retry', timed: 'timed set' }[q];
-      return launchPractice({ test: st.test, section: st.section, questions: pick.map((x) => regen(x.id)).filter(Boolean), feedback: q !== 'timed', timed: q === 'timed', title: `${st.test} ${secName} ${label}` });
+    else if (t.dataset.weak || t.dataset.skill10) {
+      const key = t.dataset.skill10 || null;
+      const skillOf = (x) => `${x.domain}|${x.skill}`;
+      let target = key;
+      if (!target) {
+        const stats = {};
+        for (const x of sec()) { const s = status(x); if (s === 'new') continue; const o = (stats[skillOf(x)] ||= { r: 0, t: 0 }); o.t++; if (s === 'right') o.r++; }
+        target = Object.entries(stats).filter(([, o]) => o.t >= 8).sort((a, b) => a[1].r / a[1].t - b[1].r / b[1].t)[0]?.[0];
+      }
+      const qs = sec().filter((x) => skillOf(x) === target);
+      const want = t.dataset.weak === 'miss' ? qs.filter((x) => status(x) === 'miss') : qs.filter((x) => status(x) !== 'right');
+      return go(spread(want.length ? want : qs, 10), `${target.split('|')[1]} practice`);
     }
-    else if (t.id === 'showAll') { st.showAll = true; st.browse = true; }
-    else if (t.id === 'allOn') st.off.clear();
-    else if (t.id === 'allOff') { const tax = taxonomy(st.test)[st.section]; for (const [d, sk] of Object.entries(tax)) for (const k of Object.keys(sk)) st.off.add(`${d}|${k}`); }
     else if (t.id === 'go') {
-      const pool = matching().filter((x) => st.pool === 'all' || (st.pool === 'new' ? !done[x.id] : status(x) === 'miss'));
-      if (!pool.length) return toast('No questions match those filters.');
-      // Spread the set across skills, then keep bank order so numbers read naturally
-      const r = rng(newSeed());
-      const bySkill = {};
-      for (const x of r.shuffle(pool)) (bySkill[x.skill] ||= []).push(x);
-      const pick = [];
-      const lists = Object.values(bySkill);
-      for (let i = 0; pick.length < st.count && lists.some((l) => l.length); i++) { const l = lists[i % lists.length]; if (l.length) pick.push(l.pop()); }
-      pick.sort((a, b) => a.no - b.no);
-      return launchPractice({ test: st.test, section: st.section, questions: pick.map((x) => regen(x.id)).filter(Boolean), feedback: st.mode === 'tutor', timed: st.mode === 'timed', title: `${st.test} ${secName} practice` });
+      const skills = [];
+      for (const [dom, sk] of Object.entries(tax[st.section])) for (const name of Object.keys(sk)) skills.push(`${dom}|${name}`);
+      const pool = sec().filter((x) => (!st.sel.size || st.sel.has(`${x.domain}|${x.skill}`)) && match(x));
+      const pick = st.order === 'Normal' || st.order === 'Random' ? spread(pool, st.count) : ordered(pool).slice(0, st.count);
+      return go(pick, `${st.test} ${secName} practice`, { feedback: st.mode === 'tutor', timed: st.mode === 'timed' });
     }
+    else return;
     draw();
   });
-  root.addEventListener('change', (e) => {
-    const t = e.target;
-    if (t.dataset.dom) {
-      const tax = taxonomy(st.test)[st.section][t.dataset.dom];
-      for (const k of Object.keys(tax)) { const id = `${t.dataset.dom}|${k}`; t.checked ? st.off.delete(id) : st.off.add(id); }
-      draw();
-    } else if (t.dataset.skill) { t.checked ? st.off.delete(t.dataset.skill) : st.off.add(t.dataset.skill); draw(); }
+  document.addEventListener('click', function closeMenus(e) {
+    if (!root.isConnected) return document.removeEventListener('click', closeMenus);
+    if (st.menu && !e.target.closest('.qb-mi')) { st.menu = null; draw(); }
   });
   draw();
 }
 
+// Review set: every miss lands here until you get it right.
 export function reviewView(root) {
   const d = store.data();
-  const st = { test: d.settings.focus || 'SAT', section: 'all' };
+  const st = { test: d.settings.focus || 'SAT', skill: 'All', fixed: [], open: null };
+  const mine = () => Object.entries(d.mistakes).filter(([, m]) => m.test === st.test).sort((a, b) => a[1].ts - b[1].ts);
+
   function draw() {
-    const items = Object.entries(d.mistakes).filter(([, m]) => m.test === st.test && (st.section === 'all' || m.section === st.section)).sort((a, b) => b[1].ts - a[1].ts);
+    const items = mine();
+    const skills = [...new Set(items.map(([, m]) => m.skill))];
+    if (!skills.includes(st.skill)) st.skill = 'All';
+    const shown = items.filter(([, m]) => st.skill === 'All' || m.skill === st.skill);
+    const acc = Object.entries(d.skillStats).filter(([k, s]) => k.startsWith(st.test + '|') && s.t >= 3)
+      .map(([k, s]) => ({ name: k.split('|')[2], p: Math.round((100 * s.c) / s.t) })).sort((a, b) => a.p - b.p).slice(0, 8);
+    const batch = Math.max(1, Math.min(5, items.length));
     root.innerHTML = `
-    <div class="page narrow-wide">
-      <div class="row between wrap gap"><div><h1>Mistake log</h1><p class="muted">Every question you miss lands here. Answer it correctly in a review set to clear it.</p></div>
-      <div class="seg" id="tseg">${['SAT', 'ACT'].map((t) => `<button data-t="${t}" class="${st.test === t ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-      <div class="tabs">${[['all', 'All'], ...Object.entries(SECTIONS[st.test])].map(([k, v]) => `<button data-s="${k}" class="${st.section === k ? 'on' : ''}">${v}</button>`).join('')}</div>
-      ${items.length ? `<div class="row between wrap gap"><span class="muted">${items.length} question${items.length > 1 ? 's' : ''} to review</span><button class="btn primary" id="retry">Retry ${Math.min(items.length, 30)} in tutor mode</button></div>
-      <div class="stack">${items.slice(0, 60).map(([id, m]) => `<details class="card mistake" data-id="${esc(id)}"><summary><span>${bankNo(id) ? `<span class="qno">#${bankNo(id)}</span> ` : ''}<b>${esc(m.skill)}</b><span class="muted small"> · ${esc(m.domain)} · ${DIFF_LABEL[m.difficulty] || ''}</span></span><span class="muted small">${timeAgo(m.ts)}</span></summary><div class="mbody"></div><div class="row end"><button class="btn xs ghost" data-rm="${esc(id)}">Remove from log</button></div></details>`).join('')}</div>`
-      : `<div class="empty card"><div class="big-emoji">${sticker('party')}</div><h2>Nothing to review</h2><p class="muted">Missed questions will show up here automatically.</p><a class="btn primary" href="#/practice">Practice questions</a></div>`}
+    <div class="rv sf-wrap">
+      <div class="rv-head">
+        <div class="rv-title">${sfIcon('mistakes', 40)}<h1 class="qb-h1">Review set</h1></div>
+        <div class="qb-seg" role="group" aria-label="Test">${['SAT', 'ACT'].map((t) => `<button type="button" data-t="${t}" aria-pressed="${st.test === t}">${t}</button>`).join('')}</div>
+      </div>
+      <p class="sf-lead">Every question you miss lands here. <b>Fix a few at a time</b> and watch your skills climb.</p>
+
+      ${items.length ? `<div class="rv-hero">
+        <div><span class="k">${items.length} to fix</span><b>Practice ${batch} mistake${batch === 1 ? '' : 's'}</b><p>A short round, picked from your <b>oldest misses</b> first. Get one right and it leaves the set.</p></div>
+        <button type="button" class="go green lg" id="start">Start</button>
+      </div>` : ''}
+
+      <div class="rv-cols">
+        <section class="rv-misses" aria-label="Your misses">
+          <h2 class="qb-h2">Your misses</h2>
+          ${skills.length > 1 ? `<div class="qb-chipsrow" role="group" aria-label="Filter by skill">${['All', ...skills].map((s) => `<button type="button" class="qb-chip" data-skill="${esc(s)}" aria-pressed="${st.skill === s}">${esc(s)}</button>`).join('')}</div>` : ''}
+          <div class="rv-list">
+            ${shown.map(([id, m], i) => {
+              const no = bankNo(id), open = st.open === id;
+              return `<div class="rv-row-w">
+                <div class="rv-row"><span class="dot"></span><span class="num">${no ? `#${no}` : 'Test'}</span>
+                  <span class="sk"><b>${esc(m.skill)}</b><span>${no ? `${st.test} question bank` : `${st.test} practice test`} · ${esc(m.domain || SECTIONS[st.test]?.[m.section] || '')}${DIFF_LABEL[m.difficulty] ? ` · ${DIFF_LABEL[m.difficulty]}` : ''}</span></span>
+                  <span class="acts"><button type="button" class="rv-b" data-why="${esc(id)}" aria-expanded="${open}">See why</button><button type="button" class="rv-b" data-retry="${esc(id)}">Retry</button><button type="button" class="rv-b gray" data-fix="${esc(id)}">Mark fixed</button></span>
+                </div>
+                ${open ? `<div class="rv-why" data-body="${esc(id)}"></div>` : ''}
+              </div>`;
+            }).join('') || `<p class="rv-empty">Nothing left to fix here. <b>Nice work.</b>${items.length ? '' : ' <a href="#/practice">Practice questions</a>'}</p>`}
+          </div>
+          ${st.fixed.length ? `<div class="rv-undo"><span>${st.fixed.length} marked fixed.</span><button type="button" id="undo">Undo</button></div>` : ''}
+        </section>
+        <section class="rv-acc" aria-label="Accuracy by skill">
+          <h2 class="qb-h2">Accuracy by skill</h2>
+          <div class="rv-acc-box">
+            ${acc.length ? acc.map((k) => `<div class="rv-a"><div><span>${esc(k.name)}</span><b>${k.p}%</b></div><span class="qb-track light"><i class="${accTone(k.p)}" style="width:${k.p}%"></i></span></div>`).join('') : '<p class="rv-empty">Answer a few questions in a skill and its accuracy shows up here.</p>'}
+            <p class="rv-note">Green is 75% and up, yellow 60 to 74%, red under 60%.</p>
+          </div>
+        </section>
+      </div>
     </div>`;
+    if (st.open) {
+      const body = root.querySelector('.rv-why');
+      const q = regen(st.open);
+      if (body) body.innerHTML = q ? reviewHTML(q, null, { showTags: false }) : '<p>This question could not be loaded.</p>';
+    }
   }
   root.addEventListener('click', (e) => {
-    const t = e.target;
-    if (t.dataset.t) { st.test = t.dataset.t; st.section = 'all'; return draw(); }
-    if (t.dataset.s) { st.section = t.dataset.s; return draw(); }
-    if (t.dataset.rm) { delete d.mistakes[t.dataset.rm]; store.save(); return draw(); }
-    if (t.id === 'retry') {
-      const ids = Object.entries(d.mistakes).filter(([, m]) => m.test === st.test && (st.section === 'all' || m.section === st.section)).sort((a, b) => b[1].ts - a[1].ts).slice(0, 30).map(([id]) => id);
+    const t = e.target.closest('button');
+    if (!t || !root.contains(t)) return;
+    if (t.dataset.t) { st.test = t.dataset.t; st.skill = 'All'; st.open = null; }
+    else if (t.dataset.skill) st.skill = t.dataset.skill;
+    else if (t.dataset.why) st.open = st.open === t.dataset.why ? null : t.dataset.why;
+    else if (t.dataset.fix) { st.fixed.push([t.dataset.fix, d.mistakes[t.dataset.fix]]); delete d.mistakes[t.dataset.fix]; store.save(); }
+    else if (t.id === 'undo') { const [id, m] = st.fixed.pop(); d.mistakes[id] = m; store.save(); }
+    else if (t.dataset.retry) { const q = regen(t.dataset.retry); const m = d.mistakes[t.dataset.retry]; if (!q) return toast('This question could not be loaded.'); return launchPractice({ test: st.test, section: m?.section || 'mixed', questions: [q], title: 'Mistake retry', feedback: true }); }
+    else if (t.id === 'start') {
+      const ids = mine().slice(0, 5).map(([id]) => id);
       const qs = ids.map(regen).filter(Boolean);
-      launchPractice({ test: st.test, section: st.section === 'all' ? 'mixed' : st.section, questions: qs, title: 'Mistake review', feedback: true });
+      return launchPractice({ test: st.test, section: d.mistakes[ids[0]]?.section || 'mixed', questions: qs, title: 'Review set', feedback: true });
     }
+    else return;
+    draw();
   });
-  root.addEventListener('toggle', (e) => {
-    const det = e.target;
-    if (!det.matches?.('details.mistake') || !det.open) return;
-    const body = det.querySelector('.mbody');
-    if (body.innerHTML) return;
-    const q = regen(det.dataset.id);
-    body.innerHTML = q ? reviewHTML(q, null, { showTags: false }) : '<p class="muted">This question could not be loaded.</p>';
-  }, true);
   draw();
 }
+

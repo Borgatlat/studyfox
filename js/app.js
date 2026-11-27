@@ -128,8 +128,8 @@ const TAB_GROUPS = {
   DASH: [['/dashboard', 'Home'], ['/classes', 'Classes'], ['/fox', 'Your fox'], ['/settings', 'Settings'], ['/contact', 'Support']],
   SAT: [['/practice', 'Question bank', 'target'], ['/exams', 'Practice tests', 'clipboard'], ['/speed', 'Speed rounds', 'bolt'], ['/hardest', 'Hardest', 'flame'], ['/formulas', 'Formulas', 'ruler'], ['/calculator', 'Calculator', 'calculator']],
 };
-// Home (the dashboard) has no tab bar: the account menu holds those links.
-const tabGroup = (pat) => pat !== '/dashboard' && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
+// Home and the SAT & ACT hub have no tab bar (canvas): the account menu and the hub's own tiles hold those links.
+const tabGroup = (pat) => !['/dashboard', '/practice'].includes(pat) && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
 function tabShell(main, m, tabs) {
   main.innerHTML = `<div class="page dash-tabs"><nav class="tabs" aria-label="Sections">${tabs.map(([p, t, ic]) => `<a href="#${p}" class="${p === m.pat ? 'on' : ''}">${ic ? icon(ic) : ''}${t}</a>`).join('')}</nav></div><div id="dashBody"></div>`;
   // On phones the tab bar scrolls; keep the current tab in view.

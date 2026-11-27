@@ -175,3 +175,4 @@ html.motion-ok .hd-tool { transition: transform 250ms var(--ease-out), box-shado
 .hd .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(17, 22, 19, .12); }
 .hd-signout { margin-top: clamp(44px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--gray); font-size: 14px; }
 .hd-signout .go { background: var(--panel); color: var(--ink); gap: 8px; }
+@media (max-width: 520px) { .hd-cont-ic { display: none; } }
