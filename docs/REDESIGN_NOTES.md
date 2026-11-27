@@ -180,6 +180,25 @@ Features that need an icon the set doesn't have (using the closest one until the
 - Most bank questions have a one-line explanation, so the Question player's step timeline is short until
   Phase 2 content.
 
+## Slice 3 progress (Nov 27)
+
+- **Courses** (`#/learn`) and **Course page** (`#/learn/:course`): canvas layouts with real progress. Our courses
+  have no units yet, so each course page shows one "All lessons" section. The canvas's "Make a study guide
+  from your notes" card isn't built (Phase 3), so it's left out.
+- **AP hub** (`#/ap`) and **AP class** (`#/ap/:course`): canvas layouts; units open to their concepts; the AP
+  question screen uses the Question player style. The rail uses existing pages (Hardest, Formula sheets,
+  AP courses, Review set) instead of the canvas's Physics courses, Physics lab and mock exam tiles, which
+  aren't built yet. No exam dates are shown (the canvas has [AP EXAM DATE] placeholders). [CHECK]
+- **Mock AP bank:** the AP bank only exists in StudyFox's Supabase, so in mock mode (localhost) the AP pages
+  use 8 sample questions in `js/data/mock-ap.js`. Live mode never reads it.
+- **Lessons** (`#/learn/:course/:lesson`): the canvas focus page (own header with close, progress segments
+  and step count, no site nav) around the existing lesson player, so every lesson type still works.
+- **Flashcards** (`#/flashcards`, `#/flashcards/:id`): canvas library and study card with a 3D flip and the
+  Again / Hard / Good / Easy ratings (Again and Hard count as "still learning", Good and Easy as "know it").
+  Learn, Test, Match, Share, editing and import keep their current screens for now.
+- **Not built yet:** the deep canvas lessons (2D kinematics with the projectile simulation, Circular motion
+  with period formulas, Collisions, Rotation, Torque and the rest). Each is a large hand-built page with
+  simulations; they belong with the Phase 2 deep-course work.
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode

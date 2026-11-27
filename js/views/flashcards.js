@@ -8,7 +8,7 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { modal, confirmBox } from '../tools.js';
 import { parseImport, importPrefs } from '../cardimport.js';
 import { db, cloudEnabled } from '../cloud.js';
-import { uiIcon } from '../ui/icon.js';
+import { uiIcon, sfIcon } from '../ui/icon.js';
 
 const getSet = (id) => BUILTIN_DECKS.find((d) => d.id === id) || store.getSet(id);
 const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -16,39 +16,50 @@ const shuffle = (a) => rng(newSeed()).shuffle(a);
 
 function notFound(root) { root.innerHTML = `<div class="page narrow"><h1>Set not found</h1><a class="btn" href="#/flashcards">Back to flashcards</a></div>`; }
 
-function setCard(s) {
+// A deck tile (canvas: Flashcards). `big` is the "Your decks" style with progress.
+function setCard(s, big = false) {
   const p = store.progress(s.id);
   const mastered = Object.values(p.mastery).filter((m) => m >= 2).length;
-  return `<a class="set-card card hover" href="#/flashcards/${encodeURIComponent(s.id)}">
-    <h3>${esc(s.title)}</h3>
-    <div class="row gap wrap"><span class="tag">${s.cards.length} terms</span>${s.tag ? `<span class="tag subtle">${esc(s.tag)}</span>` : ''}</div>
-    ${s.desc ? `<p class="muted small clamp2">${esc(s.desc)}</p>` : ''}
-    ${mastered ? `<div class="bar thin"><i class="good" style="width:${(100 * mastered) / s.cards.length}%"></i></div>` : ''}
+  const pct = s.cards.length ? Math.round((100 * mastered) / s.cards.length) : 0;
+  const href = `#/flashcards/${encodeURIComponent(s.id)}`;
+  if (!big) return `<a class="fc-card" href="${href}"><span class="fc-k">${esc(s.tag || 'Your deck')}</span><b>${esc(s.title)}</b><span class="fc-n">${s.cards.length} cards</span></a>`;
+  return `<a class="fc-card big" href="${href}">
+    <span class="fc-k">${sfIcon('flashcards', 32)}${esc(s.tag || 'Your deck')}</span>
+    <span><b>${esc(s.title)}</b><span class="fc-n">${s.cards.length} cards</span></span>
+    <span class="fc-p"><span class="hd-bar"><i style="width:${pct}%"></i></span><span><span class="${mastered ? 'on' : ''}">${mastered ? `You know ${mastered} of ${s.cards.length}` : 'Not started'}</span><em>Study</em></span></span>
   </a>`;
 }
 
 export function libraryView(root) {
-  const st = { q: '' };
+  const st = { q: '', tag: 'All' };
+  const tags = ['All', ...new Set(BUILTIN_DECKS.map((d) => d.tag).filter(Boolean))];
   function draw() {
-    const mine = store.sets().filter((s) => !st.q || norm(s.title + ' ' + s.desc).includes(norm(st.q)));
-    const built = BUILTIN_DECKS.filter((s) => !st.q || norm(s.title + ' ' + s.desc + ' ' + s.tag).includes(norm(st.q)));
+    const hit = (s) => !st.q || norm(`${s.title} ${s.desc || ''} ${s.tag || ''}`).includes(norm(st.q));
+    const studied = BUILTIN_DECKS.filter((d) => store.data().setProgress[d.id]?.last);
+    const mine = [...store.sets(), ...studied].filter(hit);
+    const built = BUILTIN_DECKS.filter((s) => hit(s) && (st.tag === 'All' || s.tag === st.tag));
     $('#lists', root).innerHTML = `
-      <h2 class="section-title left">Your sets</h2>
-      ${mine.length ? `<div class="set-grid">${mine.map(setCard).join('')}</div>` : `<div class="empty card slim"><div class="big-emoji">${sticker('cards')}</div><p>You haven't made any sets yet.</p><a class="btn primary" href="#/flashcards/new">Create your first set</a></div>`}
-      <h2 class="section-title left">Free study sets</h2>
-      <div class="set-grid">${built.map(setCard).join('')}</div>`;
+      <section class="cr-sec"><h2>Your decks</h2>
+        ${mine.length ? `<div class="fc-grid big">${mine.map((s) => setCard(s, true)).join('')}</div>`
+          : `<div class="fc-empty">${sfIcon('flashcards', 48)}<span><b>No decks yet.</b> Paste your notes and they turn into cards, or study a free deck below.</span><a class="go green" href="#/flashcards/new">Make your first deck</a></div>`}
+      </section>
+      <section class="cr-sec fc-by"><h2>Decks by course</h2>
+        <div class="qb-chipsrow" role="group" aria-label="Filter decks by subject">${tags.map((t) => `<button type="button" class="qb-chip" data-tag="${esc(t)}" aria-pressed="${st.tag === t}">${esc(t)}</button>`).join('')}</div>
+        ${built.length ? `<div class="fc-grid">${built.map((s) => setCard(s)).join('')}</div>` : `<p class="hd-empty">No decks match that. Try a shorter word, or pick <b>All</b>.</p>`}
+      </section>`;
   }
   root.innerHTML = `
-  <div class="page">
-    <div class="row between wrap gap"><div><h1>Flashcards</h1><p class="muted">Make, import, and share study sets. Study them with Flashcards, Learn, Test, and Match. No ads, no limits, no paywall.</p></div>
-      <div class="row gap"><a class="btn primary" href="#/flashcards/new">＋ Create set</a></div></div>
-    <input class="search" id="search" placeholder="Search your sets and free study sets…">
+  <div class="cr fcl sf-wrap">
+    <div class="qb-head">
+      <div><h1 class="qb-h1">Flashcards</h1><p class="sf-lead">Study a ready-made deck, or <b>turn your own notes</b> into one. Flashcards, Learn, Test and Match, with no ads and no limits.</p></div>
+      <div class="fcl-ctas"><a class="go green lg" href="#/flashcards/new">Make a deck from your notes</a><label class="cr-search">${uiIcon('search')}<input id="search" type="search" placeholder="Search decks" aria-label="Search decks"></label></div>
+    </div>
     <div id="lists"></div>
   </div>`;
   $('#search', root).addEventListener('input', (e) => { st.q = e.target.value; draw(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (b) { st.tag = b.dataset.tag; draw(); } });
   draw();
 }
-
 // ---------- Editor ----------
 export function editView(root, { id } = {}) {
   const existing = id ? store.getSet(id) : null;
@@ -163,57 +174,73 @@ export function setView(root, { id }) {
   function drawCard() {
     const d = deck();
     const box = $('#viewer', root);
-    const piles = `<div class="piles"><span class="pile learning"><b>${st.learning.length}</b> Still learning</span><span class="pile known"><b>${st.known.length}</b> Know</span></div>`;
-    if (!st.size) { box.innerHTML = '<div class="flip-empty">No starred cards yet. Tap the star on a card to save it here.</div>' + opts(); return; }
+    const piles = `<div class="fs-piles"><span><i class="k"></i>Know <b>${st.known.length}</b></span><span><i class="l"></i>Still learning <b>${st.learning.length}</b></span></div>`;
+    const bar = (n) => { const b = $('#fsBar', root), l = $('#fsLabel', root); if (b) b.style.width = `${n}%`; if (l) l.textContent = !st.size ? '' : d.length ? `Card ${st.size - d.length + 1} of ${st.size}` : `All ${st.size} cards`; };
+    if (!st.size) { box.innerHTML = `<div class="fs-done"><p>No starred cards yet. Tap the star on a card to save it here.</p></div>${opts()}`; bar(0); return; }
     if (!d.length) {
       const mastered = Object.values(p.mastery).filter((m) => m >= 2).length;
-      box.innerHTML = `${piles}<div class="flip-empty round-done"><div><h3>${st.learning.length ? 'Round done' : 'You knew them all'}</h3><p class="muted">${st.known.length} known, ${st.learning.length} still learning. ${mastered} of ${s.cards.length} mastered overall.</p>
-        <div class="row gap wrap" style="justify-content:center">${st.learning.length ? `<button class="btn primary" data-round="learning">Keep studying ${st.learning.length}</button>` : ''}<button class="btn" data-round="all">Restart all cards</button></div></div></div>`;
+      bar(100);
+      box.innerHTML = `<div class="fs-done">${sfIcon('correct', 64)}<h2>${st.learning.length ? 'Round done.' : 'Deck done.'}</h2>
+        <p>You know <b>${st.known.length} card${st.known.length === 1 ? '' : 's'}</b>.${st.learning.length ? ` ${st.learning.length} ${st.learning.length === 1 ? 'is' : 'are'} still worth another look.` : ''} ${mastered} of ${s.cards.length} mastered overall.</p>
+        <div class="fs-done-b">${st.learning.length ? `<button type="button" class="go green lg" data-round="learning">Study the ${st.learning.length} again</button>` : ''}<button type="button" class="go${st.learning.length ? ' line' : ' green'} lg" data-round="all">Restart all cards</button><a class="go ghost lg" href="#/flashcards">Back to decks</a></div></div>${piles}`;
       return;
     }
     st.i = Math.min(st.i, d.length - 1);
     const ci = d[st.i], c = s.cards[ci];
     const front = st.back ? c.d : c.t, backTxt = st.back ? c.t : c.d;
-    box.innerHTML = `${piles}
-      <div class="flip ${st.flipped ? 'flipped' : ''}" id="flip" tabindex="0" aria-label="Flashcard. Press space to flip.">
-        <div class="face front"><button class="star ${p.starred.includes(ci) ? 'on' : ''}" data-star="${ci}" title="Star">${p.starred.includes(ci) ? icon('star', { fill: true }) : icon('star')}</button><div class="face-txt">${esc(front)}</div><span class="hint">${matchMedia('(hover: none)').matches ? 'Tap to flip' : 'Click or press space to flip'}</span></div>
-        <div class="face back"><button class="star ${p.starred.includes(ci) ? 'on' : ''}" data-star="${ci}">${p.starred.includes(ci) ? icon('star', { fill: true }) : icon('star')}</button><div class="face-txt">${esc(backTxt)}</div></div>
+    const starBtn = `<span class="fs-star${p.starred.includes(ci) ? ' on' : ''}" role="button" tabindex="0" data-star="${ci}" aria-label="${p.starred.includes(ci) ? 'Unstar' : 'Star'} this card">${uiIcon('star', 20)}</span>`;
+    bar(((st.size - d.length) / st.size) * 100);
+    box.innerHTML = `<div class="fs-wrap${st.flipped ? ' flipped' : ''}" id="fsWrap">
+        <div class="fs-scene"><button type="button" class="fs-card" id="flip" aria-label="${esc(front)}. Click to flip.">
+          <span class="fs-in">
+            <span class="fs-face front">${starBtn}<small>${st.back ? 'DEFINITION' : 'TERM'}</small><span class="fs-term">${esc(front)}</span></span>
+            <span class="fs-face back">${starBtn}<small>${esc(st.back ? 'TERM' : c.t)}</small><span class="fs-def">${esc(backTxt)}</span></span>
+          </span>
+        </button></div>
+        <div class="fs-show"><button type="button" class="go lg" data-showans>Show answer</button><span>Or click the card. Space flips it.</span></div>
+        <div class="fs-rate"><b>How well did you know it?</b><div role="group" aria-label="Rate this card">
+          ${[['Again', "Didn't know it", 0, 'again'], ['Hard', 'Barely', 0, 'hard'], ['Good', 'Got it', 1, 'good'], ['Easy', 'Too easy', 1, 'easy']].map(([l, h, k, c2]) => `<button type="button" class="fs-r ${c2}" data-sort="${k}" title="Shortcut: ${k ? 2 : 1}"><b>${l}</b><span>${h}</span></button>`).join('')}
+        </div></div>
       </div>
-      <div class="viewer-ctrl"><button class="round" data-nav="-1" aria-label="Previous">${icon('left')}</button><span>${st.size - d.length + 1} / ${st.size}</span><button class="round" data-nav="1" aria-label="Next">${icon('right')}</button></div>
-      <div class="sort-btns"><button class="btn sort-learning" data-sort="0" title="Shortcut: 1">${icon('x')} Still learning</button><button class="btn sort-known" data-sort="1" title="Shortcut: 2">${icon('check')} Know it</button></div>
-      ${opts()}
-      <div class="bar thin"><i style="width:${((st.size - d.length) / st.size) * 100}%"></i></div>`;
+      <div class="fs-nav"><button type="button" class="fs-arrow" data-nav="-1" aria-label="Previous card">${uiIcon('chevron-back', 20)}</button>${piles}<button type="button" class="fs-arrow" data-nav="1" aria-label="Next card">${uiIcon('chevron-forward', 20)}</button></div>
+      ${opts()}`;
   }
-  const opts = () => `<div class="viewer-opts"><button class="pill ${st.shuffled ? 'on' : ''}" data-opt="shuffle">${icon('shuffle')} Shuffle</button><button class="pill ${st.starredOnly ? 'on' : ''}" data-opt="starred">${icon('star')} Starred only</button><button class="pill ${st.back ? 'on' : ''}" data-opt="side">${icon('swap')} Definition first</button></div>`;
+  const opts = () => `<div class="fs-opts"><button type="button" class="qb-chip" aria-pressed="${st.shuffled}" data-opt="shuffle">${uiIcon('shuffle')} Shuffle</button><button type="button" class="qb-chip" aria-pressed="${st.starredOnly}" data-opt="starred">${uiIcon('star')} Starred only</button><button type="button" class="qb-chip" aria-pressed="${st.back}" data-opt="side">${uiIcon('swap-horizontal')} Definition first</button></div>`;
   function draw() {
     const mastered = Object.values(p.mastery).filter((m) => m >= 2).length;
+    const sid = encodeURIComponent(s.id);
     root.innerHTML = `
-    <div class="page narrow-wide">
-      <a class="small" href="#/flashcards">← Flashcards</a>
-      <h1>${esc(s.title)}</h1>
-      ${s.desc ? `<p class="muted">${esc(s.desc)}</p>` : ''}
-      <div class="modes">
-        <a class="mode card hover" href="#/flashcards/${encodeURIComponent(s.id)}/learn"><span>${icon('brain')}</span>Learn</a>
-        <a class="mode card hover" href="#/flashcards/${encodeURIComponent(s.id)}/test"><span>${icon('clipboard')}</span>Test</a>
-        <a class="mode card hover" href="#/flashcards/${encodeURIComponent(s.id)}/match"><span>${icon('puzzle')}</span>Match</a>
-        <button class="mode card hover" id="setShareBtn"><span>${icon('link')}</span>Share</button>
+    <div class="fs sf-wrap">
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/flashcards">Flashcards</a><span aria-hidden="true">/</span><span aria-current="page">${esc(s.title)}</span></nav>
+      <div class="fs-head">
+        <div><span class="cr-k">${sfIcon('flashcards', 32)}${esc(s.tag || (s.builtin ? 'Free deck' : 'Your deck'))}</span><h1 class="qb-h1">${esc(s.title)}</h1>
+          <p class="sf-lead">${s.desc ? `${esc(s.desc)} ` : ''}<b>${s.cards.length} cards</b>, ${mastered} mastered.</p></div>
+        <div class="fs-modes">
+          <a class="fs-mode" href="#/flashcards/${sid}/learn">${sfIcon('tutor', 24)}Learn</a>
+          <a class="fs-mode" href="#/flashcards/${sid}/test">${sfIcon('test', 24)}Test</a>
+          <a class="fs-mode" href="#/flashcards/${sid}/match">${sfIcon('race', 24)}Match</a>
+          <button type="button" class="fs-mode" id="setShareBtn">${sfIcon('share', 24)}Share</button>
+        </div>
       </div>
-      <div id="viewer"></div>
-      <div class="row between wrap gap set-meta">
-        <span class="muted">${s.cards.length} terms · ${mastered} mastered${s.builtin ? ' · Free study set' : ''}</span>
-        <span class="row gap">${s.builtin ? '<button class="btn sm" id="copyBtn">Make an editable copy</button>' : `<a class="btn sm" href="#/flashcards/${encodeURIComponent(s.id)}/edit">${icon('edit')} Edit</a><button class="btn sm ghost" id="exportBtn">Export</button><button class="btn sm ghost danger" id="delBtn">Delete</button>`}${mastered ? '<button class="btn sm ghost" id="resetProg">Reset progress</button>' : ''}</span>
+      <section class="fs-stage" aria-label="Study">
+        <div class="fs-top"><span class="fs-bar"><i id="fsBar"></i></span><span id="fsLabel"></span></div>
+        <div id="viewer"></div>
+      </section>
+      <div class="fs-meta">
+        <span>${s.builtin ? 'Free study deck. Make a copy to edit it.' : 'Your deck.'}</span>
+        <span class="fs-meta-b">${s.builtin ? '<button type="button" class="go line sm" id="copyBtn">Make an editable copy</button>' : `<a class="go line sm" href="#/flashcards/${sid}/edit">${uiIcon('create')} Edit</a><button type="button" class="go line sm" id="exportBtn">Export</button><button type="button" class="go line sm danger" id="delBtn">${uiIcon('trash')} Delete</button>`}${mastered ? '<button type="button" class="go line sm" id="resetProg">Reset progress</button>' : ''}</span>
       </div>
-      <h2 class="h3">Terms in this set (${s.cards.length})</h2>
-      <div class="term-list">${s.cards.map((c, i) => `<div class="term card"><div class="t">${esc(c.t)}</div><div class="d">${esc(c.d)}</div><div class="term-side">${p.mastery[i] >= 2 ? '<span class="tag good">Mastered</span>' : ''}<button class="star ${p.starred.includes(i) ? 'on' : ''}" data-star="${i}">${p.starred.includes(i) ? icon('star', { fill: true }) : icon('star')}</button></div></div>`).join('')}</div>
+      <section class="cr-sec"><h2>Every card <span>${s.cards.length}</span></h2>
+        <div class="fs-terms">${s.cards.map((c, i) => `<div class="fs-term"><b>${esc(c.t)}</b><span>${esc(c.d)}</span><span class="fs-term-s">${p.mastery[i] >= 2 ? '<em>Mastered</em>' : ''}<span class="fs-star${p.starred.includes(i) ? ' on' : ''}" role="button" tabindex="0" data-star="${i}" aria-label="${p.starred.includes(i) ? 'Unstar' : 'Star'} ${esc(c.t)}">${uiIcon('star', 20)}</span></span></div>`).join('')}</div>
+      </section>
     </div>`;
     drawCard();
-  }
-  function go(n) { const d = deck(); if (!d.length) return; st.i = (st.i + n + d.length) % d.length; st.flipped = false; drawCard(); }
+  }  function go(n) { const d = deck(); if (!d.length) return; st.i = (st.i + n + d.length) % d.length; st.flipped = false; drawCard(); }
   root.addEventListener('click', (e) => {
     const t = e.target;
     const star = t.closest('[data-star]');
     if (star) { e.stopPropagation(); const i = +star.dataset.star; p.starred = p.starred.includes(i) ? p.starred.filter((x) => x !== i) : [...p.starred, i]; store.save(); return draw(); }
-    if (t.closest('#flip')) { st.flipped = !st.flipped; $('#flip', root).classList.toggle('flipped', st.flipped); return; }
+    if (t.closest('#flip') || t.closest('[data-showans]')) { st.flipped = !st.flipped; $('#fsWrap', root)?.classList.toggle('flipped', st.flipped); return; }
     const nav = t.closest('[data-nav]'); if (nav) return go(+nav.dataset.nav);
     const opt = t.closest('[data-opt]')?.dataset.opt;
     // Shuffle only reorders the cards you haven't sorted yet; the piles stay.
