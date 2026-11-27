@@ -1,6 +1,6 @@
 // Admin editor for interactive lesson blocks (lessons.blocks). Each block gets a small form built from
 // its type; edits update the block in memory and refresh the live preview (the real lesson player).
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, esc } from '../util.js';
 import { BLOCK_TYPES, blocksFor, validateBlock } from '../content/blocks.js';
 import { mountLessonPlayer } from './lesson-player.js';

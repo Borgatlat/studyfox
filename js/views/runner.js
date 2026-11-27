@@ -1,6 +1,6 @@
 // Bluebook-style test runner used for both practice sets and full practice tests.
 import { lookOnByDefault, lookStyle, setLook, lookSwitchHTML } from '../test-look.js';
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, $$, tex, esc, fmtTime, toast, uid, checkSpr, parseSpr } from '../util.js';
 import { store } from '../store.js';
 import { regen } from '../gen/index.js';

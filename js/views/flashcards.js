@@ -1,5 +1,5 @@
 // Quizlet-style flashcards: library, editor/import, flip viewer, Learn, Test, Match, share links.
-import { icon, sticker } from '../icons.js';
+import { icon, sticker } from '../ui/icon-map.js';
 import { foxSVG, cleanAvatar } from '../avatar.js';
 import { memberCards, myAvatar } from '../members.js';
 import { $, $$, esc, toast, uid, b64enc, b64dec, fmtTime, rng, newSeed } from '../util.js';
@@ -8,6 +8,7 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { modal, confirmBox } from '../tools.js';
 import { parseImport, importPrefs } from '../cardimport.js';
 import { db, cloudEnabled } from '../cloud.js';
+import { uiIcon } from '../ui/icon.js';
 
 const getSet = (id) => BUILTIN_DECKS.find((d) => d.id === id) || store.getSet(id);
 const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -60,7 +61,7 @@ export function editView(root, { id } = {}) {
   function draw() {
     root.innerHTML = `
     <div class="page narrow-wide">
-      <div class="row between wrap gap"><h1>${existing ? 'Edit set' : 'Create a new study set'}</h1><div class="row gap"><button class="btn" id="importBtn">${icon('upload')} Import</button><button class="btn primary" id="save">${existing ? 'Save' : 'Create'}</button></div></div>
+      <div class="row between wrap gap"><h1>${existing ? 'Edit set' : 'Create a new study set'}</h1><div class="row gap"><button class="btn" id="importBtn">${uiIcon('add')} Import</button><button class="btn primary" id="save">${existing ? 'Save' : 'Create'}</button></div></div>
       <div class="card stack"><label>Title<input id="title" value="${esc(set.title)}" placeholder='e.g. "Unit 3 vocab"'></label><label>Description<textarea id="desc" rows="2" placeholder="Add a description…">${esc(set.desc)}</textarea></label></div>
       <div id="rows" class="stack">${set.cards.map(rowHTML).join('')}</div>
       <button class="btn block dashed" id="addRow">＋ Add card</button>

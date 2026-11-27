@@ -1,5 +1,5 @@
 // App shell: navigation, theme, and a tiny hash router.
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { $, esc } from './util.js';
 import { store } from './store.js';
 import { initI18n } from './i18n.js';

@@ -1,13 +1,14 @@
 // Interactive lesson player. Plays a lesson's blocks (js/content/blocks.js) one screen at a time,
 // or all on one page, depending on content_settings.lesson_player (editable in the admin console).
 // Classic lessons (HTML body + quick check) are converted to blocks, so every lesson plays here.
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, esc, tex } from '../util.js';
 import { store } from '../store.js';
 import { setting } from '../content/settings.js';
 import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
 import { mountCalculator } from '../tools.js';
+import { sfIcon } from '../ui/icon.js';
 
 const L = (i) => 'ABCDEFGH'[i];
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -45,7 +46,7 @@ export function mountLessonPlayer(host, opts) {
 
   // ---------- Block HTML ----------
   const hintHTML = (b, s) => b.hint && cfg.show_hint_after_wrong && s.tries > 0 && !s.done ? `<div class="lb-hint">${icon('brain')} <b>Hint.</b> ${tex(b.hint)}</div>` : '';
-  const verdict = (s, okText = 'Correct.') => s.done ? `<div class="lb-verdict ${s.ok ? 'ok' : 'bad'}">${s.ok ? `${icon('check')} ${s.tries === 1 ? okText : 'Got it.'}` : `${icon('x')} Here's the answer.`}</div>` : '';
+  const verdict = (s, okText = 'Correct.') => s.done ? `<div class="lb-verdict ${s.ok ? 'ok' : 'bad'}">${s.ok ? `${sfIcon('correct', 24)} ${s.tries === 1 ? okText : 'Got it.'}` : `${icon('x')} Here's the answer.`}</div>` : '';
 
   function mcqHTML(b, s) {
     const q = { choices: b.choices.map((c) => c.text), answer: b.answer, choiceExpl: b.choices.map((c) => c.why || '') };
@@ -56,7 +57,7 @@ export function mountLessonPlayer(host, opts) {
         const cls = s.done && i === b.answer ? 'correct' : s.wrong.includes(i) ? 'wrong' : '';
         return `<li class="${cls}"><button class="choice" data-act="mcq" data-v="${i}" ${s.done || s.wrong.includes(i) ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${tex(c.text)}</span></button></li>`;
       }).join('')}</ol>
-      ${!s.done && last != null ? `<div class="lb-try">${icon('x')} <b>Not quite.</b> ${notes[last].why ? tex(notes[last].why) : 'Take another look.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
+      ${!s.done && last != null ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${notes[last].why ? tex(notes[last].why) : 'Take another look.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
       ${s.done ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
         ${cfg.explain_every_choice && notes.some((n) => n.why) ? `<details class="choice-why"${s.wrong.length ? ' open' : ''}><summary>${icon('clipboard')} Why each choice is right or wrong</summary><ol>${b.choices.map((c, i) => `<li class="${i === b.answer ? 'right' : s.wrong.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${i === b.answer ? '<span class="tag good">Correct</span>' : s.wrong.includes(i) ? '<span class="tag bad">You picked</span>' : ''}</div><div class="cw-why">${notes[i].why ? tex(notes[i].why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}` : ''}`;
@@ -71,7 +72,7 @@ export function mountLessonPlayer(host, opts) {
         return `<li class="${cls}"><button class="choice" data-act="multi" data-v="${i}" ${s.done ? 'disabled' : ''} aria-pressed="${on}"><span class="letter box">${on ? icon('check') : ''}</span><span class="ctext">${tex(c.text)}</span></button></li>`;
       }).join('')}</ol>
       ${!s.done ? `<div class="row gap"><button class="btn primary sm" data-act="check" ${s.picked.length ? '' : 'disabled'}>Check</button></div>` : ''}
-      ${!s.done && g && !g.ok ? `<div class="lb-try">${icon('x')} <b>Not yet.</b> ${g.wrong.length ? `${g.wrong.length} of your picks ${g.wrong.length === 1 ? "doesn't" : "don't"} belong. ` : ''}${g.missed.length ? `You're missing ${g.missed.length}.` : ''}
+      ${!s.done && g && !g.ok ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not yet.</b> ${g.wrong.length ? `${g.wrong.length} of your picks ${g.wrong.length === 1 ? "doesn't" : "don't"} belong. ` : ''}${g.missed.length ? `You're missing ${g.missed.length}.` : ''}
         ${g.wrong.map((i) => b.choices[i].why ? `<div class="small"><b>${L(i)}.</b> ${tex(b.choices[i].why)}</div>` : '').join('')}</div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
       ${s.done ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}${cfg.explain_every_choice && b.choices.some((c) => c.why) ? `<details class="choice-why"${s.ok ? '' : ' open'}><summary>${icon('clipboard')} Why each choice is in or out</summary><ol>${b.choices.map((c, i) => `<li class="${c.correct ? 'right' : s.picked.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${c.correct ? '<span class="tag good">Belongs</span>' : '<span class="tag">Doesn\'t belong</span>'}</div><div class="cw-why">${c.why ? tex(c.why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}` : ''}`;
@@ -81,7 +82,7 @@ export function mountLessonPlayer(host, opts) {
     return `<div class="lb-q">${tex(b.q)}</div>
       <form class="row gap wrap lb-input" data-form="${i}"><input name="v" value="${esc(s.value || '')}" placeholder="${esc(b.placeholder || (b.numeric ? 'Your answer, like 12 or 3/4' : 'Your answer'))}" ${s.done ? 'disabled' : ''} autocomplete="off" inputmode="${b.numeric ? 'decimal' : 'text'}" aria-label="Your answer">
         ${s.done ? '' : '<button class="btn primary sm">Check</button>'}</form>
-      ${!s.done && s.tries ? `<div class="lb-try">${icon('x')} <b>Not quite.</b> ${s.why ? tex(s.why) : 'Check your work and try again.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
+      ${!s.done && s.tries ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${s.why ? tex(s.why) : 'Check your work and try again.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
       ${s.done ? `${!s.ok ? `<div class="lb-try">${s.why ? `<div><b>Your answer.</b> ${tex(s.why)}</div>` : ''}<div><b>Answer:</b> ${tex(String(b.answers[0]))}</div></div>` : ''}${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}` : ''}`;
   }
@@ -92,7 +93,7 @@ export function mountLessonPlayer(host, opts) {
       <ol class="lb-order">${s.order.map((v, k) => `<li class="${s.done || g ? (v === k ? 'ok' : g && !s.done ? 'off' : 'bad') : ''}"><span class="lnum">${k + 1}</span><span class="grow">${tex(b.items[v])}</span>
         ${s.done ? '' : `<span class="row"><button class="btn sm ghost" data-act="up" data-v="${k}" ${k ? '' : 'disabled'} aria-label="Move up">${icon('up')}</button><button class="btn sm ghost" data-act="down" data-v="${k}" ${k < s.order.length - 1 ? '' : 'disabled'} aria-label="Move down">${icon('down')}</button></span>`}</li>`).join('')}</ol>
       ${!s.done ? `<div class="row gap"><button class="btn primary sm" data-act="check">Check order</button></div>` : ''}
-      ${!s.done && g ? `<div class="lb-try">${icon('x')} <b>${g.right} of ${b.items.length} are in the right spot.</b> The highlighted ones are placed correctly. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
+      ${!s.done && g ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>${g.right} of ${b.items.length} are in the right spot.</b> The highlighted ones are placed correctly. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
       ${s.done && !s.ok ? `<div class="lb-try"><b>Correct order:</b><ol>${b.items.map((x) => `<li>${tex(x)}</li>`).join('')}</ol></div>` : ''}
       ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}`;
@@ -107,7 +108,7 @@ export function mountLessonPlayer(host, opts) {
           ${s.done ? `<span class="lb-right">${tex(b.pairs[k][1])}</span>` : `<select data-match="${i}|${k}" aria-label="Match for item ${k + 1}"><option value="-1">Choose…</option>${s.right.map((r) => `<option value="${r}" ${s.pairing[k] === r ? 'selected' : ''}>${esc(String(b.pairs[r][1]).replace(/<[^>]+>/g, '').replace(/\$/g, ''))}</option>`).join('')}</select>`}</div>`;
       }).join('')}</div>
       ${!s.done ? `<div class="row gap"><button class="btn primary sm" data-act="check" ${s.pairing.includes(-1) ? 'disabled' : ''}>Check matches</button></div>` : ''}
-      ${!s.done && g ? `<div class="lb-try">${icon('x')} <b>${g.right} of ${b.pairs.length} match.</b> The green ones are right. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
+      ${!s.done && g ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>${g.right} of ${b.pairs.length} match.</b> The green ones are right. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}`;
   }
 
@@ -125,7 +126,7 @@ export function mountLessonPlayer(host, opts) {
       case 'steps': return `<div class="worked lb-steps">${b.title ? `<b>${tex(b.title)}</b>` : ''}<ol>${b.steps.slice(0, s.shown).map((x) => `<li>${tex(x)}</li>`).join('')}</ol>
         ${s.shown < b.steps.length ? `<button class="btn sm" data-act="step">Next step (${s.shown + 1} of ${b.steps.length})</button>` : ''}</div>`;
       case 'flip': return `<div class="lb-flips">${b.cards.map((c, k) => `<button class="lb-flip${s.flipped.includes(k) ? ' on' : ''}" data-act="flip" data-v="${k}" aria-pressed="${s.flipped.includes(k)}"><span class="lb-face">${tex(s.flipped.includes(k) ? c.back : c.front)}</span><span class="muted small">${s.flipped.includes(k) ? 'Tap to flip back' : 'Tap to flip'}</span></button>`).join('')}</div>`;
-      case 'desmos': return `<div class="row between wrap gap"><b>${icon('calculator')} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
+      case 'desmos': return `<div class="row between wrap gap"><b>${sfIcon('desmos', 24)} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
       case 'image': return b.src ? `<figure class="lb-fig"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : '';
       case 'video': { const id = youtubeId(b.url); return id ? `<figure class="lb-fig"><div class="lb-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption || 'Video')}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : ''; }
       default: return '';
@@ -154,7 +155,7 @@ export function mountLessonPlayer(host, opts) {
   function finishHTML() {
     const s = score();
     return `<div class="card center stack lp-done">
-      ${cfg.celebrate ? `<div class="lp-burst" aria-hidden="true">${icon('trophy')}</div>` : ''}
+      ${cfg.celebrate ? `<div class="lp-burst" aria-hidden="true">${sfIcon('race', 48)}</div>` : ''}
       <h2>Lesson complete</h2>
       ${s.total ? `<p class="muted">${s.first} of ${s.total} questions right on the first try${s.right > s.first ? `, ${s.right - s.first} more after a retry` : ''}.</p>` : ''}
       ${opts.finishHTML || ''}

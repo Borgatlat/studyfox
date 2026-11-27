@@ -1,5 +1,5 @@
 /* /dev/icons review page (development only). */
-.sf-icon, .ui-icon { display: block; flex: none; }
+.di .sf-icon, .di .ui-icon { display: block; }
 .di { padding-top: 40px; padding-bottom: 80px; }
 .di header .sf-body { margin-top: 8px; }
 .di-sec { margin-top: 32px; }

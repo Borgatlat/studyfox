@@ -1,10 +1,11 @@
 // Shared question rendering for review screens (results, mistakes, question of the day).
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { tex, esc, DIFF_LABEL, checkSpr } from './util.js';
 import { explainHelp, questionHelp } from './i18n.js';
 import { choiceNotes } from './explain.js';
 import { setting } from './content/settings.js';
 import { store } from './store.js';
+import { sfIcon } from './ui/icon.js';
 
 export const L = (i) => 'ABCDE'[i];
 
@@ -14,8 +15,8 @@ const NO_NOTE = "This isn't the answer. Work through the explanation step by ste
 /** Why one choice is right or wrong, as HTML. */
 export function choiceNoteHTML(q, i, fmt = tex) {
   const n = choiceNotes(q)[i];
-  if (i === q.answer) return `<b>${icon('check')} ${L(i)} is correct.</b> ${fmt(n?.why || q.expl || '')}`;
-  return `<b>${icon('x')} Why not ${L(i)}?</b> ${n?.why ? fmt(n.why) : NO_NOTE}${n?.auto ? ' <span class="muted small">(detected from the numbers)</span>' : ''}`;
+  if (i === q.answer) return `<b>${sfIcon('correct', 24)} ${L(i)} is correct.</b> ${fmt(n?.why || q.expl || '')}`;
+  return `<b>${sfIcon('incorrect', 24)} Why not ${L(i)}?</b> ${n?.why ? fmt(n.why) : NO_NOTE}${n?.auto ? ' <span class="muted small">(detected from the numbers)</span>' : ''}`;
 }
 
 /**
@@ -38,7 +39,7 @@ export function choiceFeedbackHTML(q, chosen, fmt = tex, { open = true } = {}) {
   const notes = choiceNotes(q);
   const wrong = chosen != null && chosen !== '' && chosen !== q.answer;
   const mine = wrong ? notes[chosen] : null;
-  const yours = mine?.why ? `<div class="why-yours"><b>${icon('x')} Why ${L(chosen)} doesn't work</b><div>${fmt(mine.why)}</div>${mine.auto ? '<span class="muted small">Detected from the numbers. Compare it with your work.</span>' : ''}</div>` : '';
+  const yours = mine?.why ? `<div class="why-yours"><b>${sfIcon('incorrect', 24)} Why ${L(chosen)} doesn't work</b><div>${fmt(mine.why)}</div>${mine.auto ? '<span class="muted small">Detected from the numbers. Compare it with your work.</span>' : ''}</div>` : '';
   if (!setting('question_feedback').explain_every_choice) return yours;
   return `${yours}<details class="choice-why"${open ? ' open' : ''}><summary>${icon('clipboard')} Every choice explained</summary><ol>${q.choices.map((c, i) => `<li class="${i === q.answer ? 'right' : i === chosen ? 'picked' : ''}">
       <span class="letter">${L(i)}</span><div><div class="cw-choice">${fmt(c)} ${i === q.answer ? '<span class="tag good">Correct</span>' : i === chosen ? '<span class="tag bad">Your pick</span>' : ''}</div>
@@ -82,7 +83,7 @@ export function reviewHTML(q, chosen, { showTags = true } = {}) {
   const right = q.type === 'spr' ? checkSpr(chosen, q.accept) : chosen === q.answer;
   let ans;
   if (q.type === 'spr') {
-    ans = `<div class="spr-review"><div>Your answer: <b>${chosen ? esc(chosen) : '—'}</b> ${chosen ? (right ? `<span class="ok">${icon('check')}</span>` : `<span class="bad">${icon('x')}</span>`) : ''}</div><div>Correct answer: <b>${tex(`$${q.answerDisplay}$`)}</b>${q.accept.length && !Number.isInteger(q.accept[0]) ? ` <span class="muted">(${+q.accept[0].toFixed(4)} also accepted)</span>` : ''}</div></div>`;
+    ans = `<div class="spr-review"><div>Your answer: <b>${chosen ? esc(chosen) : '—'}</b> ${chosen ? (right ? `<span class="ok">${sfIcon('correct', 24)}</span>` : `<span class="bad">${sfIcon('incorrect', 24)}</span>`) : ''}</div><div>Correct answer: <b>${tex(`$${q.answerDisplay}$`)}</b>${q.accept.length && !Number.isInteger(q.accept[0]) ? ` <span class="muted">(${+q.accept[0].toFixed(4)} also accepted)</span>` : ''}</div></div>`;
   } else {
     ans = tappableChoicesHTML(q, chosen);
   }

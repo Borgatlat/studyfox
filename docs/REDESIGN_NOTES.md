@@ -76,6 +76,13 @@ real Supabase project instead, and `?data=mock` to switch back (remembered on th
   `tests/icons.test.js` (part of `npm test`) fails on an unknown name or a size that isn't allowed.
 - **/dev/icons** (localhost only): both sets for review.
 
+**Replaced across the site.** Every page's old `icon()` / `sticker()` call now goes through `js/ui/icon-map.js`,
+which draws the replacement below (glyphs at 16 px, StudyFox icons at 24 px or larger). Calls whose meaning
+depends on the spot (right/wrong verdicts, the review prompt, Desmos, marked questions, Contact, Import) call
+`sfIcon` / `uiIcon` directly. `js/icons.js` and `js/course-icons.js` stay unchanged because the phone app
+(`mobile/`) still draws with them. The old tinted badge boxes go clear when they hold a StudyFox icon
+(`css/icons.css`), and the big faded course art on course cards is gone.
+
 ### Icon inventory: what's used today and what replaces it
 
 Old icons come from `js/icons.js` (`icon()`, one-color line icons, and `sticker()`), `js/course-icons.js`

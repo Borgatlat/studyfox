@@ -1,6 +1,6 @@
 // Contributors page: the people behind StudyFox (Supabase table contributors, edited in
 // Admin > Content > People and pages) and the students whose referral links brought the most friends.
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, esc } from '../util.js';
 import { db, cloudEnabled } from '../cloud.js';
 import { store } from '../store.js';

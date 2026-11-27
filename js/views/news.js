@@ -1,5 +1,5 @@
 // News feed, admin console (posts + maintenance switch), and the contact page.
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, esc, toast, timeAgo } from '../util.js';
 import { store } from '../store.js';
 import { db, isAdmin, cloudEnabled } from '../cloud.js';
@@ -12,6 +12,7 @@ import { foxSVG } from '../avatar.js';
 import { data, DATA_MODE } from '../data/index.js';
 import { goBtn } from '../ui/button.js';
 import { MOCK_NEWS } from '../data/mock.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
 
 // Post bodies are plain text: escaped, then blank lines become paragraphs. Links can be written as
 // [link text](https://...) or pasted bare.
@@ -67,7 +68,7 @@ const composerHTML = (compact) => `<form class="card news-compose${compact ? ' c
   <div class="row between"><b>${icon('edit')} New post</b><span class="tag subtle">${icon('shield')} Admin</span></div>
   <input name="title" maxlength="160" placeholder="Title" required>
   <textarea name="body" rows="${compact ? 3 : 6}" maxlength="8000" placeholder="What's new? Blank lines start a new paragraph. Links: [link text](https://...)" required></textarea>
-  <div class="img-row"><button type="button" class="btn sm ghost" data-addlink>${icon('link')} Add link</button><label class="btn sm ghost">${icon('upload')} Add image<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><span class="muted small" data-imgname>Optional. PNG, JPG, WebP, or GIF up to 5 MB.</span></div>
+  <div class="img-row"><button type="button" class="btn sm ghost" data-addlink>${icon('link')} Add link</button><label class="btn sm ghost">${uiIcon('add')} Add image<input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><span class="muted small" data-imgname>Optional. PNG, JPG, WebP, or GIF up to 5 MB.</span></div>
   <details class="small"${compact ? '' : ' open'}><summary><b>${icon('megaphone')} Announcement options</b> <span class="muted">pop-up, push notification, button</span></summary>
     <div class="stack" style="margin-top:8px">
       <label class="row gap"><input type="checkbox" name="popup"> Pop up on people's screens when they open StudyFox (website and app). Each person sees it once.</label>
@@ -231,7 +232,7 @@ export function adminView(root) {
     root.innerHTML = `<div class="page narrow-wide admin">
       <div class="page-head"><span class="eyebrow">${icon('shield')} Admin console</span><h1>Run StudyFox</h1><p class="muted">Signed in as ${esc(store.user().email)}. Every change here is checked by the server.</p></div>
       <section class="card admin-status ${st.maintenance ? 'down' : 'up'}">
-        <div class="row between wrap gap"><div><h2 class="h3">${icon('power')} Site status</h2><p class="muted small" id="stLabel">${st.maintenance ? 'The site is shut down. Visitors see the message below. Admins can still use it.' : 'The site is live for everyone.'}</p></div>
+        <div class="row between wrap gap"><div><h2 class="h3">${sfIcon('settings', 24)} Site status</h2><p class="muted small" id="stLabel">${st.maintenance ? 'The site is shut down. Visitors see the message below. Admins can still use it.' : 'The site is live for everyone.'}</p></div>
           <button class="btn ${st.maintenance ? 'primary' : 'danger'}" id="toggle">${st.maintenance ? 'Bring the site back' : 'Shut the site down'}</button></div>
         <label class="small muted" for="msg">Message shown while shut down</label>
         <textarea id="msg" rows="2" maxlength="500" placeholder="We're making some updates and will be back soon.">${esc(st.message)}</textarea>
@@ -334,15 +335,15 @@ export function adminView(root) {
 
 // Shown in place of every page while maintenance mode is on.
 export const maintenanceHTML = (msg) => `<div class="page narrow maintenance"><div class="card center">
-  <div class="f-icon">${icon('power')}</div><h1>StudyFox is taking a short break</h1>
+  <div class="f-icon">${sfIcon('settings', 48)}</div><h1>StudyFox is taking a short break</h1>
   <p>${esc(msg || "We're making some updates and will be back soon. Your progress is saved.")}</p>
   <p class="muted small">Questions? <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p></div></div>`;
 
 export function contactView(root) {
   root.innerHTML = `<div class="page narrow-wide contact">
-    <div class="page-head"><span class="eyebrow">${icon('mail')} Contact</span><h1>Get in touch</h1><p class="muted">Found a mistake, want a new course, or need help with your account? Send it over.</p></div>
+    <div class="page-head"><span class="eyebrow">${sfIcon('contact', 24)} Contact</span><h1>Get in touch</h1><p class="muted">Found a mistake, want a new course, or need help with your account? Send it over.</p></div>
     <div class="contact-grid">
-      <div class="card contact-card"><div class="f-icon">${icon('mail')}</div><b>Email</b>
+      <div class="card contact-card"><div class="f-icon">${sfIcon('contact', 48)}</div><b>Email</b>
         <div class="email-copy"><code>${SUPPORT_EMAIL}</code><button class="btn sm" data-copy="${SUPPORT_EMAIL}">${icon('clipboard')} Copy</button><a class="btn sm ghost" href="mailto:${SUPPORT_EMAIL}">Open email</a></div>
         <span class="small">Usually answered within a few days.</span></div>
     </div>

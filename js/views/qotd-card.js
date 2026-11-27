@@ -1,7 +1,7 @@
 // Dashboard card for the Question of the Day race (js/qotd.js, supabase/qotd_race.sql).
 // new: a Start button and today's topic only. started: the question and a running timer.
 // done: right or wrong, the time, the explanation, and the day's leaderboard.
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { tex, esc, toast } from '../util.js';
 import { L, tagLine } from '../qview.js';
 import { store } from '../store.js';

@@ -1,5 +1,5 @@
 // Speed practice: three game modes on SAT, ACT, or AP questions, with streak scoring.
-import { icon, sticker } from '../icons.js';
+import { icon, sticker } from '../ui/icon-map.js';
 import { $, esc, tex, toast, newSeed, fmtTime, uid, checkSpr, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { SECTIONS, keysFor, buildSet } from '../gen/index.js';

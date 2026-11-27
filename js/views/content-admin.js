@@ -1,7 +1,7 @@
 // Admin console: edit study content stored in Supabase (courses, lessons, flashcard decks, custom
 // questions, hidden bank questions). Changes go live on the website and the iOS app without a redeploy:
 // both load content through js/content/live.js. Every write is checked by the server (public.is_admin()).
-import { icon, ICON_NAMES, courseIcon } from '../icons.js';
+import { icon, ICON_NAMES, courseIcon } from '../ui/icon-map.js';
 import { $, esc, tex, toast } from '../util.js';
 import { db, isAdmin } from '../cloud.js';
 import { confirmBox } from '../tools.js';

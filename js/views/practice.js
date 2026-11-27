@@ -1,4 +1,6 @@
-import { sticker, icon } from '../icons.js';
+import { sticker, icon } from '../ui/icon-map.js';
+// Practice mode cards name a feature, so they use StudyFox icons.
+const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
 import { $, $$, esc, toast, newSeed, rng, timeAgo, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { taxonomy, SECTIONS, buildSet, regen } from '../gen/index.js';
@@ -68,7 +70,7 @@ export function practiceView(root) {
       <div class="tabs" id="secTabs">${Object.keys(tax).map((k) => `<button data-s="${k}" class="${k === st.section ? 'on' : ''}">${SECTIONS[st.test][k]} <span class="tab-count">${secDone(k)}/${secTotal(k)}</span></button>`).join('')}</div>
 
       <h2 class="pq-h">Start fast</h2>
-      <div class="pq-quick">${quick.map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'missed' && !missed ? 'disabled' : ''}><span class="pq-ic">${icon(ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
+      <div class="pq-quick">${quick.map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'missed' && !missed ? 'disabled' : ''}><span class="pq-ic">${icon(PQ_SF[ic] || ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
 
       <h2 class="pq-h">Build your own set</h2>
       <div class="pq-build">

@@ -1,6 +1,8 @@
 // AP question bank: multiple-choice practice for every AP class, organized by unit and concept.
 // Questions live in Supabase (table ap_questions) and are cached per course in localStorage.
-import { icon, sticker, courseIcon } from '../icons.js';
+import { icon, sticker, courseIcon } from '../ui/icon-map.js';
+// Practice mode cards name a feature, so they use StudyFox icons.
+const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
 import { lookOnByDefault, lookStyle, setLook, lookSwitchHTML } from '../test-look.js';
 import { $, esc, tex, toast, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
@@ -11,6 +13,7 @@ import { choiceNotes } from '../explain.js';
 import { setting } from '../content/settings.js';
 import { classesBar, myStudying } from '../studying.js';
 import { HARDEST, HARDEST_ID, apCounts as bankCounts, apQuestions as bankQuestions, apUnits, apDone, pickAP, recordAP, apStats } from '../content/ap-bank.js';
+import { sfIcon } from '../ui/icon.js';
 
 const client = () => (cloudEnabled ? db() : null);
 export const apCounts = () => bankCounts(client());
@@ -107,7 +110,7 @@ export function apCourseView(main, { course: cid }) {
         ['mix', 'shuffle', 'Quick 10', 'Mixed from every unit, new first'],
         ['hard', 'flame', 'Hard 10', `${st.qs.filter((q) => q.difficulty === 3 && !apData()[q.id]).length} hard ones you haven't tried`],
         ['miss', 'target', 'Retry missed', all.did - all.right ? `${all.did - all.right} to get right this time` : 'Nothing missed yet'],
-      ].filter(([k]) => !(k === 'hard' && course.id === HARDEST_ID)).map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'miss' && !(all.did - all.right) ? 'disabled' : ''}><span class="pq-ic">${icon(ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
+      ].filter(([k]) => !(k === 'hard' && course.id === HARDEST_ID)).map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'miss' && !(all.did - all.right) ? 'disabled' : ''}><span class="pq-ic">${icon(PQ_SF[ic] || ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
       <h2 class="pq-h">Practice by unit</h2>
       <div class="card row between wrap gap ap-opts">
         <div class="row gap wrap"><b>Questions</b><div class="seg sm">${[10, 20, 40].map((n) => `<button data-count="${n}" class="${st.count === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
@@ -151,8 +154,8 @@ export function apCourseView(main, { course: cid }) {
         <div class="row gap wrap small muted"><span class="tag subtle">${esc(q.unit)}</span>${q.concept ? `<span class="tag subtle">${esc(q.concept)}</span>` : ''}<span>${DIFF_LABEL[q.difficulty] || ''}</span></div>
         <div class="stem">${rich(q.stem)}</div>
         <ol class="choices">${q.choices.map((c, i) => `<li class="${shown ? (i === q.answer ? 'correct' : i === s.picked || i === s.firstWrong ? 'wrong' : '') : i === s.firstWrong ? 'wrong' : ''}${shown && s.peek === i ? ' peeking' : ''}"><button class="choice" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${rich(c)}</span></button>${shown && s.peek === i ? `<div class="choice-note ${i === q.answer ? 'right' : 'wrong'}">${choiceNoteHTML(q, i, rich)}</div>` : ''}</li>`).join('')}</ol>
-        ${retry ? `<div class="lb-try">${icon('x')} <b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
-        ${shown ? `<div class="banner ${s.picked === q.answer ? 'good' : 'bad'}">${s.picked === q.answer ? `${icon('check')} Correct${s.firstWrong != null ? ' on the second try' : ''}` : `${icon('x')} The answer is ${L(q.answer)}`}</div>
+        ${retry ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
+        ${shown ? `<div class="banner ${s.picked === q.answer ? 'good' : 'bad'}">${s.picked === q.answer ? `${sfIcon('correct', 24)} Correct${s.firstWrong != null ? ' on the second try' : ''}` : `${icon('x')} The answer is ${L(q.answer)}`}</div>
           <p class="small muted tap-hint">Tap any choice above to see why it's right or wrong.</p>
           ${choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
           ${q.expl ? `<div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>` : ''}

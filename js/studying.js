@@ -1,7 +1,7 @@
 // "What you're studying for": the SAT, the ACT, and any AP classes. Picked with a search box during
 // onboarding or from the dashboard, saved in settings.studying, and shown at the top of the study pages.
 import { esc } from './util.js';
-import { icon, courseIcon } from './icons.js';
+import { icon, courseIcon } from './ui/icon-map.js';
 import { store } from './store.js';
 import { COURSES } from './content/courses.js';
 import { modal } from './tools.js';

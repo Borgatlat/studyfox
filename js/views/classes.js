@@ -1,7 +1,7 @@
 // Dashboard "Classes" tab: join with a code, make a class or study group, and each class's page
 // (leaderboard, shared flashcard sets, and admin tools for the person who made it).
 import { $, esc, toast } from '../util.js';
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { store } from '../store.js';
 import { db } from '../cloud.js';
 import { modal, confirmBox } from '../tools.js';

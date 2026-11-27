@@ -1,6 +1,6 @@
 import { $, esc, toast, passwordProblem, PASSWORD_HINT } from '../util.js';
 import { studyPicker, setStudying } from '../studying.js';
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { store } from '../store.js';
 import { confirmBox } from '../tools.js';
 import { langOptions, profOptions } from '../i18n.js';

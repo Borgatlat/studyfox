@@ -1,6 +1,6 @@
 import { myNumber, ordinal, myAvatar } from '../members.js';
 import { foxSVG } from '../avatar.js';
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { esc, timeAgo, toast } from '../util.js';
 import { store, today } from '../store.js';
 import { taxonomy, SECTIONS, keysFor } from '../gen/index.js';
@@ -63,6 +63,7 @@ function testScoresHTML(d, focus) {
 }
 
 import { classesBar } from '../studying.js';
+import { sfIcon } from '../ui/icon.js';
 
 export function dashboardView(root) {
   const d = store.data();
@@ -98,8 +99,8 @@ export function dashboardView(root) {
   else next.push(['#/flashcards/new', 'cards', 'Make a flashcard set', 'Paste your notes and they turn into cards']);
   if (days == null) next.push(['#/settings', 'timer', 'Set your test date', 'Get a countdown to test day']);
   const nextRow = ([href, ic, t, sub, hot, w]) => w
-    ? `<li><button class="nx" data-sec="${w.sec}" data-skill="${esc(w.skill)}"><span class="nx-ic">${icon(ic)}</span><span><b>${t}</b><small>${sub}</small></span>${icon('arrow')}</button></li>`
-    : `<li><a class="nx${hot ? ' hot' : ''}" href="${href}"><span class="nx-ic">${icon(ic)}</span><span><b>${t}</b><small>${sub}</small></span>${icon('arrow')}</a></li>`;
+    ? `<li><button class="nx" data-sec="${w.sec}" data-skill="${esc(w.skill)}"><span class="nx-ic">${icon(ic === 'timer' ? 'calendar' : ic)}</span><span><b>${t}</b><small>${sub}</small></span>${icon('arrow')}</button></li>`
+    : `<li><a class="nx${hot ? ' hot' : ''}" href="${href}"><span class="nx-ic">${icon(ic === 'timer' ? 'calendar' : ic)}</span><span><b>${t}</b><small>${sub}</small></span>${icon('arrow')}</a></li>`;
   const acc = totals.t ? Math.round((100 * totals.c) / totals.t) : null;
 
   root.innerHTML = `
@@ -117,7 +118,7 @@ export function dashboardView(root) {
       </div>
     </section>
     ${hasInProgress() ? `<div class="banner accent row between wrap gap"><span>${icon('pause')} You have a test in progress: <b>${esc(d.inProgress.title)}</b></span><span class="row gap"><a class="btn primary sm" href="#/test">Resume</a><button class="btn sm ghost" id="discard">Discard</button></span></div>` : ''}
-    ${u && !u.cloud && cloudEnabled ? `<div class="banner accent row between wrap gap"><span>${icon('upload')} Your progress is saved on this device only. Sign in again to back it up to the cloud and sync it everywhere.</span><button class="btn primary sm" id="moveCloud">Back up my progress</button></div>` : ''}
+    ${u && !u.cloud && cloudEnabled ? `<div class="banner accent row between wrap gap"><span>${sfIcon('profile', 24)} Your progress is saved on this device only. Sign in again to back it up to the cloud and sync it everywhere.</span><button class="btn primary sm" id="moveCloud">Back up my progress</button></div>` : ''}
 
     ${reviewBannerHTML()}
 

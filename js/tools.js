@@ -1,5 +1,5 @@
 // Desmos calculator (floating, draggable), reference sheet, and modal helper.
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { tex, $ } from './util.js';
 
 // Desmos production API key for StudyFox.

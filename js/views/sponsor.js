@@ -1,9 +1,10 @@
 // Sponsor page and media kit. Every number is live from public.sponsor_stats() (aggregates only),
 // so the page never goes stale while StudyFox grows. "Save as PDF" prints it as a one-page media kit.
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { esc } from '../util.js';
 import { db, cloudEnabled } from '../cloud.js';
 import { SUPPORT_EMAIL, SITE_URL } from '../config.js';
+import { uiIcon } from '../ui/icon.js';
 
 const SOURCE_LABEL = { ai: 'AI assistants (ChatGPT, etc.)', short_form: 'TikTok, Reels, Shorts', long_form: 'YouTube', friend: 'Friends', search: 'Google search', teacher: 'Teachers', app_store: 'App Store' };
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -74,7 +75,7 @@ export function sponsorView(root) {
       <p class="lead">StudyFox is free study help for every AP class, the SAT, and the ACT. No ads, no paywall. Sponsors keep it that way, and get their name in front of high schoolers at the moment they're working toward college.</p>
       <div class="row gap wrap no-print">
         <a class="btn primary lg" href="${mail('Sponsoring StudyFox')}">${icon('mail')} Become a sponsor</a>
-        <button class="btn lg" id="spPrint" type="button">${icon('upload')} Save media kit as PDF</button>
+        <button class="btn lg" id="spPrint" type="button">${uiIcon('download')} Save media kit as PDF</button>
       </div>
     </header>
     <section class="card sp-backers row gap wrap">

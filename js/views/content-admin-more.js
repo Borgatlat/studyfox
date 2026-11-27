@@ -1,6 +1,6 @@
 // Admin console panes: the AP question bank (ap_questions) and behavior settings (content_settings),
 // plus the "How did you hear about StudyFox?" tally (signup_sources).
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { $, esc, toast } from '../util.js';
 import { db } from '../cloud.js';
 import { confirmBox } from '../tools.js';

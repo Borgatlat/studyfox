@@ -1,4 +1,4 @@
-import { icon } from '../icons.js';
+import { icon } from '../ui/icon-map.js';
 import { esc, fmtTime, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { regen, SECTIONS } from '../gen/index.js';
@@ -6,6 +6,7 @@ import { isCorrect } from '../exams.js';
 import { reviewHTML, answerText, correctText } from '../qview.js';
 import { launchPractice } from './practice.js';
 import { codeFor } from './exams.js';
+import { sfIcon } from '../ui/icon.js';
 
 export function resultsView(root, { id }) {
   const a = store.getAttempt(id);
@@ -42,7 +43,7 @@ export function resultsView(root, { id }) {
       <div class="row between wrap gap"><h2 class="h3">Question review</h2>
         <div class="seg sm">${[['all', `All (${rows.length})`], ['wrong', `Incorrect (${rows.filter((r) => !r.ok).length})`], ['marked', `Marked (${rows.filter((r) => r.marked).length})`]].map(([k, l]) => `<button data-f="${k}" class="${st.filter === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="card flush"><table class="list review-table"><thead><tr><th>#</th><th>Section</th><th>Skill</th><th>Difficulty</th><th>Yours</th><th>Correct</th><th></th></tr></thead><tbody>
-        ${list.map((r) => `<tr class="rrow" data-k="${r.mi}-${r.i}"><td>${mods.length > 1 ? `M${r.mi + 1}·` : ''}${r.i + 1}${r.marked ? ` ${icon('bookmark', { fill: true })}` : ''}</td><td>${secNames[r.q.section] || ''}</td><td>${esc(r.q.skill)}</td><td>${DIFF_LABEL[r.q.difficulty]}</td><td>${answerText(r.q, r.a)}</td><td>${correctText(r.q)}</td><td>${r.ok ? `<span class="ok">${icon('check')}</span>` : `<span class="bad">${icon('x')}</span>`}</td></tr><tr class="rdetail hidden" data-d="${r.mi}-${r.i}"><td colspan="7"></td></tr>`).join('')}
+        ${list.map((r) => `<tr class="rrow" data-k="${r.mi}-${r.i}"><td>${mods.length > 1 ? `M${r.mi + 1}·` : ''}${r.i + 1}${r.marked ? ` ${sfIcon('flag', 24, 'Marked for review')}` : ''}</td><td>${secNames[r.q.section] || ''}</td><td>${esc(r.q.skill)}</td><td>${DIFF_LABEL[r.q.difficulty]}</td><td>${answerText(r.q, r.a)}</td><td>${correctText(r.q)}</td><td>${r.ok ? `<span class="ok">${icon('check')}</span>` : `<span class="bad">${icon('x')}</span>`}</td></tr><tr class="rdetail hidden" data-d="${r.mi}-${r.i}"><td colspan="7"></td></tr>`).join('')}
       </tbody></table></div>
     </div>`;
   }

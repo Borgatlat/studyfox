@@ -1,0 +1,23 @@
+/* The two icon components across the app (docs/STUDYFOX_ICONS.md). The old .ico rules in styles.css no longer
+   match, so sizes come from the width/height each icon is drawn at (16/20 glyphs, 24-64 StudyFox icons). */
+.ui-icon, .sf-icon { display: inline-block; flex: none; vertical-align: middle; }
+.ui-icon { vertical-align: -.2em; }
+.ui-icon.is-filled path { fill: currentColor; }
+.icon-btn .ui-icon { width: 20px; height: 20px; }
+.star.on .ui-icon path { fill: var(--accent); }
+.markrev.on .ui-icon path { fill: currentColor; }
+
+/* StudyFox icons are never recolored or set on a tinted badge: the old badge boxes go clear. */
+:root :is(.f-icon, .subj-ic, .ap-ic, .q-ic, .pq-ic, .nx-ic, .hx-ic, .cc-icon, .st-icon, .donate-ic):has(> .sf-icon) {
+  background: none; box-shadow: none; width: auto; height: auto; border-radius: 0;
+}
+:root .dash-next .nx.hot .nx-ic:has(> .sf-icon) { background: none; }
+:root .cc-art .cc-icon:has(> .sf-icon) { background: none; box-shadow: none; }
+.sticker.sf-icon { width: 64px; height: 64px; }
+/* Old rules that sized every svg in a spot below 24 px. */
+:root :is(.dw-stats, .kpi-val) .sf-icon, :root .dash-tabs .tabs a .sf-icon, :root .pq-ic .sf-icon { width: 24px; height: 24px; }
+:root .dash-tabs .tabs a .sf-icon { margin-right: .4rem; vertical-align: -6px; }
+
+/* Speed run lives: the spent ones fade, the icon itself keeps its colors. */
+.speed .pill.lives .sf-icon.off { opacity: .25; }
+.speed .pill .sf-icon { width: 24px; height: 24px; }

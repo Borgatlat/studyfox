@@ -2,7 +2,7 @@
 // Exclusive items show a lock and how to earn them. Used by the Your fox page (#/fox) and Settings.
 import { foxSVG, PARTS, PART_NAMES, defaultAvatar, isUnlocked, unlockText, followUrl, followSet } from './avatar.js';
 import { myAvatar, saveAvatar, foxStats, foxUnlocked, earnFoxItem } from './members.js';
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { esc, toast } from './util.js';
 import { store } from './store.js';
 import { data } from './data/index.js';
@@ -10,6 +10,7 @@ import { goBtn } from './ui/button.js';
 import { fillBar, runFills } from './ui/fill.js';
 import { bindHolo, foilSweep } from './ui/holo.js';
 import { openShare } from './share.js';
+import { uiIcon } from './ui/icon.js';
 
 export function avatarCardHTML({ page = false } = {}) {
   return `<div class="card stack fox-card" id="foxCard">${page ? '' : '<h2 class="h3">Your fox</h2>'}
@@ -32,7 +33,7 @@ export function wireAvatar(root, client) {
       const open = isUnlocked(o, stats, had), on = a[part] === o.id;
       const how = o.unlock ? unlockText(o.unlock) : '';
       return `<button class="fox-opt${on ? ' on' : ''}${open ? '' : ' locked'}${o.unlock ? ' rare' : ''}" data-id="${o.id}" title="${esc(open ? o.name : `${o.name}: ${how}`)}" aria-label="${esc(open ? o.name : `${o.name}, locked. ${how}`)}" aria-pressed="${on}">
-        ${foxSVG({ ...a, [part]: o.id }, { size: 56 })}${open ? '' : `<span class="fox-lock">${icon('shield')}</span>`}<span>${esc(o.name)}</span>${o.unlock ? `<em>${open ? 'Earned' : esc(how)}</em>` : ''}</button>`;
+        ${foxSVG({ ...a, [part]: o.id }, { size: 56 })}${open ? '' : `<span class="fox-lock">${uiIcon('lock-closed')}</span>`}<span>${esc(o.name)}</span>${o.unlock ? `<em>${open ? 'Earned' : esc(how)}</em>` : ''}</button>`;
     }).join('');
   };
   const set = (next) => {

@@ -5,9 +5,10 @@
 // student's name and fox (or "A StudyFox student" when anonymous). No DOM beyond the card itself.
 import { store } from './store.js';
 import { toast } from './util.js';
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { SUPPORT_FORM_URL, REVIEW_URL } from './config.js';
 import { myAvatar } from './members.js';
+import { sfIcon } from './ui/icon.js';
 
 
 /** Save (insert or update) the signed-in student's review. Resolves an error message or ''. */
@@ -32,13 +33,13 @@ export async function loadReview(client) {
 const DISMISS = 'sf-review-banner-off';
 
 /** Bottom-of-dashboard card that sends students to Trustpilot for an honest, public review. */
-export const reviewCardHTML = () => `<div class="card stack review-card" id="reviewCard"><h2 class="h3">${icon('star')} Review StudyFox</h2>
+export const reviewCardHTML = () => `<div class="card stack review-card" id="reviewCard"><h2 class="h3">${sfIcon('correct', 24)} Review StudyFox</h2>
   <p class="muted small">Tell other students what you honestly think. Reviews are on Trustpilot, an independent site, so StudyFox can't edit or remove them.</p>
   <div class="row"><a class="btn primary" href="${REVIEW_URL}" target="_blank" rel="noopener">Write a review on Trustpilot ${icon('arrow')}</a></div>
   <p class="small review-bug">${icon('mail')} Found a bug or have an idea? <a href="${SUPPORT_FORM_URL}" target="_blank" rel="noopener">Send it with the suggestion and bug form</a>.</p></div>`;
 
 /** Slim banner near the top of the dashboard. Hidden for good once dismissed or clicked. */
-export const reviewBannerHTML = () => (localStorage.getItem(DISMISS) ? '' : `<div class="banner accent row between wrap gap" id="reviewBanner"><span>${icon('star')} Enjoying StudyFox? Leave an honest review on Trustpilot.</span><span class="row gap"><a class="btn primary sm" id="revGo" href="${REVIEW_URL}" target="_blank" rel="noopener">Write a review</a><button class="btn sm ghost" id="revHide" aria-label="Hide this">Not now</button></span></div>`);
+export const reviewBannerHTML = () => (localStorage.getItem(DISMISS) ? '' : `<div class="banner accent row between wrap gap" id="reviewBanner"><span>${sfIcon('correct', 24)} Enjoying StudyFox? Leave an honest review on Trustpilot.</span><span class="row gap"><a class="btn primary sm" id="revGo" href="${REVIEW_URL}" target="_blank" rel="noopener">Write a review</a><button class="btn sm ghost" id="revHide" aria-label="Hide this">Not now</button></span></div>`);
 
 export function wireReview(root) {
   const b = root.querySelector('#reviewBanner');

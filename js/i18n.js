@@ -1,7 +1,7 @@
 // Native-language support for English learners. The test itself stays in English; this module
 // translates explanations (and, while practicing, questions) into the student's primary language.
 // Uses the browser's on-device Translator API when available, otherwise links out to Google Translate.
-import { icon } from './icons.js';
+import { icon } from './ui/icon-map.js';
 import { store } from './store.js';
 import { tex, esc } from './util.js';
 
