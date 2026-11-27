@@ -7,31 +7,25 @@ import { keysFor } from '../gen/index.js';
 import { mountLessonPlayer } from './lesson-player.js';
 import { launchPractice } from './practice.js';
 import { classesBar, myStudying } from '../studying.js';
+import { BUILTIN_DECKS } from '../content/decks.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
 
 const learned = () => store.data().learned;
 const doneCount = (c) => c.lessons.filter((l) => learned()[`${c.id}/${l.id}`]).length;
 const totalMins = (c) => c.lessons.reduce((s, l) => s + (l.mins || 0), 0);
 
-function progressBar(c) {
-  const n = doneCount(c);
-  return `<div class="course-prog"><div class="bar thin"><i class="good" style="width:${(100 * n) / c.lessons.length}%"></i></div><span class="muted small">${n} of ${c.lessons.length} lessons done</span></div>`;
-}
+const SUBJECT_SF = { Math: 'calculus', Science: 'chemistry', English: 'pen', History: 'scroll', 'Social Science': 'capitol', 'Computer Science': 'code', Arts: 'pen', 'World Languages': 'language', 'Study Skills': 'brain', 'SAT & ACT': 'sat' };
+const nextLesson = (c) => c.lessons.findIndex((l) => !learned()[`${c.id}/${l.id}`]);
+const decksFor = (c) => BUILTIN_DECKS.filter((d) => [d.tag, d.title].some((x) => x && (x === c.title || x.includes(c.title.replace(/^AP /, '')))));
 
-// Each subject gets its own accent so the catalog doesn't read as one wall of identical cards.
-const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'users', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
-const tone = (s) => `tone-${Math.max(0, SUBJECTS.indexOf(s)) % 10}`;
-
-export const courseCard = (c, { progress = true } = {}) => {
-  const n = doneCount(c);
-  return `<a class="course-card ${tone(c.subject)}${n ? ' started' : ''}" href="#/learn/${c.id}">
-  <div class="cc-art" aria-hidden="true"><span class="cc-icon">${icon(courseIcon(c), { size: 40 })}</span><span class="cc-level">${esc(c.level)}</span></div>
-  <h3>${esc(c.title)}</h3>
-  <p class="cc-blurb">${esc(c.blurb)}</p>
-  <ol class="cc-peek">${c.lessons.slice(0, 3).map((l) => `<li>${esc(l.title)}</li>`).join('')}${c.lessons.length > 3 ? `<li class="more">+${c.lessons.length - 3} more</li>` : ''}</ol>
-  <div class="cc-foot"><span>${c.lessons.length} lessons</span><span>${Math.round(totalMins(c) / 6) / 10 >= 1 ? `${Math.round(totalMins(c) / 6) / 10} hr` : `${totalMins(c)} min`}</span>
-    ${progress && n ? `<span class="cc-done">${n === c.lessons.length ? `${icon('check')} Done` : `${Math.round((100 * n) / c.lessons.length)}%`}</span>` : `<span class="cc-go">${icon('right')}</span>`}</div>
-  ${progress && n ? `<i class="cc-bar" style="--w:${(100 * n) / c.lessons.length}%"></i>` : ''}
-</a>`;
+// A course tile (canvas: Courses).
+export const courseCard = (c) => {
+  const n = doneCount(c), pct = Math.round((100 * n) / c.lessons.length);
+  return `<a class="cr-card" href="#/learn/${c.id}">
+    ${icon(courseIcon(c), { size: 32 })}
+    <span class="cr-t"><b>${esc(c.title)}</b><span>${c.lessons.length} lessons · ${esc(c.level)}</span></span>
+    <span class="cr-p"><span class="hd-bar"><i style="width:${pct}%"></i></span><span class="${n ? 'on' : ''}">${n === c.lessons.length ? 'Done' : n ? `${n} of ${c.lessons.length} done` : 'Not started'}</span></span>
+  </a>`;
 };
 
 // Searchable text for a course: title, blurb, level, and lesson titles.
@@ -42,35 +36,45 @@ export function learnHubView(root) {
   const FILTERS = ['All', 'AP', ...SUBJECTS];
   let subject = FILTERS.includes(q.get('s')) ? q.get('s') : 'All';
   let query = '';
-  const lessons = COURSES.reduce((n, c) => n + c.lessons.length, 0);
   const mine = myStudying().map(getCourse).filter(Boolean);
-  const started = COURSES.filter((c) => doneCount(c) && doneCount(c) < c.lessons.length).slice(0, 3);
+  // The course worked on most recently that still has lessons left.
+  const lastT = (c) => Math.max(0, ...c.lessons.map((l) => learned()[`${c.id}/${l.id}`] || 0));
+  const cont = COURSES.filter((c) => doneCount(c) && doneCount(c) < c.lessons.length).sort((a, b) => lastT(b) - lastT(a))[0];
+  const ni = cont ? nextLesson(cont) : -1;
   root.innerHTML = `
-    <div class="courses-head"><div class="page">
-      <div class="ch-text">
-        <h1>Courses</h1>
-        <p>Short lessons for school, every major AP class, and the SAT and ACT. Each one has worked examples and a quick check at the end.</p>
-        <label class="course-search">${icon('search')}<input id="courseSearch" type="search" placeholder="Search courses and lessons, like &quot;APUSH&quot; or &quot;photosynthesis&quot;" aria-label="Search courses"></label>
-      </div>
-      <dl class="ch-stats"><div><dt>${COURSES.length}</dt><dd>courses</dd></div><div><dt>${lessons}</dt><dd>lessons</dd></div><div><dt>${COURSES.filter((c) => c.ap).length}</dt><dd>AP classes</dd></div></dl>
-    </div></div>
-    <div class="page courses-body">
-      ${classesBar('learn')}
-      ${mine.length ? `<section class="cc-continue"><h2 class="cc-sec">Your classes</h2><div class="course-grid">${mine.map((c) => courseCard(c)).join('')}</div></section>` : ''}
-      ${started.length ? `<section class="cc-continue"><h2 class="cc-sec">Keep going</h2><div class="course-grid">${started.map((c) => courseCard(c)).join('')}</div></section>` : ''}
-      <div class="subject-filter" role="tablist">${FILTERS.map((s) => `<button class="pill" data-s="${esc(s)}" role="tab">${s === 'AP' ? 'AP courses' : esc(s)}</button>`).join('')}</div>
-      <div id="courseList"></div>
-    </div>`;
+  <div class="cr sf-wrap">
+    <h1 class="qb-h1">Courses</h1>
+    <p class="sf-lead"><b>${COURSES.length} courses</b>, all free. Short lessons you can finish between classes.</p>
+    <div class="cr-top">
+      ${cont ? `<div class="cr-cont">
+        <div><span class="cr-k">Continue where you left off</span><b class="cr-name">${esc(cont.title)}</b><span class="cr-sub">Lesson ${ni + 1} of ${cont.lessons.length}: ${esc(cont.lessons[ni].title)}</span>
+          <span class="hd-bar cr-bar"><i style="width:${(100 * doneCount(cont)) / cont.lessons.length}%"></i></span>
+          <span class="cr-sub sm"><b>${doneCount(cont)} of ${cont.lessons.length}</b> lessons done. Lesson ${ni + 1} takes about ${cont.lessons[ni].mins || 10} min.</span></div>
+        <a class="go green lg" href="#/learn/${cont.id}/${cont.lessons[ni].id}">Continue</a>
+      </div>` : `<div class="cr-cont">
+        <div><span class="cr-k">Start here</span><b class="cr-name">Pick your first course</b><span class="cr-sub">Every lesson has worked examples and a quick check. Most take about <b>10 minutes</b>.</span></div>
+        <a class="go green lg" href="#/learn?s=Math">Browse Math</a>
+      </div>`}
+      <a class="cr-desmos" href="#/desmos"><span class="cr-k">${sfIcon('desmos', 32)} Free course</span><b class="cr-name">Desmos for the SAT</b><span class="cr-sub"><b>Eleven short lessons</b> on graphing your way through SAT math.</span><em>Start the course</em></a>
+    </div>
+    ${classesBar('learn')}
+    ${mine.length ? `<section class="cr-sec"><h2>Your classes</h2><div class="cr-grid">${mine.map(courseCard).join('')}</div></section>` : ''}
+    <div class="cr-filters">
+      <div class="qb-chipsrow" role="group" aria-label="Filter by subject">${FILTERS.map((s) => `<button type="button" class="qb-chip" data-s="${esc(s)}" aria-pressed="${s === subject}">${s === 'AP' ? 'AP courses' : esc(s)}</button>`).join('')}</div>
+      <label class="cr-search">${uiIcon('search')}<input id="courseSearch" type="search" placeholder="Search courses and lessons" aria-label="Search courses"></label>
+    </div>
+    <div id="courseList"></div>
+  </div>`;
   const draw = () => {
-    root.querySelectorAll('[data-s]').forEach((b) => { const on = b.dataset.s === subject; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    root.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === subject));
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const match = (c) => (subject !== 'AP' || c.ap) && words.every((w) => haystack(c).includes(w));
     const list = subject === 'All' || subject === 'AP' ? SUBJECTS : [subject];
     const html = list.map((s) => {
       const cs = COURSES.filter((c) => c.subject === s && match(c));
-      return cs.length ? `<section class="subject-block ${tone(s)}"><h2 class="subject-title"><span class="st-icon">${icon(SUBJECT_ICON[s] || 'book')}</span>${esc(s)}<span class="st-count">${cs.length}</span></h2><div class="course-grid">${cs.map((c) => courseCard(c)).join('')}</div></section>` : '';
+      return cs.length ? `<section class="cr-sec"><h2>${sfIcon(SUBJECT_SF[s] || 'courses', 24)}${esc(s)}<span>${cs.length}</span></h2><div class="cr-grid">${cs.map(courseCard).join('')}</div></section>` : '';
     }).join('');
-    $('#courseList', root).innerHTML = html || `<p class="muted empty-note">No courses match "${esc(query)}". Try a different word, or pick All.</p>`;
+    $('#courseList', root).innerHTML = html || `<p class="hd-empty">No courses match "${esc(query)}". Try a shorter word, or pick <b>All</b>.</p>`;
   };
   draw();
   $('#courseSearch', root).addEventListener('input', (e) => { query = e.target.value; draw(); });
@@ -86,29 +90,51 @@ export function learnHubView(root) {
 export function courseView(root, { course }) {
   const c = getCourse(course);
   if (!c) { location.hash = '#/learn'; return; }
-  const next = c.lessons.find((l) => !learned()[`${c.id}/${l.id}`]) || c.lessons[0];
+  const n = doneCount(c), ni = nextLesson(c), next = c.lessons[ni >= 0 ? ni : 0];
+  const decks = decksFor(c);
+  const practiced = c.lessons.find((l) => l.practice);
   root.innerHTML = `
-  <div class="page narrow-wide">
-    <a class="small" href="#/learn">${icon('left')} All courses</a>
-    <div class="course-head ${tone(c.subject)}">
-      <div class="cc-art course-art" aria-hidden="true"><span class="cc-icon">${icon(courseIcon(c), { size: 56 })}</span></div>
-      <div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.blurb)}</p></div>
+  <div class="cp sf-wrap">
+    <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/learn">Courses</a><span aria-hidden="true">/</span><a href="#/learn?s=${encodeURIComponent(c.subject)}">${esc(c.subject)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.title)}</span></nav>
+    <div class="cp-head">
+      <div class="cp-t">
+        <div class="cp-title">${icon(courseIcon(c), { size: 40 })}<h1 class="qb-h1">${esc(c.title)}</h1></div>
+        <p class="sf-lead"><b>${c.lessons.length} short lessons</b>, about ${totalMins(c)} minutes in all. ${esc(c.blurb)}</p>
+        <div class="cp-prog"><span class="hd-bar"><i style="width:${(100 * n) / c.lessons.length}%"></i></span><span><b>${n} of ${c.lessons.length}</b> lessons done</span></div>
+      </div>
+      <div class="cp-cta"><a class="go green lg" href="#/learn/${c.id}/${next.id}">${n === c.lessons.length ? 'Review lesson 1' : n ? `Continue lesson ${ni + 1}` : 'Start lesson 1'}</a><span>About ${next.mins || 10} min</span></div>
     </div>
-    ${progressBar(c)}
-    <a class="btn primary" href="#/learn/${c.id}/${next.id}">${doneCount(c) ? 'Continue' : 'Start the course'} ${icon('right')}</a>
-    <ol class="lesson-list">
-      ${c.lessons.map((l, i) => {
-        const done = learned()[`${c.id}/${l.id}`];
-        return `<li><a class="card hover lesson-row" href="#/learn/${c.id}/${l.id}">
-          <span class="lnum ${done ? 'done' : ''}">${done ? icon('check') : i + 1}</span>
-          <span class="grow"><b>${esc(l.title)}</b><span class="muted small">${l.mins} min${l.blocks ? ' · interactive' : l.check ? ' · quick check' : ''}${l.desmos ? ' · graphing' : ''}</span></span>
-          ${icon('right')}
-        </a></li>`;
-      }).join('')}
-    </ol>
+    <div class="cp-cols">
+      <section class="cp-unit">
+        <div class="cp-unit-h"><div><span class="cr-k gray">ALL LESSONS · ${esc(c.level)}</span><h2>${esc(c.title)}</h2></div>
+          <div class="cp-unit-p"><span class="hd-bar"><i style="width:${(100 * n) / c.lessons.length}%"></i></span><span>${n} of ${c.lessons.length} done</span></div></div>
+        ${c.lessons.map((l, i) => {
+          const done = learned()[`${c.id}/${l.id}`], cur = i === ni;
+          return `<a class="cp-row${cur ? ' cur' : ''}" href="#/learn/${c.id}/${l.id}">
+            <span class="cp-st ${done ? 'done' : cur ? 'cur' : ''}" role="img" aria-label="${done ? 'Done' : cur ? 'Up next' : 'Not started'}">${done ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.5 3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : cur ? '<i></i>' : ''}</span>
+            <span class="cp-n">${i + 1}</span>
+            <span class="cp-l"><b>${esc(l.title)}</b><span>${l.mins} min${l.blocks ? ' · interactive' : l.check ? ' · quick check' : ''}${l.desmos ? ' · graphing' : ''}</span></span>
+            <em class="${cur ? 'on' : ''}">${done ? 'Review' : cur ? (n ? 'Continue' : 'Start') : 'Open'}</em>
+          </a>`;
+        }).join('')}
+      </section>
+      <aside class="cp-side" aria-label="More for this course">
+        <div class="cp-box">
+          <b>Practice this course</b>
+          <a class="cp-link" href="${decks[0] ? `#/flashcards/${encodeURIComponent(decks[0].id)}` : '#/flashcards/new'}">${sfIcon('flashcards', 32)}<span><b>Flashcards</b><span>${decks[0] ? `${esc(decks[0].title)}, ${decks[0].cards.length} cards` : 'Make a set from your notes'}</span></span></a>
+          ${practiced ? `<button type="button" class="cp-link" data-practice="${esc(practiced.id)}">${sfIcon('bank', 32)}<span><b>Practice questions</b><span>10 ${esc(practiced.practice.test)} questions, every answer explained</span></span></button>` : `<a class="cp-link" href="${c.ap ? `#/ap/${c.id}` : '#/practice'}">${sfIcon('bank', 32)}<span><b>Practice questions</b><span>${c.ap ? 'AP-style questions for this class' : 'SAT and ACT question bank'}</span></span></a>`}
+        </div>
+        <a class="cp-link big" href="#/desmos">${sfIcon('desmos', 32)}<span><b>Taking the SAT too?</b><span>Desmos for the SAT is <b>eleven short lessons</b> on solving by graphing.</span></span></a>
+      </aside>
+    </div>
   </div>`;
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-practice]');
+    if (!b) return;
+    const p = c.lessons.find((l) => l.id === b.dataset.practice).practice;
+    launchPractice({ test: p.test, section: p.section, keys: keysFor(p.test, p.section, null, p.skills), count: 10, title: c.title });
+  });
 }
-
 export function lessonView(root, { course, lesson }) {
   const c = getCourse(course);
   const idx = c ? c.lessons.findIndex((l) => l.id === lesson) : -1;
