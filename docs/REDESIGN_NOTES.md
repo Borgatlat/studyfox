@@ -158,6 +158,22 @@ Features that need an icon the set doesn't have (using the closest one until the
 - **Arts, Music, World languages, Study skills** courses: using `pen`, `pen`, `language`, `brain`.
 - **YouTube, X, Threads, Discord, LinkedIn** social links: Ionicons has filled logos for these; allowed? [CHECK]
 
+## Slice 2 progress (rebuilt from the current canvas, Nov 27)
+
+- **Page color:** the canvas now uses white for app pages and keeps `#f5f5f7` only on the signed-out pages
+  (Main, About, News, Make your fox, Share). `body.page-mkt` does that per route.
+- **Home (signed in):** `#/` for students is the canvas Home. The canvas's Ask StudyFox, mock exam upload and
+  Krillian tiles aren't built yet (Phase 3), so the four study tools are Practice tests, Your progress,
+  Speed rounds and Flashcards, all with real data. Scores, skill mastery, question of the day, news and
+  recent activity stay below. The study plan link goes to Settings (test date) until Study plan exists.
+- **SAT & ACT hub** (`#/practice`): the canvas SATHub on the real question bank. The rail skips "Plan for
+  your goal score" and "Mock exam from your own test" (not built) and adds Hardest questions and Formulas,
+  which already exist. The hub has no tab bar; its tiles link to those pages.
+- **Review set** (`#/review`), **Score report** (`#/results/:id`), **Question player** (practice sets, the
+  StudyFox look): rebuilt. Full practice tests and the test-day look keep the exam screen.
+- **Still to do in Slice 2:** the Practice test screen restyle and the Desmos course. Most bank questions
+  have a one-line explanation, so the Question player's step timeline is short until Phase 2 content.
+
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode
