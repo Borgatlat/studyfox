@@ -97,7 +97,7 @@ export function practiceView(root) {
       <section class="qb-sec">
         <h2 class="qb-h2">Ways to get faster. <span>Pick one and start.</span></h2>
         <div class="qb-rail">
-          <a class="qb-rt blue" href="#/learn/desmos"><div class="qb-rt-t"><b class="k">MATH</b><b>Solve it with Desmos</b><span>${lessons('desmos')} lessons. Each problem solved in Desmos and by hand.</span></div>
+          <a class="qb-rt blue" href="#/desmos"><div class="qb-rt-t"><b class="k">MATH</b><b>Solve it with Desmos</b><span>11 lessons. Each problem solved in Desmos and by hand, easy and harder.</span></div>
             <svg viewBox="0 0 260 170" aria-hidden="true"><g stroke="#c9d6e6" stroke-width="1"><line x1="20" y1="120" x2="250" y2="120"/><line x1="110" y1="10" x2="110" y2="170"/></g><line x1="40" y1="165" x2="200" y2="15" stroke="#2d70b3" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="40" x2="240" y2="140" stroke="#c74440" stroke-width="3.5" stroke-linecap="round"/><circle cx="127.7" cy="83.8" r="6" fill="#111613"/><rect x="138" y="58" width="60" height="26" rx="8" fill="#fff"/><text x="168" y="76" text-anchor="middle" font-size="13" font-weight="650" fill="#111613">(3, 5)</text></svg></a>
           <a class="qb-rt sand" href="#/learn/sat-rw"><div class="qb-rt-t"><b class="k">READING</b><b>Question types and traps</b><span>${lessons('sat-rw')} lessons. Name the trap, cross it out.</span></div>
             <div class="qb-traps"><span class="x"><s>It proves that</s><em>Too extreme</em></span><span class="x"><s>The author hates</s><em>Not in text</em></span><span class="ok">The study suggests a possible link.</span></div></a>

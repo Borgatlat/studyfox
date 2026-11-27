@@ -221,6 +221,7 @@ export function runnerView(root) {
         </div>
       </header>
       <div class="tr-rule"></div>
+      <div class="tr-banner">THIS IS A STUDYFOX PRACTICE ${run.kind === 'exam' ? 'TEST' : 'QUESTION'}</div>
       <main class="tr-body ${split ? 'split' : 'single'}">
         ${split ? `<section class="tr-passage ${ui.hlMode ? 'hl-mode' : ''}" id="passage">${passageHtml}</section><div class="tr-divider"></div>` : ''}
         <section class="tr-q">

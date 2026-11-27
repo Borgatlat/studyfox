@@ -62,6 +62,7 @@ const speedView = lazy(load_speed, 'speedView');
 const load_learn = () => import('./views/learn.js');
 const learnHubView = lazy(load_learn, 'learnHubView');
 const courseView = lazy(load_learn, 'courseView');
+const desmosCourseView = lazy(() => import('./views/desmos-course.js'), 'desmosCourseView');
 const lessonView = lazy(load_learn, 'lessonView');
 const load_legal = () => import('./views/legal.js');
 const privacyView = lazy(load_legal, 'privacyView');
@@ -95,7 +96,7 @@ const routes = [
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
-  ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
+  ['/desmos', desmosCourseView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
@@ -129,7 +130,7 @@ const TAB_GROUPS = {
   SAT: [['/practice', 'Question bank', 'target'], ['/exams', 'Practice tests', 'clipboard'], ['/speed', 'Speed rounds', 'bolt'], ['/hardest', 'Hardest', 'flame'], ['/formulas', 'Formulas', 'ruler'], ['/calculator', 'Calculator', 'calculator']],
 };
 // Home and the SAT & ACT hub have no tab bar (canvas): the account menu and the hub's own tiles hold those links.
-const tabGroup = (pat) => !['/dashboard', '/practice'].includes(pat) && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
+const tabGroup = (pat) => !['/dashboard', '/practice', '/exams'].includes(pat) && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
 function tabShell(main, m, tabs) {
   main.innerHTML = `<div class="page dash-tabs"><nav class="tabs" aria-label="Sections">${tabs.map(([p, t, ic]) => `<a href="#${p}" class="${p === m.pat ? 'on' : ''}">${ic ? icon(ic) : ''}${t}</a>`).join('')}</nav></div><div id="dashBody"></div>`;
   // On phones the tab bar scrolls; keep the current tab in view.

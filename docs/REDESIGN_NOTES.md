@@ -171,8 +171,14 @@ Features that need an icon the set doesn't have (using the closest one until the
   which already exist. The hub has no tab bar; its tiles link to those pages.
 - **Review set** (`#/review`), **Score report** (`#/results/:id`), **Question player** (practice sets, the
   StudyFox look): rebuilt. Full practice tests and the test-day look keep the exam screen.
-- **Still to do in Slice 2:** the Practice test screen restyle and the Desmos course. Most bank questions
-  have a one-line explanation, so the Question player's step timeline is short until Phase 2 content.
+- **Desmos course** (`#/desmos`): the canvas page with all 11 lessons and 38 problems, copied from the canvas
+  into `js/content/desmos-course.js`. Desmos steps type each line into the real calculator; By hand; and a
+  Video mode that plays the steps on the calculator (no recorded video or voice-over yet [CHECK]). The earlier
+  7-lesson Desmos course is still at `#/learn/desmos`, linked from the new page.
+- **Practice tests** (`#/exams`) restyled with the hub's tiles; the exam screen has the canvas's
+  "This is a StudyFox practice test" banner. The SAT & ACT pages no longer show the old tab bar.
+- Most bank questions have a one-line explanation, so the Question player's step timeline is short until
+  Phase 2 content.
 
 ## Decisions made while building
 
