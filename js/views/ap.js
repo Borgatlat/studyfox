@@ -1,6 +1,6 @@
 // AP question bank: multiple-choice practice for every AP class, organized by unit and concept.
 // Questions live in Supabase (table ap_questions) and are cached per course in localStorage.
-import { icon, sticker, courseIcon } from '../ui/icon-map.js';
+import { icon, courseIcon } from '../ui/icon-map.js';
 // Practice mode cards name a feature, so they use StudyFox icons.
 const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
 import { lookOnByDefault, lookStyle, setLook, lookSwitchHTML } from '../test-look.js';
@@ -13,11 +13,15 @@ import { choiceNotes } from '../explain.js';
 import { setting } from '../content/settings.js';
 import { classesBar, myStudying } from '../studying.js';
 import { HARDEST, HARDEST_ID, apCounts as bankCounts, apQuestions as bankQuestions, apUnits, apDone, pickAP, recordAP, apStats } from '../content/ap-bank.js';
-import { sfIcon } from '../ui/icon.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
+import { BUILTIN_DECKS } from '../content/decks.js';
+import { DATA_MODE } from '../data/index.js';
+import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
 
 const client = () => (cloudEnabled ? db() : null);
-export const apCounts = () => bankCounts(client());
-export const apQuestions = (cid) => bankQuestions(client(), cid);
+// Mock mode (localhost) uses a small sample bank; the real bank lives in StudyFox's Supabase.
+export const apCounts = () => (DATA_MODE === 'mock' ? Promise.resolve(mockApCounts()) : bankCounts(client()));
+export const apQuestions = (cid) => (DATA_MODE === 'mock' && MOCK_AP[cid] ? Promise.resolve(MOCK_AP[cid].map((x) => ({ ...x }))) : bankQuestions(client(), cid));
 export { pickAP, recordAP };
 
 // Plain-text question fields: escape, write \$ for a literal dollar sign, and $...$ for math.
@@ -32,10 +36,23 @@ const tone = (s) => `tone-${Math.max(0, SUBJECTS.indexOf(s)) % 10}`;
 
 export function apHubView(root) {
   const st = { q: '', subj: 'All' };
-  root.innerHTML = `<div class="page aph">${classesBar('ap')}<header class="pq-head"><div><h1>AP practice</h1>
-    <p class="muted">Exam-style questions for every AP class, by unit. Every answer explained.</p></div>
-    <div class="row gap wrap"><a class="btn sm" href="#/hardest">${icon('flame')} Hardest questions</a><a class="btn sm" href="#/formulas?s=calc">${icon('integral')} Formula sheets</a></div></header>
-    <div id="apGrid"><p class="muted">Loading the question bank...</p></div></div>`;
+  const name = (c) => (/^AP /.test(c.title) ? c.title : `AP ${c.title}`);
+  root.innerHTML = `<div class="aph2 sf-wrap">
+    <div class="qb-head"><div><h1 class="qb-h1">AP classes</h1><p class="sf-lead" id="aphLead">Exam-style questions for every AP class, by unit. Every answer explained.</p></div></div>
+    <section class="qb-sec">
+      <h2 class="qb-h2">Ways to study. <span>Pick one and start.</span></h2>
+      <div class="qb-rail">
+        <a class="qb-rt ink" href="#/hardest"><div class="qb-rt-t"><b class="k">CHALLENGE</b><b>The hardest questions</b><span>Harder than the hardest real exam items. Every one fair, every choice explained.</span></div>
+          <div class="qb-bars dark">${[40, 55, 70, 82, 90, 96, 100].map((h) => `<i style="height:${h}%"></i>`).join('')}</div></a>
+        <a class="qb-rt paper" href="#/formulas?s=calc"><div class="qb-rt-t"><b class="k">FORMULAS</b><b>Formula sheets</b><span>Calculus, physics and chemistry, with what each letter means.</span></div>
+          <div class="qb-sheet"><i></i><span>∫ xⁿ dx = xⁿ⁺¹⁄(n+1)</span><i></i><span>F = ma</span><i class="s"></i></div></a>
+        <a class="qb-rt mint" href="#/learn?s=AP"><div class="qb-rt-t"><b class="k">LESSONS</b><b>AP courses</b><span>Short lessons for each class, with worked examples and a quick check.</span></div>
+          <div class="qb-bars">${[30, 45, 60, 70, 80, 88, 100].map((h, i) => `<i style="height:${h}%" class="${i < 3 ? 'on' : ''}"></i>`).join('')}</div></a>
+        <a class="qb-rt sand" href="#/review"><div class="qb-rt-t"><b class="k">REVIEW</b><b>Your review set</b><span>Every question you miss is saved. Fix a few at a time.</span></div>
+          <div class="qb-traps"><span class="x"><s>Confuses cause and effect</s><em>Missed</em></span><span class="ok">Fixed on the second try.</span></div></a>
+      </div>
+    </section>
+    <div id="apGrid"><p class="hd-empty">Loading the question bank...</p></div></div>`;
   apCounts().then((cnt) => {
     const el = $('#apGrid', root);
     if (!el) return;
@@ -43,41 +60,37 @@ export function apHubView(root) {
     const doneBy = {};
     for (const v of Object.values(done)) if (v.cid) doneBy[v.cid] = (doneBy[v.cid] || 0) + 1;
     const list = apCourses().map((c) => ({ c, n: Object.values(cnt[c.id] || {}).reduce((a, b) => a + b, 0), units: Object.keys(cnt[c.id] || {}).length })).filter((x) => x.n);
-    if (!list.length) { el.innerHTML = `<div class="card empty-note"><p class="muted">The AP question bank couldn't load. Check your connection and try again.</p></div>`; return; }
+    if (!list.length) { el.innerHTML = `<p class="hd-empty">The AP question bank couldn't load. Check your connection and try again.</p>`; return; }
     const total = list.reduce((a, x) => a + x.n, 0);
+    const lead = $('#aphLead', root); if (lead) lead.innerHTML = `<b>${list.length} classes</b>, all free. <b>${total.toLocaleString()} questions</b> by unit, in the same order as the official course.`;
     const mineIds = myStudying();
     const subjects = SUBJECTS.filter((sj) => list.some((x) => x.c.subject === sj));
-    const name = (c) => (/^AP /.test(c.title) ? c.title : `AP ${c.title}`);
-    const row = ({ c, n, units }) => {
+    const card = ({ c, n, units }) => {
       const d = doneBy[c.id] || 0, pct = Math.min(100, Math.round((100 * d) / n));
-      return `<a class="aph-row ${tone(c.subject)}" href="#/ap/${c.id}">
-        <span class="aph-ic">${icon(courseIcon(c))}</span>
-        <span class="aph-main"><b>${esc(name(c))}</b><span class="muted small">${n} questions · ${units} units</span></span>
-        <span class="aph-prog">${d ? `<span class="aph-bar"><i style="width:${pct}%"></i></span><span class="small">${pct}%</span>` : `<span class="muted small">Start</span>`}</span>
-        <span class="aph-go">${icon('right')}</span></a>`;
+      return `<a class="cr-card" href="#/ap/${c.id}">${icon(courseIcon(c), { size: 32 })}
+        <span class="cr-t"><b>${esc(name(c))}</b><span>${n} questions · ${units} units</span></span>
+        <span class="cr-p"><span class="hd-bar"><i style="width:${pct}%"></i></span><span class="${d ? 'on' : ''}">${d ? `${d} done · ${pct}%` : 'Not started'}</span></span></a>`;
     };
     const draw = () => {
       const q = st.q.trim().toLowerCase();
       const hit = (x) => (st.subj === 'All' || x.c.subject === st.subj) && (!q || name(x.c).toLowerCase().includes(q) || x.c.subject.toLowerCase().includes(q));
       const mine = list.filter((x) => mineIds.includes(x.c.id) && hit(x));
       const groups = subjects.map((sj) => [sj, list.filter((x) => x.c.subject === sj && hit(x))]).filter(([, l]) => l.length);
-      $('#aphBody', root).innerHTML = (mine.length && !q && st.subj === 'All' ? `<section class="aph-sec"><h2>Your classes</h2><div class="aph-list">${mine.map(row).join('')}</div></section>` : '')
-        + (groups.length ? groups.map(([sj, l]) => `<section class="aph-sec"><h2>${esc(sj)}</h2><div class="aph-list">${l.map(row).join('')}</div></section>`).join('')
-          : `<p class="muted">No AP class matches "${esc(st.q)}".</p>`);
-      root.querySelectorAll('[data-subj]').forEach((b) => b.classList.toggle('on', b.dataset.subj === st.subj));
+      $('#aphBody', root).innerHTML = (mine.length && !q && st.subj === 'All' ? `<section class="cr-sec"><h2>Your classes <span>Pick up where you stopped.</span></h2><div class="cr-grid">${mine.map(card).join('')}</div></section>` : '')
+        + (groups.length ? groups.map(([sj, l]) => `<section class="cr-sec"><h2>${esc(sj)}<span>${l.length}</span></h2><div class="cr-grid">${l.map(card).join('')}</div></section>`).join('')
+          : `<p class="hd-empty">No AP class matches "${esc(st.q)}".</p>`);
+      root.querySelectorAll('[data-subj]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.subj === st.subj));
     };
-    el.innerHTML = `<div class="aph-tools">
-        <label class="aph-search">${icon('search')}<input id="aphQ" type="search" placeholder="Search ${list.length} AP classes" aria-label="Search AP classes"></label>
-        <div class="aph-chips">${['All', ...subjects].map((sj) => `<button class="chip" data-subj="${esc(sj)}">${esc(sj)}</button>`).join('')}</div>
+    el.innerHTML = `<div class="cr-filters">
+        <div class="qb-chipsrow" role="group" aria-label="Filter by subject">${['All', ...subjects].map((sj) => `<button type="button" class="qb-chip" data-subj="${esc(sj)}" aria-pressed="${sj === st.subj}">${esc(sj)}</button>`).join('')}</div>
+        <label class="cr-search">${uiIcon('search')}<input id="aphQ" type="search" placeholder="Search ${list.length} AP classes" aria-label="Search AP classes"></label>
       </div>
-      <p class="muted small">${total.toLocaleString()} questions across ${list.length} AP classes.</p>
       <div id="aphBody"></div>`;
     $('#aphQ', root).addEventListener('input', (e) => { st.q = e.target.value; draw(); });
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-subj]'); if (b) { st.subj = b.dataset.subj; draw(); } });
     draw();
   });
 }
-
 export function apCourseView(main, { course: cid }) {
   // Own container: #main is reused across routes, so listeners on it would pile up.
   main.replaceChildren();
@@ -85,7 +98,7 @@ export function apCourseView(main, { course: cid }) {
   const course = cid === HARDEST_ID ? HARDEST : apCourses().find((c) => c.id === cid);
   if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All AP classes</a></div>`; return; }
   const st = { count: 10, mode: 'smart', open: null, qs: [], session: null };
-  root.innerHTML = `<div class="page narrow-wide" id="apRoot"><p class="muted">Loading questions...</p></div>`;
+  root.innerHTML = `<div class="cp apc sf-wrap" id="apRoot"><p class="hd-empty">Loading questions...</p></div>`;
   const host = () => $('#apRoot', root);
 
   const stats = apStats;
@@ -94,41 +107,69 @@ export function apCourseView(main, { course: cid }) {
     setLook(null);
     const units = unitOrder(course, st.qs);
     const all = stats(st.qs);
+    const hard = course.id === HARDEST_ID;
+    const unitStats = units.map((u) => stats(st.qs.filter((q) => q.unit === u)));
+    const unitDone = unitStats.filter((s) => s.n && s.did >= s.n).length;
+    const curUnit = unitStats.findIndex((s) => s.did < s.n);
+    const decks = BUILTIN_DECKS.filter((d) => [d.tag, d.title].some((x) => x && (x === course.title || x.includes(course.title.replace(/^AP /, '')))));
+    const missed = all.did - all.right;
     host().innerHTML = `
-      ${course.id === HARDEST_ID ? '' : `<a class="small" href="#/ap">${icon('left')} All AP classes</a>`}
-      ${course.id === HARDEST_ID ? `<div class="row between wrap gap"><div><span class="eyebrow">${icon('flame')} Challenge</span><h1>${esc(course.title)}</h1><p class="muted">${all.n} max-difficulty SAT and AP questions, harder than the hardest real exam items. Every one is fair, with a full explanation of each choice. Expect to miss some.</p></div></div>`
-      : `<div class="row between wrap gap"><div><h1>${esc(course.title)}</h1><p class="muted">${all.n} questions in ${units.length} units. Pick a unit, or narrow it to one concept.</p></div>
-        <a class="btn ghost sm" href="#/learn/${course.id}">${icon('book')} Lessons</a></div>`}
-      <div class="bank-progress">
-        <div><span class="bp-num">${all.did}</span><span class="bp-of"> / ${all.n}</span><span class="bp-label">questions done</span></div>
-        <div><span class="bp-num">${all.right}</span><span class="bp-label">correct</span></div>
-        <div><span class="bp-num">${all.did - all.right}</span><span class="bp-label">missed, worth a retry</span></div>
-        <div class="bp-bar"><div class="bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></div></div>
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span>${hard ? '' : `<a href="#/ap">${esc(course.subject || 'AP')}</a><span aria-hidden="true">/</span>`}<span aria-current="page">${esc(course.title)}</span></nav>
+      <div class="cp-head">
+        <div class="cp-t">
+          <div class="cp-title">${hard ? sfIcon('race', 40) : icon(courseIcon(course), { size: 40 })}<h1 class="qb-h1">${esc(course.title)}</h1></div>
+          <p class="sf-lead">${hard ? `<b>${all.n} max-difficulty</b> SAT and AP questions, harder than the hardest real exam items. Every one is fair, with every choice explained. Expect to miss some.`
+            : `<b>${units.length} units</b> in the same order as the official course. <b>${all.n} questions</b>, every answer explained.`}</p>
+          <div class="cp-prog"><span class="hd-bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></span><span><b>${all.did} of ${all.n}</b> questions done${all.did ? `, ${all.right} right` : ''}.${!hard && units.length ? ` ${unitDone} of ${units.length} units finished${curUnit >= 0 ? `. You're on unit ${curUnit + 1}.` : '.'}` : ''}</span></div>
+        </div>
+        <div class="ap-fast">
+          <span class="cr-k">${sfIcon('speed', 32)} Start fast</span>
+          <div class="ap-fast-b">
+            <button type="button" class="go green" data-quick="mix">Quick 10</button>
+            ${hard ? '' : '<button type="button" class="go" data-quick="hard">Hard 10</button>'}
+            <button type="button" class="go line" data-quick="miss" ${missed ? '' : 'disabled'}>Retry ${missed || ''} missed</button>
+          </div>
+          <span class="ap-fast-n">Quick 10 mixes every unit, new questions first.</span>
+        </div>
       </div>
-      <h2 class="pq-h">Start fast</h2>
-      <div class="pq-quick">${[
-        ['mix', 'shuffle', 'Quick 10', 'Mixed from every unit, new first'],
-        ['hard', 'flame', 'Hard 10', `${st.qs.filter((q) => q.difficulty === 3 && !apData()[q.id]).length} hard ones you haven't tried`],
-        ['miss', 'target', 'Retry missed', all.did - all.right ? `${all.did - all.right} to get right this time` : 'Nothing missed yet'],
-      ].filter(([k]) => !(k === 'hard' && course.id === HARDEST_ID)).map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'miss' && !(all.did - all.right) ? 'disabled' : ''}><span class="pq-ic">${icon(PQ_SF[ic] || ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
-      <h2 class="pq-h">Practice by unit</h2>
-      <div class="card row between wrap gap ap-opts">
-        <div class="row gap wrap"><b>Questions</b><div class="seg sm">${[10, 20, 40].map((n) => `<button data-count="${n}" class="${st.count === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
-        <div class="row gap wrap"><b>Which</b><div class="seg sm">${[['smart', 'New first'], ['new', 'Only new'], ['missed', 'Only missed']].map(([k, t]) => `<button data-mode="${k}" class="${st.mode === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
-      </div>
-      <div class="stack ap-units">${units.map((u, i) => {
-        const pool = st.qs.filter((q) => q.unit === u);
-        const s = stats(pool);
-        const concepts = [...new Set(pool.map((q) => q.concept).filter(Boolean))];
-        const open = st.open === u;
-        return `<div class="card ap-unit${open ? ' open' : ''}">
-          <div class="row between gap wrap"><button class="link ap-unit-name" data-open="${i}"><b>${esc(u)}</b><span class="muted small"> ${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}</span></button>
-          <button class="btn sm primary" data-start="${i}">Practice</button></div>
-          <div class="bar thin"><i class="good" style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></div>
-          ${open && concepts.length ? `<div class="ap-concepts">${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button class="chip" data-concept="${i}|${esc(c)}">${esc(c)} <span class="muted">${cs.did}/${cs.n}</span></button>`; }).join('')}</div>`
-            : concepts.length ? `<button class="link sm" data-open="${i}">${concepts.length} concepts ${icon('down')}</button>` : ''}
-        </div>`;
-      }).join('')}</div>`;
+      <div class="cp-cols">
+        <div class="ap-units2">
+          <div class="ap-opts2">
+            <div class="qb-seg sm" role="group" aria-label="How many">${[10, 20, 40].map((n) => `<button type="button" data-count="${n}" aria-pressed="${st.count === n}">${n} questions</button>`).join('')}</div>
+            <div class="qb-seg sm" role="group" aria-label="Which questions">${[['smart', 'New first'], ['new', 'Only new'], ['missed', 'Only missed']].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${st.mode === k}">${t}</button>`).join('')}</div>
+          </div>
+          ${units.map((u, i) => {
+            const pool = st.qs.filter((q) => q.unit === u);
+            const s = unitStats[i];
+            const concepts = [...new Set(pool.map((q) => q.concept).filter(Boolean))];
+            const open = st.open === u;
+            return `<section class="ap-u${open ? ' open' : ''}">
+              <div class="ap-u-h">
+                <button type="button" class="ap-u-btn" data-open="${i}" aria-expanded="${open}">
+                  <span class="ap-u-n">${i + 1}</span>
+                  <span class="ap-u-t"><b>${esc(u)}</b><span>${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${concepts.length ? ` · ${concepts.length} concepts` : ''}</span><span class="hd-bar"><i style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></span></span>
+                  ${uiIcon('chevron-down')}
+                </button>
+                <button type="button" class="go line sm" data-start="${i}">Practice this unit</button>
+              </div>
+              ${open ? `<div class="ap-u-open">
+                ${concepts.length ? `<div class="ap-chips"><span>Or one concept:</span>${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button type="button" class="qb-chip" data-concept="${i}|${esc(c)}">${esc(c)} <small>${cs.did}/${cs.n}</small></button>`; }).join('')}</div>` : ''}
+                <div class="ap-u-cta">${sfIcon('bank', 32)}<span><b>${s.n} questions</b> for this unit, every answer explained.</span><button type="button" class="go green" data-start="${i}">Practice this unit</button></div>
+              </div>` : ''}
+            </section>`;
+          }).join('')}
+          ${units.length > 1 ? '<button type="button" class="go line ap-mixed" data-start="*">Mixed review from every unit</button>' : ''}
+        </div>
+        <aside class="cp-side" aria-label="More for this class">
+          ${hard ? '' : `<div class="cp-box">
+            <span class="ap-side-h">${sfIcon('flashcards', 32)}<b>Flashcards</b></span>
+            ${decks.map((d) => { const k = store.data().setProgress?.[d.id]?.session?.known?.length || 0; return `<a class="cp-link" href="#/flashcards/${encodeURIComponent(d.id)}"><span><b>${esc(d.title)}</b><span>${d.cards.length} cards · ${k ? `you know ${k}` : 'not started'}</span></span></a>`; }).join('')}
+            <a class="cp-link" href="#/flashcards/new"><span><b>Make a deck from your notes</b><span>Paste them and they turn into cards.</span></span></a>
+          </div>
+          <a class="cp-link big" href="#/learn/${course.id}">${sfIcon('courses', 32)}<span><b>Lessons for ${esc(course.title)}</b><span>Short lessons with worked examples and a quick check.</span></span></a>`}
+          <a class="cp-link big" href="#/formulas?s=calc">${sfIcon('formulas', 32)}<span><b>Formula sheets</b><span>Every formula, with what each letter means.</span></span></a>
+        </aside>
+      </div>`;
     host()._units = units;
   }
 
@@ -147,24 +188,43 @@ export function apCourseView(main, { course: cid }) {
     const s = st.session, q = s.qs[s.i], shown = s.picked != null;
     const fb = setting('question_feedback');
     const retry = s.firstWrong != null && !shown;
+    const right = shown && s.picked === q.answer;
     host().innerHTML = `
-      <div class="row between wrap gap"><button class="link sm" id="apQuit">${icon('left')} ${esc(course.title)}</button><span class="row gap"><span class="muted small">${esc(s.title)}</span>${lookSwitchHTML(st.look, 'AP')}</span></div>
-      <div class="ap-prog"><div class="bar thin"><i style="width:${(100 * s.i) / s.qs.length}%"></i></div><span class="small muted">Question ${s.i + 1} of ${s.qs.length} · ${s.right} right</span></div>
-      <div class="card ap-q">
-        <div class="row gap wrap small muted"><span class="tag subtle">${esc(q.unit)}</span>${q.concept ? `<span class="tag subtle">${esc(q.concept)}</span>` : ''}<span>${DIFF_LABEL[q.difficulty] || ''}</span></div>
-        <div class="stem">${rich(q.stem)}</div>
-        <ol class="choices">${q.choices.map((c, i) => `<li class="${shown ? (i === q.answer ? 'correct' : i === s.picked || i === s.firstWrong ? 'wrong' : '') : i === s.firstWrong ? 'wrong' : ''}${shown && s.peek === i ? ' peeking' : ''}"><button class="choice" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${rich(c)}</span></button>${shown && s.peek === i ? `<div class="choice-note ${i === q.answer ? 'right' : 'wrong'}">${choiceNoteHTML(q, i, rich)}</div>` : ''}</li>`).join('')}</ol>
-        ${retry ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
-        ${shown ? `<div class="banner ${s.picked === q.answer ? 'good' : 'bad'}">${s.picked === q.answer ? `${sfIcon('correct', 24)} Correct${s.firstWrong != null ? ' on the second try' : ''}` : `${icon('x')} The answer is ${L(q.answer)}`}</div>
-          <p class="small muted tap-hint">Tap any choice above to see why it's right or wrong.</p>
-          ${choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
-          ${q.expl ? `<div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>` : ''}
-          ${stepsHTML(q)}
-          ${s.picked !== q.answer || s.firstWrong != null ? whatWentWrongHTML('ap:' + q.id) : ''}
-          <div class="row end"><button class="btn primary" id="apNext">${s.i + 1 < s.qs.length ? 'Next question' : 'See results'} ${icon('right')}</button></div>`
-          : `<div class="row between wrap gap">${q.hint && fb.show_hint_button ? (s.hint ? `<div class="lb-hint grow">${icon('brain')} <b>Hint.</b> ${rich(q.hint)}</div>` : `<button class="btn ghost sm" id="apHint">${icon('brain')} Hint</button>`) : '<span></span>'}<p class="muted small">Keys A to ${L(q.choices.length - 1)} work too.</p></div>`}
+      <div class="qp ap-qp">
+        <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><button type="button" class="qp-crumb" id="apQuit">${esc(course.title)}</button><span aria-hidden="true">/</span><span aria-current="page">Question ${s.i + 1} of ${s.qs.length}</span></nav>
+        <div class="qp-meta">
+          ${DIFF_LABEL[q.difficulty] ? `<span class="qp-level">${DIFF_LABEL[q.difficulty]}</span>` : ''}
+          <span class="qp-skill">${esc(q.unit)}${q.concept ? ` · ${esc(q.concept)}` : ''}</span>
+          <span class="qp-src">${esc(s.title)} · ${s.right} right so far</span>
+          <span class="qp-look">${lookSwitchHTML(st.look, 'AP')}</span>
+        </div>
+        <div class="ap-qbar" aria-hidden="true"><i style="width:${(100 * s.i) / s.qs.length}%"></i></div>
+        <section class="qp-card" aria-label="Question">
+          <div class="qp-top"><b>Question ${s.i + 1}</b><span class="grow"></span>${q.hint && fb.show_hint_button && !shown && !s.hint ? '<button type="button" class="qp-tool" id="apHint">Hint</button>' : ''}</div>
+          <div class="qp-stem">${rich(q.stem)}</div>
+          <div class="qp-choices" role="radiogroup" aria-label="Answer choices">${q.choices.map((c, i) => {
+            const cls = shown ? (i === q.answer ? 'right' : i === s.picked || i === s.firstWrong ? 'wrong' : '') : i === s.firstWrong ? 'wrong struck' : '';
+            return `<div class="qp-ch-row"><button type="button" class="qp-ch ${cls}" role="radio" aria-checked="${i === s.picked}" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="qp-l">${L(i)}</span><span class="qp-t">${rich(c)}</span></button></div>${shown && s.peek === i ? `<div class="qp-opt ${i === q.answer ? 'right' : ''}"><div class="qp-why">${choiceNoteHTML(q, i, rich)}</div></div>` : ''}`;
+          }).join('')}</div>
+          ${s.hint && !shown ? `<div class="qp-sum"><b>Hint:</b> ${rich(q.hint)}</div>` : ''}
+          ${retry ? `<div class="dc-fb no" role="status"><b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
+          ${!shown ? `<p class="qp-note">Pick an answer. Keys A to ${L(q.choices.length - 1)} work too.</p>` : `<div class="qp-expl">
+            <div class="qp-expl-h"><h3>Step-by-step explanation</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? `Right${s.firstWrong != null ? ' on the second try' : ''}.` : `The answer is ${L(q.answer)}.`}</span></div>
+            <p class="qp-note">Tap any choice above to see why it's right or wrong.</p>
+            ${choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
+            ${(() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
+            ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${rich(q.expl)}</div>` : ''}
+            <p class="qp-end">End of explanation</p>
+            ${s.picked !== q.answer || s.firstWrong != null ? whatWentWrongHTML('ap:' + q.id) : ''}
+          </div>`}
+        </section>
+        <div class="qp-foot">
+          <button type="button" class="go line" id="apBack2">Leave</button>
+          <span class="qp-nav" aria-hidden="true">Question ${s.i + 1} of ${s.qs.length}</span>
+          <button type="button" class="go${shown ? ' green' : ''}" id="apNext" ${shown ? '' : 'disabled'}>${s.i + 1 < s.qs.length ? 'Next question' : 'See results'}</button>
+        </div>
       </div>`;
-    $('#apNext', root)?.focus();
+    if (shown) $('#apNext', root)?.focus();
   }
 
   function pick(i) {
@@ -194,16 +254,22 @@ export function apCourseView(main, { course: cid }) {
     setLook(null);
     const missed = s.log.filter((x) => !x.ok);
     const pctRight = Math.round((100 * s.right) / s.qs.length);
-    host().innerHTML = `<div class="card center stack">
-        <div class="big-emoji">${sticker(pctRight >= 80 ? 'trophy' : 'target')}</div>
-        <h1>${s.right} of ${s.qs.length} right</h1>
-        <p class="muted">${esc(s.title)} · ${pctRight}%</p>
-        <div class="row gap center wrap"><button class="btn primary" id="apAgain">Another set</button><button class="btn" id="apBack">Back to units</button></div>
+    host().innerHTML = `
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><button type="button" class="qp-crumb" id="apBack">${esc(course.title)}</button><span aria-hidden="true">/</span><span aria-current="page">Results</span></nav>
+      <div class="sr-top">
+        <div class="sr-main">
+          <span class="sr-k">${esc(s.title)}</span>
+          <h1 class="sr-h1">${s.right} of ${s.qs.length} correct</h1>
+          <p class="sf-lead">${pctRight >= 80 ? '<b>Strong set.</b> ' : ''}${missed.length ? `Your ${missed.length} miss${missed.length === 1 ? ' is' : 'es are'} below, with every choice explained.` : 'No misses. <b>Nice work.</b>'}</p>
+          <div class="sr-strip" aria-label="Each question, right or wrong">${s.log.filter((x, k, a) => a.findIndex((y) => y.q.id === x.q.id) === k).map((x, k) => `<span class="${s.log.some((y) => y.q.id === x.q.id && !y.ok) ? 'no' : 'ok'}">${k + 1}</span>`).join('')}</div>
+        </div>
+        <div class="sr-score"><span class="sr-k">Accuracy</span><b class="sr-big">${pctRight}%</b><p>A miss on the first try counts as a miss, even if you got it on the second.</p></div>
       </div>
-      ${missed.length ? `<h2 class="h3">Review what you missed</h2><div class="stack">${missed.map(({ q, a }) => `<details class="card"><summary><b>${esc(q.concept || q.unit)}</b></summary>
-        <div class="stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
+      <div class="sr-ctas"><button type="button" class="go green lg" id="apAgain">Another set</button><button type="button" class="go lg" id="apBack3">Back to units</button></div>
+      ${missed.length ? `<h2 class="qb-h2 ap-rev-h">What you missed</h2><div class="sr-list">${missed.map(({ q, a }) => `<details class="sr-item ap-miss"><summary class="sr-row"><span class="dot no"></span><span class="s">${esc(q.concept || q.unit)}<small>${esc(q.unit)}</small></span><span class="why">See why</span>${uiIcon('chevron-down')}</summary>
+        <div class="sr-body"><div class="qp-stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
         ${choiceFeedbackHTML(q, a, rich, { open: true })}
-        <div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>${stepsHTML(q)}${whatWentWrongHTML('ap:' + q.id)}</details>`).join('')}</div>` : ''}`;
+        <div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>${stepsHTML(q)}${whatWentWrongHTML('ap:' + q.id)}</div></details>`).join('')}</div>` : ''}`;
     st.lastPool = st.lastPool || null;
   }
 
@@ -212,7 +278,7 @@ export function apCourseView(main, { course: cid }) {
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
     const pk = e.target.closest('[data-apeek]');
     if (pk) { const i = +pk.dataset.apeek; st.session.peek = st.session.peek === i ? null : i; return drawQ(); }
-    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack');
+    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack,#apBack2,#apBack3');
     if (!t) return;
     const units = host()?._units || [];
     if (t.dataset.quick) {
@@ -240,7 +306,7 @@ export function apCourseView(main, { course: cid }) {
     if (t.dataset.pick) return pick(+t.dataset.pick);
     if (t.id === 'apNext') return next();
     if (t.id === 'apAgain') return start(st.lastPool, st.lastTitle);
-    if (t.id === 'apQuit' || t.id === 'apBack') { st.session = null; return drawIndex(); }
+    if (['apQuit', 'apBack', 'apBack2', 'apBack3'].includes(t.id)) { st.session = null; return drawIndex(); }
   });
   const onKey = (e) => {
     if (!st.session || e.target.matches('input,textarea') || e.metaKey || e.ctrlKey) return;

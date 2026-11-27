@@ -1,0 +1,49 @@
+// Sample AP questions for mock mode (localhost), so the AP pages can be built and checked without
+// StudyFox's Supabase project. Live mode never reads this file. Original questions written for testing.
+const q = (id, unit, concept, difficulty, stem, choices, answer, expl, choiceExpl) => ({ id, unit, concept, difficulty, stem, choices, answer, expl, choiceExpl });
+
+export const MOCK_AP = {
+  'ap-bio': [
+    q(900001, 'Unit 2: Cell Structure and Function', 'Membranes', 1, 'Which part of the cell membrane lets small nonpolar molecules like oxygen pass straight through?',
+      ['The phospholipid bilayer', 'Channel proteins', 'Carbohydrate chains', 'The cytoskeleton'], 0,
+      'Oxygen is small and nonpolar, so it dissolves through the hydrophobic middle of the bilayer without help.',
+      ['', 'Channels help ions and polar molecules. Oxygen doesn\'t need one.', 'These chains help cells recognize each other; they don\'t move molecules across.', 'The cytoskeleton gives the cell shape. It isn\'t part of the membrane\'s barrier.']),
+    q(900002, 'Unit 2: Cell Structure and Function', 'Surface area', 2, 'A cell doubles its length, width and height. What happens to its surface-area-to-volume ratio?',
+      ['It doubles', 'It stays the same', 'It is cut in half', 'It is cut to one eighth'], 2,
+      'Surface area grows by $2^2 = 4$ and volume by $2^3 = 8$, so the ratio becomes $4/8 = 1/2$ of what it was.',
+      ['Doubling the sides doesn\'t double the ratio. Area and volume grow at different rates.', 'This would be true only if area and volume grew by the same factor.', '', 'One eighth is how much the volume grew by, flipped. The area also grows, by 4.']),
+    q(900003, 'Unit 3: Cellular Energetics', 'Enzymes', 2, 'Adding more substrate no longer speeds up an enzyme reaction. What is the best explanation?',
+      ['The enzyme is denatured', 'Every active site is already in use', 'The substrate is an inhibitor', 'The reaction has reached equilibrium'], 1,
+      'At high substrate levels the enzymes are saturated: every active site is busy, so extra substrate has to wait.',
+      ['A denatured enzyme would make the rate drop, not level off.', '', 'Nothing in the question says the substrate blocks the enzyme.', 'Equilibrium is about forward and reverse rates, not about adding substrate.']),
+    q(900004, 'Unit 3: Cellular Energetics', 'Respiration', 3, 'In cellular respiration, which stage makes the most ATP per glucose?',
+      ['Glycolysis', 'Pyruvate oxidation', 'The Krebs cycle', 'Oxidative phosphorylation'], 3,
+      'The electron transport chain and ATP synthase make about 26 to 28 ATP, far more than the other stages.',
+      ['Glycolysis nets only 2 ATP.', 'This step makes no ATP directly; it makes NADH and CO$_2$.', 'The Krebs cycle makes 2 ATP per glucose, plus NADH and FADH$_2$.', '']),
+  ],
+  'ap-calc-bc': [
+    q(900101, 'Unit 6: Integration', 'Antiderivatives', 1, 'What is $\\int 6x^2\\,dx$?', ['$2x^3 + C$', '$12x + C$', '$6x^3 + C$', '$3x^2 + C$'], 0,
+      'Raise the power by one and divide by the new power: $6 \\cdot \\tfrac{x^3}{3} = 2x^3$.',
+      ['', '$12x$ is the derivative, not the antiderivative.', 'You raised the power but forgot to divide by 3.', 'This halves the coefficient but keeps the same power.']),
+    q(900102, 'Unit 10: Series', 'Geometric series', 2, 'What is the sum of $\\sum_{n=0}^{\\infty} \\left(\\tfrac{1}{3}\\right)^n$?', ['$\\tfrac{1}{3}$', '$\\tfrac{2}{3}$', '$\\tfrac{3}{2}$', 'It diverges'], 2,
+      'A geometric series with $|r| < 1$ sums to $\\tfrac{a}{1 - r} = \\tfrac{1}{1 - 1/3} = \\tfrac{3}{2}$.',
+      ['That is just the ratio, not the sum.', 'That is $1 - r$. Divide 1 by it.', '', 'It converges because $|r| = \\tfrac13 < 1$.']),
+  ],
+  apush: [
+    q(900201, 'Period 3: 1754 to 1800', 'Articles of Confederation', 2, 'Which was a major weakness of the Articles of Confederation?',
+      ['Congress could not collect taxes', 'The president had too much power', 'States could not print money', 'It created a strong national court'], 0,
+      'Congress could only ask the states for money, so the national government was often broke.',
+      ['', 'There was no president under the Articles.', 'States did print their own money, which caused problems.', 'There was no national court system under the Articles.']),
+    q(900202, 'Period 4: 1800 to 1848', 'Market Revolution', 2, 'Which change most helped farmers in the Midwest sell crops in East Coast cities by the 1830s?',
+      ['The cotton gin', 'The Erie Canal', 'The telegraph', 'The transcontinental railroad'], 1,
+      'The Erie Canal (1825) cut the cost of shipping goods between the Great Lakes and New York City.',
+      ['The cotton gin mattered for Southern cotton, not Midwestern grain.', '', 'The telegraph came in the 1840s and moved messages, not crops.', 'The transcontinental railroad wasn\'t finished until 1869.']),
+  ],
+};
+
+/** Counts in the shape apCounts returns: { course_id: { unit: n } }. */
+export function mockApCounts() {
+  const out = {};
+  for (const [cid, qs] of Object.entries(MOCK_AP)) for (const x of qs) (out[cid] ||= {})[x.unit] = (out[cid][x.unit] || 0) + 1;
+  return out;
+}
