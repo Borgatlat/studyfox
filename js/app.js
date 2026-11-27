@@ -139,8 +139,8 @@ function tabShell(main, m, tabs) {
   return r;
 }
 
-if (DATA_MODE === 'mock') routes.push(['/dev/motion', devMotionView]);
-const PUBLIC = ['/dev/motion', '/', '/about','/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/login', '/signup', '/privacy', '/terms', '/too-young'];
+if (DATA_MODE === 'mock') routes.push(['/dev/motion', devMotionView], ['/dev/icons', lazy(() => import('./views/dev-icons.js'), 'devIconsView')]);
+const PUBLIC = ['/dev/motion', '/dev/icons','/', '/about','/contributors', '/contributors/sharers', '/news', '/contact', '/donate', '/sponsor', '/login', '/signup', '/privacy', '/terms', '/too-young'];
 export const AFTER_LOGIN = 'sf_after_login';
 
 let cleanup = null;

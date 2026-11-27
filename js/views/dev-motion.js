@@ -3,7 +3,7 @@
 import { goBtn } from '../ui/button.js';
 import { foxSVG } from '../avatar.js';
 import { data } from '../data/index.js';
-import { duoIcon } from '../ui/duo-icons.js';
+import { sfIcon } from '../ui/icon.js';
 import { peekFoxHTML, bindPeekFox } from '../ui/peek-fox.js';
 import { fillBar, runFills } from '../ui/fill.js';
 import { reveal } from '../ui/reveal.js';
@@ -18,7 +18,7 @@ const DEMOS = [
   ['underline', 'Hand-drawn underline', 'Draws in with stroke-dashoffset, 700 ms, 450 ms after load. Drawn already with reduced motion.',
     () => `<div class="dm-stage center"><h2 class="sf-h3"><span class="hm-free">Free<svg viewBox="0 0 200 16" aria-hidden="true"><path class="ul-draw" d="M4 11C55 4 130 3 196 8" pathLength="1" stroke="var(--fox)" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span> practice</h2></div>`],
   ['floats', 'Floating cards', 'Each pops in once (12 px, scale .85 to 1, keeping its tilt), 550 ms, 60 ms apart. No bobbing.',
-    () => `<div class="hm-try-band dm-band"><div class="sf-float f1" style="--r:-3deg">${duoIcon('correct', 30)}<span>Every answer explained</span></div><div class="sf-float f2" style="--r:3deg">${duoIcon('streak', 30)}<span>Keep a daily streak</span></div><div class="sf-float f5" style="--r:2deg">${duoIcon('mistakes', 30)}<span>Misses saved to retry</span></div><div class="sf-float f6" style="--r:-2deg">${duoIcon('desmos', 30)}<span>Desmos calculator included</span></div></div>`,
+    () => `<div class="hm-try-band dm-band"><div class="sf-float f1" style="--r:-3deg">${sfIcon('correct', 32)}<span>Every answer explained</span></div><div class="sf-float f2" style="--r:3deg">${sfIcon('streak', 32)}<span>Keep a daily streak</span></div><div class="sf-float f5" style="--r:2deg">${sfIcon('mistakes', 32)}<span>Misses saved to retry</span></div><div class="sf-float f6" style="--r:-2deg">${sfIcon('desmos', 32)}<span>Desmos calculator included</span></div></div>`,
     (el) => { const b = el.querySelector('.hm-try-band'); b.classList.remove('is-in'); void b.offsetWidth; b.classList.add('is-in'); }],
   ['buttons', 'Buttons', 'Hover or Tab to one: the corners go from round to 10 px and the arrow slides in, 320 ms. The label never shifts the layout.',
     () => `<div class="dm-stage row">${goBtn('Sign up free')}${goBtn('Start practicing', { tone: 'green', size: 'lg' })}<span class="dm-green">${goBtn('Start practicing', { tone: 'white' })}</span></div>`],

@@ -65,6 +65,92 @@ real Supabase project instead, and `?data=mock` to switch back (remembered on th
   signed-in pages.
 - Fixed: the app sometimes didn't start when the page's load event fired before the app's code ran.
 
+## Icons ([STUDYFOX_ICONS.md](STUDYFOX_ICONS.md))
+
+- `studyfox-icons/`: the 55 illustrated icons (`svg/<name>.svg`, `icons.json`). **Made from the canvas's Icon
+  component**, because `studyfox-icons.zip` wasn't on this computer; same names and art. Drop the zip's
+  files over these and run `npm run icons` to use the originals.
+- `npm run icons` (`tools/build-icons.mjs`) inlines both sets into `js/ui/sf-icons.js` and `js/ui/ui-icons.js`.
+  The allowed Ionicons glyphs are listed in that script.
+- `js/ui/icon.js`: `sfIcon(name, size, label)` (StudyFoxIcon) and `uiIcon(name, size)` (UiIcon).
+  `tests/icons.test.js` (part of `npm test`) fails on an unknown name or a size that isn't allowed.
+- **/dev/icons** (localhost only): both sets for review.
+
+### Icon inventory: what's used today and what replaces it
+
+Old icons come from `js/icons.js` (`icon()`, one-color line icons, and `sticker()`), `js/course-icons.js`
+(course icons), and inline SVGs. "sf" = StudyFox icon, "ui" = Ionicons glyph. Where one old icon means
+different things in different places, the replacement is per use.
+
+| Old icon | Where | Replacement |
+| --- | --- | --- |
+| arrow, right | account, contributors, dashboard, review, ap, learn, flashcards, lesson player, news, admin | ui `chevron-forward` (rows, See all) |
+| left | ap, classes, flashcards, learn, lesson player, admin | ui `chevron-back` |
+| up, down | lesson player, runner, admin | ui `chevron-up` / `chevron-down`; ui `download` where it saves a file |
+| x | question view, studying, tools, ap, classes, flashcards, lesson player, results, runner, admin | ui `close` (close/remove); sf `incorrect` for a wrong-answer status |
+| check | question view, account, ap, flashcards, learn, lesson player, results, sponsor | ui `checkmark` inline; sf `correct` for a right-answer status or "done" |
+| plus | studying, classes, admin | ui `add` |
+| trash | classes, flashcards, news, admin | ui `trash` |
+| edit | classes, dashboard, flashcards, news, admin | ui `create` |
+| link | account, classes, flashcards, news | ui `link` |
+| mail | review, news, sponsor | ui `mail` in share actions; sf `contact` for Contact |
+| upload | dashboard, flashcards, news, sponsor (all are Share) | sf `share` |
+| power | account, dashboard, news (sign out) | ui `log-out` |
+| search | studying, ap, learn | ui `search` inside the field; sf `search` on its own |
+| shuffle | fox editor, flashcards, lesson player | ui `shuffle` |
+| swap | flashcards (flip) | ui `swap-horizontal` |
+| star | flashcards (starred) | ui `star` |
+| star | review (reviews prompt) | sf `correct` [CHECK]; see Icons to draw |
+| expand | tools, lesson player, admin | ui `expand` |
+| grip | tools (drag) | ui `reorder-three` |
+| pause | dashboard | ui `pause` |
+| timer | question of the day, runner | ui `timer` |
+| bookmark | runner (exam look) | ui `bookmark`; sf `flag` on results (not exam look) |
+| highlighter, home, ruler, calculator | runner (exam look) | ui `brush`, `home`, `document-text`, `calculator` (exam screens use utility glyphs only) |
+| calculator | lesson player | sf `desmos` |
+| globe | language help (i18n) | sf `language`; ui `globe` on the header language button |
+| bell | news (pushed tag) | sf `bell` |
+| megaphone | news, sponsor (announcements) | sf `news` |
+| news | news | sf `news` |
+| instagram, tiktok, … | news, footer, about | ui `logo-instagram`, `logo-tiktok`; other platforms: see Icons to draw |
+| shield | fox editor (locked) | ui `lock-closed` |
+| shield | news, sponsor, admin (admin / privacy) | sf `privacy` |
+| heart | donate, speed | sf `donate` |
+| coins | sponsor | sf `donate` |
+| flame | ap, dashboard, speed | sf `streak` |
+| bolt | admin | sf `speed` |
+| clipboard | question view, ap, flashcards, lesson player, news | sf `test` |
+| chart | flashcards, sponsor, admin | sf `progress` |
+| cards | classes, admin | sf `flashcards` |
+| brain | question view, ap, flashcards, lesson player (explain / idea) | sf `tutor`; sf `brain` only for Psychology |
+| book | ap, news | sf `courses` |
+| integral | ap | sf `calculus` |
+| puzzle | flashcards (Match game) | sf `flashcards` [CHECK]; see Icons to draw |
+| trophy | classes, lesson player, question of the day | sf `race` [CHECK]; see Icons to draw |
+| users | account, classes, contributors, dashboard | sf `invite` for friends; classes: see Icons to draw |
+| home | runner | see exam look above; elsewhere sf `home` |
+| stickers: cards, puzzle / stopwatch / trophy, medal / party / target | flashcards, speed, practice, ap | sf `flashcards` / `speed` / `correct` (64 px); trophy and medal: see Icons to draw |
+| course icons (`course-icons.js`), subject icons | learn, ap, admin, homepage chips | sf subject icons: `biology`, `chemistry`, `physics`, `environment`, `precalc`, `calculus`, `area`, `statistics`, `code`, `scroll`, `globe`, `castle`, `capitol`, `coins`, `market`, `brain`, `map`, `pen`, `books`; `sat` for SAT/ACT courses |
+| inline: header share, invite, globe, chevron, check, menu | `ui/shell.js` | sf `share`, sf `invite`, ui `globe`, ui `chevron-down`, ui `checkmark`, ui `menu` |
+| inline: button arrow, dialog close | `ui/button.js`, `ui/dialog.js` | ui `arrow-forward`, ui `close` |
+| inline: right/wrong badges, calculator, FAQ plus, scroll arrow | `views/home.js` | ui `checkmark`, ui `close`, ui `calculator`, ui `add`, ui `arrow-down` |
+| inline: text, email, story, copy | `share.js` | ui `chatbubble`, ui `mail`, ui `logo-instagram`, ui `link` |
+| inline: lock, shuffle | `avatar-editor.js` | ui `lock-closed`, ui `shuffle` |
+| Google, Apple, Microsoft marks | sign in | Kept: each provider's official mark, not an icon |
+| logo, fox avatars, peek fox, figures, hand-drawn note arrow and underline | various | Not icons (section 5): unchanged |
+
+### Icons to draw
+
+Features that need an icon the set doesn't have (using the closest one until then):
+
+- **Trophy / leaderboard** (class leaderboards, question-of-the-day race, best scores): using `race`.
+- **Medal** (flashcard results): using `correct`.
+- **Match game** (flashcards): using `flashcards`.
+- **Classes and study groups**: using `invite`.
+- **Reviews** (the leave-a-review prompt): using `correct`.
+- **Arts, Music, World languages, Study skills** courses: using `pen`, `pen`, `language`, `brain`.
+- **YouTube, X, Threads, Discord, LinkedIn** social links: Ionicons has filled logos for these; allowed? [CHECK]
+
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode

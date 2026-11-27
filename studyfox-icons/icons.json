@@ -1,0 +1,277 @@
+[
+  {
+    "name": "bank",
+    "label": "Question bank",
+    "group": "features"
+  },
+  {
+    "name": "sat",
+    "label": "SAT & ACT",
+    "group": "features"
+  },
+  {
+    "name": "ap",
+    "label": "AP practice",
+    "group": "features"
+  },
+  {
+    "name": "courses",
+    "label": "Courses",
+    "group": "features"
+  },
+  {
+    "name": "flashcards",
+    "label": "Flashcards",
+    "group": "features"
+  },
+  {
+    "name": "test",
+    "label": "Practice tests",
+    "group": "features"
+  },
+  {
+    "name": "speed",
+    "label": "Speed practice",
+    "group": "features"
+  },
+  {
+    "name": "desmos",
+    "label": "Graphing calculator",
+    "group": "features"
+  },
+  {
+    "name": "formulas",
+    "label": "Formula sheets",
+    "group": "features"
+  },
+  {
+    "name": "mistakes",
+    "label": "Mistake log",
+    "group": "features"
+  },
+  {
+    "name": "progress",
+    "label": "Progress",
+    "group": "features"
+  },
+  {
+    "name": "streak",
+    "label": "Streak",
+    "group": "features"
+  },
+  {
+    "name": "language",
+    "label": "Your language",
+    "group": "features"
+  },
+  {
+    "name": "fox",
+    "label": "StudyFox",
+    "group": "app"
+  },
+  {
+    "name": "home",
+    "label": "Home",
+    "group": "app"
+  },
+  {
+    "name": "search",
+    "label": "Search",
+    "group": "app"
+  },
+  {
+    "name": "profile",
+    "label": "Profile",
+    "group": "app"
+  },
+  {
+    "name": "settings",
+    "label": "Settings",
+    "group": "app"
+  },
+  {
+    "name": "bell",
+    "label": "Notifications",
+    "group": "app"
+  },
+  {
+    "name": "calendar",
+    "label": "Test date",
+    "group": "app"
+  },
+  {
+    "name": "share",
+    "label": "Share",
+    "group": "app"
+  },
+  {
+    "name": "flag",
+    "label": "Mark for review",
+    "group": "app"
+  },
+  {
+    "name": "correct",
+    "label": "Correct",
+    "group": "app"
+  },
+  {
+    "name": "incorrect",
+    "label": "Wrong",
+    "group": "app"
+  },
+  {
+    "name": "news",
+    "label": "News",
+    "group": "app"
+  },
+  {
+    "name": "donate",
+    "label": "Donate",
+    "group": "app"
+  },
+  {
+    "name": "contact",
+    "label": "Contact",
+    "group": "app"
+  },
+  {
+    "name": "privacy",
+    "label": "Privacy",
+    "group": "app"
+  },
+  {
+    "name": "biology",
+    "label": "Biology",
+    "group": "subjects"
+  },
+  {
+    "name": "chemistry",
+    "label": "Chemistry",
+    "group": "subjects"
+  },
+  {
+    "name": "physics",
+    "label": "Physics",
+    "group": "subjects"
+  },
+  {
+    "name": "environment",
+    "label": "Environmental science",
+    "group": "subjects"
+  },
+  {
+    "name": "precalc",
+    "label": "Precalculus",
+    "group": "subjects"
+  },
+  {
+    "name": "calculus",
+    "label": "Calculus",
+    "group": "subjects"
+  },
+  {
+    "name": "area",
+    "label": "Geometry",
+    "group": "subjects"
+  },
+  {
+    "name": "statistics",
+    "label": "Statistics",
+    "group": "subjects"
+  },
+  {
+    "name": "code",
+    "label": "Computer science",
+    "group": "subjects"
+  },
+  {
+    "name": "scroll",
+    "label": "U.S. history",
+    "group": "subjects"
+  },
+  {
+    "name": "globe",
+    "label": "World history",
+    "group": "subjects"
+  },
+  {
+    "name": "castle",
+    "label": "European history",
+    "group": "subjects"
+  },
+  {
+    "name": "capitol",
+    "label": "Government",
+    "group": "subjects"
+  },
+  {
+    "name": "coins",
+    "label": "Economics",
+    "group": "subjects"
+  },
+  {
+    "name": "market",
+    "label": "Business",
+    "group": "subjects"
+  },
+  {
+    "name": "brain",
+    "label": "Psychology",
+    "group": "subjects"
+  },
+  {
+    "name": "map",
+    "label": "Human geography",
+    "group": "subjects"
+  },
+  {
+    "name": "pen",
+    "label": "English language",
+    "group": "subjects"
+  },
+  {
+    "name": "books",
+    "label": "English literature",
+    "group": "subjects"
+  },
+  {
+    "name": "mockexam",
+    "label": "Mock exams",
+    "group": "tools"
+  },
+  {
+    "name": "focus",
+    "label": "Focus session",
+    "group": "tools"
+  },
+  {
+    "name": "plan",
+    "label": "Study plan",
+    "group": "tools"
+  },
+  {
+    "name": "race",
+    "label": "Krillian race",
+    "group": "tools"
+  },
+  {
+    "name": "guide",
+    "label": "Study guide",
+    "group": "tools"
+  },
+  {
+    "name": "invite",
+    "label": "Invite friends",
+    "group": "tools"
+  },
+  {
+    "name": "tutor",
+    "label": "Help on a question",
+    "group": "tools"
+  },
+  {
+    "name": "traps",
+    "label": "Common traps",
+    "group": "tools"
+  }
+]

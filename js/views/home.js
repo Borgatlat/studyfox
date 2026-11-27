@@ -8,7 +8,7 @@ import { COURSES } from '../content/courses.js';
 import { CREATOR } from '../config.js';
 import { data } from '../data/index.js';
 import { goBtn, arrowIcon } from '../ui/button.js';
-import { duoIcon } from '../ui/duo-icons.js';
+import { sfIcon } from '../ui/icon.js';
 import { loadDesmos } from '../ui/desmos.js';
 import { dither } from '../ui/dither.js';
 import { bindPeekFox, peekFoxHTML } from '../ui/peek-fox.js';
@@ -53,21 +53,21 @@ function joinPill(n) {
     <span class="sf-join-t"><b class="sf-join-n">${n.toLocaleString()}</b><span class="sf-join-l">students already study here. You’re next.</span></span></a>`;
 }
 
-const chip = ([name, ic], hidden) => `<a href="${subjectHref(name)}" class="sf-chip"${hidden ? ' tabindex="-1"' : ''}>${duoIcon(ic, 24)}${esc(name)}</a>`;
+const chip = ([name, ic], hidden) => `<a href="${subjectHref(name)}" class="sf-chip"${hidden ? ' tabindex="-1"' : ''}>${sfIcon(ic, 24)}${esc(name)}</a>`;
 
 function float(cls, r, ic, text, id = '') {
-  return `<div class="sf-float ${cls}"style="--r:${r}deg"${id ? ` id="${id}"` : ''}>${duoIcon(ic, 30)}<span>${text}</span></div>`;
+  return `<div class="sf-float ${cls}"style="--r:${r}deg"${id ? ` id="${id}"` : ''}>${sfIcon(ic, 32)}<span>${text}</span></div>`;
 }
 
 function stepCard(ic, n, title, body, art, tint) {
   return `<div class="hm-step reveal" data-delay="${(n - 1) * 60}"><div class="hm-step-art" style="--tint:var(--tint-${tint})">${art}</div>
-    <div class="hm-step-t"><div class="hm-step-k">${duoIcon(ic, 30)}<span>Step ${n}</span></div><h3>${title}</h3><p>${body}</p></div></div>`;
+    <div class="hm-step-t"><div class="hm-step-k">${sfIcon(ic, 32)}<span>Step ${n}</span></div><h3>${title}</h3><p>${body}</p></div></div>`;
 }
 
 function feature({ ic, eyebrow, title, body, note, cta, href, tint, ink, shot, top }) {
   return `<div class="hm-feat" style="top:${top}px">
     <div class="hm-feat-t">
-      <div><div class="eyebrow">${duoIcon(ic, 32)}${eyebrow}</div><h2 class="sf-h3">${title}</h2></div>
+      <div><div class="eyebrow">${sfIcon(ic, 32)}${eyebrow}</div><h2 class="sf-h3">${title}</h2></div>
       <p class="sf-body">${body}</p>
       ${note ? `<div class="hm-note">${`<span>${note}</span>`}${NOTE_ARROW}</div>` : ''}
       <div>${goBtn(cta, { href })}</div>
@@ -149,7 +149,7 @@ export function homeView(root) {
 
   <section class="sf-wrap hm-sec">
     <div class="hm-classes reveal">
-      <div><div class="eyebrow">${duoIcon('courses', 32)}AP, courses, and flashcards</div><h2 class="sf-h2">Studying for a class too?</h2>${goBtn('Browse classes', { href: '#/learn', cls: 'hm-classes-go' })}</div>
+      <div><div class="eyebrow">${sfIcon('courses', 32)}AP, courses, and flashcards</div><h2 class="sf-h2">Studying for a class too?</h2>${goBtn('Browse classes', { href: '#/learn', cls: 'hm-classes-go' })}</div>
       <p class="sf-lead"><b>${nCourses} courses</b> with short lessons, and <b>flashcards</b> made from your notes.</p>
     </div>
     <div class="shot-panel settle hm-video reveal" style="--tint:var(--tint-purple)"><div class="shot-win"><video src="assets/shots/circular-motion.mp4" poster="assets/shots/circular-motion-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="The animated lesson video from AP Physics 1, 2.9 Circular Motion: a ball on a string moving in a circle at a steady speed, with its velocity arrow turning"></video></div></div>

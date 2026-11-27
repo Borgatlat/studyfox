@@ -1,0 +1,15 @@
+/* /dev/icons review page (development only). */
+.sf-icon, .ui-icon { display: block; flex: none; }
+.di { padding-top: 40px; padding-bottom: 80px; }
+.di header .sf-body { margin-top: 8px; }
+.di-sec { margin-top: 32px; }
+:root .di-sec h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.01em; }
+.di-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.di-card { margin: 0; padding: 16px; background: var(--card); border-radius: var(--r-sm); display: flex; flex-direction: column; gap: 12px; }
+.di-sizes { display: flex; align-items: flex-end; gap: 14px; }
+.di-card figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.di-card code, .di-ui code { font-size: 12px; color: var(--gray); }
+.di-ui { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 16px; background: var(--card); border-radius: var(--r-sm); }
+.di-ui-row { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.di-ui-row code { width: 110px; flex: none; }
+.di-ui-row span { display: flex; align-items: center; gap: 6px; }
