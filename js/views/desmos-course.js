@@ -16,7 +16,7 @@ const plain = (s) => String(s ?? '').replace(/\*\*/g, '').replace(/\$([^$]+)\$/g
 
 export function desmosCourseView(root) {
   const groups = [...new Set(DESMOS_LESSONS.map((l) => l.g))];
-  const st = { li: 0, prob: 0, step: 0, hstep: 0, pick: null, mode: 'steps', playing: false, t: 0, calc: null, fail: false };
+  const st = { basics: false, watch: null, li: 0, prob: 0, step: 0, hstep: 0, pick: null, mode: 'steps', playing: false, t: 0, calc: null, fail: false };
   let timer = null;
   const cur = () => { const L = DESMOS_LESSONS[st.li]; return { L, P: L.probs[Math.min(st.prob, L.probs.length - 1)] }; };
 
@@ -35,7 +35,22 @@ export function desmosCourseView(root) {
     } catch { /* a bad line shouldn't break the page */ }
   }
   function stop() { if (timer) clearInterval(timer); timer = null; st.playing = false; }
-  function setL(o) { stop(); Object.assign(st, { step: 0, hstep: 0, pick: null, t: 0 }, o); draw(); sync(); }
+  function setL(o) { stop(); if ('li' in o) st.basics = false; Object.assign(st, { step: 0, hstep: 0, pick: null, t: 0 }, o); draw(); sync(); }
+  // "Watch this first": one Manim video per lesson (video/ in the repo renders them), plus the basics video.
+  const vidKey = () => (st.basics ? 'basics' : `l${String(st.li + 1).padStart(2, '0')}`);
+  function mountWatch() {
+    const host = root.querySelector('#dcWatch');
+    if (!host) return;
+    const key = vidKey();
+    if (st.watch?.dataset.key === key) { host.replaceWith(st.watch); return; } // keep it playing across redraws
+    const v = document.createElement('video');
+    Object.assign(v, { controls: true, preload: 'metadata', playsInline: true, muted: true, poster: `assets/desmos/${key}.jpg`, src: `assets/desmos/${key}.mp4` });
+    v.className = 'dc-video';
+    v.dataset.key = key;
+    v.setAttribute('aria-label', st.basics ? 'Video: how to use Desmos' : `Video: ${DESMOS_LESSONS[st.li].title}`);
+    host.replaceWith(v);
+    st.watch = v;
+  }
 
   function draw() {
     const { L, P } = cur();
@@ -66,6 +81,11 @@ export function desmosCourseView(root) {
           <h2 class="dc-h2">${esc(L.title)}</h2>
           <p class="dc-idea">${rich(L.idea)}</p>
           ${L.rule ? `<div class="dc-rule">${L.rule.map((r) => `<span><b>${esc(r.w)}</b><span>${rich(r.m)}</span></span>`).join('')}</div>` : ''}
+          <section class="dc-watch" aria-label="Watch this first">
+            <div class="dc-watch-h"><b>${st.basics ? 'How to use Desmos' : 'Watch this first'}</b><span>${st.basics ? 'The basics, in under a minute. No sound.' : 'Then solve the problems below yourself. No sound.'}</span>
+              <button type="button" class="dc-wlink" data-basics="${st.basics ? 0 : 1}">${st.basics ? '‹ Back to this lesson’s video' : 'New to Desmos? Watch the basics ›'}</button></div>
+            <div id="dcWatch"></div>
+          </section>
           ${L.probs.length > 1 ? `<div class="dc-ptabs" role="tablist" aria-label="Problems in this lesson">${L.probs.map((p, i) => `<button type="button" role="tab" data-p="${i}" aria-selected="${i === st.prob}">${esc(p.tab)}</button>`).join('')}</div>` : ''}
 
           <div class="dc-prob">
@@ -119,6 +139,7 @@ export function desmosCourseView(root) {
         </article>
       </div>
     </div>`;
+    mountWatch();
     mountCalc();
   }
 
@@ -142,6 +163,7 @@ export function desmosCourseView(root) {
     const { L, P } = cur();
     const last = P.steps.length - 1, H = P.hand || [], hlast = H.length - 1;
     const advance = (mode) => { if (L.probs.length > st.prob + 1) setL({ prob: st.prob + 1, mode }); else if (st.li < DESMOS_LESSONS.length - 1) { setL({ li: st.li + 1, prob: 0, mode }); root.querySelector('.dc-main')?.scrollIntoView({ block: 'start' }); } };
+    if (t.dataset.basics) { st.basics = t.dataset.basics === '1'; if (st.watch) st.watch.pause(); return draw(); }
     if (t.dataset.l) { setL({ li: +t.dataset.l, prob: 0 }); return; }
     if (t.dataset.p) { setL({ prob: +t.dataset.p }); return; }
     if (t.dataset.o) { st.pick = +t.dataset.o; return draw(); }

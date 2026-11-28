@@ -377,5 +377,15 @@ None yet.
 ## Still open
 
 - Desmos domain approval for studyfox.org and the local dev address.
-- `studyfox-video-source.zip` hasn't been added to the repo.
+- `studyfox-video-source.zip` never arrived; the Desmos videos were made fresh in `video/` instead (see below).
 - Everything under "Still open" in the handoff doc.
+
+## Desmos course videos (Nov 28)
+
+- 12 silent Manim videos in `assets/desmos/` (9 MB total, 720p): **How to use Desmos** (53 s) and one per
+  lesson (22–35 s) that solves the lesson's first problem on a Desmos-style screen, step by step, with captions.
+  Lesson 9 uses the "Median vs. mean" problem, since the Easy one doesn't use lists.
+- Each lesson on `#/desmos` opens with "Watch this first"; "New to Desmos? Watch the basics" swaps in the
+  basics video. The video keeps playing while you pick answers or change steps.
+- Source and render steps: `video/README.md`. Voice-over not done yet [CHECK].
+- The **Video** tab inside each problem is unchanged (it plays the steps in the real Desmos).

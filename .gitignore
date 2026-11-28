@@ -9,3 +9,8 @@ build/
 # Database backups (contain user emails + auth rows)
 backups/*
 !backups/README.md
+
+# Manim (video/): local install and render output
+video/.venv/
+video/media/
+video/__pycache__/
