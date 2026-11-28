@@ -5,6 +5,7 @@ import { esc } from '../util.js';
 import { store } from '../store.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
 import { PHYSICS_1, PHYSICS_C } from '../content/physics-courses.js';
+import { mountCanvasPage } from '../ui/dc-runtime.js';
 
 // Built lessons: key -> where it sits in the courses. `topics` are "unit.topic" numbers it covers.
 export const PHYSICS_LESSONS = {
@@ -14,6 +15,9 @@ export const PHYSICS_LESSONS = {
   torquec: { title: 'Torque and Rotational Dynamics (calculus)', course: 'c', topics: ['5.3', '5.4', '5.5', '5.6'], note: 'Rotational inertia by integration, a rod on a pivot, worked free response.' },
   angmomc: { title: 'Angular Momentum (calculus)', course: 'c', topics: ['6.1', '6.2', '6.3', '6.4'], note: 'Angular impulse with forces that change over time, the turntable simulation.' },
   plates: { title: 'Charged Plates', course: 'e', topics: [], note: 'Electric fields between charged plates, with charged particles you can launch.' },
+  // Built from canvas templates (js/canvas/, rendered by js/ui/dc-runtime.js) instead of the engine.
+  collisions: { title: 'Elastic and Inelastic Collisions', course: 'p1', topics: ['4.4'], canvas: true, note: 'Collision carts with momentum and energy bars, and a worked free response.' },
+  rotation: { title: 'Connecting Linear and Rotational Motion', course: 'p1', topics: ['5.2'], canvas: true, note: 'A spinning disk and a rolling wheel, with a worked free response.' },
 };
 const COURSES = {
   p1: { title: 'AP Physics 1', route: '#/physics', units: PHYSICS_1, blurb: (n) => `<b>${PHYSICS_1.length} units</b>, ${n} lessons, in the order of the official course. Lessons have diagrams, and most have a simulation you can change.` },
@@ -101,6 +105,14 @@ export function physicsLessonView(root, { lesson }) {
   if (!L) { location.hash = '#/physics'; return; }
   const C = COURSES[L.course];
   seen()[lesson] = Date.now(); store.save();
+  if (L.canvas) {
+    root.innerHTML = '<div class="ph-host ph-canvas" id="phHost"><p class="hd-empty">Loading the lesson…</p></div>';
+    const host = root.querySelector('#phHost');
+    let stop = null, gone = false;
+    import(`../canvas/${lesson}.js`).then((page) => { if (!gone && host.isConnected) stop = mountCanvasPage(host, page); })
+      .catch(() => { if (host.isConnected) host.innerHTML = failHTML('The lesson could not load. Check your connection and try again.'); });
+    return () => { gone = true; stop?.(); };
+  }
   root.innerHTML = `<div class="ph-lesson">
     <nav class="sr-crumb sf-wrap" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><a href="${C ? C.route : '#/physics'}">${C ? C.title : 'Physics'}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(L.title)}</span></nav>
     <div class="ph-host" id="phHost"><p class="hd-empty">Loading the lesson…</p></div>

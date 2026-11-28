@@ -405,3 +405,4 @@ a.ph-row .ph-t { font-weight: 600; }
 .ph-host math[display="block"], .ph-host .katex-display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 .ph-host .pl-side, .ph-host .pl-card, .ph-host .pl-main { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .ph-cta .go { max-width: 100%; white-space: normal; text-align: center; line-height: 1.3; padding-top: 12px; padding-bottom: 12px; }
+.ph-host.ph-canvas { max-width: none; padding: 0; }

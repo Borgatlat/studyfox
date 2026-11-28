@@ -24,7 +24,7 @@ export const LESSON_FILES = {
 const LINKS = {
   PhysicsCourse: '#/physics', PhysicsCCourse: '#/physics-c', LessonProjectile: '#/physics/proj2d', LessonCircular: '#/physics/circular',
   LessonRolling: '#/physics/rolling', LessonTorqueC: '#/physics/torquec', LessonAngMomC: '#/physics/angmomc', LessonPlates: '#/physics/plates',
-  CollisionLesson: '#/physics', RotationLesson: '#/physics', Lab: '#/lab', PhysicsLab: '#/lab', SandboxCircuit: '#/lab', SandboxPlanets: '#/lab',
+  CollisionLesson: '#/physics/collisions', RotationLesson: '#/physics/rotation', Lab: '#/lab', PhysicsLab: '#/lab', SandboxCircuit: '#/lab', SandboxPlanets: '#/lab',
   PhysicsSandbox: '#/lab',
 };
 

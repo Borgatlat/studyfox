@@ -226,8 +226,13 @@ Features that need an icon the set doesn't have (using the closest one until the
   6.3 MB and 4.8 MB, and their posters). To update a lesson, re-download the canvas page and run it again.
 - **Linked from:** the AP hub's rail (AP Physics 1, AP Physics C, Physics lab tiles) and the AP Physics 1 and
   Physics C class pages.
-- **Not built yet:** 4.4 Collisions and 5.2 Rotation (the canvas builds those as fixed pages, not on the engine),
-  the Physics sandbox, and the Worked FRQ page. Course progress counts lessons opened, since the engine keeps
+- **4.4 Collisions and 5.2 Rotation** (`#/physics/collisions`, `#/physics/rotation`): the canvas builds these from
+  templates, not on the engine. `js/ui/dc-runtime.js` is a small runtime for canvas templates (`{{bindings}}`,
+  `sc-for`, `sc-if`, the Icon component, event handlers) that runs each page's own component, so they match the canvas
+  exactly. `npm run canvas-pages -- <canvas folder>` (tools/build-canvas-pages.mjs) copies them into `js/canvas/`.
+  It drops the canvas's own header and footer, and the **Ask StudyFox** panel, which is a mock of the AI tutor
+  (canned answers, a daily question limit). It comes back when the tutor is built. [CHECK]
+- **Not built yet:** the Physics sandbox and the Worked FRQ page. Course progress counts lessons opened, since the engine keeps
   its own progress in the browser.
 ## Decisions made while building
 
