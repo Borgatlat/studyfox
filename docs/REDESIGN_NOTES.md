@@ -210,6 +210,25 @@ Features that need an icon the set doesn't have (using the closest one until the
   pill buttons that round down on hover, rounded segmented controls and fields, and the account and SAT
   tool tab bars as chips. Narrow pages line up with the header's left edge instead of centering.
 - All 32 routes were checked at 390 px: no sideways scrolling and no console errors.
+## Physics lessons (Nov 28)
+
+- **Courses:** `#/physics` (AP Physics 1, 8 units, 43 topics) and `#/physics-c` (AP Physics C: Mechanics, 7 units,
+  40 topics), from the canvas outlines in `js/content/physics-courses.js`. Topics with a full lesson are marked
+  Ready and open it; the rest say Coming soon.
+- **Lessons** (`#/physics/:key`): `proj2d` (1.5 Vectors and Motion in Two Dimensions), `circular` (2.9 Circular
+  Motion, with the two narrated videos), `rolling` (6.5), `torquec` and `angmomc` (Physics C units 5 and 6),
+  and `plates` (charged plates, E&M). `?step` opens step-by-step mode.
+- **Lab** (`#/lab`, `#/lab?sim=pendulum`): all 20 simulations from the canvas Lab.
+- **How they're built:** these canvas pages run on the canvas's own physics engine ("PL"), and each page
+  carries a slightly different version of it. `npm run physics -- <canvas folder>` (tools/build-physics.mjs)
+  copies each one into `js/physics/<key>.js` (minified, 400 to 680 KB each, loaded only when that lesson
+  opens), points canvas links at site routes, and maps canvas uploads to `assets/physics/` (the two videos,
+  6.3 MB and 4.8 MB, and their posters). To update a lesson, re-download the canvas page and run it again.
+- **Linked from:** the AP hub's rail (AP Physics 1, AP Physics C, Physics lab tiles) and the AP Physics 1 and
+  Physics C class pages.
+- **Not built yet:** 4.4 Collisions and 5.2 Rotation (the canvas builds those as fixed pages, not on the engine),
+  the Physics sandbox, and the Worked FRQ page. Course progress counts lessons opened, since the engine keeps
+  its own progress in the browser.
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode

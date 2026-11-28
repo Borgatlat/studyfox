@@ -7,6 +7,7 @@
     "start": "python3 -m http.server 8080",
     "test": "node tests/courses.test.js && node tests/generators.test.js && node tests/icons.test.js && node mobile/scripts/check-shared.mjs",
     "icons": "node tools/build-icons.mjs",
+    "physics": "node tools/build-physics.mjs",
     "app": "npm --prefix mobile run phone",
     "tunnel": "npm --prefix mobile run tunnel",
     "seo": "node tools/build-seo.mjs && python3 tools/build-card-images.py",

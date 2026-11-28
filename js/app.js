@@ -63,6 +63,11 @@ const load_learn = () => import('./views/learn.js');
 const learnHubView = lazy(load_learn, 'learnHubView');
 const courseView = lazy(load_learn, 'courseView');
 const desmosCourseView = lazy(() => import('./views/desmos-course.js'), 'desmosCourseView');
+const load_physics = () => import('./views/physics.js');
+const physicsCourseView = lazy(load_physics, 'physicsCourseView');
+const physicsCCourseView = lazy(load_physics, 'physicsCCourseView');
+const physicsLessonView = lazy(load_physics, 'physicsLessonView');
+const labView = lazy(load_physics, 'labView');
 const lessonView = lazy(load_learn, 'lessonView');
 const load_legal = () => import('./views/legal.js');
 const privacyView = lazy(load_legal, 'privacyView');
@@ -96,7 +101,7 @@ const routes = [
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
-  ['/desmos', desmosCourseView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
+  ['/desmos', desmosCourseView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
