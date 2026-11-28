@@ -22,6 +22,7 @@ const fmtScore = (mode, v) => (mode === 'sprint' ? fmtTime(Math.round(v)) : v.to
 
 export function speedView(main) {
   // Own container: #main is reused across routes, so listeners on it would pile up.
+  main.replaceChildren(); // clears the "Loading…" placeholder
   const root = main.appendChild(document.createElement('div'));
   const d = store.data();
   d.speed ||= { best: {}, runs: [] };

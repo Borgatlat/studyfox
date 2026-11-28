@@ -1,0 +1,93 @@
+/* Pages the canvas doesn't cover keep their markup (.page, .card, .btn, .seg, .tabs, form fields);
+   these rules give those shared parts the canvas look, so nothing reads as the old site.
+   Rebuilt pages use their own classes and aren't touched by the .page-scoped rules. */
+
+/* page frame and type */
+:root .page { max-width: var(--content); padding: clamp(32px, 4vw, 56px) var(--gutter) 64px; box-sizing: border-box; }
+:root .page.narrow, :root .page.narrow-wide { max-width: var(--content); }
+/* Narrow pages line up with the header and tab chips (left edge of the 1200 px column), with a shorter measure. */
+:root .page.narrow > * { max-width: 760px; }
+:root .page.narrow-wide > * { max-width: 980px; }
+:root .page.narrow.center-page > *, :root .page.narrow.center > * { margin-left: auto; margin-right: auto; }
+:root .page.in-dash { padding-top: clamp(20px, 2.4vw, 32px); }
+:root .page > h1, :root .page > header h1, :root .page .page-head h1, :root .page > .row > div > h1, :root .page > div > h1 {
+  margin: 0 0 12px; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -.04em; font-weight: 650; text-wrap: balance;
+}
+:root .page > p.muted, :root .page .page-head > p, :root .page > .row > div > p.muted, :root .page > header p.muted { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.55; color: var(--gray); }
+:root .page h2:not(.qb-h2):not(.sr-h1) { letter-spacing: -.02em; font-weight: 650; }
+:root .page .h3, :root .page h2.h3 { font-size: 20px; letter-spacing: -.015em; font-weight: 650; }
+:root .page .section-title { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -.025em; font-weight: 650; }
+:root .page .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--green); text-transform: none; }
+:root .page .muted { color: var(--gray); }
+
+/* cards */
+:root .page .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: none; padding: clamp(18px, 2.4vw, 24px); }
+:root .page .card.flush { padding: 0; overflow: hidden; }
+@media (hover: hover) { :root .page .card.hover:hover, :root .page a.card:hover { border-color: #c9cfcb; box-shadow: 0 12px 32px rgba(17, 22, 19, .08); } }
+
+/* buttons: canvas pills. Hover rounds the corners down like the canvas buttons. */
+:root .btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); border-bottom-width: 1px; background: var(--card); color: var(--ink); font-weight: 600; font-size: 15px; box-shadow: none; text-decoration: none; }
+html.motion-ok :root .btn, html.motion-ok .btn { transition: border-radius var(--dur-base) var(--ease-out), background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease; }
+:root .btn:hover:not(:disabled) { border-radius: 10px; border-color: var(--green); }
+:root .btn.primary { background: var(--green); border-color: var(--green); color: var(--on-green); box-shadow: none; }
+:root .btn.primary:hover:not(:disabled) { background: var(--green-2); border-color: var(--green-2); }
+:root .btn.dark { background: var(--ink); border-color: var(--ink); color: var(--card); }
+:root .btn.ghost { background: transparent; border-color: transparent; }
+:root .btn.ghost:hover:not(:disabled) { background: var(--hover); border-color: transparent; }
+:root .btn.danger { color: var(--red); }
+:root .btn.danger.primary { background: var(--red); border-color: var(--red); color: #fff; }
+:root .btn.sm { min-height: 38px; padding: 0 14px; font-size: 14px; }
+:root .btn.xs { min-height: 32px; padding: 0 12px; font-size: 13px; }
+:root .btn.lg { min-height: 52px; padding: 0 28px; font-size: 17px; }
+:root .btn.block { width: 100%; }
+:root .btn:disabled { opacity: .45; cursor: not-allowed; }
+:root .link { color: var(--green); font-weight: 600; }
+
+/* segmented controls */
+:root .seg { border-radius: 999px; background: var(--panel); padding: 4px; gap: 4px; }
+:root .seg button { border-radius: 999px; min-height: 36px; padding: 0 14px; font-size: 14px; font-weight: 600; color: var(--gray); }
+:root .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(17, 22, 19, .10); }
+:root .seg.full { display: flex; } :root .seg.full button { flex: 1 1 0; }
+
+/* section tabs inside pages */
+:root .page .tabs { gap: 4px; border-bottom: 1px solid var(--line); }
+:root .page .tabs button, :root .page .tabs a { color: var(--gray); font-weight: 600; }
+:root .page .tabs button.on, :root .page .tabs a.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* the tab bars on account and SAT tool pages become a row of canvas chips */
+:root .dash-tabs.page { padding-bottom: 0; }
+:root:root .dash-tabs .tabs { display: flex; flex-wrap: wrap; gap: 8px; width: auto; max-width: 100%; padding: 0; margin: 0; background: none; border: 0; overflow: visible; box-shadow: none; }
+:root:root .dash-tabs .tabs a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; margin: 0; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: none; }
+:root:root .dash-tabs .tabs a:hover { border-color: var(--green); background: var(--card); }
+:root:root .dash-tabs .tabs a.on { background: var(--ink); border-color: var(--ink); color: var(--card); box-shadow: none; }
+:root:root .dash-tabs .tabs a .sf-icon { width: 20px; height: 20px; margin: 0; }
+@media (max-width: 760px) { :root:root .dash-tabs .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } :root:root .dash-tabs .tabs a { flex: none; } }
+
+/* pills and chips */
+:root .page .pill { min-height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+:root .page .pill.on { background: var(--ink); border-color: var(--ink); color: var(--card); }
+:root .page .pill.sm { min-height: 32px; padding: 0 12px; font-size: 13px; }
+:root .page .chip { border-radius: 999px; border: 1px solid var(--line-2); min-height: 40px; }
+:root .page .chip.on { background: var(--ink); border-color: var(--ink); color: var(--card); }
+
+/* form fields */
+:root .page input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), :root .page select, :root .page textarea, :root .modal-wrap input:not([type=checkbox]):not([type=radio]), :root .modal-wrap select, :root .modal-wrap textarea {
+  border: 1px solid var(--line-2); border-radius: 14px; min-height: 48px; padding: 10px 14px; font-size: 16px; background: var(--card); color: var(--ink); box-sizing: border-box;
+}
+:root .page textarea, :root .modal-wrap textarea { min-height: 96px; line-height: 1.5; }
+:root .page input:focus, :root .page select:focus, :root .page textarea:focus, :root .modal-wrap input:focus, :root .modal-wrap textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); outline: none; }
+:root .page label { font-weight: 600; }
+
+/* banners and empty states */
+:root .page .banner { border-radius: 18px; border: 1px solid var(--line); padding: 14px 18px; }
+:root .page .empty { border-radius: 24px; background: #f4f6f4; border: 0; }
+:root[data-theme="dark"] .page .empty { background: var(--panel); }
+
+/* dialogs from tools.js modal() */
+:root .modal-wrap .modal { border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow-win); }
+:root .modal-wrap .modal-head h3 { font-size: 20px; letter-spacing: -.015em; font-weight: 650; }
+
+/* tables */
+:root .page table.list { border-collapse: collapse; width: 100%; }
+:root .page table.list th { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--gray); text-align: left; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+:root .page table.list td { border-bottom: 1px solid var(--line-3); padding: 12px 14px; }

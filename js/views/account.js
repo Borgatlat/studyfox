@@ -1,6 +1,7 @@
 import { $, esc, toast, passwordProblem, PASSWORD_HINT } from '../util.js';
 import { studyPicker, setStudying } from '../studying.js';
 import { icon } from '../ui/icon-map.js';
+import { sfIcon, uiIcon } from '../ui/icon.js';
 import { store } from '../store.js';
 import { confirmBox } from '../tools.js';
 import { langOptions, profOptions } from '../i18n.js';
@@ -120,53 +121,71 @@ export const signupView = (root) => authPage(root, 'signup');
 export function settingsView(root) {
   const u = store.user();
   const s = store.data().settings;
+  const NAV = [['profile', 'Profile'], ['study', 'Study'], ['language', 'Language'], ['look', 'Look and accessibility'], ['privacy', 'Privacy'], ...(u?.cloud ? [['signin', 'Sign-in']] : []), ['backup', 'Backup'], ['delete', u?.cloud ? 'Delete account' : 'Reset progress']];
   root.innerHTML = `
-  <div class="page narrow">
-    <h1>Settings</h1>
-    <a class="card hover row gap fox-link" href="#/fox">${foxSVG(myAvatar(), { size: 64 })}<span class="grow"><b>Your fox</b><span class="muted small block">Change its fur, face, shirt, hat, and glasses.</span></span>${icon('right')}</a>
-    <div class="card stack">
-      <h2 class="h3">Profile</h2>
-      ${u ? `<label>Name<input id="name" value="${esc(u.name)}"></label><p class="muted small">Signed in as ${esc(u.email || u.name)}${u.cloud ? `${u.provider === 'email' ? '' : ` with ${providerName(u.provider)}`}. Progress syncs across your devices.` : ' (this device only). Sign out and sign back in to move this account to the cloud.'}</p>` : ''}
-      <div class="grid2">
-        <label>Main test<select id="focus"><option ${s.focus === 'SAT' ? 'selected' : ''}>SAT</option><option ${s.focus === 'ACT' ? 'selected' : ''}>ACT</option></select></label>
-        <label>Test date<input id="testDate" type="date" value="${esc(s.testDate || '')}"></label>
-        <label>SAT target score<input id="tSAT" type="number" min="400" max="1600" step="10" value="${s.target.SAT}"></label>
-        <label>ACT target score<input id="tACT" type="number" min="1" max="36" value="${s.target.ACT}"></label>
+  <div class="st sf-wrap">
+    <h1 class="qb-h1">Settings</h1>
+    <div class="st-cols">
+      <nav class="st-nav" aria-label="Settings sections">${NAV.map(([id, n], k) => `<a href="#/settings" data-jump="${id}" class="${k === 0 ? 'on' : ''}${id === 'delete' ? ' red' : ''}">${n}</a>`).join('')}</nav>
+      <div class="st-main">
+        <section class="st-sec" id="st-profile">
+          <h2>Profile</h2>
+          <a class="st-fox" href="#/fox">${foxSVG(myAvatar(), { size: 64 })}<span><b>Your fox</b><span>Change its fur, face, shirt, hat and glasses.</span></span>${uiIcon('chevron-forward', 20)}</a>
+          ${u ? `<div class="st-row"><label>Name<input id="name" value="${esc(u.name)}"></label><label>Email<input value="${esc(u.email || '')}" readonly class="ro" placeholder="No email on this account"></label></div>
+          <p class="st-note">${u.cloud ? `You sign in${u.provider === 'email' ? ' with your email' : ` with <b>${providerName(u.provider)}</b>`}. Your progress is saved to the cloud and syncs across your devices.` : 'This account lives on this device only. Sign out and sign back in to move it to the cloud.'}</p>` : ''}
+          <div class="st-save"><button class="go dark" data-save type="button">Save</button>${u ? '<button class="go line" id="logout" type="button">Sign out</button>' : ''}</div>
+        </section>
+        ${u?.cloud ? `<section class="st-sec" id="memberCard"><h2>Your StudyFox number</h2><p class="st-note">Loading...</p></section>` : ''}
+        <section class="st-sec" id="st-study">
+          <h2>Study</h2>
+          <div class="st-row">
+            <label>Main test<select id="focus"><option ${s.focus === 'SAT' ? 'selected' : ''}>SAT</option><option ${s.focus === 'ACT' ? 'selected' : ''}>ACT</option></select></label>
+            <label>Test date<input id="testDate" type="date" value="${esc(s.testDate || '')}"></label>
+            <label>SAT target score<input id="tSAT" type="number" min="400" max="1600" step="10" value="${s.target.SAT}"></label>
+            <label>ACT target score<input id="tACT" type="number" min="1" max="36" value="${s.target.ACT}"></label>
+          </div>
+          <div class="st-block"><b>What you're studying for</b><div id="studyPick"></div></div>
+          <label class="st-block">Practice look<select id="practiceLook">${LOOK_OPTIONS.map(([v, n]) => `<option value="${v}" ${(s.practiceLook || 'studyfox') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="st-note">How SAT, ACT and AP practice looks when you start. You can switch it in any session.</span></label>
+          <div class="st-save"><button class="go dark" data-save type="button">Save</button></div>
+        </section>
+        <section class="st-sec" id="st-language">
+          <h2>Language</h2>
+          <p class="st-note">SAT, ACT and AP questions stay in English, like the real tests.</p>
+          ${langFields(s.lang || 'en', s.english)}
+          <div class="st-save"><button class="go dark" data-save type="button">Save</button></div>
+        </section>
+        <section class="st-sec" id="st-look">
+          <h2>Look and accessibility</h2>
+          <label class="st-block">Theme<select id="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+          <div class="st-save"><button class="go dark" data-save type="button">Save</button></div>
+          ${appearanceCardHTML()}
+          ${a11yCardHTML()}
+        </section>
+        <section class="st-sec" id="st-privacy">
+          <h2>Privacy</h2>
+          <label class="a11y-toggle"><span><b>Hide other students' names</b><span class="muted small">Shows other players by their player number (Player #123) on the Match leaderboard and Top sharers. Your own name still shows to you.</span></span><input type="checkbox" class="switch" id="hideNamesSet" ${s.hideNames ? 'checked' : ''}></label>
+          <label class="consent"><input type="checkbox" id="emails" ${s.emails ? 'checked' : ''}> <span>Email me about new courses, features and study opportunities.</span></label>
+          <div class="st-save"><button class="go dark" data-save type="button">Save</button></div>
+        </section>
+        ${u?.cloud ? `<section class="st-sec" id="st-signin">
+          <h2>Sign-in</h2>
+          <p class="st-note">Connect more than one sign-in method so any of them opens this same account with the same progress.</p>
+          <div id="links" class="st-links"><p class="st-note">Loading...</p></div>
+          ${u.provider === 'email' ? `<form class="st-block" id="pwForm"><label>New password<input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${PASSWORD_HINT}"></label><div class="st-save"><button class="go line">Change password</button></div></form>` : ''}
+        </section>` : ''}
+        <section class="st-sec" id="st-backup">
+          <h2>Export a backup</h2>
+          <p class="st-p">${u?.cloud ? 'Your progress is saved in this browser and backed up to your account automatically. You can also download a copy <b>any time</b>.' : 'Everything is stored in this browser. Download a copy of your progress, decks and review set <b>any time</b>, or sign in to sync across devices.'}</p>
+          <div class="st-save"><button class="go line" id="exportBtn" type="button">${sfIcon('share', 24)}Export backup</button><label class="go line">Import backup<input type="file" id="importIn" accept=".json,application/json" hidden></label></div>
+        </section>
+        <section class="st-sec danger" id="st-delete">
+          <h2>${u?.cloud ? 'Delete account' : 'Reset progress'}</h2>
+          <p class="st-p">${u?.cloud ? 'Deleting your account removes your progress, decks, streak and review set from our servers and this device.' : 'Resetting deletes your scores, review set and flashcard decks on this device.'} <b>It can't be undone.</b> Export a backup first if you might want them later.</p>
+          <div class="st-save"><button class="go line red" id="resetBtn" type="button">Reset all progress</button>${u?.cloud ? '<button class="go red" id="deleteBtn" type="button">Delete account</button>' : ''}</div>
+        </section>
+        ${u ? `<div class="hd-signout"><span>Signed in as ${esc(u.email || u.name)}</span><button class="go line" id="logout2" type="button">${uiIcon('log-out')} Sign out</button></div>` : ''}
       </div>
-      <div><b class="small">What you're studying for</b><div id="studyPick"></div></div>
-      ${langFields(s.lang || 'en', s.english)}
-      <label class="consent"><input type="checkbox" id="emails" ${s.emails ? 'checked' : ''}> <span>Email me about new courses, features, and study opportunities.</span></label>
-      <label>Practice look<select id="practiceLook">${LOOK_OPTIONS.map(([v, n]) => `<option value="${v}" ${(s.practiceLook || 'studyfox') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="muted small">How SAT, ACT, and AP practice looks when you start. You can switch it in any session with the Test-day look switch.</span></label>
-      <label>Theme<select id="theme"><option value="system">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      <div class="row gap"><button class="btn primary" id="saveBtn">Save changes</button>${u ? '<button class="btn ghost" id="logout">Sign out</button>' : ''}</div>
     </div>
-    ${u?.cloud ? `<div class="card stack" id="memberCard"><h2 class="h3">${icon('users')} Your StudyFox number</h2><p class="muted small">Loading...</p></div>` : ''}
-    ${appearanceCardHTML()}
-    <div class="card stack"><h2 class="h3">Leaderboards</h2>
-      <label class="a11y-toggle"><span><b>Hide other students' names</b><span class="muted small">Shows other players by their player number (Player #123) on the Match leaderboard and Top sharers. Your own name still shows to you.</span></span><input type="checkbox" class="switch" id="hideNamesSet" ${s.hideNames ? 'checked' : ''}></label>
-    </div>
-    ${a11yCardHTML()}
-    ${u?.cloud && u.provider === 'email' ? `<form class="card stack" id="pwForm">
-      <h2 class="h3">Password</h2>
-      <label>New password<input type="password" name="pw" autocomplete="new-password" minlength="8" required placeholder="${PASSWORD_HINT}"></label>
-      <div><button class="btn">Change password</button></div>
-    </form>` : ''}
-    ${u?.cloud ? `<div class="card stack" id="linkCard">
-      <h2 class="h3">Sign-in methods</h2>
-      <p class="muted small">Connect more than one sign-in method so any of them opens this same account with the same progress.</p>
-      <div id="links" class="stack"><p class="muted small">Loading...</p></div>
-    </div>` : ''}
-    <div class="card stack">
-      <h2 class="h3">Your data</h2>
-      <p class="muted">${u?.cloud ? 'Your progress is saved in this browser and backed up to your account automatically.' : 'Everything is stored in this browser. Export a backup to keep it safe, or sign in to sync across devices.'}</p>
-      <div class="row gap wrap">
-        <button class="btn" id="exportBtn">Export backup</button>
-        <label class="btn">Import backup<input type="file" id="importIn" accept=".json,application/json" hidden></label>
-        <button class="btn danger ghost" id="resetBtn">Reset all progress</button>
-        ${u?.cloud ? '<button class="btn danger ghost" id="deleteBtn">Delete account</button>' : ''}
-      </div>
-    </div>
-    ${u ? `<div class="signout-bar"><span class="muted small">Signed in as ${esc(u.email || u.name)}</span><button class="btn" id="logout2">${icon('power')} Sign out</button></div>` : ''}
   </div>`;
   $('#theme', root).value = s.theme;
   $('#pwForm', root)?.addEventListener('submit', async (e) => {
@@ -192,7 +211,7 @@ export function settingsView(root) {
   }).catch(() => { const box = $('#links', root); if (box) box.innerHTML = '<p class="muted small">Could not load sign-in methods.</p>'; });
   let studying = s.studying || [];
   if ($('#studyPick', root)) studyPicker($('#studyPick', root), studying, (ids) => { studying = ids; });
-  $('#saveBtn', root).onclick = () => {
+  const save = () => {
     setStudying(studying);
     if (u) store.updateProfile({ name: $('#name', root).value.trim() || u.name });
     if (u?.cloud) updateMemberProfile(db(), $('#name', root).value.trim() || u.name);
@@ -202,6 +221,14 @@ export function settingsView(root) {
     s.target = { SAT: +$('#tSAT', root).value || 1400, ACT: +$('#tACT', root).value || 30 };
     store.save(); store.emit(); toast('Saved.', 'good');
   };
+  root.querySelectorAll('[data-save]').forEach((b) => { b.onclick = save; });
+  root.querySelector('.st-nav').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-jump]'); if (!a) return;
+    e.preventDefault();
+    root.querySelectorAll('.st-nav a').forEach((x) => x.classList.toggle('on', x === a));
+    const sec = root.querySelector(`#st-${a.dataset.jump}`);
+    sec?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   for (const id of ['#logout', '#logout2']) $(id, root)?.addEventListener('click', async () => { if (u?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; });
   $('#deleteBtn', root)?.addEventListener('click', async () => {
     if (!(await confirmBox('This permanently deletes your account, synced progress, and leaderboard times from our servers and this device. It cannot be undone.', { ok: 'Delete my account', danger: true }))) return;

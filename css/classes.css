@@ -308,3 +308,44 @@ html.motion-ok .fs-in { transition: transform .28s var(--ease-out); }
 .fs-term-s em { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--green); }
 @media (max-width: 600px) { .fs-term { grid-template-columns: 1fr auto; } .fs-term > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } .fs-rate > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .fcl-ctas { flex: 1 1 100%; } .fcl-ctas > * { flex: 1 1 100%; } .fcl-ctas .go { white-space: normal; text-align: center; } .cr-search { min-width: 0; flex: 1 1 100%; } .cr-filters .qb-chipsrow { flex-basis: 100%; } }
+
+/* settings (canvas: Settings) */
+.st { padding-top: clamp(28px, 3vw, 44px); color: var(--ink); }
+.st-cols { margin-top: clamp(24px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+.st-nav { flex: 1 1 200px; min-width: 0; max-width: 260px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 92px; }
+.st-nav a { display: block; padding: 12px 14px; border-radius: 12px; font-size: 15px; color: var(--ink) !important; text-decoration: none !important; }
+.st-nav a:hover { background: var(--hover); }
+.st-nav a.on { background: var(--panel); font-weight: 600; }
+.st-nav a.red { color: var(--red) !important; }
+.st-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.st-sec { border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 3vw, 32px); scroll-margin-top: 90px; background: var(--card); }
+.st-sec.danger { border-color: #f0c9c4; }
+:root .st-sec > h2, :root .st-sec h2.h3 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.015em; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.st-sec.danger > h2 { color: var(--red); }
+.st-row { margin-top: 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.st label, .st-block { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.st-block { margin-top: 18px; }
+.st input:not([type=checkbox]):not([type=radio]):not([type=range]), .st select { box-sizing: border-box; width: 100%; font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); padding: 12px 14px; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); }
+.st input:focus, .st select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.st input.ro { color: var(--gray); background: #fafbfa; border-color: var(--line); }
+:root[data-theme="dark"] .st input.ro { background: var(--panel); }
+.st-note { margin: 10px 0 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--gray); }
+.st-note b, .st-p b { color: var(--ink); font-weight: 600; }
+.st-p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.st-save { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.st .go { border: 0; cursor: pointer; font-weight: 600; text-decoration: none; background: var(--ink); color: var(--card); gap: 8px; }
+.st .go.line { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); }
+.st .go.red { background: var(--red); color: #fff; }
+.st .go.line.red { background: var(--card); color: var(--red); border-color: var(--red); }
+.st label.go { flex-direction: row; font-size: 15px; }
+.st-fox { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 18px; border: 1px solid var(--line); color: var(--ink) !important; text-decoration: none !important; margin-bottom: 18px; }
+.st-fox:hover { border-color: var(--green); }
+.st-fox > span { flex: 1 1 auto; min-width: 0; }
+.st-fox b { display: block; font-size: 16px; }
+.st-fox > span > span { display: block; font-size: 14px; color: var(--gray); }
+.st-links { display: flex; flex-direction: column; gap: 10px; }
+.st .consent, .st .a11y-toggle { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; margin-top: 14px; }
+.st .a11y-toggle > span { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; }
+.st .card { border: 0; padding: 0; margin: 20px 0 0; background: none; box-shadow: none; }
+.st .hd-signout { margin-top: 12px; }
+@media (max-width: 760px) { .st-nav { position: static; max-width: none; flex-direction: row; overflow-x: auto; flex: 1 1 100%; } .st-nav a { flex: none; } }
