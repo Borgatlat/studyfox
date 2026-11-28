@@ -199,6 +199,17 @@ Features that need an icon the set doesn't have (using the closest one until the
 - **Not built yet:** the deep canvas lessons (2D kinematics with the projectile simulation, Circular motion
   with period formulas, Collisions, Rotation, Torque and the rest). Each is a large hand-built page with
   simulations; they belong with the Phase 2 deep-course work.
+## Remaining pages (Nov 28)
+
+- **Settings** (`#/settings`): the canvas layout (side menu plus sections). Every old option is still there,
+  grouped as Profile, Study, Language, Look and accessibility, Privacy, Sign-in, Backup, and Delete account
+  (Reset progress for device-only accounts). Each section has its own Save button; they all save everything.
+- **Everything else the canvas doesn't cover** (Classes, Speed, Formulas, Calculator, Hardest, Contact,
+  Donate, Sponsor, Privacy, Terms, the flashcard editor, Learn, Test and Match, Admin, and the rest) keeps its
+  layout, and `css/legacy.css` gives its shared parts the canvas look: canvas-size titles, lined 22 px cards,
+  pill buttons that round down on hover, rounded segmented controls and fields, and the account and SAT
+  tool tab bars as chips. Narrow pages line up with the header's left edge instead of centering.
+- All 32 routes were checked at 390 px: no sideways scrolling and no console errors.
 ## Decisions made while building
 
 - **Signed-in header:** the old header's Dashboard, Your fox, Classes, Settings, Support, Admin, dark mode

@@ -91,3 +91,13 @@ html.motion-ok :root .btn, html.motion-ok .btn { transition: border-radius var(-
 :root .page table.list { border-collapse: collapse; width: 100%; }
 :root .page table.list th { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--gray); text-align: left; border-bottom: 1px solid var(--line); padding: 10px 14px; }
 :root .page table.list td { border-bottom: 1px solid var(--line-3); padding: 12px 14px; }
+
+/* speed mode cards: lined, with the canvas selected state */
+:root .page .mode-card { border: 1px solid var(--line); border-radius: 22px; background: var(--card); padding: 18px 20px; }
+:root .page .mode-card:hover { border-color: var(--green); }
+:root .page .mode-card.on { border: 2px solid var(--green); background: #f3f7f4; box-shadow: none; }
+:root[data-theme="dark"] .page .mode-card.on { background: var(--green-soft); }
+/* styles.css removes card borders with !important; the canvas cards have a 1px line, so put it back inside .page. */
+:root .page .card, :root .page .mode-card { border: 1px solid var(--line) !important; }
+:root .page .mode-card.on { border: 2px solid var(--green) !important; }
+:root .page .card.flush, :root .page .card.empty { border: 0 !important; }
