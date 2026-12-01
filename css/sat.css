@@ -377,9 +377,9 @@ html.motion-ok .sr-row .ui-icon { transition: transform .2s var(--ease-out); }
 .dc-o:hover { border-color: var(--green); }
 .dc-o.right { border: 2px solid var(--green); background: var(--ok-soft); } .dc-o.right .qp-l { background: var(--green); border-color: var(--green); color: #fff; }
 .dc-o.wrong { border: 2px solid var(--red); background: var(--red-soft); } .dc-o.wrong .qp-l { background: var(--red); border-color: var(--red); color: #fff; }
-.dc-fb { margin-top: 10px; padding: 11px 14px; border-radius: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); border-left: 3px solid; }
-.dc-fb.ok { background: var(--ok-soft); border-color: var(--green); } .dc-fb.ok b { color: var(--green); }
-.dc-fb.no { background: var(--red-soft); border-color: var(--red); } .dc-fb.no b { color: var(--red); }
+.dc-fb { margin-top: 10px; padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); border: 1px solid transparent; }
+.dc-fb.ok { background: #eef8f1; border-color: #cfe6d7; } .dc-fb.ok b { color: var(--green); }
+.dc-fb.no { background: #fbf3f2; border-color: #f0d9d6; } .dc-fb.no b { color: var(--red); }
 .dc-hint, .dc-note { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--gray); }
 .dc-work { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
 .dc-steps { flex: 1 1 340px; min-width: 0; }
@@ -452,3 +452,37 @@ html.motion-ok .sr-row .ui-icon { transition: transform .2s var(--ease-out); }
 .ex-card { font: inherit; border: 0; cursor: pointer; text-align: left; }
 .ptl .go { min-height: 44px; }
 @media (max-width: 760px) { .dc-nav { flex: 1 1 100%; display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .dc-g { margin: 0; display: flex; } .dc-gh { display: none; } .dc-gl { margin: 0; display: flex; gap: 6px; } .dc-l { flex: none; width: 220px; scroll-snap-align: start; } .dc-old { flex: none; } }
+
+/* Step-by-step timeline (like the OnePrep explanation layout): "Step 1: ..." with a dot on a thin line,
+   the line to type shown as Desmos would show it, and plain "Why" / "Watch out" notes, no colored boxes. */
+.dc-tl { gap: 0; margin-top: 16px; }
+.dc-tl > li { position: relative; border: 0; border-radius: 0; background: none; padding: 0 0 22px 30px; }
+.dc-tl > li.on { border: 0; background: none; }
+:root[data-theme="dark"] .dc-tl > li.on { background: none; }
+.dc-tl > li::before { content: ''; position: absolute; left: 6px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+.dc-tl > li:last-child::before { display: none; }
+.dc-tl > li.later { opacity: .5; }
+.dc-tl .n { position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 7px; background: #9aa29d; }
+.dc-tl > li:not(.on) .n { background: #c9cfcb; }
+.dc-tl > li.on .n { background: var(--green); box-shadow: 0 0 0 4px var(--green-soft, #e1efe6); }
+.dc-tl .b { gap: 10px; }
+.dc-tl .sh { font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.dc-tl > li > div > b { font-size: 17px; font-weight: 600; }
+.dc-tl .type { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.dc-tl .chip { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; overflow-x: auto; padding: 10px 16px; border-radius: 14px; border: 2px solid #eceeed; background: var(--card); font-size: 18px; }
+.dc-tl .chip i { flex: none; width: 12px; height: 12px; border-radius: 6px; }
+.dc-tl .keys { font-size: 13px; color: var(--gray); }
+.dc-tl .keys code { font-size: 13px; padding: 1px 6px; }
+.dc-tl .shows, .dc-tl .why, .dc-tl .not { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.dc-tl .shows b, .dc-tl .why b { color: var(--ink); font-weight: 650; }
+.dc-tl .not { padding: 0; border: 0; border-radius: 0; background: none; }
+:root[data-theme="dark"] .dc-tl .not { background: none; }
+.dc-tl .not b { color: #a3461a; font-weight: 650; }
+.dc-ans { background: #eef8f1; border: 1px solid #cfe6d7; }
+.dc-ans .not { border-top-color: #cfe6d7; }
+:root[data-theme="dark"] .dc-ans, :root[data-theme="dark"] .dc-fb.ok, :root[data-theme="dark"] .dc-fb.no { background: var(--panel); border-color: var(--line); }
+.dc-tl > li > button, .dc-tl .b, .dc-tl .type { min-width: 0; max-width: 100%; }
+.dc-tl .chip { min-width: 0; }
+.dc-tl .keys, .dc-tl .keys code { overflow-wrap: anywhere; }
+.dc-tl { grid-template-columns: minmax(0, 1fr); }
+.dc-tl > li { min-width: 0; }

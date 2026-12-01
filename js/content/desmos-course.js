@@ -20,63 +20,62 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q9",
     "tag": "Algebra",
-    "text": "The function $h$ is defined by $h(x) = \\sqrt{x} + 250$. What is the value of $h(x)$ when $x = 64$?",
+    "text": "The function $h$ is defined by $h(x) = \\sqrt{x} + 175$. What is the value of $h(81)$?",
     "opts": [
-     "8",
-     "250",
-     "258",
-     "314"
+     "9",
+     "175",
+     "184",
+     "256"
     ],
     "correct": 2,
     "whys": [
-     "$8$ is $\\sqrt{64}$ alone. You still have to add $250$.",
-     "$250$ leaves out the $\\sqrt{x}$ part.",
+     "$9$ is $\\sqrt{81}$ alone. You still have to add $175$.",
+     "$175$ leaves out the $\\sqrt{x}$ part.",
      "",
-     "$314$ adds $64$ instead of $\\sqrt{64}$."
+     "$256$ adds $81$ instead of $\\sqrt{81}$."
     ],
-    "answer": "258",
-    "after": "$\\sqrt{64} = 8$, and $8 + 250 = 258$.",
+    "answer": "184",
+    "after": "$\\sqrt{81} = 9$, and $9 + 175 = 184$.",
     "win": [
      -10,
-     100,
+     110,
      -20,
-     300
+     220
     ],
     "steps": [
      {
       "say": "Name the function. Type sqrt for the square root.",
-      "type": "h(x)=sqrt(x)+250",
-      "latex": "h(x)=\\sqrt{x}+250",
-      "shows": "A curve that starts at height 250.",
+      "type": "h(x)=sqrt(x)+175",
+      "latex": "h(x)=\\sqrt{x}+175",
+      "shows": "A curve that starts at height 175.",
       "value": "",
       "why": "Naming it $h$ saves it, so you can ask for any input without retyping.",
-      "not": "Typing sqrt(x+250). That puts the $250$ under the square root."
+      "not": "Typing sqrt(x+175). That puts the $175$ under the square root."
      },
      {
-      "say": "Ask for $h(64)$.",
-      "type": "h(64)",
-      "latex": "h(64)",
-      "shows": "$= 258$",
-      "value": "= 258",
-      "why": "“The value of $h(x)$ when $x = 64$” means put $64$ in for $x$.",
-      "not": "Answering $64$. That’s the input, not the output."
+      "say": "Ask for $h(81)$.",
+      "type": "h(81)",
+      "latex": "h(81)",
+      "shows": "$= 184$",
+      "value": "= 184",
+      "why": "$h(81)$ means put $81$ in for $x$.",
+      "not": "Answering $81$. That’s the input, not the output."
      }
     ],
     "hand": [
      {
-      "h": "Put 64 in for x",
-      "t": "$h(64) = \\sqrt{64} + 250$",
-      "why": "“When $x = 64$” means replace every $x$ with $64$."
+      "h": "Put 81 in for x",
+      "t": "$h(81) = \\sqrt{81} + 175$",
+      "why": "Replace every $x$ with $81$."
      },
      {
       "h": "Take the square root first",
-      "t": "$\\sqrt{64} = 8$",
+      "t": "$\\sqrt{81} = 9$",
       "why": "The root applies to x before anything is added."
      },
      {
       "h": "Add",
-      "t": "$8 + 250 = 258$",
-      "why": ""
+      "t": "$9 + 175 = 184$"
      }
     ]
    },
@@ -85,71 +84,70 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q5",
     "tag": "Algebra",
-    "text": "The function $f$ is defined by $f(x) = 7(3x + 2)$. For what value of $x$ does $f(x) = 77$?",
+    "text": "The function $f$ is defined by $f(x) = 6(2x + 5)$. For what value of $x$ is $f(x) = 90$?",
     "opts": [
-     "3",
-     "11",
-     "25",
-     "1,631"
+     "5",
+     "15",
+     "42.5",
+     "1,110"
     ],
     "correct": 0,
     "whys": [
      "",
-     "$11$ is what $3x + 2$ equals. Keep going: $3x + 2 = 11$ gives $x = 3$.",
-     "$25$ comes from dropping the $7$: $3x + 2 = 77$.",
-     "$1{,}631$ is $f(77)$. Here $77$ is the output, and the question asks for the input."
+     "$15$ is what $2x + 5$ equals. Keep going: $2x + 5 = 15$ gives $x = 5$.",
+     "$42.5$ comes from dropping the $6$: $2x + 5 = 90$.",
+     "$1{,}110$ is $f(90)$. Here $90$ is the output, and the question asks for the input."
     ],
-    "answer": "3",
-    "after": "$7(3 \\cdot 3 + 2) = 7(11) = 77$",
+    "answer": "5",
+    "after": "$6(2 \\cdot 5 + 5) = 6(15) = 90$",
     "win": [
      -2,
-     6,
+     8,
      -20,
-     120
+     130
     ],
     "steps": [
      {
       "say": "Name the function.",
-      "type": "f(x)=7(3x+2)",
-      "latex": "f(x)=7(3x+2)",
+      "type": "f(x)=6(2x+5)",
+      "latex": "f(x)=6(2x+5)",
       "shows": "A steep line.",
       "value": "",
-      "why": "With $f$ named, you can compare its height to $77$."
+      "why": "With $f$ named, you can compare its height to $90$."
      },
      {
       "say": "Graph the output they give you.",
-      "type": "y=77",
-      "latex": "y=77",
-      "shows": "A flat line at 77.",
+      "type": "y=90",
+      "latex": "y=90",
+      "shows": "A flat line at 90.",
       "value": "",
-      "why": "“$f(x) = 77$” asks where the function’s height is $77$. A horizontal line marks that height.",
-      "not": "Typing f(77). That puts $77$ in as the input; here $77$ is the output."
+      "why": "“$f(x) = 90$” asks where the function’s height is $90$. A horizontal line marks that height.",
+      "not": "Typing f(90). That puts $90$ in as the input; here $90$ is the output."
      },
      {
       "say": "Click where they cross. Read the x.",
       "type": "",
       "latex": "",
-      "shows": "$(3, 77)$, so $x = 3$.",
+      "shows": "$(5, 90)$, so $x = 5$.",
       "value": "",
-      "why": "At the crossing the function’s height is exactly $77$, and the $x$ there is the input that produces it.",
-      "not": "Answering $77$, the $y$ of the crossing."
+      "why": "At the crossing the function’s height is exactly $90$, and the $x$ there is the input that produces it.",
+      "not": "Answering $90$, the $y$ of the crossing."
      }
     ],
     "hand": [
      {
-      "h": "Set the function equal to 77",
-      "t": "$7(3x + 2) = 77$",
-      "why": ""
+      "h": "Set the function equal to 90",
+      "t": "$6(2x + 5) = 90$"
      },
      {
-      "h": "Divide both sides by 7",
-      "t": "$3x + 2 = 11$",
-      "why": "The 7 is the last thing done to x, so undo it first."
+      "h": "Divide both sides by 6",
+      "t": "$2x + 5 = 15$",
+      "why": "The 6 is the last thing done to x, so undo it first."
      },
      {
-      "h": "Subtract 2, then divide by 3",
-      "t": "$3x = 9$, so $x = 3$",
-      "why": "Check: $7(3 \\cdot 3 + 2) = 7 \\cdot 11 = 77$."
+      "h": "Subtract 5, then divide by 2",
+      "t": "$2x = 10$, so $x = 5$",
+      "why": "Check: $6(2 \\cdot 5 + 5) = 6 \\cdot 15 = 90$."
      }
     ]
    },
@@ -222,72 +220,71 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q4",
     "tag": "Advanced Math",
-    "text": "$6x^2 - 30 = 120$. What is the positive solution to the given equation?",
+    "text": "$5x^2 - 20 = 160$. What is the positive solution to the equation?",
     "opts": [
-     "5",
-     "15",
-     "25",
-     "150"
+     "6",
+     "28",
+     "36",
+     "180"
     ],
     "correct": 0,
     "whys": [
      "",
-     "$15$ comes from $6x^2 = 90$: the $30$ was subtracted instead of added.",
-     "$25$ is $x^2$. Take the square root.",
-     "$150$ is $6x^2$. Divide by $6$, then take the square root."
+     "$28$ comes from $5x^2 = 140$: the $20$ was subtracted instead of added, and the root was never taken.",
+     "$36$ is $x^2$. Take the square root.",
+     "$180$ is $5x^2$. Divide by $5$, then take the square root."
     ],
-    "answer": "5",
-    "after": "$6(25) - 30 = 120$",
+    "answer": "6",
+    "after": "$5(36) - 20 = 160$",
     "win": [
-     -8,
-     8,
+     -9,
+     9,
      -40,
-     160
+     220
     ],
     "steps": [
      {
       "say": "Graph the left side.",
-      "type": "y=6x^2-30",
-      "latex": "y=6x^{2}-30",
+      "type": "y=5x^2-20",
+      "latex": "y=5x^{2}-20",
       "shows": "A parabola.",
       "value": "",
       "why": "Each side of the equation is a function of $x$. Where they’re equal, their graphs meet.",
-      "not": "Typing 6x2. Without the ^ it isn’t squared."
+      "not": "Typing 5x2. Without the ^ it isn’t squared."
      },
      {
       "say": "Graph the right side.",
-      "type": "y=120",
-      "latex": "y=120",
-      "shows": "A flat line at 120.",
+      "type": "y=160",
+      "latex": "y=160",
+      "shows": "A flat line at 160.",
       "value": "",
       "why": "The right side is a number, so its graph is a horizontal line at that height.",
-      "not": "Graphing only the left side and reading its $x$-intercepts. Those solve $6x^2 - 30 = 0$, not $= 120$."
+      "not": "Graphing only the left side and reading its $x$-intercepts. Those solve $5x^2 - 20 = 0$, not $= 160$."
      },
      {
       "say": "Click both crossings. Pick the positive x.",
       "type": "",
       "latex": "",
-      "shows": "$(-5, 120)$ and $(5, 120)$. Positive: $5$.",
+      "shows": "$(-6, 160)$ and $(6, 160)$. Positive: $6$.",
       "value": "",
       "why": "A parabola that opens up crosses a high horizontal line twice, once on each side.",
-      "not": "Answering $120$, the height of both crossings."
+      "not": "Answering $160$, the height of both crossings."
      }
     ],
     "hand": [
      {
-      "h": "Add 30 to both sides",
-      "t": "$6x^2 = 150$",
+      "h": "Add 20 to both sides",
+      "t": "$5x^2 = 180$",
       "why": "Get the $x^2$ term alone first."
      },
      {
-      "h": "Divide by 6",
-      "t": "$x^2 = 25$",
-      "why": ""
+      "h": "Divide by 5",
+      "t": "$x^2 = 36$"
      },
      {
       "h": "Take the square root",
-      "t": "$x = 5$ or $x = -5$",
-      "why": "Both $5^2$ and $(-5)^2$ are $25$. The question wants the positive one."
+      "t": "$x = 6$ or $x = -6$",
+      "why": "Both $6^2$ and $(-6)^2$ are $36$. The question wants the positive one."
      }
     ]
    },
@@ -296,21 +293,21 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q19",
     "tag": "Advanced Math",
-    "text": "$x^2 + 9x + 11 = 0$. One solution to the given equation can be written as $x = \\dfrac{-9 + \\sqrt{k}}{2}$, where $k$ is a constant. What is the value of $k$?",
-    "answer": "37",
-    "after": "$k = 9^2 - 4(1)(11) = 81 - 44 = 37$",
-    "whyNot": "Not $125$: that adds $44$ instead of subtracting it. Not $-1.459$: that’s the solution $x$, not $k$.",
+    "text": "$x^2 + 7x + 5 = 0$. One solution to the equation can be written as $x = \\dfrac{-7 + \\sqrt{k}}{2}$, where $k$ is a constant. What is the value of $k$?",
+    "answer": "29",
+    "after": "$k = 7^2 - 4(1)(5) = 49 - 20 = 29$",
+    "whyNot": "Not $69$: that adds $20$ instead of subtracting it. Not $-0.807$: that’s the solution $x$, not $k$.",
     "win": [
+     -8,
+     2,
      -10,
-     3,
-     -12,
-     12
+     10
     ],
     "steps": [
      {
       "say": "Graph the left side as y =.",
-      "type": "y=x^2+9x+11",
-      "latex": "y=x^{2}+9x+11",
+      "type": "y=x^2+7x+5",
+      "latex": "y=x^{2}+7x+5",
       "shows": "A parabola crossing the x-axis twice.",
       "value": "",
       "why": "Solutions of “$= 0$” are where the graph crosses the $x$-axis, because there $y = 0$."
@@ -319,31 +316,31 @@ export const DESMOS_LESSONS = [
       "say": "Click the crossing on the right.",
       "type": "",
       "latex": "",
-      "shows": "$(-1.459, 0)$. Click it for more digits: $-1.45862$.",
+      "shows": "$(-0.807, 0)$. Click it for more digits: $-0.80742$.",
       "value": "",
-      "why": "$\\dfrac{-9 + \\sqrt{k}}{2}$ adds the square root, so it’s the larger solution: the crossing on the right.",
-      "not": "Using the left crossing, $-7.541$. That one is $\\dfrac{-9 - \\sqrt{k}}{2}$."
+      "why": "$\\dfrac{-7 + \\sqrt{k}}{2}$ adds the square root, so it’s the larger solution: the crossing on the right.",
+      "not": "Using the left crossing, $-6.193$. That one is $\\dfrac{-7 - \\sqrt{k}}{2}$."
      },
      {
       "say": "Let **~** find $k$: the form on the left, the crossing on the right.",
-      "type": "[(-9+sqrt(k))/2]~[-1.45862]",
-      "latex": "\\left[\\frac{-9+\\sqrt{k}}{2}\\right]\\sim\\left[-1.45862\\right]",
-      "shows": "$k \\approx 37.0000$, so $k = 37$.",
-      "value": "k = 37",
+      "type": "[(-7+sqrt(k))/2]~[-0.80742]",
+      "latex": "\\left[\\frac{-7+\\sqrt{k}}{2}\\right]\\sim\\left[-0.80742\\right]",
+      "shows": "$k \\approx 29.0000$, so $k = 29$.",
+      "value": "k = 29",
       "why": "~ finds the $k$ that makes the formula equal the solution you just read. The tiny leftover decimal comes from rounding the crossing.",
-      "not": "Stopping at $-1.459$. That’s $x$; the question asks for $k$."
+      "not": "Stopping at $-0.807$. That’s $x$; the question asks for $k$."
      }
     ],
     "hand": [
      {
       "h": "Match it to the quadratic formula",
-      "t": "$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = 9$, $c = 11$",
+      "t": "$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = 7$, $c = 5$",
       "why": "The given form is the quadratic formula with the $+$ sign, so $k$ is whatever is under the root."
      },
      {
       "h": "Compute what’s under the root",
-      "t": "$k = b^2 - 4ac = 81 - 4(1)(11) = 81 - 44 = 37$",
-      "why": "Watch the minus: $-4ac$ subtracts $44$."
+      "t": "$k = b^2 - 4ac = 49 - 4(1)(5) = 49 - 20 = 29$",
+      "why": "Watch the minus: $-4ac$ subtracts $20$."
      }
     ]
    },
@@ -425,59 +422,57 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q5",
     "tag": "Algebra",
-    "text": "$x + y = 118$ and $x + y + y = 150$. The solution to the given system of equations is $(x, y)$. What is the value of $y$?",
-    "answer": "32",
-    "after": "The lines cross at $(86, 32)$.",
-    "whyNot": "Not $86$: that’s $x$.",
+    "text": "$x + y = 96$ and $x + y + y = 131$. The solution to the system is $(x, y)$. What is the value of $y$?",
+    "answer": "35",
+    "after": "The lines cross at $(61, 35)$.",
+    "whyNot": "Not $61$: that’s $x$.",
     "win": [
      -10,
-     160,
+     140,
      -20,
-     140
+     110
     ],
     "steps": [
      {
       "say": "Type the first equation as it is.",
-      "type": "x+y=118",
-      "latex": "x+y=118",
+      "type": "x+y=96",
+      "latex": "x+y=96",
       "shows": "A line.",
       "value": "",
       "why": "Desmos graphs equations in any form, so there’s nothing to rearrange."
      },
      {
       "say": "Type the second exactly as written, with both $y$’s.",
-      "type": "x+y+y=150",
-      "latex": "x+y+y=150",
+      "type": "x+y+y=131",
+      "latex": "x+y+y=131",
       "shows": "A second line.",
       "value": "",
       "why": "$x + y + y$ is $x + 2y$. Typing it as written avoids a slip.",
-      "not": "Reading it as $x + y = 150$. Then the lines are parallel and never cross."
+      "not": "Reading it as $x + y = 131$. Then the lines are parallel and never cross."
      },
      {
       "say": "Click the crossing. Read the y.",
       "type": "",
       "latex": "",
-      "shows": "$(86, 32)$, so $y = 32$.",
+      "shows": "$(61, 35)$, so $y = 35$.",
       "value": "",
       "why": "The crossing is the one point on both lines, so it makes both equations true.",
-      "not": "Answering $86$, the $x$."
+      "not": "Answering $61$, the $x$."
      }
     ],
     "hand": [
      {
       "h": "Notice what changed",
-      "t": "The second equation is the first one plus one more $y$: $(x + y) + y = 150$.",
-      "why": ""
+      "t": "The second equation is the first one plus one more $y$: $(x + y) + y = 131$."
      },
      {
       "h": "Substitute",
-      "t": "$118 + y = 150$",
-      "why": "The first equation says $x + y = 118$."
+      "t": "$96 + y = 131$",
+      "why": "The first equation says $x + y = 96$."
      },
      {
       "h": "Solve",
-      "t": "$y = 32$",
-      "why": ""
+      "t": "$y = 35$"
      }
     ]
    },
@@ -486,42 +481,42 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q12",
     "tag": "Advanced Math",
-    "text": "$x + 7 = 15$ and $y = 3x^2 - 2$. At what point $(x, y)$ do the graphs of the equations in the given system intersect?",
+    "text": "$x + 4 = 10$ and $y = 2x^2 - 5$. At what point $(x, y)$ do the graphs of the two equations intersect?",
     "opts": [
-     "(8, 190)",
-     "(8, 194)",
-     "(15, 673)",
-     "(22, 1,450)"
+     "(6, 67)",
+     "(6, 77)",
+     "(10, 195)",
+     "(14, 387)"
     ],
     "correct": 0,
     "whys": [
      "",
-     "$194$ adds the $2$: $3(64) + 2$.",
-     "$x = 15$ skips solving $x + 7 = 15$.",
-     "$x = 22$ adds $7$ instead of subtracting it."
+     "$77$ adds the $5$: $2(36) + 5$.",
+     "$x = 10$ skips solving $x + 4 = 10$.",
+     "$x = 14$ adds $4$ instead of subtracting it."
     ],
-    "answer": "$(8, 190)$",
-    "after": "$x = 8$, and $3(64) - 2 = 190$.",
+    "answer": "$(6, 67)$",
+    "after": "$x = 6$, and $2(36) - 5 = 67$.",
     "win": [
      -2,
-     12,
+     10,
      -20,
-     260
+     100
     ],
     "steps": [
      {
       "say": "Type the first equation.",
-      "type": "x+7=15",
-      "latex": "x+7=15",
-      "shows": "A vertical line at $x = 8$.",
+      "type": "x+4=10",
+      "latex": "x+4=10",
+      "shows": "A vertical line at $x = 6$.",
       "value": "",
       "why": "An equation with only $x$ is a vertical line: every point on it has the same $x$.",
       "not": "Expecting a slanted line. There’s no $y$ in this equation."
      },
      {
       "say": "Type the second.",
-      "type": "y=3x^2-2",
-      "latex": "y=3x^{2}-2",
+      "type": "y=2x^2-5",
+      "latex": "y=2x^{2}-5",
       "shows": "A steep parabola.",
       "value": "",
       "why": ""
@@ -530,7 +525,7 @@ export const DESMOS_LESSONS = [
       "say": "Zoom out if needed. Click the crossing.",
       "type": "",
       "latex": "",
-      "shows": "$(8, 190)$",
+      "shows": "$(6, 67)$",
       "value": "",
       "why": "The parabola is steep, so the crossing is high up.",
       "not": "Deciding there’s no crossing because it’s off the screen. Zoom out once first."
@@ -539,18 +534,16 @@ export const DESMOS_LESSONS = [
     "hand": [
      {
       "h": "Solve the first equation",
-      "t": "$x = 15 - 7 = 8$",
-      "why": ""
+      "t": "$x = 10 - 4 = 6$"
      },
      {
       "h": "Put x into the second",
-      "t": "$y = 3(8)^2 - 2 = 3(64) - 2 = 190$",
-      "why": "Square first, then multiply by 3, then subtract."
+      "t": "$y = 2(6)^2 - 5 = 2(36) - 5 = 67$",
+      "why": "Square first, then multiply by 2, then subtract."
      },
      {
       "h": "Write the point",
-      "t": "$(8, 190)$",
-      "why": ""
+      "t": "$(6, 67)$"
      }
     ]
    },
@@ -630,21 +623,21 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 2 · Q22 (simpler)",
     "tag": "Advanced Math",
-    "text": "$f(x) = 2x^2 - 16x + 35$. What is the minimum value of $f(x)$?",
-    "answer": "3",
-    "after": "The lowest point is $(4, 3)$.",
-    "whyNot": "Not $4$: that’s where the minimum happens. Not $35$: that’s $f(0)$.",
+    "text": "$f(x) = 3x^2 - 18x + 31$. What is the minimum value of $f(x)$?",
+    "answer": "4",
+    "after": "The lowest point is $(3, 4)$.",
+    "whyNot": "Not $3$: that’s where the minimum happens. Not $31$: that’s $f(0)$.",
     "win": [
      -2,
-     10,
+     8,
      -5,
      40
     ],
     "steps": [
      {
       "say": "Type the function.",
-      "type": "f(x)=2x^2-16x+35",
-      "latex": "f(x)=2x^{2}-16x+35",
+      "type": "f(x)=3x^2-18x+31",
+      "latex": "f(x)=3x^{2}-18x+31",
       "shows": "A parabola opening up.",
       "value": "",
       "why": "The $x^2$ term is positive, so it opens up and has a lowest point."
@@ -653,21 +646,21 @@ export const DESMOS_LESSONS = [
       "say": "Click the lowest point.",
       "type": "",
       "latex": "",
-      "shows": "$(4, 3)$. Minimum value: $3$.",
+      "shows": "$(3, 4)$. Minimum value: $4$.",
       "value": "",
       "why": "The minimum value is the smallest output: the $y$ of the lowest point.",
-      "not": "Answering $4$, the $x$."
+      "not": "Answering $3$, the $x$."
      }
     ],
     "hand": [
      {
       "h": "Find the x of the vertex",
-      "t": "$x = -\\dfrac{b}{2a} = -\\dfrac{-16}{2(2)} = 4$",
+      "t": "$x = -\\dfrac{b}{2a} = -\\dfrac{-18}{2(3)} = 3$",
       "why": "A parabola is symmetric, and its turning point is at $-\\tfrac{b}{2a}$."
      },
      {
       "h": "Plug it in",
-      "t": "$f(4) = 2(16) - 64 + 35 = 3$",
+      "t": "$f(3) = 3(9) - 54 + 31 = 4$",
       "why": "The minimum value is the output at that x."
      }
     ]
@@ -677,33 +670,33 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q22",
     "tag": "Advanced Math",
-    "text": "$f(x) = -5x^2 + 40x - 60$. The function $f$ is defined by the given equation. Which of the following equivalent forms of the equation displays the maximum value of the function as a constant or coefficient?",
+    "text": "The function $f$ is defined by $f(x) = -4x^2 + 24x - 20$. Which equivalent form shows the maximum value of $f$ as a constant or coefficient?",
     "opts": [
-     "$f(x) = -5x^2 + 30x + 10x - 60$",
-     "$f(x) = -5x(x - 6) + 10(x - 6)$",
-     "$f(x) = -5(x - 4)^2 + 20$",
-     "$f(x) = -5(x - 6)(x - 2)$"
+     "$f(x) = -4x^2 + 20x + 4x - 20$",
+     "$f(x) = -4x(x - 5) + 4(x - 5)$",
+     "$f(x) = -4(x - 3)^2 + 16$",
+     "$f(x) = -4(x - 5)(x - 1)$"
     ],
     "correct": 2,
     "whys": [
-     "This only splits $40x$ into two terms. No number in it is the maximum.",
-     "Factoring by grouping shows the root $6$, not the maximum.",
+     "This only splits $24x$ into two terms. No number in it is the maximum.",
+     "Factoring by grouping shows the root $5$, not the maximum.",
      "",
-     "Factored form shows the roots, $6$ and $2$. The maximum is between them but isn’t written."
+     "Factored form shows the roots, $5$ and $1$. The maximum is between them but isn’t written."
     ],
     "answer": "(C)",
-    "after": "The vertex is $(4, 20)$, and only C shows the $20$.",
+    "after": "The vertex is $(3, 16)$, and only C shows the $16$.",
     "win": [
      -1,
-     8,
+     7,
      -10,
-     30
+     24
     ],
     "steps": [
      {
       "say": "Type the function.",
-      "type": "f(x)=-5x^2+40x-60",
-      "latex": "f(x)=-5x^{2}+40x-60",
+      "type": "f(x)=-4x^2+24x-20",
+      "latex": "f(x)=-4x^{2}+24x-20",
       "shows": "A parabola opening down.",
       "value": "",
       "why": "A negative $x^2$ term means it opens down, so it has a maximum."
@@ -712,35 +705,33 @@ export const DESMOS_LESSONS = [
       "say": "Click the top point.",
       "type": "",
       "latex": "",
-      "shows": "$(4, 20)$. The maximum value is $20$.",
+      "shows": "$(3, 16)$. The maximum value is $16$.",
       "value": "",
       "why": "The maximum value is the $y$ of the vertex.",
-      "not": "Looking for a $4$ in the choices. The question asks for the maximum **value**, $20$."
+      "not": "Looking for a $3$ in the choices. The question asks for the maximum **value**, $16$."
      },
      {
-      "say": "Find the choice with $20$ written in it.",
+      "say": "Find the choice with $16$ written in it.",
       "type": "",
       "latex": "",
-      "shows": "Only C: $-5(x - 4)^2 + 20$.",
+      "shows": "Only C: $-4(x - 3)^2 + 16$.",
       "value": "",
-      "why": "Vertex form $a(x - h)^2 + k$ shows the vertex $(h, k)$, so $k = 20$ is the maximum.",
+      "why": "Vertex form $a(x - h)^2 + k$ shows the vertex $(h, k)$, so $k = 16$ is the maximum.",
       "not": "Picking D because it’s factored. Factored form shows the roots, not the maximum."
      }
     ],
     "hand": [
      {
       "h": "Find the vertex x",
-      "t": "$x = -\\dfrac{40}{2(-5)} = 4$",
-      "why": ""
+      "t": "$x = -\\dfrac{24}{2(-4)} = 3$"
      },
      {
       "h": "Find the maximum value",
-      "t": "$f(4) = -5(16) + 160 - 60 = 20$",
-      "why": ""
+      "t": "$f(3) = -4(9) + 72 - 20 = 16$"
      },
      {
       "h": "Write vertex form",
-      "t": "$-5(x - 4)^2 + 20$: choice C",
+      "t": "$-4(x - 3)^2 + 16$: choice C",
       "why": "In $a(x - h)^2 + k$, the constant $k$ is the maximum or minimum value."
      }
     ]
@@ -809,34 +800,34 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q16",
     "tag": "Advanced Math",
-    "text": "Which quadratic equation has exactly one distinct real solution?",
+    "text": "Which equation has exactly one distinct real solution?",
     "opts": [
-     "$(x - 9)^2 = 0$",
-     "$(x - 9)^2 = -36$",
-     "$(x - 9)^2 = 36$",
-     "$(x - 9)^2 = 81$"
+     "$(x + 4)^2 = 25$",
+     "$(x + 4)^2 = 0$",
+     "$(x + 4)^2 = -16$",
+     "$(x + 4)^2 = 49$"
     ],
-    "correct": 0,
+    "correct": 1,
     "whys": [
+     "$x + 4 = 5$ or $-5$: two solutions.",
      "",
      "A square can’t be negative, so this has no real solutions.",
-     "$x - 9 = 6$ or $-6$: two solutions.",
-     "$x - 9 = 9$ or $-9$: two solutions."
+     "$x + 4 = 7$ or $-7$: two solutions."
     ],
-    "answer": "(A)",
+    "answer": "(B)",
     "after": "Only $0$ touches the parabola at exactly one point, its vertex.",
     "win": [
-     0,
-     18,
-     -40,
-     90
+     -14,
+     6,
+     -25,
+     60
     ],
     "steps": [
      {
       "say": "Type the left side once.",
-      "type": "y=(x-9)^2",
-      "latex": "y=(x-9)^{2}",
-      "shows": "A parabola with its lowest point at (9, 0).",
+      "type": "y=(x+4)^2",
+      "latex": "y=(x+4)^{2}",
+      "shows": "A parabola with its lowest point at $(-4, 0)$.",
       "value": "",
       "why": "Every choice has the same left side. Only the right side changes."
      },
@@ -846,10 +837,10 @@ export const DESMOS_LESSONS = [
       "latex": "y=c",
       "shows": "A flat line you can drag.",
       "value": "",
-      "why": "Each choice is “$(x - 9)^2 = $ a number.” One slider tries all four numbers on one graph."
+      "why": "Each choice is “$(x + 4)^2 = $ a number.” One slider tries all four numbers on one graph."
      },
      {
-      "say": "Set $c$ to $-36$, $0$, $36$, $81$. Count crossings.",
+      "say": "Set $c$ to $25$, $0$, $-16$, $49$. Count crossings.",
       "type": "c=0",
       "latex": "c=0",
       "shows": "At $c = 0$ the line just touches the vertex: one crossing. Negative: none. Positive: two.",
@@ -861,12 +852,11 @@ export const DESMOS_LESSONS = [
     "hand": [
      {
       "h": "Undo the square",
-      "t": "$(x - 9)^2 = c$ means $x - 9 = \\pm\\sqrt{c}$",
-      "why": ""
+      "t": "$(x + 4)^2 = c$ means $x + 4 = \\pm\\sqrt{c}$"
      },
      {
       "h": "Check each c",
-      "t": "$c > 0$: two answers. $c = 0$: one, $x = 9$. $c < 0$: none.",
+      "t": "$c > 0$: two answers. $c = 0$: one, $x = -4$. $c < 0$: none.",
       "why": "$+\\sqrt{0}$ and $-\\sqrt{0}$ are the same number, so they make one solution."
      }
     ]
@@ -876,7 +866,7 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q25",
     "tag": "Algebra",
-    "text": "$4x + 6y = 9$. The given equation is one equation in a system of two linear equations. If the system of equations has at least one solution, which of the following equations could be the other equation in the system? I. $6x + 9y = 13.5$ II. $2x + 3y = 5$",
+    "text": "$6x + 4y = 10$ is one equation in a system of two linear equations. The system has at least one solution. Which of these could be the other equation? I. $9x + 6y = 15$ II. $3x + 2y = 6$",
     "opts": [
      "I only",
      "II only",
@@ -895,22 +885,22 @@ export const DESMOS_LESSONS = [
     "win": [
      -4,
      6,
-     -4,
+     -6,
      6
     ],
     "steps": [
      {
       "say": "Type the given equation.",
-      "type": "4x+6y=9",
-      "latex": "4x+6y=9",
+      "type": "6x+4y=10",
+      "latex": "6x+4y=10",
       "shows": "A line.",
       "value": "",
       "why": ""
      },
      {
       "say": "Type equation I.",
-      "type": "6x+9y=13.5",
-      "latex": "6x+9y=13.5",
+      "type": "9x+6y=15",
+      "latex": "9x+6y=15",
       "shows": "It lands exactly on top of the first line.",
       "value": "",
       "why": "The same line shares every point: infinitely many solutions, which counts as “at least one.”",
@@ -918,29 +908,28 @@ export const DESMOS_LESSONS = [
      },
      {
       "say": "Type equation II.",
-      "type": "2x+3y=5",
-      "latex": "2x+3y=5",
+      "type": "3x+2y=6",
+      "latex": "3x+2y=6",
       "shows": "A separate line, parallel to the first.",
       "value": "",
       "why": "Parallel lines never meet: no solution.",
-      "not": "Picking II because $2x + 3y$ is half of $4x + 6y$. Half of $9$ is $4.5$, not $5$."
+      "not": "Picking II because $3x + 2y$ is half of $6x + 4y$. Half of $10$ is $5$, not $6$."
      }
     ],
     "hand": [
      {
       "h": "Scale I to compare",
-      "t": "$6x + 9y = 13.5$ divided by $1.5$ is $4x + 6y = 9$.",
+      "t": "$9x + 6y = 15$ divided by $1.5$ is $6x + 4y = 10$.",
       "why": "Same equation, so the same line."
      },
      {
       "h": "Scale II to compare",
-      "t": "$2x + 3y = 5$ times $2$ is $4x + 6y = 10$.",
+      "t": "$3x + 2y = 6$ times $2$ is $6x + 4y = 12$.",
       "why": "Same left side, different right side: parallel lines."
      },
      {
       "h": "Answer",
-      "t": "I only.",
-      "why": ""
+      "t": "I only."
      }
     ]
    },
@@ -1035,10 +1024,10 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q2 (one step further)",
     "tag": "Algebra",
-    "text": "If $3(x - 4) + 2 = 2x + 9$, what is the value of $x$?",
-    "answer": "19",
-    "after": "$3(15) + 2 = 47$ and $2(19) + 9 = 47$.",
-    "whyNot": "Not $11$: that comes from distributing $3(x - 4)$ as $3x - 4$.",
+    "text": "If $4(x - 3) + 5 = 3x + 8$, what is the value of $x$?",
+    "answer": "15",
+    "after": "$4(12) + 5 = 53$ and $3(15) + 8 = 53$.",
+    "whyNot": "Not $6$: that comes from distributing $4(x - 3)$ as $4x - 3$.",
     "win": [
      -10,
      10,
@@ -1050,36 +1039,35 @@ export const DESMOS_LESSONS = [
       "say": "Rename $x$ to $k$.",
       "type": "",
       "latex": "",
-      "shows": "You’ll solve $3(k - 4) + 2 = 2k + 9$.",
+      "shows": "You’ll solve $4(k - 3) + 5 = 3k + 8$.",
       "value": "",
       "why": "Desmos uses $x$ for the graph’s horizontal axis. Any other letter is an unknown it can solve for.",
       "not": "Keeping $x$. Desmos then draws a vertical line instead of giving a number."
      },
      {
       "say": "Left side in one list, right side in the other, **~** between.",
-      "type": "[3(k-4)+2]~[2k+9]",
-      "latex": "\\left[3\\left(k-4\\right)+2\\right]\\sim\\left[2k+9\\right]",
-      "shows": "$k = 19$, RMSE $= 0$.",
-      "value": "k = 19",
-      "why": "~ asks for the $k$ that makes the two sides match. RMSE $= 0$ means they match exactly, so $19$ really is the solution.",
+      "type": "[4(k-3)+5]~[3k+8]",
+      "latex": "\\left[4\\left(k-3\\right)+5\\right]\\sim\\left[3k+8\\right]",
+      "shows": "$k = 15$, RMSE $= 0$.",
+      "value": "k = 15",
+      "why": "~ asks for the $k$ that makes the two sides match. RMSE $= 0$ means they match exactly, so $15$ really is the solution.",
       "not": "Using = instead of ~. With =, Desmos makes a slider for $k$ and waits for you."
      }
     ],
     "hand": [
      {
-      "h": "Distribute the 3",
-      "t": "$3x - 12 + 2 = 2x + 9$",
-      "why": "The $3$ multiplies both $x$ and $-4$."
+      "h": "Distribute the 4",
+      "t": "$4x - 12 + 5 = 3x + 8$",
+      "why": "The $4$ multiplies both $x$ and $-3$."
      },
      {
       "h": "Combine like terms",
-      "t": "$3x - 10 = 2x + 9$",
-      "why": ""
+      "t": "$4x - 7 = 3x + 8$"
      },
      {
       "h": "Get x alone",
-      "t": "$x - 10 = 9$, so $x = 19$",
-      "why": "Subtract $2x$ from both sides, then add $10$."
+      "t": "$x - 7 = 8$, so $x = 15$",
+      "why": "Subtract $3x$ from both sides, then add $7$."
      }
     ]
    },
@@ -1088,10 +1076,10 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q27",
     "tag": "Algebra",
-    "text": "For a particular phone, the linear function $f$ gives the predicted battery life, in hours, for screen brightness settings between 100 and 500 nits. According to this function, the battery life is $25$ hours at $140$ nits and $13$ hours at $380$ nits. The equation $f(x) = -\\tfrac{1}{20}(x - a) + 25$ defines $f$, where $x$ is the brightness and $a$ is a constant. What is the value of $a$?",
-    "answer": "140",
-    "after": "When $x = a$, $f(x) = 25$, and the text says $f = 25$ at $x = 140$.",
-    "whyNot": "Not $380$: that’s where $f = 13$. Not $25$: that’s an output.",
+    "text": "For a particular e-bike, the linear function $f$ gives the predicted range, in miles, for rider weights between $100$ and $300$ pounds. The range is $40$ miles for a $150$-pound rider and $30$ miles for a $250$-pound rider. The equation $f(x) = -\\tfrac{1}{10}(x - a) + 40$ defines $f$, where $x$ is the rider’s weight and $a$ is a constant. What is the value of $a$?",
+    "answer": "150",
+    "after": "When $x = a$, $f(x) = 40$, and the text says $f = 40$ at $x = 150$.",
+    "whyNot": "Not $250$: that’s where $f = 30$. Not $40$: that’s an output.",
     "win": [
      -10,
      10,
@@ -1100,37 +1088,36 @@ export const DESMOS_LESSONS = [
     ],
     "steps": [
      {
-      "say": "Write one fact as a sentence: at $x = 380$, $f = 13$. Leave $a$ as the unknown.",
-      "type": "[-1/20(380-a)+25]~[13]",
-      "latex": "\\left[-\\frac{1}{20}\\left(380-a\\right)+25\\right]\\sim\\left[13\\right]",
-      "shows": "$a = 140$, RMSE $= 0$.",
-      "value": "a = 140",
+      "say": "Write one fact as a sentence: at $x = 250$, $f = 30$. Leave $a$ as the unknown.",
+      "type": "[-1/10(250-a)+40]~[30]",
+      "latex": "\\left[-\\frac{1}{10}\\left(250-a\\right)+40\\right]\\sim\\left[30\\right]",
+      "shows": "$a = 150$, RMSE $= 0$.",
+      "value": "a = 150",
       "why": "Plugging in a known input and output leaves $a$ as the only unknown, so ~ can find it.",
-      "not": "Typing $x$ in the list. Plug in the number, $380$."
+      "not": "Typing $x$ in the list. Plug in the number, $250$."
      },
      {
       "say": "Check it with the other fact.",
-      "type": "-1/20(140-a)+25",
-      "latex": "-\\frac{1}{20}\\left(140-a\\right)+25",
-      "shows": "$= 25$. Both facts work.",
-      "value": "= 25",
-      "why": "A second fact catches a typo: if this weren’t 25, something was typed wrong."
+      "type": "-1/10(150-a)+40",
+      "latex": "-\\frac{1}{10}\\left(150-a\\right)+40",
+      "shows": "$= 40$. Both facts work.",
+      "value": "= 40",
+      "why": "A second fact catches a typo: if this weren’t 40, something was typed wrong."
      }
     ],
     "hand": [
      {
       "h": "Look at the form",
-      "t": "$f(x) = -\\tfrac{1}{20}(x - a) + 25$",
-      "why": "When $x = a$, the parentheses are $0$, so $f(a) = 25$."
+      "t": "$f(x) = -\\tfrac{1}{10}(x - a) + 40$",
+      "why": "When $x = a$, the parentheses are $0$, so $f(a) = 40$."
      },
      {
-      "h": "Find where f is 25",
-      "t": "The text says $f = 25$ at $x = 140$.",
-      "why": ""
+      "h": "Find where f is 40",
+      "t": "The text says $f = 40$ at $x = 150$."
      },
      {
       "h": "Conclude",
-      "t": "$a = 140$",
+      "t": "$a = 150$",
       "why": "That’s the shortcut the test rewards: no algebra once you see it."
      }
     ]
@@ -1140,10 +1127,10 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q19",
     "tag": "Advanced Math",
-    "text": "$\\sqrt{p^5} = t^4$. In the given equation, $p > 1$ and $t > 1$. If $t = p^{n - 1}$, where $n$ is a constant, what is the value of $n$?",
-    "answer": "$\\tfrac{13}{8}$, or $1.625$",
-    "after": "$p^{5/2} = p^{4(n - 1)}$, so $4n - 4 = \\tfrac52$ and $n = \\tfrac{13}{8}$.",
-    "whyNot": "Not $\\tfrac{9}{4}$: that comes from $4(n - 1) = 5$, forgetting that the square root halves the exponent.",
+    "text": "$\\sqrt{p^7} = t^3$, where $p > 1$ and $t > 1$. If $t = p^{n + 1}$ for a constant $n$, what is the value of $n$?",
+    "answer": "$\\tfrac{1}{6}$, or about $0.1667$",
+    "after": "$p^{7/2} = p^{3(n + 1)}$, so $3n + 3 = \\tfrac72$ and $n = \\tfrac16$.",
+    "whyNot": "Not $\\tfrac43$: that comes from $3(n + 1) = 7$, forgetting that the square root halves the exponent.",
     "win": [
      -10,
      10,
@@ -1161,34 +1148,33 @@ export const DESMOS_LESSONS = [
       "not": "Leaving $p$ as a letter in the ~ line. Then there are two unknowns and one sentence."
      },
      {
-      "say": "Replace $t$ with $p^{n-1}$, then use **~**.",
-      "type": "[sqrt(p^5)]~[(p^(n-1))^4]",
-      "latex": "\\left[\\sqrt{p^{5}}\\right]\\sim\\left[\\left(p^{n-1}\\right)^{4}\\right]",
-      "shows": "$n = 1.625$, RMSE $= 0$.",
-      "value": "n = 1.625",
-      "why": "Substituting $t = p^{n-1}$ leaves one unknown, $n$."
+      "say": "Replace $t$ with $p^{n+1}$, then use **~**.",
+      "type": "[sqrt(p^7)]~[(p^(n+1))^3]",
+      "latex": "\\left[\\sqrt{p^{7}}\\right]\\sim\\left[\\left(p^{n+1}\\right)^{3}\\right]",
+      "shows": "$n = 0.166667$, RMSE $= 0$.",
+      "value": "n = 0.166667",
+      "why": "Substituting $t = p^{n+1}$ leaves one unknown, $n$."
      }
     ],
     "hand": [
      {
       "h": "Write the root as a power",
-      "t": "$\\sqrt{p^5} = p^{5/2}$",
+      "t": "$\\sqrt{p^7} = p^{7/2}$",
       "why": "A square root is the $\\tfrac12$ power."
      },
      {
       "h": "Substitute for t",
-      "t": "$t^4 = (p^{n-1})^4 = p^{4(n-1)}$",
+      "t": "$t^3 = (p^{n+1})^3 = p^{3(n+1)}$",
       "why": "Power of a power: multiply the exponents."
      },
      {
       "h": "Same base, so equal exponents",
-      "t": "$\\tfrac52 = 4n - 4$",
+      "t": "$\\tfrac72 = 3n + 3$",
       "why": "$p > 1$, so equal powers of $p$ need equal exponents."
      },
      {
       "h": "Solve",
-      "t": "$4n = \\tfrac{13}{2}$, so $n = \\tfrac{13}{8}$",
-      "why": ""
+      "t": "$3n = \\tfrac12$, so $n = \\tfrac16$"
      }
     ]
    },
@@ -1366,19 +1352,19 @@ export const DESMOS_LESSONS = [
   "title": "Percent chains",
   "when": "“A IS 35% OF B…”",
   "sub": "Lists + ~ solve them all at once",
-  "idea": "Put **the letters in one list**, put **what each one equals in a second list**, and join them with **~**. Desmos solves every unknown at once.",
+  "idea": "Turn each sentence into **letter ~ what it is**, one sentence per step. The trick: **$p\\%$ greater than** means $(100 + p)\\%$ of, and **$p\\%$ less than** means $(100 - p)\\%$ of.",
   "rule": [
    {
-    "w": "Left list",
-    "m": "[A, B, C]"
+    "w": "“is”",
+    "m": "~ between the lists"
    },
    {
-    "w": "~",
-    "m": "means “is”"
+    "w": "“$p\\%$ greater than X”",
+    "m": "$(100 + p)\\%$ of X"
    },
    {
-    "w": "Right list",
-    "m": "[35% of B, 120% of C, …]"
+    "w": "“$p\\%$ less than X”",
+    "m": "$(100 - p)\\%$ of X"
    },
    {
     "w": "Known number",
@@ -1386,9 +1372,10 @@ export const DESMOS_LESSONS = [
    }
   ],
   "mistakes": [
+   "Writing **$40\\%$ of** for “$40\\%$ less than.” Less than means $100\\% - 40\\% = 60\\%$ of.",
+   "Writing **$150\\%$ of** for “$150\\%$ greater than.” Greater than means $100\\% + 150\\% = 250\\%$ of.",
    "Using **=** instead of **~**. Only ~ makes Desmos solve for the letters.",
-   "More unknowns than sentences. Count them: each letter you don’t know needs one relationship.",
-   "Naming an unknown $x$ or $y$. Those are graph variables. Use any other letter, like $n$ or $p$.",
+   "More unknowns than sentences. Start with the sentence that has a real number in it.",
    "Not checking **RMSE = 0**. If it isn’t 0, a sentence was typed wrong."
   ],
   "useOn": "Percent of, percent chains, “is what percent of,” and “what number” questions. Works the same on the ACT.",
@@ -1398,10 +1385,10 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 2 · Q20 (simpler)",
     "tag": "Problem-Solving and Data Analysis",
-    "text": "The number $a$ is $40\\%$ less than the number $b$. The number $b$ is $150\\%$ greater than $80$. What is the value of $a$?",
-    "answer": "120",
-    "after": "$b = 2.5 \\times 80 = 200$ and $a = 0.6 \\times 200 = 120$.",
-    "whyNot": "Not $72$: that uses $b = 150\\%$ of $80 = 120$. “$150\\%$ greater than” means $250\\%$ of.",
+    "text": "The number $a$ is $30\\%$ less than the number $b$. The number $b$ is $150\\%$ greater than $40$. What is the value of $a$?",
+    "answer": "70",
+    "after": "$b = 2.5 \\times 40 = 100$ and $a = 0.7 \\times 100 = 70$.",
+    "whyNot": "Not $42$: that uses $b = 150\\%$ of $40 = 60$. “$150\\%$ greater than” means $250\\%$ of.",
     "win": [
      -10,
      10,
@@ -1410,42 +1397,36 @@ export const DESMOS_LESSONS = [
     ],
     "steps": [
      {
-      "say": "Translate “$40\\%$ less than $b$.”",
-      "type": "",
-      "latex": "",
-      "shows": "$a$ is $60\\%$ of $b$.",
-      "value": "",
-      "why": "$40\\%$ less leaves $100\\% - 40\\% = 60\\%$.",
-      "not": "Writing $40\\%$ of $b$. That’s how much smaller $a$ is, not what $a$ is."
+      "say": "Start with the sentence that has a real number: “$b$ is $150\\%$ greater than $40$.”",
+      "type": "[b]~[250% of 40]",
+      "latex": "\\left[b\\right]\\sim\\left[250\\%\\operatorname{of}40\\right]",
+      "shows": "$b = 100$, RMSE $= 0$.",
+      "value": "b = 100",
+      "why": "**Greater than means add it on:** $100\\% + 150\\% = 250\\%$ of $40$.",
+      "not": "Typing $150\\%$ of $40$. That’s $60$: the amount added, not $b$.",
+      "slot": "pc"
      },
      {
-      "say": "Translate “$150\\%$ greater than $80$.”",
-      "type": "",
-      "latex": "",
-      "shows": "$b$ is $250\\%$ of $80$.",
-      "value": "",
-      "why": "Greater by $150\\%$ means the original $100\\%$ plus $150\\%$ more.",
-      "not": "Writing $150\\%$ of $80$. That’s $1.5$ times $80$, not $150\\%$ more."
-     },
-     {
-      "say": "Both sentences, **~** between the lists.",
-      "type": "[a,b]~[60% of b,250% of 80]",
-      "latex": "\\left[a,b\\right]\\sim\\left[60\\%\\operatorname{of}b,250\\%\\operatorname{of}80\\right]",
-      "shows": "$a = 120$, $b = 200$, RMSE $= 0$.",
-      "value": "a = 120   b = 200",
-      "why": "Each letter on the left is matched with the sentence in the same position on the right, so Desmos solves both at once."
+      "say": "Add the next sentence to the end of both lists: “$a$ is $30\\%$ less than $b$.”",
+      "type": "[b,a]~[250% of 40,70% of b]",
+      "latex": "\\left[b,a\\right]\\sim\\left[250\\%\\operatorname{of}40,70\\%\\operatorname{of}b\\right]",
+      "shows": "$b = 100$, $a = 70$, RMSE $= 0$.",
+      "value": "b = 100   a = 70",
+      "why": "**Less than means take it away:** $100\\% - 30\\% = 70\\%$ of $b$. Each letter on the left pairs with the sentence in the same spot on the right.",
+      "not": "Typing $30\\%$ of $b$. That’s how much smaller $a$ is, not $a$.",
+      "slot": "pc"
      }
     ],
     "hand": [
      {
       "h": "Find b",
-      "t": "$b = 80 + 1.5(80) = 2.5(80) = 200$",
-      "why": ""
+      "t": "$b = 40 + 1.5(40) = 2.5(40) = 100$",
+      "why": "Greater than: $100\\% + 150\\% = 250\\%$."
      },
      {
       "h": "Find a",
-      "t": "$a = 200 - 0.4(200) = 0.6(200) = 120$",
-      "why": ""
+      "t": "$a = 100 - 0.3(100) = 0.7(100) = 70$",
+      "why": "Less than: $100\\% - 30\\% = 70\\%$."
      }
     ]
    },
@@ -1454,10 +1435,10 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q20",
     "tag": "Problem-Solving and Data Analysis",
-    "text": "The number $a$ is $35\\%$ less than the number $b$. The number $b$ is $240\\%$ greater than $150$. What is the value of $a$?",
-    "answer": "331.5",
-    "after": "$b = 3.4 \\times 150 = 510$ and $a = 0.65 \\times 510 = 331.5$.",
-    "whyNot": "Not $234$: that uses $b = 240\\%$ of $150 = 360$. Not $178.5$: that’s $35\\%$ of $510$, how much less, not $a$.",
+    "text": "The number $a$ is $45\\%$ less than the number $b$. The number $b$ is $220\\%$ greater than $125$. What is the value of $a$?",
+    "answer": "220",
+    "after": "$b = 3.2 \\times 125 = 400$ and $a = 0.55 \\times 400 = 220$.",
+    "whyNot": "Not $151.25$: that uses $b = 220\\%$ of $125 = 275$. Not $180$: that’s $45\\%$ of $400$, how much less, not $a$.",
     "win": [
      -10,
      10,
@@ -1466,42 +1447,36 @@ export const DESMOS_LESSONS = [
     ],
     "steps": [
      {
-      "say": "Translate “$35\\%$ less than $b$.”",
-      "type": "",
-      "latex": "",
-      "shows": "$a$ is $65\\%$ of $b$.",
-      "value": "",
-      "why": "$100\\% - 35\\% = 65\\%$.",
-      "not": "Writing $35\\%$ of $b$."
+      "say": "Start with the sentence that has a real number: “$b$ is $220\\%$ greater than $125$.”",
+      "type": "[b]~[320% of 125]",
+      "latex": "\\left[b\\right]\\sim\\left[320\\%\\operatorname{of}125\\right]",
+      "shows": "$b = 400$, RMSE $= 0$.",
+      "value": "b = 400",
+      "why": "**Greater than:** $100\\% + 220\\% = 320\\%$.",
+      "not": "Typing $220\\%$ of $125$. That’s $275$, not $400$.",
+      "slot": "pc"
      },
      {
-      "say": "Translate “$240\\%$ greater than $150$.”",
-      "type": "",
-      "latex": "",
-      "shows": "$b$ is $340\\%$ of $150$.",
-      "value": "",
-      "why": "$100\\% + 240\\% = 340\\%$.",
-      "not": "Writing $240\\%$ of $150$. That’s $360$, not $510$."
-     },
-     {
-      "say": "Both sentences, **~** between.",
-      "type": "[a,b]~[65% of b,340% of 150]",
-      "latex": "\\left[a,b\\right]\\sim\\left[65\\%\\operatorname{of}b,340\\%\\operatorname{of}150\\right]",
-      "shows": "$a = 331.5$, $b = 510$, RMSE $= 0$.",
-      "value": "a = 331.5   b = 510",
-      "why": ""
+      "say": "Add “$a$ is $45\\%$ less than $b$” to the end of both lists.",
+      "type": "[b,a]~[320% of 125,55% of b]",
+      "latex": "\\left[b,a\\right]\\sim\\left[320\\%\\operatorname{of}125,55\\%\\operatorname{of}b\\right]",
+      "shows": "$b = 400$, $a = 220$, RMSE $= 0$.",
+      "value": "b = 400   a = 220",
+      "why": "**Less than:** $100\\% - 45\\% = 55\\%$.",
+      "not": "Typing $45\\%$ of $b$. That’s $180$, the amount less.",
+      "slot": "pc"
      }
     ],
     "hand": [
      {
       "h": "Find b",
-      "t": "$b = 150 \\times 3.4 = 510$",
-      "why": ""
+      "t": "$b = 125 \\times 3.2 = 400$",
+      "why": "$100\\% + 220\\% = 320\\%$"
      },
      {
       "h": "Find a",
-      "t": "$a = 510 \\times 0.65 = 331.5$",
-      "why": ""
+      "t": "$a = 400 \\times 0.55 = 220$",
+      "why": "$100\\% - 45\\% = 55\\%$"
      }
     ]
    },
@@ -1528,13 +1503,34 @@ export const DESMOS_LESSONS = [
       "why": "A number you know is a fact, so it gets its own line with =."
      },
      {
-      "say": "Letters on the left, what each one is on the right, **~** in the middle.",
+      "say": "Link 1: “$A$ is $35\\%$ of $B$.” The letter goes on the left, what it is goes on the right.",
+      "type": "[A]~[35% of B]",
+      "latex": "\\left[A\\right]\\sim\\left[35\\%\\operatorname{of}B\\right]",
+      "shows": "$B = 8.57143$, RMSE $= 0$.",
+      "value": "B = 8.57143",
+      "why": "You know $A$, so this sentence has one unknown, $B$, and Desmos can solve it right away.",
+      "not": "“$A$ is $35\\%$ of $B$” puts $A$ on the left. Flipped, it says $B$ is $35\\%$ of $A$, a different sentence.",
+      "slot": "pc"
+     },
+     {
+      "say": "Link 2: “$B$ is $120\\%$ of $C$.” Add it to the end of both lists.",
+      "type": "[A,B]~[35% of B,120% of C]",
+      "latex": "\\left[A,B\\right]\\sim\\left[35\\%\\operatorname{of}B,120\\%\\operatorname{of}C\\right]",
+      "shows": "$B = 8.57143$, $C = 7.14286$.",
+      "value": "C = 7.14286",
+      "why": "Same spot on both sides: $B$ is second on the left, so “$120\\%$ of $C$” is second on the right.",
+      "not": "Starting a new line for each link. Keep them in the same two lists so Desmos solves them together.",
+      "slot": "pc"
+     },
+     {
+      "say": "Link 3, the question: “$C$ is $p\\%$ of $A$.” Add it too.",
       "type": "[A,B,C]~[35% of B,120% of C,p% of A]",
       "latex": "\\left[A,B,C\\right]\\sim\\left[35\\%\\operatorname{of}B,120\\%\\operatorname{of}C,p\\%\\operatorname{of}A\\right]",
-      "shows": "Regression parameters: $B = 8.57143$, $C = 7.14286$, $p = 238.09524$. **RMSE = 0**, so every sentence is exactly true.",
-      "value": "B = 8.57143   C = 7.14286   p = 238.09524",
-      "not": "“$A$ is $35\\%$ of $B$” puts $A$ on the left and “$35\\%$ of $B$” on the right. Flipped, it says $B$ is $35\\%$ of $A$, a different sentence, and every number after it is wrong.",
-      "why": "Each letter on the left is matched with the sentence in the same spot on the right."
+      "shows": "$B = 8.57143$, $C = 7.14286$, $p = 238.09524$. **RMSE = 0**, so every sentence is exactly true.",
+      "value": "p = 238.09524",
+      "why": "The last link holds the unknown the question asks for.",
+      "not": "Writing $p$ without the $\\%$. Then Desmos finds a decimal ($2.38$), not a percent.",
+      "slot": "pc"
      }
     ],
     "whyNot": "Not about $42$: that’s $A$ as a percent of $C$ ($3 \\div 7.143$). The question asks for $C$ as a percent of $A$.",
@@ -1576,13 +1572,32 @@ export const DESMOS_LESSONS = [
       "why": "The answer is a percent, so any starting number works. 100 is easy to read."
      },
      {
-      "say": "Add the question as a third sentence: “$A$ is $p\\%$ of $C$.” $A$ shows up twice because two sentences are about it.",
-      "type": "[A,B,A]~[60% of B,30% of C,p% of C]",
-      "latex": "\\left[A,B,A\\right]\\sim\\left[60\\%\\operatorname{of}B,30\\%\\operatorname{of}C,p\\%\\operatorname{of}C\\right]",
+      "say": "Start with the sentence that uses $C$: “$B$ is $30\\%$ of $C$.”",
+      "type": "[B]~[30% of C]",
+      "latex": "\\left[B\\right]\\sim\\left[30\\%\\operatorname{of}C\\right]",
+      "shows": "$B = 30$.",
+      "value": "B = 30",
+      "why": "You set $C = 100$, so this sentence has one unknown.",
+      "slot": "pc"
+     },
+     {
+      "say": "Add “$A$ is $60\\%$ of $B$” to both lists.",
+      "type": "[B,A]~[30% of C,60% of B]",
+      "latex": "\\left[B,A\\right]\\sim\\left[30\\%\\operatorname{of}C,60\\%\\operatorname{of}B\\right]",
+      "shows": "$B = 30$, $A = 18$.",
+      "value": "A = 18",
+      "why": "Each new sentence goes at the end of both lists.",
+      "slot": "pc"
+     },
+     {
+      "say": "Add the question as the last sentence: “$A$ is $p\\%$ of $C$.”",
+      "type": "[B,A,A]~[30% of C,60% of B,p% of C]",
+      "latex": "\\left[B,A,A\\right]\\sim\\left[30\\%\\operatorname{of}C,60\\%\\operatorname{of}B,p\\%\\operatorname{of}C\\right]",
       "shows": "$p = 18$, so $18\\%$.",
-      "value": "A = 18   B = 30   p = 18",
-      "not": "Don’t leave out the third sentence. It’s the question itself, and it’s what makes Desmos find $p$.",
-      "why": "The third sentence is the question itself."
+      "value": "p = 18",
+      "why": "$A$ shows up twice because two sentences are about it.",
+      "not": "Leaving out the question sentence. It’s what makes Desmos find $p$.",
+      "slot": "pc"
      }
     ],
     "whyNot": "Not $90\\%$: percents in a chain multiply ($0.6 \\times 0.3$); they don’t add.",
@@ -1653,7 +1668,7 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 2 · Q17",
     "tag": "Algebra",
-    "text": "For the linear function $g$, the table shows four values of $x$ and their corresponding values of $g(x)$. The function can be written as $g(x) = mx + b$, where $m$ and $b$ are constants. What is the value of $b$?",
+    "text": "For the linear function $g$, the table shows four values of $x$ and the matching values of $g(x)$. The function can be written as $g(x) = mx + b$, where $m$ and $b$ are constants. What is the value of $b$?",
     "table": {
      "tx": "x",
      "ty": "g(x)",
@@ -1664,32 +1679,32 @@ export const DESMOS_LESSONS = [
       4
      ],
      "ys": [
-      27,
-      24,
-      21,
-      18
+      14,
+      18,
+      22,
+      26
      ]
     },
     "opts": [
-     "3",
-     "27",
-     "30",
-     "33"
+     "4",
+     "6",
+     "10",
+     "14"
     ],
     "correct": 2,
     "whys": [
-     "$3$ is the size of each step, not $b$.",
-     "$27$ is $g(1)$. $b$ is $g(0)$.",
+     "$4$ is the size of each step, not $b$.",
+     "$6$ goes back two steps. From $x = 1$ to $x = 0$ is one step: $14 - 4 = 10$.",
      "",
-     "$33$ goes back two steps. From $x = 1$ to $x = 0$ is one step: $27 + 3 = 30$."
+     "$14$ is $g(1)$. $b$ is $g(0)$."
     ],
-    "answer": "30",
-    "after": "$m = -3$ and $b = 30$, so $g(0) = 30$.",
+    "answer": "10",
+    "after": "$m = 4$ and $b = 10$, so $g(0) = 10$.",
     "win": [
      -1,
      6,
      -2,
-     35
+     32
     ],
     "steps": [
      {
@@ -1698,15 +1713,15 @@ export const DESMOS_LESSONS = [
       "latex": "",
       "shows": "Four points in a line.",
       "value": "",
-      "isTable": true,
-      "why": ""
+      "why": "",
+      "isTable": true
      },
      {
       "say": "Fit the line with **~**.",
       "type": "y_1~mx_1+b",
       "latex": "y_{1}\\sim mx_{1}+b",
-      "shows": "$m = -3$, $b = 30$, $r^2 = 1$.",
-      "value": "b = 30",
+      "shows": "$m = 4$, $b = 10$, $r^2 = 1$.",
+      "value": "b = 10",
       "why": "~ finds the $m$ and $b$ that match the table. $r^2 = 1$ means the line passes through every point exactly.",
       "not": "Using = instead of ~. With =, Desmos makes sliders instead of fitting."
      }
@@ -1714,13 +1729,12 @@ export const DESMOS_LESSONS = [
     "hand": [
      {
       "h": "Find the slope",
-      "t": "Each time $x$ goes up $1$, $g(x)$ goes down $3$: $m = -3$.",
-      "why": ""
+      "t": "Each time $x$ goes up $1$, $g(x)$ goes up $4$: $m = 4$."
      },
      {
       "h": "Step back to x = 0",
-      "t": "$b = g(0) = 27 + 3 = 30$",
-      "why": "$b$ is the value at $x = 0$. Going from $x = 1$ back to $0$ undoes one step of $-3$."
+      "t": "$b = g(0) = 14 - 4 = 10$",
+      "why": "$b$ is the value at $x = 0$. Going from $x = 1$ back to $0$ undoes one step of $+4$."
      }
     ]
    },
@@ -1729,41 +1743,41 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q18",
     "tag": "Advanced Math",
-    "text": "For the quadratic function $f$, the table shows three values of $x$ and their corresponding values of $f(x)$. Which equation defines $f$?",
+    "text": "For the quadratic function $f$, the table shows three values of $x$ and the matching values of $f(x)$. Which equation defines $f$?",
     "table": {
      "tx": "x",
      "ty": "f(x)",
      "xs": [
+      4,
       10,
-      16,
-      18
+      12
      ],
      "ys": [
-      -5,
-      -5,
-      11
+      -3,
+      -3,
+      13
      ]
     },
     "opts": [
-     "$f(x) = (x - 10)(x - 16) + 11$",
-     "$f(x) = (x - 10)(x - 16) - 5$",
-     "$f(x) = (x - 5)(x - 18) + 11$",
-     "$f(x) = (x - 5)(x - 18) - 5$"
+     "$f(x) = (x - 4)(x - 10) + 13$",
+     "$f(x) = (x - 4)(x - 10) - 3$",
+     "$f(x) = (x + 3)(x - 12) + 13$",
+     "$f(x) = (x + 3)(x - 12) - 3$"
     ],
     "correct": 1,
     "whys": [
-     "At $x = 10$ this gives $11$, not $-5$.",
+     "At $x = 4$ this gives $13$, not $-3$.",
      "",
-     "It works at $x = 18$, but at $x = 10$ it gives $-29$.",
-     "At $x = 10$ this gives $-45$."
+     "It works at $x = 12$, but at $x = 4$ it gives $-43$.",
+     "At $x = 4$ this gives $-59$."
     ],
     "answer": "(B)",
-    "after": "It gives $-5$ at $x = 10$ and $16$, and $(8)(2) - 5 = 11$ at $x = 18$.",
+    "after": "It gives $-3$ at $x = 4$ and $10$, and $(8)(2) - 3 = 13$ at $x = 12$.",
     "win": [
      0,
-     22,
-     -20,
-     30
+     16,
+     -15,
+     25
     ],
     "steps": [
      {
@@ -1772,23 +1786,23 @@ export const DESMOS_LESSONS = [
       "latex": "",
       "shows": "Three points.",
       "value": "",
-      "isTable": true,
-      "why": ""
+      "why": "",
+      "isTable": true
      },
      {
       "say": "Type choice B as a graph.",
-      "type": "y=(x-10)(x-16)-5",
-      "latex": "y=(x-10)(x-16)-5",
+      "type": "y=(x-4)(x-10)-3",
+      "latex": "y=(x-4)(x-10)-3",
       "shows": "The curve passes through all three points.",
       "value": "",
       "why": "The right equation has to give every value in the table. A graph shows that at a glance.",
-      "not": "Checking only one point. Choice C also works at $x = 18$; it fails at $x = 10$."
+      "not": "Checking only one point. Choice C also works at $x = 12$; it fails at $x = 4$."
      },
      {
       "say": "Or let **~** find it.",
       "type": "y_1~ax_1^2+bx_1+c",
       "latex": "y_{1}\\sim ax_{1}^{2}+bx_{1}+c",
-      "shows": "$a = 1$, $b = -26$, $c = 155$: choice B multiplied out.",
+      "shows": "$a = 1$, $b = -14$, $c = 37$: choice B multiplied out.",
       "value": "a = 1",
       "why": "Three points fix exactly one parabola, so the fit is exact."
      }
@@ -1796,18 +1810,16 @@ export const DESMOS_LESSONS = [
     "hand": [
      {
       "h": "Spot the equal outputs",
-      "t": "$f(10) = f(16) = -5$",
-      "why": "So $f(x) + 5$ is zero at $10$ and $16$: $f(x) = a(x - 10)(x - 16) - 5$."
+      "t": "$f(4) = f(10) = -3$",
+      "why": "So $f(x) + 3$ is zero at $4$ and $10$: $f(x) = a(x - 4)(x - 10) - 3$."
      },
      {
       "h": "Use the third point",
-      "t": "$f(18) = a(8)(2) - 5 = 11$, so $16a = 16$ and $a = 1$",
-      "why": ""
+      "t": "$f(12) = a(8)(2) - 3 = 13$, so $16a = 16$ and $a = 1$"
      },
      {
       "h": "Answer",
-      "t": "$f(x) = (x - 10)(x - 16) - 5$: choice B",
-      "why": ""
+      "t": "$f(x) = (x - 4)(x - 10) - 3$: choice B"
      }
     ]
    },
@@ -1978,22 +1990,22 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 1 · Q22",
     "tag": "Problem-Solving and Data Analysis",
-    "text": "A biologist measured the lengths of $180$ turtles from Lake A and $60$ turtles from Lake B. The mean length of the Lake A turtles was $31$ centimeters, and the mean length of the Lake B turtles was $39$ centimeters. What was the mean length, in centimeters, of all $240$ turtles?",
+    "text": "A biologist measured $150$ fish from Lake A and $50$ fish from Lake B. The Lake A fish had a mean length of $24$ centimeters, and the Lake B fish had a mean length of $32$ centimeters. What was the mean length, in centimeters, of all $200$ fish?",
     "opts": [
-     "33",
-     "34",
-     "35",
-     "36"
+     "26",
+     "27",
+     "28",
+     "30"
     ],
     "correct": 0,
     "whys": [
      "",
-     "$34$ is too close to the middle. Lake A has three times as many turtles, so the mean leans toward $31$.",
-     "$35$ is the average of $31$ and $39$. It treats $60$ turtles as if they counted as much as $180$.",
-     "$36$ leans toward the smaller group: the wrong way."
+     "$27$ is too close to the middle. Lake A has three times as many fish, so the mean leans toward $24$.",
+     "$28$ is the average of $24$ and $32$. It treats $50$ fish as if they counted as much as $150$.",
+     "$30$ leans toward the smaller group: the wrong way."
     ],
-    "answer": "33",
-    "after": "$\\dfrac{180(31) + 60(39)}{240} = \\dfrac{7920}{240} = 33$",
+    "answer": "26",
+    "after": "$\\dfrac{150(24) + 50(32)}{200} = \\dfrac{5200}{200} = 26$",
     "win": [
      -10,
      10,
@@ -2002,33 +2014,32 @@ export const DESMOS_LESSONS = [
     ],
     "steps": [
      {
-      "say": "Find the total length of all the turtles.",
-      "type": "180*31+60*39",
-      "latex": "180\\cdot31+60\\cdot39",
-      "shows": "$= 7920$",
-      "value": "= 7920",
+      "say": "Find the total length of all the fish.",
+      "type": "150*24+50*32",
+      "latex": "150\\cdot24+50\\cdot32",
+      "shows": "$= 5200$",
+      "value": "= 5200",
       "why": "Mean times count gives a total. Totals can be added; means can’t.",
-      "not": "Averaging $31$ and $39$. That ignores how many turtles are in each lake."
+      "not": "Averaging $24$ and $32$. That ignores how many fish are in each lake."
      },
      {
-      "say": "Divide by the number of turtles.",
-      "type": "7920/240",
-      "latex": "\\frac{7920}{240}",
-      "shows": "$= 33$",
-      "value": "= 33",
+      "say": "Divide by the number of fish.",
+      "type": "5200/200",
+      "latex": "\\frac{5200}{200}",
+      "shows": "$= 26$",
+      "value": "= 26",
       "why": ""
      }
     ],
     "hand": [
      {
       "h": "Totals",
-      "t": "Lake A: $180 \\times 31 = 5580$. Lake B: $60 \\times 39 = 2340$.",
-      "why": ""
+      "t": "Lake A: $150 \\times 24 = 3600$. Lake B: $50 \\times 32 = 1600$."
      },
      {
       "h": "Combine",
-      "t": "$\\dfrac{5580 + 2340}{240} = \\dfrac{7920}{240} = 33$",
-      "why": "It sits closer to $31$ because three times as many turtles have that mean."
+      "t": "$\\dfrac{3600 + 1600}{200} = \\dfrac{5200}{200} = 26$",
+      "why": "It sits closer to $24$ because three times as many fish have that mean."
      }
     ]
    },
@@ -2037,7 +2048,7 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 2 · Q25",
     "tag": "Problem-Solving and Data Analysis",
-    "text": "Data set A has $7$ values: $12, 15, 15, 18, 20, 22, 25$. A new value, $14$, is added to create data set B. Which of the following must be true? I. The median of data set B is less than the median of data set A. II. The mean of data set B is less than the mean of data set A.",
+    "text": "Data set A has $7$ values: $8, 11, 11, 14, 17, 19, 24$. The value $10$ is added to make data set B. Which of the following must be true? I. The median of B is less than the median of A. II. The mean of B is less than the mean of A.",
     "opts": [
      "I only",
      "II only",
@@ -2046,13 +2057,13 @@ export const DESMOS_LESSONS = [
     ],
     "correct": 2,
     "whys": [
-     "II is true too: $14$ is below the mean of about $18.14$, so it pulls the mean down.",
-     "I is true too: the median drops from $18$ to $16.5$.",
+     "II is true too: $10$ is below the mean of about $14.86$, so it pulls the mean down.",
+     "I is true too: the median drops from $14$ to $12.5$.",
      "",
      "Both change. Check each one."
     ],
     "answer": "(C)",
-    "after": "Median: $18 \\to 16.5$. Mean: about $18.14 \\to 17.625$.",
+    "after": "Median: $14 \\to 12.5$. Mean: about $14.86 \\to 14.25$.",
     "win": [
      -10,
      10,
@@ -2062,16 +2073,16 @@ export const DESMOS_LESSONS = [
     "steps": [
      {
       "say": "Name data set A.",
-      "type": "A=[12,15,15,18,20,22,25]",
-      "latex": "A=\\left[12,15,15,18,20,22,25\\right]",
+      "type": "A=[8,11,11,14,17,19,24]",
+      "latex": "A=\\left[8,11,11,14,17,19,24\\right]",
       "shows": "The list is saved.",
       "value": "",
       "why": ""
      },
      {
-      "say": "Make B by adding $14$.",
-      "type": "B=join(A,[14])",
-      "latex": "B=\\operatorname{join}\\left(A,\\left[14\\right]\\right)",
+      "say": "Make B by adding $10$.",
+      "type": "B=join(A,[10])",
+      "latex": "B=\\operatorname{join}\\left(A,\\left[10\\right]\\right)",
       "shows": "B has 8 values.",
       "value": "",
       "why": "join( ) adds to a list without retyping it."
@@ -2080,40 +2091,36 @@ export const DESMOS_LESSONS = [
       "say": "Compare the medians.",
       "type": "[median(A),median(B)]",
       "latex": "\\left[\\operatorname{median}\\left(A\\right),\\operatorname{median}\\left(B\\right)\\right]",
-      "shows": "$[18, 16.5]$: B’s is less.",
-      "value": "= [18, 16.5]",
-      "why": "With 8 values, the median is the average of the 4th and 5th: $\\tfrac{15 + 18}{2}$.",
-      "not": "Expecting the median to stay $18$. Adding a low value shifts the middle down."
+      "shows": "$[14, 12.5]$: B’s is less.",
+      "value": "= [14, 12.5]",
+      "why": "With 8 values, the median is the average of the 4th and 5th: $\\tfrac{11 + 14}{2}$.",
+      "not": "Expecting the median to stay $14$. Adding a low value shifts the middle down."
      },
      {
       "say": "Compare the means.",
       "type": "[mean(A),mean(B)]",
       "latex": "\\left[\\operatorname{mean}\\left(A\\right),\\operatorname{mean}\\left(B\\right)\\right]",
-      "shows": "$[18.1429, 17.625]$: B’s is less.",
-      "value": "= [18.1429, 17.625]",
+      "shows": "$[14.8571, 14.25]$: B’s is less.",
+      "value": "= [14.8571, 14.25]",
       "why": "Any new value below the mean lowers the mean."
      }
     ],
     "hand": [
      {
       "h": "Median of A",
-      "t": "The 4th of 7 sorted values: $18$",
-      "why": ""
+      "t": "The 4th of 7 sorted values: $14$"
      },
      {
       "h": "Median of B",
-      "t": "$12, 14, 15, 15, 18, 20, 22, 25$: the middle two are $15$ and $18$, so $16.5$",
-      "why": ""
+      "t": "$8, 10, 11, 11, 14, 17, 19, 24$: the middle two are $11$ and $14$, so $12.5$"
      },
      {
       "h": "Means",
-      "t": "A: $\\tfrac{127}{7} \\approx 18.14$. B: $\\tfrac{141}{8} = 17.625$",
-      "why": ""
+      "t": "A: $\\tfrac{104}{7} \\approx 14.86$. B: $\\tfrac{114}{8} = 14.25$"
      },
      {
       "h": "Answer",
-      "t": "Both I and II",
-      "why": ""
+      "t": "Both I and II"
      }
     ]
    },
@@ -2205,21 +2212,21 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 2 · Q14",
     "tag": "Geometry and Trigonometry",
-    "text": "What is the radius of the circle in the $xy$-plane defined by $(x + 3)^2 + (y - 4)^2 = 144$?",
-    "answer": "12",
-    "after": "$r^2 = 144$, so $r = 12$.",
-    "whyNot": "Not $144$: that’s $r^2$. Not $72$: that halves instead of taking the square root.",
+    "text": "What is the radius of the circle in the $xy$-plane defined by $(x - 5)^2 + (y + 2)^2 = 81$?",
+    "answer": "9",
+    "after": "$r^2 = 81$, so $r = 9$.",
+    "whyNot": "Not $81$: that’s $r^2$. Not $40.5$: that halves instead of taking the square root.",
     "win": [
-     -20,
-     14,
-     -12,
-     20
+     -14,
+     24,
+     -13,
+     9
     ],
     "steps": [
      {
       "say": "Type the equation as it is.",
-      "type": "(x+3)^2+(y-4)^2=144",
-      "latex": "(x+3)^{2}+(y-4)^{2}=144",
+      "type": "(x-5)^2+(y+2)^2=81",
+      "latex": "(x-5)^{2}+(y+2)^{2}=81",
       "shows": "A circle.",
       "value": "",
       "why": "Desmos graphs any equation in $x$ and $y$, not just $y = \\ldots$"
@@ -2228,30 +2235,29 @@ export const DESMOS_LESSONS = [
       "say": "Read the width.",
       "type": "",
       "latex": "",
-      "shows": "It runs from $x = -15$ to $x = 9$: $24$ across, so the radius is $12$.",
+      "shows": "It runs from $x = -4$ to $x = 14$: $18$ across, so the radius is $9$.",
       "value": "",
       "why": "The full width is the diameter; the radius is half of it.",
-      "not": "Answering $144$, the number in the equation. That’s $r^2$."
+      "not": "Answering $81$, the number in the equation. That’s $r^2$."
      },
      {
       "say": "Check with the rule.",
-      "type": "sqrt(144)",
-      "latex": "\\sqrt{144}",
-      "shows": "$= 12$",
-      "value": "= 12",
+      "type": "sqrt(81)",
+      "latex": "\\sqrt{81}",
+      "shows": "$= 9$",
+      "value": "= 9",
       "why": "In $(x - h)^2 + (y - k)^2 = r^2$ the right side is the radius squared."
      }
     ],
     "hand": [
      {
       "h": "Match the form",
-      "t": "$(x - h)^2 + (y - k)^2 = r^2$",
-      "why": ""
+      "t": "$(x - h)^2 + (y - k)^2 = r^2$"
      },
      {
       "h": "Take the square root",
-      "t": "$r = \\sqrt{144} = 12$",
-      "why": "The center is $(-3, 4)$, but the question only asks for $r$."
+      "t": "$r = \\sqrt{81} = 9$",
+      "why": "The center is $(5, -2)$, but the question only asks for $r$."
      }
     ]
    },
@@ -2260,58 +2266,56 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q20",
     "tag": "Geometry and Trigonometry",
-    "text": "Circle A in the $xy$-plane has the equation $(x - 2)^2 + (y + 6)^2 = 16$. Circle B has the same center as circle A. The radius of circle B is three times the radius of circle A. The equation defining circle B in the $xy$-plane is $(x - 2)^2 + (y + 6)^2 = k$, where $k$ is a constant. What is the value of $k$?",
-    "answer": "144",
-    "after": "$r_A = 4$, $r_B = 12$, and $k = 12^2 = 144$.",
-    "whyNot": "Not $48$: that triples $r^2$ instead of $r$. Not $12$: that’s the radius, and $k$ is the radius squared.",
+    "text": "Circle A in the $xy$-plane has the equation $(x + 1)^2 + (y - 3)^2 = 25$. Circle B has the same center, and its radius is twice the radius of circle A. Circle B has the equation $(x + 1)^2 + (y - 3)^2 = k$, where $k$ is a constant. What is the value of $k$?",
+    "answer": "100",
+    "after": "$r_A = 5$, $r_B = 10$, and $k = 10^2 = 100$.",
+    "whyNot": "Not $50$: that doubles $r^2$ instead of $r$. Not $10$: that’s the radius, and $k$ is the radius squared.",
     "win": [
-     -14,
-     18,
-     -20,
-     8
+     -19,
+     17,
+     -9,
+     15
     ],
     "steps": [
      {
       "say": "Type circle A.",
-      "type": "(x-2)^2+(y+6)^2=16",
-      "latex": "(x-2)^{2}+(y+6)^{2}=16",
-      "shows": "A circle of radius $4$ centered at $(2, -6)$.",
+      "type": "(x+1)^2+(y-3)^2=25",
+      "latex": "(x+1)^{2}+(y-3)^{2}=25",
+      "shows": "A circle of radius $5$ centered at $(-1, 3)$.",
       "value": "",
       "why": ""
      },
      {
       "say": "Type circle B with a slider for $k$.",
-      "type": "(x-2)^2+(y+6)^2=k",
-      "latex": "(x-2)^{2}+(y+6)^{2}=k",
+      "type": "(x+1)^2+(y-3)^2=k",
+      "latex": "(x+1)^{2}+(y-3)^{2}=k",
       "shows": "A second circle with the same center.",
       "value": "",
-      "why": "Same center means the same $(x - 2)$ and $(y + 6)$. Only the right side changes."
+      "why": "Same center means the same $(x + 1)$ and $(y - 3)$. Only the right side changes."
      },
      {
-      "say": "Set $k$ so B reaches 3 times as far.",
-      "type": "k=144",
-      "latex": "k=144",
-      "shows": "B now reaches $12$ from the center, three times A’s $4$.",
+      "say": "Set $k$ so B reaches twice as far.",
+      "type": "k=100",
+      "latex": "k=100",
+      "shows": "B now reaches $10$ from the center, twice A’s $5$.",
       "value": "",
-      "why": "Radius $12$ means $k = 12^2 = 144$.",
-      "not": "Setting $k = 48$. That makes the radius $\\sqrt{48} \\approx 6.9$, not $12$."
+      "why": "Radius $10$ means $k = 10^2 = 100$.",
+      "not": "Setting $k = 50$. That makes the radius $\\sqrt{50} \\approx 7.1$, not $10$."
      }
     ],
     "hand": [
      {
       "h": "Radius of A",
-      "t": "$r_A = \\sqrt{16} = 4$",
-      "why": ""
+      "t": "$r_A = \\sqrt{25} = 5$"
      },
      {
       "h": "Radius of B",
-      "t": "$r_B = 3 \\times 4 = 12$",
-      "why": ""
+      "t": "$r_B = 2 \\times 5 = 10$"
      },
      {
       "h": "Square it",
-      "t": "$k = 12^2 = 144$",
-      "why": "Tripling the radius multiplies $r^2$ by $9$: $16 \\times 9 = 144$."
+      "t": "$k = 10^2 = 100$",
+      "why": "Doubling the radius multiplies $r^2$ by $4$: $25 \\times 4 = 100$."
      }
     ]
    }
@@ -2325,8 +2329,8 @@ export const DESMOS_LESSONS = [
   "idea": "In $y = a \\cdot b^x$, **$a$ is the starting amount** (the value at $x = 0$) and **$b$ is what it’s multiplied by each step**.",
   "mistakes": [
    "Calling $b$ the starting amount. The start is the value when $x = 0$, which is $a$.",
-   "Counting years instead of steps. “Triples every 40 years” over 160 years is $4$ triplings, not $160$.",
-   "Dividing by $3 \\times 4$ instead of $3^4$. Repeated tripling multiplies."
+   "Counting years instead of steps. “Doubles every 25 years” over 100 years is $4$ doublings, not $100$.",
+   "Dividing by $2 \\times 4$ instead of $2^4$. Repeated doubling multiplies."
   ],
   "useOn": "Initial value, “doubles every …,” half-life, and percent growth or decay questions.",
   "probs": [
@@ -2335,21 +2339,21 @@ export const DESMOS_LESSONS = [
     "level": "Easy",
     "like": "Practice Test 11 · Math Module 2 · Q7",
     "tag": "Advanced Math",
-    "text": "$y = 4{,}200(a)^x$. The given equation, where $a$ is a positive constant, gives the predicted number of bacteria, $y$, in a sample $x$ hours after the number of bacteria was first measured. According to the equation, what was the number of bacteria first measured?",
-    "answer": "4,200",
-    "after": "At $x = 0$, $a^0 = 1$, so $y = 4{,}200$.",
-    "whyNot": "Not $a$: that’s the growth factor. Not $4{,}200a$: that’s the value after 1 hour.",
+    "text": "$y = 3{,}600(a)^x$. The equation, where $a$ is a positive constant, predicts the number of fish, $y$, in a lake $x$ years after the fish were first counted. According to the equation, how many fish were first counted?",
+    "answer": "3,600",
+    "after": "At $x = 0$, $a^0 = 1$, so $y = 3{,}600$.",
+    "whyNot": "Not $a$: that’s the growth factor. Not $3{,}600a$: that’s the value after 1 year.",
     "win": [
      -1,
      5,
      -500,
-     12000
+     10000
     ],
     "steps": [
      {
       "say": "Type it. Let $a$ be a slider.",
-      "type": "y=4200a^x",
-      "latex": "y=4200a^{x}",
+      "type": "y=3600a^x",
+      "latex": "y=3600a^{x}",
       "shows": "A curve, plus a slider for $a$.",
       "value": "",
       "why": "You don’t know $a$, so make it adjustable."
@@ -2358,22 +2362,20 @@ export const DESMOS_LESSONS = [
       "say": "Drag $a$ and watch where the curve crosses the $y$-axis.",
       "type": "",
       "latex": "",
-      "shows": "It always crosses at $(0, 4200)$.",
+      "shows": "It always crosses at $(0, 3600)$.",
       "value": "",
-      "why": "“First measured” means $x = 0$ hours, and any $a^0 = 1$.",
-      "not": "Reading the curve farther right. Those are later hours."
+      "why": "“First counted” means $x = 0$ years, and any $a^0 = 1$.",
+      "not": "Reading the curve farther right. Those are later years."
      }
     ],
     "hand": [
      {
-      "h": "First measured means x = 0",
-      "t": "$y = 4{,}200 \\cdot a^0$",
-      "why": ""
+      "h": "First counted means x = 0",
+      "t": "$y = 3{,}600 \\cdot a^0$"
      },
      {
       "h": "Anything to the 0 power is 1",
-      "t": "$y = 4{,}200$",
-      "why": ""
+      "t": "$y = 3{,}600$"
      }
     ]
    },
@@ -2382,10 +2384,10 @@ export const DESMOS_LESSONS = [
     "level": "Harder",
     "like": "Practice Test 11 · Math Module 1 · Q14",
     "tag": "Advanced Math",
-    "text": "The population of a town tripled every 40 years from 1820 to 1980. The population of this town was $162{,}000$ in 1980. What was the population of this town in 1820?",
-    "answer": "2,000",
-    "after": "$160$ years is $4$ triplings: $\\dfrac{162{,}000}{3^4} = \\dfrac{162{,}000}{81} = 2{,}000$.",
-    "whyNot": "Not $13{,}500$: that divides by $3 \\times 4 = 12$. Not $54{,}000$: that undoes only one tripling.",
+    "text": "The population of a town doubled every 25 years from 1900 to 2000. The population was $48{,}000$ in 2000. What was the population in 1900?",
+    "answer": "3,000",
+    "after": "$100$ years is $4$ doublings: $\\dfrac{48{,}000}{2^4} = \\dfrac{48{,}000}{16} = 3{,}000$.",
+    "whyNot": "Not $6{,}000$: that divides by $2 \\times 4 = 8$. Not $24{,}000$: that undoes only one doubling.",
     "win": [
      -10,
      10,
@@ -2394,34 +2396,33 @@ export const DESMOS_LESSONS = [
     ],
     "steps": [
      {
-      "say": "Count the triplings.",
-      "type": "(1980-1820)/40",
-      "latex": "\\frac{1980-1820}{40}",
+      "say": "Count the doublings.",
+      "type": "(2000-1900)/25",
+      "latex": "\\frac{2000-1900}{25}",
       "shows": "$= 4$",
       "value": "= 4",
-      "why": "It triples once every 40 years, so divide the years by 40.",
-      "not": "Using $160$ as the exponent. The exponent counts triplings, not years."
+      "why": "It doubles once every 25 years, so divide the years by 25.",
+      "not": "Using $100$ as the exponent. The exponent counts doublings, not years."
      },
      {
-      "say": "Let **~** find the 1820 population, $P$.",
-      "type": "[P*3^4]~[162000]",
-      "latex": "\\left[P\\cdot3^{4}\\right]\\sim\\left[162000\\right]",
-      "shows": "$P = 2000$, RMSE $= 0$.",
-      "value": "P = 2000",
-      "why": "After 4 triplings the population is $P \\cdot 3^4$, and that has to be $162{,}000$.",
-      "not": "Writing $P \\cdot 3 \\cdot 4$. Tripling 4 times is $3^4 = 81$, not $12$."
+      "say": "Let **~** find the 1900 population, $P$.",
+      "type": "[P*2^4]~[48000]",
+      "latex": "\\left[P\\cdot2^{4}\\right]\\sim\\left[48000\\right]",
+      "shows": "$P = 3000$, RMSE $= 0$.",
+      "value": "P = 3000",
+      "why": "After 4 doublings the population is $P \\cdot 2^4$, and that has to be $48{,}000$.",
+      "not": "Writing $P \\cdot 2 \\cdot 4$. Doubling 4 times is $2^4 = 16$, not $8$."
      }
     ],
     "hand": [
      {
-      "h": "Count triplings",
-      "t": "$\\dfrac{1980 - 1820}{40} = 4$",
-      "why": ""
+      "h": "Count doublings",
+      "t": "$\\dfrac{2000 - 1900}{25} = 4$"
      },
      {
       "h": "Undo them",
-      "t": "$\\dfrac{162{,}000}{3^4} = \\dfrac{162{,}000}{81} = 2{,}000$",
-      "why": "Going back in time divides by 3 for each tripling."
+      "t": "$\\dfrac{48{,}000}{2^4} = \\dfrac{48{,}000}{16} = 3{,}000$",
+      "why": "Going back in time divides by 2 for each doubling."
      }
     ]
    }

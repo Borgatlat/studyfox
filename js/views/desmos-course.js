@@ -29,7 +29,7 @@ export function desmosCourseView(root) {
       for (let k = 0; k <= upto; k++) {
         const S = P.steps[k];
         if (S.isTable && P.table) calc.setExpression({ id: 't', type: 'table', columns: [{ latex: 'x_{1}', values: P.table.xs.map(String) }, { latex: 'y_{1}', values: P.table.ys.map(String), color: '#111613' }] });
-        else if (S.latex) calc.setExpression({ id: 'e' + k, latex: S.latex, color: COLORS[k % 4] });
+        else if (S.latex) calc.setExpression({ id: S.slot || 'e' + k, latex: S.latex, color: COLORS[k % 4] }); // a step with a slot replaces that line, so a list can grow one sentence at a time
       }
       if (P.win) calc.setMathBounds({ left: P.win[0], right: P.win[1], bottom: P.win[2], top: P.win[3] });
     } catch { /* a bad line shouldn't break the page */ }
@@ -89,7 +89,7 @@ export function desmosCourseView(root) {
           ${L.probs.length > 1 ? `<div class="dc-ptabs" role="tablist" aria-label="Problems in this lesson">${L.probs.map((p, i) => `<button type="button" role="tab" data-p="${i}" aria-selected="${i === st.prob}">${esc(p.tab)}</button>`).join('')}</div>` : ''}
 
           <div class="dc-prob">
-            <div class="dc-ph"><span class="tag">${esc(P.tag || '')}</span>${P.level ? `<span class="lvl">${esc(P.level)}</span>` : ''}${P.like ? `<span class="src">Modeled on ${esc(P.like)}</span>` : ''}</div>
+            <div class="dc-ph"><span class="tag">${esc(P.tag || '')}</span>${P.level ? `<span class="lvl">${esc(P.level)}</span>` : ''}${P.like ? `<span class="src">Same skill as ${esc(P.like)}</span>` : ''}</div>
             <p class="dc-pt">${rich(P.text)}</p>
             ${P.table ? `<table class="dc-table"><tr><th scope="row">${esc(P.table.tx || 'x')}</th>${P.table.xs.map((v) => `<td>${esc(v)}</td>`).join('')}</tr><tr><th scope="row">${esc(P.table.ty || 'y')}</th>${P.table.ys.map((v) => `<td>${esc(v)}</td>`).join('')}</tr></table>` : ''}
             ${P.opts ? `<div class="dc-opts" role="group" aria-label="Answer choices">${P.opts.map((o, i) => {
@@ -110,14 +110,14 @@ export function desmosCourseView(root) {
                 <p class="dc-note">The video drives the real Desmos beside it, so you see each line typed. Voice-over is coming.</p>
                 <div class="dc-chap">${P.steps.map((S, i) => `<button type="button" data-ch="${i}" class="${i === si ? 'on' : ''}"><span>${fmt(i * SEC)}</span><span>${esc(plain(S.say) || S.type || '')}</span></button>`).join('')}</div>`
               : st.mode === 'hand' ? `<p class="dc-note">The same problem without a calculator. Each step says what to do and why it works.</p>
-                ${H.length ? `<ol class="dc-list">${H.slice(0, hi + 1).map((h, i) => `<li class="${i === hi ? 'on' : ''}"><span class="n">${i + 1}</span><div><b>${esc(h.h)}</b><div class="m">${rich(h.t)}</div>${h.why ? `<div class="why"><b>Why:</b> ${rich(h.why)}</div>` : ''}</div></li>`).join('')}</ol>` : '<p class="dc-note">This one is a Desmos-only problem.</p>'}
+                ${H.length ? `<ol class="dc-list dc-tl">${H.slice(0, hi + 1).map((h, i) => `<li class="${i === hi ? 'on' : ''}"><span class="n" aria-hidden="true"></span><div><b>Step ${i + 1}: ${esc(h.h)}</b><div class="m">${rich(h.t)}</div>${h.why ? `<div class="why"><b>Why:</b> ${rich(h.why)}</div>` : ''}</div></li>`).join('')}</ol>` : '<p class="dc-note">This one is a Desmos-only problem.</p>'}
                 <div class="dc-btns"><button type="button" class="go line" id="hBack" ${hi > 0 ? '' : 'disabled'}>Back</button><button type="button" class="go green" id="hFwd">${hi < hlast ? 'Next step' : nextLabel}</button></div>`
-              : `<ol class="dc-list">${P.steps.map((S, i) => `<li class="${i === si ? 'on' : i > si ? 'later' : ''}"><button type="button" data-s="${i}"><span class="n">${i + 1}</span><span class="b">
-                  <span>${rich(S.say || 'Next line.')}</span>
-                  ${S.type && !S.isTable ? `<span class="type"><small>Type</small><code>${esc(S.type)}</code></span>` : ''}
+              : `<ol class="dc-list dc-tl">${P.steps.map((S, i) => `<li class="${i === si ? 'on' : i > si ? 'later' : ''}"><button type="button" data-s="${i}"><span class="n" aria-hidden="true"></span><span class="b">
+                  <span class="sh">Step ${i + 1}: ${rich(S.say || 'Next line.')}</span>
+                  ${S.type && !S.isTable ? `<span class="type"><span class="chip"><i style="background:${COLORS[i % 4]}"></i>${S.latex ? tex('$' + S.latex + '$') : esc(S.type)}</span><span class="keys">Keys: <code>${esc(S.type)}</code></span></span>` : ''}
                   <span class="shows"><b>Desmos shows:</b> ${rich(S.shows)}</span>
                   ${S.why && i <= si ? `<span class="why"><b>Why:</b> ${rich(S.why)}</span>` : ''}
-                  ${S.not && i <= si ? `<span class="not"><b>Common mistake:</b> ${rich(S.not)}</span>` : ''}
+                  ${S.not && i <= si ? `<span class="not"><b>Watch out:</b> ${rich(S.not)}</span>` : ''}
                 </span></button></li>`).join('')}</ol>
                 <div class="dc-btns"><button type="button" class="go line" id="back" ${si > 0 ? '' : 'disabled'}>Back</button><button type="button" class="go green" id="fwd">${si < last ? 'Next step' : nextLabel}</button></div>`}
 
