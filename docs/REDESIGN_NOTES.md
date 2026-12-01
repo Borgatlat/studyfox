@@ -398,3 +398,20 @@ None yet.
   on each AP class page and both physics course pages (with a countdown), on the class cards, and in the AP
   hub's intro. Dates only: start times come from each school's AP coordinator. Past dates hide themselves.
   Update the file each fall for the next year.
+
+## Focus sessions (Dec 1)
+
+- `#/focus` (canvas FocusSetup) and `#/focus/go` (FocusSession), in `js/views/focus.js` and `css/focus.css`.
+  Linked from Home's "Today" heading.
+- **Pick for me** builds the plan from real data: the Review set (oldest misses first; mixed practice if
+  empty), the weakest skill with 3+ answers (or the other section), then the most recent flashcard deck
+  (least-known cards first). **Choose** lists the same sources plus each section and up to 3 decks.
+- Lengths 10/20/30/45 with the canvas's minute split; 30 and 45 add a 5-minute break. If the planned
+  questions run out before the timer, it adds bonus questions on the weakest skill.
+- Answers count like any practice (stats, Review set, streak). Flashcard answers update the deck's mastery.
+  A session of 10+ minutes counts for the streak even with no questions. Sessions are saved in
+  `focusLog` (last 60) for a future Progress page.
+- Quiet screen hides the site menu; "Nudge me if I leave" shows "Welcome back" after leaving the tab.
+- Sound: Rain and Brown noise are generated in the browser (Web Audio), so no audio files or service.
+- Left out from the canvas: the Hint button (bank questions have no hints) and "Remind me tomorrow at
+  4:30" (needs notifications) [CHECK]. "Lessons count too" in Choose isn't built yet.
