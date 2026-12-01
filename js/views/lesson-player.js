@@ -9,6 +9,7 @@ import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti,
 import { choiceNotes } from '../explain.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
+import { mountSim } from '../ui/sims/index.js';
 
 const L = (i) => 'ABCDEFGH'[i];
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -30,6 +31,7 @@ export function mountLessonPlayer(host, opts) {
   const saved = !opts.preview && opts.key ? (store.data().lessonState || {})[opts.key] : null;
   let cur = Math.min(saved?.screen || 0, scr.length - 1), finished = false, alive = true;
   const calcs = new Map();
+  const sims = new Map(); // block index -> cleanup
   const steps = cfg.mode !== 'scroll';
 
   function init(b) {
@@ -127,6 +129,7 @@ export function mountLessonPlayer(host, opts) {
         ${s.shown < b.steps.length ? `<button class="btn sm" data-act="step">Next step (${s.shown + 1} of ${b.steps.length})</button>` : ''}</div>`;
       case 'flip': return `<div class="lb-flips">${b.cards.map((c, k) => `<button class="lb-flip${s.flipped.includes(k) ? ' on' : ''}" data-act="flip" data-v="${k}" aria-pressed="${s.flipped.includes(k)}"><span class="lb-face">${tex(s.flipped.includes(k) ? c.back : c.front)}</span><span class="muted small">${s.flipped.includes(k) ? 'Tap to flip back' : 'Tap to flip'}</span></button>`).join('')}</div>`;
       case 'desmos': return `<div class="row between wrap gap"><b>${sfIcon('desmos', 24)} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
+      case 'sim': return `<div class="lb-simhost" data-sim="${i}"></div>`;
       case 'image': return b.src ? `<figure class="lb-fig"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : '';
       case 'video': { const id = youtubeId(b.url); return id ? `<figure class="lb-fig"><div class="lb-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption || 'Video')}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : ''; }
       default: return '';
@@ -164,6 +167,7 @@ export function mountLessonPlayer(host, opts) {
 
   function draw() {
     calcs.forEach((c) => c?.destroy?.()); calcs.clear();
+    sims.forEach((stop) => stop()); sims.clear();
     opts.onProgress?.(finished ? scr.length : cur, scr.length, steps);
     if (finished) { host.innerHTML = finishHTML(); return; }
     const dots = scr.length > 1 && steps ? `<div class="lp-dots" role="progressbar" aria-valuemin="1" aria-valuemax="${scr.length}" aria-valuenow="${cur + 1}" aria-label="Lesson progress">${scr.map((_, k) => `<i class="${k < cur ? 'done' : k === cur ? 'on' : ''}"></i>`).join('')}</div>` : '';
@@ -171,6 +175,16 @@ export function mountLessonPlayer(host, opts) {
       ? `${dots}<div class="lp-screen">${screenHTML(cur)}</div>${navHTML()}`
       : `<div class="lp-screen">${scr.map((_, k) => screenHTML(k)).join('')}</div><div class="lp-nav"><span></span><span></span><button class="btn primary" data-act="finish">Finish lesson ${icon('right')}</button></div>`;
     mountCalcs();
+    mountSims();
+  }
+
+  // Simulations keep running across answers on the same screen; they're only rebuilt when the screen is.
+  function mountSims() {
+    host.querySelectorAll('[data-sim]').forEach((el) => {
+      const i = +el.dataset.sim;
+      if (sims.has(i)) return;
+      sims.set(i, mountSim(el, flat[i].b));
+    });
   }
 
   function paint(i) {
@@ -267,5 +281,5 @@ export function mountLessonPlayer(host, opts) {
   host.addEventListener('submit', onSubmit);
   host.addEventListener('change', onChange);
   draw();
-  return () => { alive = false; calcs.forEach((c) => c?.destroy?.()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
+  return () => { alive = false; calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
 }

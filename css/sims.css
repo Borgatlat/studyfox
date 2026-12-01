@@ -1,0 +1,38 @@
+/* Physics simulations (js/ui/sims/): a white card with the stage, sliders, readouts, a status line and buttons. */
+.lb-simhost { margin: 22px 0; }
+.sim { border: 1px solid var(--line, #e1e4e2); border-radius: 24px; background: var(--card, #fff); padding: 18px clamp(16px, 2.6vw, 26px) 20px; }
+.sim-loading { padding: 28px; border-radius: 20px; background: #f4f6f4; color: var(--gray, #5b635e); font-size: 15px; text-align: center; }
+.sim-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sim-h b { font-size: 18px; font-weight: 650; }
+.sim-h span { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--green, #1f6b47); }
+.sim-stage { margin-top: 8px; }
+.sim-stage svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; user-select: none; }
+.sim-controls { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+.sim-sl { display: block; }
+.sim-sl-t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2, #2b322e); }
+.sim-sl-t b { font-weight: 650; color: var(--ink, #111613); font-variant-numeric: tabular-nums; }
+.sim-sl input[type=range] { width: 100%; margin: 8px 0 0; height: 28px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.sim-sl input[type=range]::-webkit-slider-runnable-track { height: 28px; border-radius: 14px; background: #f1f2f3; }
+.sim-sl input[type=range]::-moz-range-track { height: 28px; border-radius: 14px; background: #f1f2f3; }
+.sim-sl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: #fff; border: 1px solid #d6d9dd; box-shadow: 0 1px 3px rgba(17, 22, 19, .25); }
+.sim-sl input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid #d6d9dd; box-shadow: 0 1px 3px rgba(17, 22, 19, .25); }
+.sim-sl input[type=range]:focus-visible { outline: 2px solid var(--green, #1f6b47); outline-offset: 2px; border-radius: 14px; }
+.sim-ch { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2, #2b322e); }
+.sim-ch > div { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #f1f2f3; width: fit-content; }
+.sim-ch button { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: transparent; color: var(--gray, #5b635e); cursor: pointer; }
+.sim-ch button[aria-pressed="true"] { background: #fff; color: var(--ink, #111613); box-shadow: 0 1px 4px rgba(17, 22, 19, .12); }
+.sim-read { margin-top: 16px; padding-top: 14px; border-top: 1px solid #eceeed; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 20px; }
+.sim-read span { display: block; font-size: 13px; color: var(--gray, #5b635e); }
+.sim-read b { display: block; margin-top: 2px; font-size: 22px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sim-status:not(:empty) { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2, #2b322e); }
+.sim-status b { display: block; font-size: 17px; font-weight: 650; color: var(--ink, #111613); }
+.sim-status.ok b { color: var(--green, #1f6b47); }
+.sim-status.warn b { color: #b45309; }
+.sim-btns:not(:empty) { margin-top: 14px; display: flex; gap: 8px; }
+.sim-btn { flex: 1 1 0; font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 999px; border: 1px solid #d6d9dd; background: #fff; color: var(--ink, #111613); cursor: pointer; }
+.sim-btn:hover { background: #f6f7f8; }
+.sim-try { margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #f4f6f4; font-size: 15px; line-height: 1.5; color: var(--ink-2, #2b322e); }
+.sim-try b { color: var(--green, #1f6b47); }
+:root[data-theme="dark"] .sim-try, :root[data-theme="dark"] .sim-loading { background: var(--panel); }
+:root[data-theme="dark"] .sim-btn, :root[data-theme="dark"] .sim-ch button[aria-pressed="true"] { background: var(--panel); color: var(--ink); }
+:root[data-theme="dark"] .sim-stage svg { background: #fff; border-radius: 14px; }

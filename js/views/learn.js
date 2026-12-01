@@ -5,6 +5,8 @@ import { store } from '../store.js';
 import { COURSES, SUBJECTS, getCourse } from '../content/courses.js';
 import { keysFor } from '../gen/index.js';
 import { mountLessonPlayer } from './lesson-player.js';
+import { blocksFor } from '../content/blocks.js';
+import { withSims } from '../content/physics-sims.js';
 import { launchPractice } from './practice.js';
 import { classesBar, myStudying } from '../studying.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
@@ -174,7 +176,7 @@ export function lessonView(root, { course, lesson }) {
     step.textContent = !steps || total < 2 ? `${l.mins} min` : cur >= total ? 'Done' : `Step ${cur + 1} of ${total}`;
   };
   const stop = mountLessonPlayer($('#player', root), {
-    lesson: l, key, finishHTML, onProgress,
+    lesson: l, blocks: withSims(blocksFor(l), c.id, l.id), key, finishHTML, onProgress,
     onFinish: (score) => {
       learned()[key] = Date.now();
       (store.data().lessonState ||= {})[key] = { screen: 0, ts: Date.now(), score };

@@ -19,6 +19,8 @@
 //   desmos   { expressions: [..], bounds? }                           live graphing calculator
 //   image    { src, alt, caption? }
 //   video    { url, caption? }                                         YouTube link (watch, youtu.be, or shorts)
+//   sim      { kind, params?, try? }                                    a physics simulation (js/ui/sims/index.js
+//            lists the kinds and their params); try is a "Try this:" prompt under it
 //   break    { title? }                                                new screen
 
 export const BLOCK_TYPES = {
@@ -35,6 +37,7 @@ export const BLOCK_TYPES = {
   desmos: { label: 'Desmos graph', interactive: false, template: () => ({ type: 'desmos', expressions: ['y=x^2'] }) },
   image: { label: 'Image', interactive: false, template: () => ({ type: 'image', src: '', alt: '', caption: '' }) },
   video: { label: 'Video', interactive: false, template: () => ({ type: 'video', url: '', caption: '' }) },
+  sim: { label: 'Physics simulation', interactive: false, template: () => ({ type: 'sim', kind: 'incline-race', params: {}, try: '' }) },
   break: { label: 'New screen', interactive: false, template: () => ({ type: 'break', title: '' }) },
 };
 

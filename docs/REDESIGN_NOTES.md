@@ -446,3 +446,19 @@ None yet.
   words, Step 3 name the trap in each wrong choice, Step 4 the answer. Subtitles in the same 7 languages.
 - New: `js/ui/sub-video.js` (shared subtitled player) and `data-keep` / `afterRender` in dc-runtime, so a
   canvas page can hold a player that survives redraws.
+
+## Physics simulations in the course lessons (Dec 1)
+
+- 15 small simulations in `js/ui/sims/` (kit.js + motion, forces, energy, em), styled like the examples the
+  owner shared: motion graphs, projectile, circular motion, block on a ramp (friction, free-body diagram),
+  sliding vs. rolling race, tip-over (center of mass and base), seesaw torque, energy track, colliding carts,
+  mass on a spring, pendulum, float or sink, series/parallel circuit, charges and field, traveling wave.
+  Each has sliders, live numbers, a one-line explanation of what's happening, and a "Try this" prompt.
+- New lesson block `{ type: 'sim', kind, params?, try? }` (js/content/blocks.js, drawn by the lesson player).
+  `js/ui/sims/index.js` lists every kind with what it shows and its params with ranges, so the admin editor
+  and the future AI tutor can place one by name. The iOS app doesn't draw sim blocks yet [CHECK].
+- `js/content/physics-sims.js` puts them in Physics Essentials, AP Physics 1 (all 8 units), AP Physics 2
+  (electrostatics, circuits, waves), AP Physics C: Mechanics (all 6) and AP Physics C: E&M (Gauss, potential,
+  circuits). They're added when a lesson opens, so lessons stored in Supabase get them too, no database change.
+- Checked: every sim's numbers against the formulas (e.g. the race: box 1.429 s, disk 1.750 s at 5 m, 30°),
+  no console errors, no sideways scroll at 375 px.
