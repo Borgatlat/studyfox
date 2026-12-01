@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.670
+The problem: what is the radius of the circle (x − 5)² + (y + 2)² = 81?
+
+2
+00:00:03.670 --> 00:00:06.270
+Step 1: Type the equation exactly as it is.
+
+3
+00:00:06.270 --> 00:00:08.670
+Step 2: Read the width: click the left and right edges.
+
+4
+00:00:08.670 --> 00:00:11.200
+It's 18 across, so the radius is half of that: 9.
+
+5
+00:00:11.200 --> 00:00:16.500
+Step 3: Check with the rule: the number on the right is r², not r. Take the square root.

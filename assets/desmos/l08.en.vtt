@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.870
+The problem: g(x) = mx + b. The table has x = 1, 2, 3, 4 and g(x) = 14, 18, 22, 26. What is b?
+
+2
+00:00:04.870 --> 00:00:08.070
+Step 1: Make a table: click +, then table. Put x in x₁ and g(x) in y₁.
+
+3
+00:00:08.070 --> 00:00:11.270
+Step 2: Type the shape of the model with ~ instead of =: y₁ ~ mx₁ + b.
+
+4
+00:00:11.270 --> 00:00:19.070
+Desmos finds m = 4 and b = 10. r² = 1 means the line goes through every point.

@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+El problema: a es 30% menor que b. b es 150% mayor que 40. ¿Cuánto es a?
+
+2
+00:00:04.370 --> 00:00:08.770
+El truco: “p% mayor que” significa (100 + p)% de. “p% menor que” significa (100 − p)% de.
+
+3
+00:00:08.770 --> 00:00:13.900
+Paso 1: Empieza con la oración que tiene un número de verdad. “150% mayor que 40” es 100% + 150% = 250% de 40.
+
+4
+00:00:13.900 --> 00:00:15.500
+b = 100.
+
+5
+00:00:15.500 --> 00:00:20.200
+Paso 2: Agrega la siguiente oración al final de las dos listas. “30% menor que b” es 100% − 30% = 70% de b.
+
+6
+00:00:20.200 --> 00:00:27.300
+Desmos resuelve las dos letras a la vez: a = 70. Escribe “of” como palabra (en inglés).

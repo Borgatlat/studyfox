@@ -486,3 +486,4 @@ html.motion-ok .sr-row .ui-icon { transition: transform .2s var(--ease-out); }
 .dc-tl .keys, .dc-tl .keys code { overflow-wrap: anywhere; }
 .dc-tl { grid-template-columns: minmax(0, 1fr); }
 .dc-tl > li { min-width: 0; }
+.dc-video::cue { font-family: system-ui, sans-serif; font-size: 18px; line-height: 1.4; background: rgba(17, 22, 19, .78); color: #fff; }

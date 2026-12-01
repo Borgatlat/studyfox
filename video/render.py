@@ -1,9 +1,16 @@
-"""Render every Desmos video at 720p and copy it to the site: assets/desmos/<scene>.mp4 plus a poster .jpg.
+"""Render the Desmos videos at 720p and copy them to the site:
+  assets/desmos/<scene>.mp4        the video (no words drawn in except the problem and answer)
+  assets/desmos/<scene>.jpg        a poster frame
+  assets/desmos/<scene>.<lang>.vtt subtitles: English plus every language in captions/<lang>.json
 
     .venv/Scripts/python render.py            (all)
     .venv/Scripts/python render.py L03 L05    (some)
+    .venv/Scripts/python render.py --subs     (rewrite subtitles only, from the last render's cues)
 """
-import subprocess, sys, shutil
+import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 import av
 from desmos_videos import ORDER
@@ -12,13 +19,51 @@ HERE = Path(__file__).parent
 OUT = HERE.parent / "assets" / "desmos"
 OUT.mkdir(parents=True, exist_ok=True)
 manim = HERE / ".venv" / "Scripts" / "manim"
-for name in sys.argv[1:] or ORDER:
-    subprocess.run([str(manim), "-qm", "--disable_caching", "-o", name, "desmos_videos.py", name], cwd=HERE, check=True)
-    src = HERE / "media" / "videos" / "desmos_videos" / "720p30" / f"{name}.mp4"
-    dst = OUT / f"{name.lower()}.mp4"
-    shutil.copy(src, dst)
-    # Poster: a frame two thirds of the way in, after the graph is drawn.
-    with av.open(str(src)) as c:
-        frames = list(c.decode(video=0))
-    frames[int(len(frames) * 0.66)].to_image().save(OUT / f"{name.lower()}.jpg", quality=82)
-    print(dst, round(dst.stat().st_size / 1e6, 2), "MB", round(len(frames) / 30), "s")
+LANGS = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in sorted((HERE / "captions").glob("*.json"))}
+
+
+def ts(t):
+    h, rem = divmod(t, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+
+
+def write_subs(name):
+    cues = json.loads((HERE / "media" / "cues" / f"{name}.json").read_text(encoding="utf8"))
+    missing = set()
+    for lang, tr in [("en", {"_step": "Step {n}: "})] + list(LANGS.items()):
+        lines = ["WEBVTT", ""]
+        for i, c in enumerate(cues, 1):
+            text = c["text"] if lang == "en" else tr.get(c["text"])
+            if text is None:
+                missing.add(c["text"])
+                text = c["text"]
+            if c.get("step"):
+                text = tr["_step"].replace("{n}", str(c["step"])) + text
+            lines += [str(i), f"{ts(c['start'])} --> {ts(c['end'])}", text, ""]
+        (OUT / f"{name.lower()}.{lang}.vtt").write_text("\n".join(lines), encoding="utf8")
+    for m in sorted(missing):
+        print("  no translation yet:", m)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    subs_only = "--subs" in sys.argv
+    for name in args or ORDER:
+        if not subs_only:
+            subprocess.run([str(manim), "-qm", "--disable_caching", "-o", name, "desmos_videos.py", name], cwd=HERE, check=True)
+            src = HERE / "media" / "videos" / "desmos_videos" / "720p30" / f"{name}.mp4"
+            dst = OUT / f"{name.lower()}.mp4"
+            shutil.copy(src, dst)
+            # Poster: a frame two thirds of the way in, after the graph is drawn.
+            with av.open(str(src)) as c:
+                frames = list(c.decode(video=0))
+            frames[int(len(frames) * 0.66)].to_image().save(OUT / f"{name.lower()}.jpg", quality=82)
+            print(dst, round(dst.stat().st_size / 1e6, 2), "MB", round(len(frames) / 30), "s")
+        write_subs(name)
+    # The site reads which subtitle languages exist from here.
+    (OUT / "langs.json").write_text(json.dumps({"en": "English", **{k: v["_label"] for k, v in LANGS.items()}}, ensure_ascii=False), encoding="utf8")
+
+
+if __name__ == "__main__":
+    main()

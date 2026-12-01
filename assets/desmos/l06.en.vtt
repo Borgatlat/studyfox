@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.570
+The problem: if 4(x − 3) + 5 = 3x + 8, what is x?
+
+2
+00:00:03.570 --> 00:00:07.970
+Step 1: Rename x to k. In Desmos, x is the graph's axis, so the unknown needs another letter.
+
+3
+00:00:07.970 --> 00:00:12.270
+Step 2: Put the left side in one [list] and the right side in another, with ~ between them.
+
+4
+00:00:12.270 --> 00:00:20.270
+Desmos finds the k that makes both sides equal: k = 15. RMSE = 0 means it's exact.

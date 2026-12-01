@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.570
+The problem: h(x) = √x + 175. What is h(81)?
+
+2
+00:00:03.570 --> 00:00:07.000
+Step 1: Name the function. Type sqrt for the square root: h(x)=sqrt(x)+175
+
+3
+00:00:07.000 --> 00:00:10.830
+Desmos draws a curve that starts at a height of 175. Naming it h saves it.
+
+4
+00:00:10.830 --> 00:00:14.700
+Step 2: Ask for h(81). Desmos puts 81 in for x and shows the answer under the line.
+
+5
+00:00:14.700 --> 00:00:21.330
+h(81) = 184. Check by hand: √81 = 9, and 9 + 175 = 184.

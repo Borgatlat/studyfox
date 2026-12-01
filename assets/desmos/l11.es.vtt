@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+El problema: y = 3,600(a)ˣ predice el número de peces x años después del primer conteo. ¿Cuántos peces se contaron al principio?
+
+2
+00:00:06.600 --> 00:00:08.400
+Paso 1: Escríbela y deja que a sea un deslizador.
+
+3
+00:00:08.400 --> 00:00:14.700
+Paso 2: Arrastra a y mira dónde cruza la curva el eje y.
+
+4
+00:00:14.700 --> 00:00:23.200
+Siempre cruza en 3,600. “Al principio” significa x = 0, y cualquier número elevado a 0 es 1.

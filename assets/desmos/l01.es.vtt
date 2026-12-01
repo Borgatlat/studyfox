@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.570
+El problema: h(x) = √x + 175. ¿Cuánto es h(81)?
+
+2
+00:00:03.570 --> 00:00:07.000
+Paso 1: Ponle nombre a la función. Escribe sqrt para la raíz cuadrada: h(x)=sqrt(x)+175
+
+3
+00:00:07.000 --> 00:00:10.830
+Desmos dibuja una curva que empieza a una altura de 175. Al llamarla h, queda guardada.
+
+4
+00:00:10.830 --> 00:00:14.700
+Paso 2: Pide h(81). Desmos pone 81 en lugar de x y muestra la respuesta debajo de la línea.
+
+5
+00:00:14.700 --> 00:00:21.330
+h(81) = 184. Compruébalo a mano: √81 = 9, y 9 + 175 = 184.

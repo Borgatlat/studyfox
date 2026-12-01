@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+The problem: y = 3,600(a)ˣ predicts the number of fish x years after they were first counted. How many fish were first counted?
+
+2
+00:00:06.600 --> 00:00:08.400
+Step 1: Type it, and let a be a slider.
+
+3
+00:00:08.400 --> 00:00:14.700
+Step 2: Drag a and watch where the curve crosses the y-axis.
+
+4
+00:00:14.700 --> 00:00:23.200
+It always crosses at 3,600. “First counted” means x = 0, and any number to the 0 power is 1.

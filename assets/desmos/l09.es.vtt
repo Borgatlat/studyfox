@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.670
+El problema: las notas son 72, 85, 85, 90, 93, 61 y 88. ¿Cuánto mayor es la mediana que la media?
+
+2
+00:00:05.670 --> 00:00:09.100
+Paso 1: Ponle nombre a la lista una vez: corchetes, comas entre los números, y los dos 85.
+
+3
+00:00:09.100 --> 00:00:11.700
+Paso 2: Pide la mediana. Desmos ordena la lista por ti.
+
+4
+00:00:11.700 --> 00:00:13.200
+Paso 3: Pide la media.
+
+5
+00:00:13.200 --> 00:00:18.500
+Paso 4: Resta: la mediana menos la media.

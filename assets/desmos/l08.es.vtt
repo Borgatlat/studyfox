@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.870
+El problema: g(x) = mx + b. La tabla tiene x = 1, 2, 3, 4 y g(x) = 14, 18, 22, 26. ¿Cuánto es b?
+
+2
+00:00:04.870 --> 00:00:08.070
+Paso 1: Haz una tabla: haz clic en + y luego en table. Pon x en x₁ y g(x) en y₁.
+
+3
+00:00:08.070 --> 00:00:11.270
+Paso 2: Escribe la forma del modelo con ~ en lugar de =: y₁ ~ mx₁ + b.
+
+4
+00:00:11.270 --> 00:00:19.070
+Desmos encuentra m = 4 y b = 10. r² = 1 significa que la recta pasa por todos los puntos.

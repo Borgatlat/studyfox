@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.900
+The problem: which equation has exactly one real solution? (A) (x + 4)² = 25, (B) (x + 4)² = 0, (C) (x + 4)² = −16, (D) (x + 4)² = 49
+
+2
+00:00:06.900 --> 00:00:09.100
+Step 1: Type the left side once, as y = (x+4)^2.
+
+3
+00:00:09.100 --> 00:00:12.200
+Step 2: Type the right side as a letter, c. Desmos makes c a slider.
+
+4
+00:00:12.200 --> 00:00:17.830
+Step 3: Drag c to each choice and count the crossings. c = 25: two crossings, so two solutions.
+
+5
+00:00:17.830 --> 00:00:21.030
+c = 49: still two.
+
+6
+00:00:21.030 --> 00:00:26.270
+c = −16: the line never touches the parabola. No solutions.
+
+7
+00:00:26.270 --> 00:00:33.270
+c = 0: the line just touches the bottom. Exactly one solution.

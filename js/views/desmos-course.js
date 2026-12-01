@@ -5,9 +5,12 @@ import { DESMOS_LESSONS } from '../content/desmos-course.js';
 import { tex, esc } from '../util.js';
 import { loadDesmos } from '../ui/desmos.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
+import { store } from '../store.js';
 
 const COLORS = ['#1f6b47', '#c2860b', '#2d70b3', '#b42318'];
 const SEC = 5; // seconds per step in the video
+// Subtitle languages for the lesson videos (assets/desmos/<video>.<lang>.vtt, made by video/render.py).
+const SUBS = [['en', 'English'], ['es', 'Español'], ['zh', '中文'], ['vi', 'Tiếng Việt'], ['ko', '한국어'], ['ar', 'العربية'], ['hi', 'हिन्दी']];
 // **bold** plus $math$ (rendered by tex). Bold can hold math.
 const rich = (s) => String(s ?? '').replace(/\*\*([^*]+)\*\*/g, '\u0001$1\u0002').split(/(\$[^$]+\$)/)
   .map((p) => (p.length > 2 && p[0] === '$' && p.endsWith('$') ? tex(p) : esc(p))).join('')
@@ -48,6 +51,15 @@ export function desmosCourseView(root) {
     v.className = 'dc-video';
     v.dataset.key = key;
     v.setAttribute('aria-label', st.basics ? 'Video: how to use Desmos' : `Video: ${DESMOS_LESSONS[st.li].title}`);
+    // Subtitles on by default, in the student's language when there's a file for it (CC button switches).
+    const mine = (store.data().settings.lang || 'en').slice(0, 2);
+    const on = SUBS.some(([c]) => c === mine) ? mine : 'en';
+    for (const [code, label] of SUBS) {
+      const t = document.createElement('track');
+      Object.assign(t, { kind: 'subtitles', srclang: code, label, src: `assets/desmos/${key}.${code}.vtt`, default: code === on });
+      v.appendChild(t);
+    }
+    v.addEventListener('loadedmetadata', () => { for (const t of v.textTracks) t.mode = t.language === on ? 'showing' : 'disabled'; }, { once: true });
     host.replaceWith(v);
     st.watch = v;
   }
@@ -82,7 +94,7 @@ export function desmosCourseView(root) {
           <p class="dc-idea">${rich(L.idea)}</p>
           ${L.rule ? `<div class="dc-rule">${L.rule.map((r) => `<span><b>${esc(r.w)}</b><span>${rich(r.m)}</span></span>`).join('')}</div>` : ''}
           <section class="dc-watch" aria-label="Watch this first">
-            <div class="dc-watch-h"><b>${st.basics ? 'How to use Desmos' : 'Watch this first'}</b><span>${st.basics ? 'The basics, in under a minute. No sound.' : 'Then solve the problems below yourself. No sound.'}</span>
+            <div class="dc-watch-h"><b>${st.basics ? 'How to use Desmos' : 'Watch this first'}</b><span>${st.basics ? 'The basics, in about a minute. Subtitles in 7 languages (CC).' : 'Then solve the problems below yourself. Subtitles in 7 languages (CC).'}</span>
               <button type="button" class="dc-wlink" data-basics="${st.basics ? 0 : 1}">${st.basics ? '‹ Back to this lesson’s video' : 'New to Desmos? Watch the basics ›'}</button></div>
             <div id="dcWatch"></div>
           </section>

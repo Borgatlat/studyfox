@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.600
+Đề bài: y = 3,600(a)ˣ dự đoán số cá sau x năm kể từ lần đếm đầu tiên. Lần đầu đếm được bao nhiêu con cá?
+
+2
+00:00:06.600 --> 00:00:08.400
+Bước 1: Gõ vào, và để a là thanh trượt.
+
+3
+00:00:08.400 --> 00:00:14.700
+Bước 2: Kéo a và xem đường cong cắt trục y ở đâu.
+
+4
+00:00:14.700 --> 00:00:23.200
+Nó luôn cắt tại 3,600. “Lần đếm đầu tiên” nghĩa là x = 0, và mọi số mũ 0 đều bằng 1.

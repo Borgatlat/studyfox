@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.230
+Đây là Desmos, chính là máy tính vẽ đồ thị bạn dùng trong ngày thi. Bạn gõ ở bên trái, mỗi hàng một dòng.
+
+2
+00:00:06.230 --> 00:00:08.230
+Desmos vẽ từng dòng ở bên phải.
+
+3
+00:00:08.230 --> 00:00:11.700
+Bước 1: Gõ một phương trình. Đồ thị hiện ra ngay. Không cần nút vẽ.
+
+4
+00:00:11.700 --> 00:00:15.630
+Bước 2: Để viết lũy thừa, gõ ^ : x^2 hiện thành x². Đặt tên là f(x) để dùng lại sau.
+
+5
+00:00:15.630 --> 00:00:19.200
+Bước 3: Các chấm xám đánh dấu chỗ các đồ thị cắt nhau. Bấm vào một chấm để đọc tọa độ.
+
+6
+00:00:19.200 --> 00:00:22.130
+Bước 4: Hàm có tên thì tính được giá trị bất kỳ: f(5) là thay 5 vào x.
+
+7
+00:00:22.130 --> 00:00:27.530
+Bước 5: Một chữ cái Desmos chưa biết, như b, sẽ thành thanh trượt. Kéo nó và xem đồ thị di chuyển.
+
+8
+00:00:27.530 --> 00:00:33.600
+Thêm phím: sqrt cho căn bậc hai, / cho phân số, và ~ thay cho = để Desmos giải tìm chữ cái (Bài 6).
+
+9
+00:00:33.600 --> 00:00:39.230
+Mỗi bài có video riêng. Xem video, rồi làm thử các bước trên Desmos thật ở bên cạnh.

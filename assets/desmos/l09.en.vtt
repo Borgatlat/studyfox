@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.670
+The problem: the quiz scores are 72, 85, 85, 90, 93, 61 and 88. How much greater is the median than the mean?
+
+2
+00:00:05.670 --> 00:00:09.100
+Step 1: Name the list once: square brackets, commas between, and both 85s.
+
+3
+00:00:09.100 --> 00:00:11.700
+Step 2: Ask for the median. Desmos sorts the list for you.
+
+4
+00:00:11.700 --> 00:00:13.200
+Step 3: Ask for the mean.
+
+5
+00:00:13.200 --> 00:00:18.500
+Step 4: Subtract: the median minus the mean.

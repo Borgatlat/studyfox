@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+The problem: a is 30% less than b. b is 150% greater than 40. What is a?
+
+2
+00:00:04.370 --> 00:00:08.770
+The trick: “p% greater than” means (100 + p)% of. “p% less than” means (100 − p)% of.
+
+3
+00:00:08.770 --> 00:00:13.900
+Step 1: Start with the sentence that has a real number. “150% greater than 40” is 100% + 150% = 250% of 40.
+
+4
+00:00:13.900 --> 00:00:15.500
+b = 100.
+
+5
+00:00:15.500 --> 00:00:20.200
+Step 2: Add the next sentence to the end of both lists. “30% less than b” is 100% − 30% = 70% of b.
+
+6
+00:00:20.200 --> 00:00:27.300
+Desmos solves both letters at once: a = 70. Type “of” as a word.

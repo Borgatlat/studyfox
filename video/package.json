@@ -1,0 +1,9 @@
+{
+  "name": "studyfox-video",
+  "private": true,
+  "description": "Tools for rendering the Desmos course videos (see README.md). Not part of the website.",
+  "type": "module",
+  "dependencies": {
+    "mathjax-full": "^3.2.1"
+  }
+}

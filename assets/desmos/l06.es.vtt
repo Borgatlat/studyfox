@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.570
+El problema: si 4(x − 3) + 5 = 3x + 8, ¿cuánto es x?
+
+2
+00:00:03.570 --> 00:00:07.970
+Paso 1: Cambia x por k. En Desmos, x es el eje de la gráfica, así que la incógnita necesita otra letra.
+
+3
+00:00:07.970 --> 00:00:12.270
+Paso 2: Pon el lado izquierdo en una [lista] y el lado derecho en otra, con ~ entre ellas.
+
+4
+00:00:12.270 --> 00:00:20.270
+Desmos encuentra la k que hace iguales los dos lados: k = 15. RMSE = 0 significa que es exacto.

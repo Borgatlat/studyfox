@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.630
+El problema: f(x) = 3x² − 18x + 31. ¿Cuál es el valor mínimo de f(x)?
+
+2
+00:00:03.630 --> 00:00:06.200
+Paso 1: Escribe la función.
+
+3
+00:00:06.200 --> 00:00:10.500
+Paso 2: Es una parábola que abre hacia arriba, así que tiene un punto más bajo. Desmos lo marca. Haz clic en él.
+
+4
+00:00:10.500 --> 00:00:18.000
+El punto es (x, y). El valor mínimo es la y: 4. Ocurre en x = 3.

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.670
+El problema: ¿cuál es el radio del círculo (x − 5)² + (y + 2)² = 81?
+
+2
+00:00:03.670 --> 00:00:06.270
+Paso 1: Escribe la ecuación tal como está.
+
+3
+00:00:06.270 --> 00:00:08.670
+Paso 2: Lee el ancho: haz clic en los bordes izquierdo y derecho.
+
+4
+00:00:08.670 --> 00:00:11.200
+Mide 18 de ancho, así que el radio es la mitad: 9.
+
+5
+00:00:11.200 --> 00:00:16.500
+Paso 3: Compruébalo con la regla: el número de la derecha es r², no r. Saca la raíz cuadrada.

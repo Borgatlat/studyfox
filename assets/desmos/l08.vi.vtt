@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.870
+Đề bài: g(x) = mx + b. Bảng có x = 1, 2, 3, 4 và g(x) = 14, 18, 22, 26. b bằng bao nhiêu?
+
+2
+00:00:04.870 --> 00:00:08.070
+Bước 1: Tạo bảng: bấm +, rồi table. Đặt x vào x₁ và g(x) vào y₁.
+
+3
+00:00:08.070 --> 00:00:11.270
+Bước 2: Gõ dạng mô hình với ~ thay cho =: y₁ ~ mx₁ + b.
+
+4
+00:00:11.270 --> 00:00:19.070
+Desmos tìm ra m = 4 và b = 10. r² = 1 nghĩa là đường thẳng đi qua mọi điểm.

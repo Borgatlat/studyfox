@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.230
+This is Desmos, the same graphing calculator you get on test day. You type on the left, one line per row.
+
+2
+00:00:06.230 --> 00:00:08.230
+Desmos draws each line on the right.
+
+3
+00:00:08.230 --> 00:00:11.700
+Step 1: Type an equation. It's graphed right away. There's no graph button.
+
+4
+00:00:11.700 --> 00:00:15.630
+Step 2: For a power, type ^ : x^2 shows up as x². Naming it f(x) saves it for later.
+
+5
+00:00:15.630 --> 00:00:19.200
+Step 3: Gray dots mark where graphs cross. Click one to read its coordinates.
+
+6
+00:00:19.200 --> 00:00:22.130
+Step 4: Ask a named function for any value: f(5) puts 5 in for x.
+
+7
+00:00:22.130 --> 00:00:27.530
+Step 5: A letter Desmos doesn't know yet, like b, becomes a slider. Drag it and watch the graph move.
+
+8
+00:00:27.530 --> 00:00:33.600
+More keys: sqrt for a square root, / for a fraction, and ~ instead of = to make Desmos solve for a letter (Lesson 6).
+
+9
+00:00:33.600 --> 00:00:39.230
+Each lesson has its own video. Watch it, then try the steps in the real Desmos beside it.

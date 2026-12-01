@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.630
+Đề bài: f(x) = 3x² − 18x + 31. Giá trị nhỏ nhất của f(x) là bao nhiêu?
+
+2
+00:00:03.630 --> 00:00:06.200
+Bước 1: Gõ hàm số.
+
+3
+00:00:06.200 --> 00:00:10.500
+Bước 2: Đây là parabol mở lên, nên có điểm thấp nhất. Desmos đánh dấu điểm đó. Bấm vào nó.
+
+4
+00:00:10.500 --> 00:00:18.000
+Điểm đó là (x, y). Giá trị nhỏ nhất là y: 4. Xảy ra tại x = 3.

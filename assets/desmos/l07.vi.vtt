@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+Đề bài: a nhỏ hơn b 30%. b lớn hơn 40 là 150%. a bằng bao nhiêu?
+
+2
+00:00:04.370 --> 00:00:08.770
+Mẹo: “lớn hơn p%” nghĩa là (100 + p)% của. “nhỏ hơn p%” nghĩa là (100 − p)% của.
+
+3
+00:00:08.770 --> 00:00:13.900
+Bước 1: Bắt đầu với câu có con số cụ thể. “lớn hơn 40 là 150%” là 100% + 150% = 250% của 40.
+
+4
+00:00:13.900 --> 00:00:15.500
+b = 100.
+
+5
+00:00:15.500 --> 00:00:20.200
+Bước 2: Thêm câu tiếp theo vào cuối cả hai danh sách. “nhỏ hơn b 30%” là 100% − 30% = 70% của b.
+
+6
+00:00:20.200 --> 00:00:27.300
+Desmos giải cả hai chữ cùng lúc: a = 70. Gõ “of” như một từ tiếng Anh.

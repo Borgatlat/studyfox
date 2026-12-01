@@ -415,3 +415,20 @@ None yet.
 - Sound: Rain and Brown noise are generated in the browser (Web Audio), so no audio files or service.
 - Left out from the canvas: the Hint button (bank questions have no hints) and "Remind me tomorrow at
   4:30" (needs notifications) [CHECK]. "Lessons count too" in Choose isn't built yet.
+
+## Desmos course: new numbers, step layout, videos v2 (Dec 1)
+
+- **No copied problems.** The 23 problems that followed Practice Test 11 now have their own numbers and
+  wording; every step, answer, wrong-answer note and by-hand step was recomputed (checked numerically). The
+  label now reads "Same skill as Practice Test 11 · …" instead of "Modeled on".
+- **Percent chains** add one sentence per step (a step with `slot` replaces the same Desmos line, so the
+  list grows), starting with the sentence that has a real number. The lesson teaches the trick in its idea,
+  rule chips, mistakes, steps and video: *p% greater than* = (100 + p)% of, *p% less than* = (100 − p)% of.
+- **Step layout** follows the OnePrep screenshots: a "Step 1: …" timeline, the line to type shown the way
+  Desmos shows it (typeset, with its color dot) plus the keys, and plain "Why" / "Watch out" text. The red
+  "Common mistake" box and the left color stripes are gone.
+- **Videos v2:** math typeset with MathJax so it looks like Desmos; problem card from the first frame and no
+  empty stretches; captions say "Step 1: …" and are subtitles, not drawn in, in English, Spanish, Chinese,
+  Vietnamese, Korean, Arabic and Hindi (on by default in the student's language). See `video/README.md`.
+- Translations were written by Claude, not checked by a native speaker [CHECK].
+- Reading traps videos wait on the Reading traps course (canvas ReadingCourse), which isn't built yet.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.630
+The problem: f(x) = 3x² − 18x + 31. What is the minimum value of f(x)?
+
+2
+00:00:03.630 --> 00:00:06.200
+Step 1: Type the function.
+
+3
+00:00:06.200 --> 00:00:10.500
+Step 2: It's a parabola that opens up, so it has a lowest point. Desmos marks it. Click it.
+
+4
+00:00:10.500 --> 00:00:18.000
+The point is (x, y). The minimum value is the y: 4. It happens at x = 3.

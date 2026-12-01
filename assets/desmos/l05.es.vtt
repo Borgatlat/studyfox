@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.900
+El problema: ¿qué ecuación tiene exactamente una solución real? (A) (x + 4)² = 25, (B) (x + 4)² = 0, (C) (x + 4)² = −16, (D) (x + 4)² = 49
+
+2
+00:00:06.900 --> 00:00:09.100
+Paso 1: Escribe el lado izquierdo una vez, como y = (x+4)^2.
+
+3
+00:00:09.100 --> 00:00:12.200
+Paso 2: Escribe el lado derecho como una letra, c. Desmos convierte c en un deslizador.
+
+4
+00:00:12.200 --> 00:00:17.830
+Paso 3: Arrastra c a cada opción y cuenta los cruces. c = 25: dos cruces, así que dos soluciones.
+
+5
+00:00:17.830 --> 00:00:21.030
+c = 49: siguen siendo dos.
+
+6
+00:00:21.030 --> 00:00:26.270
+c = −16: la recta nunca toca la parábola. No hay soluciones.
+
+7
+00:00:26.270 --> 00:00:33.270
+c = 0: la recta apenas toca el punto más bajo. Exactamente una solución.

@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.570
+Đề bài: nếu 4(x − 3) + 5 = 3x + 8, x bằng bao nhiêu?
+
+2
+00:00:03.570 --> 00:00:07.970
+Bước 1: Đổi x thành k. Trong Desmos, x là trục của đồ thị, nên ẩn số cần chữ khác.
+
+3
+00:00:07.970 --> 00:00:12.270
+Bước 2: Đặt vế trái vào một [danh sách], vế phải vào danh sách khác, với ~ ở giữa.
+
+4
+00:00:12.270 --> 00:00:20.270
+Desmos tìm k làm hai vế bằng nhau: k = 15. RMSE = 0 nghĩa là chính xác.
