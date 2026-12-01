@@ -65,6 +65,7 @@ const courseView = lazy(load_learn, 'courseView');
 const desmosCourseView = lazy(() => import('./views/desmos-course.js'), 'desmosCourseView');
 const load_focus = () => import('./views/focus.js');
 const readingView = lazy(() => import('./views/reading.js'), 'readingView');
+const foxTutorView = lazy(() => import('./views/fox.js'), 'foxView');
 const focusSetupView = lazy(load_focus, 'focusSetupView');
 const focusSessionView = lazy(load_focus, 'focusSessionView');
 const load_physics = () => import('./views/physics.js');
@@ -105,7 +106,7 @@ const routes = [
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
-  ['/desmos', desmosCourseView], ['/reading', readingView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
+  ['/desmos', desmosCourseView], ['/reading', readingView], ['/ask', foxTutorView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
@@ -197,9 +198,39 @@ function router() {
   catch (e) { console.error(e); main.innerHTML = `<div class="page narrow"><h1>Something went wrong</h1><pre class="err">${esc(e.stack || e)}</pre><a class="btn" href="#/">Go home</a></div>`; }
   delete main.dataset.shell;
   reveal(main);
+  foxCorner(path);
+  glossaryFor(path, main);
   const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
+
+// "Ask your fox": a corner button on study pages that opens the tutor with what's on screen.
+const FOX_PAGES = /^\/(learn\/[^/]+\/[^/]+|physics(-c)?(\/.+)?|lab|desmos|reading|review|results\/.+|ap\/.+|formulas|focus\/go)$/;
+function foxCorner(path) {
+  document.querySelector('.ft-fab')?.remove();
+  import('./ui/fox-panel.js').then((m) => {
+    m.closeFox();
+    if (!FOX_PAGES.test(path) || document.querySelector('.ft-fab')) return;
+    document.body.appendChild(m.foxButton(() => {
+      const h = document.querySelector('#main h1, #main h2');
+      return { page: `${document.title.replace(/^StudyFox · /, '')}${h ? `: ${h.textContent.trim().slice(0, 120)}` : ''} (${path})` };
+    }));
+  });
+}
+// Physics pages: tap a term like "parallel-axis theorem" to see what it means (js/ui/glossary.js).
+let stopGlossary = null;
+function glossaryFor(path, main) {
+  stopGlossary?.(); stopGlossary = null;
+  if (!/^\/(physics|lab|learn\/(physics|ap-physics)|ap\/ap-physics)/.test(path)) return;
+  import('./ui/glossary.js').then((m) => { if (main.isConnected) stopGlossary = m.watchGlossary(main); });
+}
+// Buttons anywhere can open the fox about a specific question: data-fox='{"question":…,"choices":[…],…}'.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fox]');
+  if (!b) return;
+  let ctx = {}; try { ctx = JSON.parse(b.dataset.fox); } catch { /* plain button */ }
+  import('./ui/fox-panel.js').then((m) => m.openFox(ctx, b.dataset.foxAsk || ''));
+});
 
 // Ask the server for this student's user number once per sign-in (cached in settings for sharing).
 let memberFor = null;

@@ -1,0 +1,105 @@
+// Draw a fox answer ({ lead, blocks, followups }) into a container. Blocks: text, hint, steps, sim (a StudyFox
+// simulation), graph (live Desmos you can drag), fbd (free-body diagram), practice (a question it checks).
+import { esc } from '../util.js';
+import { mountSim, SIMS } from '../ui/sims/index.js';
+import { loadDesmos } from '../ui/desmos.js';
+
+// Light markdown: paragraphs, **bold**, _italic_, "- " lists, $math$ and $$display math$$.
+function math(src, display) {
+  const k = window.katex;
+  if (!k) return `<span class="tex-fallback">${esc(src)}</span>`;
+  try { return k.renderToString(src, { throwOnError: false, displayMode: display }); } catch { return esc(src); }
+}
+function inline(s) {
+  return String(s ?? '').split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g).map((part) => {
+    if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) return math(part.slice(2, -2), true);
+    if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return math(part.slice(1, -1), false);
+    return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>');
+  }).join('');
+}
+export function md(s) {
+  return String(s ?? '').trim().split(/\n{2,}/).map((p) => {
+    const lines = p.split('\n');
+    if (lines.every((l) => /^\s*[-•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-•]\s+/, ''))}</li>`).join('')}</ul>`;
+    if (lines.every((l) => /^\s*\d+[.)]\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+[.)]\s+/, ''))}</li>`).join('')}</ol>`;
+    return `<p>${lines.map(inline).join('<br>')}</p>`;
+  }).join('');
+}
+
+// A free-body diagram: a box with labeled force arrows (angle 0 = right, 90 = up), lengths by size.
+function fbdSVG(b) {
+  const forces = (b.forces || []).slice(0, 8), max = Math.max(1, ...forces.map((f) => Math.abs(f.size) || 1));
+  const cx = 170, cy = 120, colors = ['#111613', '#7c3aed', '#d97706', '#2563eb', '#dc2626', '#1f8a4c'];
+  const arrows = forces.map((f, i) => {
+    const a = (f.angle_deg * Math.PI) / 180, L = 30 + 62 * (Math.abs(f.size) || 1) / max;
+    const x2 = cx + Math.cos(a) * L, y2 = cy - Math.sin(a) * L, col = colors[i % colors.length];
+    const ux = Math.cos(a), uy = -Math.sin(a), h = 9;
+    return `<line x1="${cx}" y1="${cy}" x2="${x2 - ux * 6}" y2="${y2 - uy * 6}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${x2},${y2} L${x2 - ux * h - uy * h * 0.55},${y2 - uy * h + ux * h * 0.55} L${x2 - ux * h + uy * h * 0.55},${y2 - uy * h - ux * h * 0.55} Z" fill="${col}"/>
+      <text x="${x2 + ux * 14}" y="${y2 + uy * 14 + 5}" text-anchor="middle" font-size="14" font-weight="650" fill="${col}">${esc(f.label)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 340 240" role="img" aria-label="${esc(`Free-body diagram: ${b.object || 'object'}, forces ${forces.map((f) => f.label).join(', ')}`)}">
+    <rect x="${cx - 26}" y="${cy - 20}" width="52" height="40" rx="6" fill="#dbe7fb" stroke="#3b6fe0" stroke-width="2"/>${arrows}
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#111613"/></svg>`;
+}
+
+function practiceHTML(b, i) {
+  return `<div class="ft-q" data-q="${i}">
+    <div class="ft-q-h"><span>${esc(b.tag || 'Practice')}</span><span>Made for you</span></div>
+    <div class="ft-q-b"><div class="ft-q-t">${md(b.question)}</div>
+      <div class="ft-q-o" role="group" aria-label="Answer choices">${(b.choices || []).slice(0, 5).map((c, k) => `<button type="button" data-pick="${k}"><span class="l">${'ABCDE'[k]}</span><span>${inline(c)}</span></button>`).join('')}</div>
+      <div class="ft-q-fb" role="status"></div></div></div>`;
+}
+
+/** Render into el. onFollow(text) runs when a follow-up chip is tapped. Returns cleanup. */
+export function renderAnswer(el, ans, { onFollow, onPractice } = {}) {
+  const stops = [];
+  const blocks = Array.isArray(ans.blocks) ? ans.blocks : [];
+  el.innerHTML = `${ans.lead ? `<p class="ft-lead">${inline(ans.lead)}</p>` : ''}
+    ${blocks.map((b, i) => {
+      switch (b.type) {
+        case 'text': return `<div class="ft-md">${md(b.md)}</div>`;
+        case 'hint': return `<div class="ft-hint"><b>Hint.</b> ${md(b.md)}</div>`;
+        case 'steps': return `<ol class="ft-steps">${(b.items || []).map((s) => `<li>${inline(s)}</li>`).join('')}</ol>`;
+        case 'sim': return SIMS[b.kind] ? `<div class="ft-fig ft-sim" data-sim="${i}"></div>` : '';
+        case 'graph': return `<figure class="ft-fig"><div class="ft-desmos" data-graph="${i}"><span class="sim-loading">Loading the graph…</span></div>${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+        case 'fbd': return `<figure class="ft-fig ft-fbd">${fbdSVG(b)}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+        case 'practice': return practiceHTML(b, i);
+        default: return '';
+      }
+    }).join('')}`;
+  // Simulations
+  el.querySelectorAll('[data-sim]').forEach((h) => {
+    const b = blocks[+h.dataset.sim], params = {};
+    for (const { name, value } of b.settings || []) params[name] = value !== '' && !Number.isNaN(+value) ? +value : value;
+    stops.push(mountSim(h, { kind: b.kind, params, try: b.try }));
+  });
+  // Live Desmos graphs (you can drag, zoom and click points)
+  el.querySelectorAll('[data-graph]').forEach((h) => {
+    const b = blocks[+h.dataset.graph];
+    loadDesmos().then((Desmos) => {
+      if (!h.isConnected) return;
+      h.innerHTML = '';
+      const calc = Desmos.GraphingCalculator(h, { expressionsCollapsed: true, keypad: false, settingsMenu: false, border: false, zoomButtons: true });
+      (b.expressions || []).slice(0, 8).forEach((latex, k) => calc.setExpression({ id: 'e' + k, latex }));
+      if (b.xmax > b.xmin && b.ymax > b.ymin) calc.setMathBounds({ left: b.xmin, right: b.xmax, bottom: b.ymin, top: b.ymax });
+      stops.push(() => calc.destroy());
+    }).catch(() => { h.innerHTML = `<p class="sim-loading">The graph couldn’t load. Try these in Desmos: ${(b.expressions || []).map(esc).join(', ')}</p>`; });
+  });
+  // Practice questions it checks right here
+  el.querySelectorAll('[data-q]').forEach((q) => {
+    const b = blocks[+q.dataset.q];
+    q.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick]');
+      if (!btn || q.classList.contains('done')) return;
+      const k = +btn.dataset.pick, ok = k === b.answer;
+      q.classList.add('done');
+      q.querySelectorAll('[data-pick]').forEach((x) => { const j = +x.dataset.pick; x.disabled = true; x.classList.toggle('right', j === b.answer); x.classList.toggle('wrong', j === k && !ok); });
+      q.querySelector('.ft-q-fb').innerHTML = `<b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : `Not quite: it’s ${'ABCDE'[b.answer]}.`}</b> ${!ok && b.why_wrong?.[k] ? `${inline(b.why_wrong[k])} ` : ''}${inline(b.explanation)}`;
+      onPractice?.(ok);
+    });
+  });
+  return () => stops.forEach((s) => { try { s(); } catch { /* gone */ } });
+}
+
+export const followupsHTML = (list) => (list || []).slice(0, 4).map((f) => `<button type="button" class="ft-chip" data-follow="${esc(f)}">${esc(f)}</button>`).join('');

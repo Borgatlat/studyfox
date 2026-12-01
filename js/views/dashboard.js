@@ -163,7 +163,7 @@ export function dashboardView(root) {
     ${cont.discard ? '<p class="hd-discard"><button type="button" id="discard">Discard the test in progress</button></p>' : ''}
 
     <section class="hd-sec">
-      <div class="hd-sec-h"><h2>Today <span>${todayList.length} things, about ${todayMin} minutes</span></h2><span class="hd-sec-links"><a href="#/focus">${sfIcon('focus', 24)} Focus session ›</a><a href="#/practice">Build your own set ›</a></span></div>
+      <div class="hd-sec-h"><h2>Today <span>${todayList.length} things, about ${todayMin} minutes</span></h2><span class="hd-sec-links"><a href="#/ask">${sfIcon('tutor', 24)} Ask your fox ›</a><a href="#/focus">${sfIcon('focus', 24)} Focus session ›</a><a href="#/practice">Build your own set ›</a></span></div>
       <div class="hd-list">${todayList.map(taskRow).join('')}</div>
     </section>
 

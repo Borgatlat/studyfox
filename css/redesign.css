@@ -13,6 +13,7 @@
 @import url('share.css');
 @import url('focus.css');
 @import url('sims.css');
+@import url('tutor.css');
 /* StudyFox redesign: design tokens and shared components.
    Every color lives here; components use the variables, never hex codes.
    The doubled :root raises specificity so these win over the older values in styles.css,

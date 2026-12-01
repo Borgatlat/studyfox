@@ -28,6 +28,14 @@ const LINKS = {
   PhysicsSandbox: '#/lab',
 };
 
+// Shorthand in the canvas explanations -> the same words plus what they mean (owner's request: an
+// explanation that leans on a theorem should say what the theorem is). Also tap-to-define: js/ui/glossary.js.
+const EXPAND = [
+  ['(parallel-axis theorem)', '(the parallel-axis theorem: about an axis a distance $d$ from the center of mass, $I = I_{cm} + Md^2$)'],
+  ['Move the axis to S (parallel-axis theorem)', 'Move the axis to S with the parallel-axis theorem, $I_S = I_{cm} + Md^2$'],
+  ['because of the parallel-axis theorem” without saying why it makes $I$ bigger.', 'because of the parallel-axis theorem” without saying why it makes $I$ bigger: moving the axis away from the center of mass adds $Md^2$, which is never negative.'],
+];
+
 function engineOf(file) {
   const t = readFileSync(join(SRC, `${file}.dc.html`), 'utf8');
   const a = t.indexOf('/* StudyFox physics lab: shared engine');
@@ -38,6 +46,8 @@ function engineOf(file) {
   body = body.replace(/^var PL = \{\};$/m, 'var PL = {}; window.PL = PL;');
   // Canvas page links -> site routes ("X.dc.html#step" keeps "step" so the lesson opens step by step).
   body = body.replace(/([A-Za-z0-9]+)\.dc\.html(#step)?/g, (m, page, step) => (LINKS[page] || '#/physics') + (step ? '?step' : ''));
+  // Explanations that only name a theorem in parentheses also say what it is, right there.
+  for (const [short, full] of EXPAND) body = body.split(short).join(full);
   // Canvas uploads (videos and posters) live in assets/physics/<id>.<ext>; download any new ones from the canvas.
   body = body.replace(/\/_blob\/([0-9a-f]{32})/g, (m, id) => {
     const f = readdirSync(join(ROOT, 'assets/physics')).find((x) => x.startsWith(id));

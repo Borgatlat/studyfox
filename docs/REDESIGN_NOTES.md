@@ -462,3 +462,14 @@ None yet.
   circuits). They're added when a lesson opens, so lessons stored in Supabase get them too, no database change.
 - Checked: every sim's numbers against the formulas (e.g. the race: box 1.429 s, disk 1.750 s at 5 m, 30°),
   no console errors, no sideways scroll at 375 px.
+
+## Ask your fox: the AI tutor (Dec 1)
+
+- `#/ask` (canvas Tutor layout, "Ask your fox" with the student's own fox), a side panel from the corner
+  button on study pages, and "Ask your fox about this question" under every question explanation. Setup,
+  teaching rules and research: `docs/AI_TUTOR.md`. Needs `OPENAI_API_KEY` set in Netlify to work live.
+- Answers can include simulations, live Desmos graphs, free-body diagrams and practice questions it checks.
+- Tap-to-define glossary on physics pages (`js/ui/glossary.js`, 26 terms, at most 3 per section).
+- The engine lessons' "(parallel-axis theorem)" shorthand now says what the theorem is
+  (`EXPAND` in tools/build-physics.mjs); all physics lessons were rebuilt from the canvas.
+- `#/fox` stays the avatar maker; the tutor is `#/ask`.

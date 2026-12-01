@@ -7,7 +7,7 @@
 .sim-h span { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--green, #1f6b47); }
 .sim-stage { margin-top: 8px; }
 .sim-stage svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; user-select: none; }
-.sim-controls { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+.sim-controls { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px 24px; }
 .sim-sl { display: block; }
 .sim-sl-t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2, #2b322e); }
 .sim-sl-t b { font-weight: 650; color: var(--ink, #111613); font-variant-numeric: tabular-nums; }

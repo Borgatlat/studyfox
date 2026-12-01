@@ -99,6 +99,7 @@ export function reviewHTML(q, chosen, { showTags = true } = {}) {
     ${Array.isArray(q.steps) && q.steps.length ? `<details class="q-steps"><summary>${icon('clipboard')} Step-by-step solution</summary><ol>${q.steps.map((x) => `<li>${tex(x)}</li>`).join('')}</ol></details>` : ''}
     ${chosen != null && chosen !== '' && !right ? whatWentWrongHTML(q.id) : ''}
     ${explainHelp(q.expl)}${questionHelp(q)}
+    ${foxAskHTML(q, chosen, right)}
   </div>`;
 }
 
@@ -112,4 +113,20 @@ if (typeof document !== 'undefined') {
     b.setAttribute('aria-expanded', open);
     b.closest('li').classList.toggle('peeking', open);
   });
+}
+
+// "Ask your fox about this question": the tutor gets the question, the choices, the student's pick and our
+// explanation, so it can find the slip instead of starting over (js/ui/fox-panel.js, opened from js/app.js).
+const plainText = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+function foxAskHTML(q, chosen, right) {
+  const ctx = {
+    page: `${q.test || ''} ${q.skill || ''} question`.trim(),
+    question: plainText(`${q.passage || ''} ${q.stem}`).slice(0, 2500),
+    choices: q.type === 'spr' ? [] : (q.choices || []).map(plainText),
+    correct: q.type === 'spr' ? q.answerDisplay : q.answer,
+    picked: chosen === '' ? null : chosen ?? null,
+    explanation: plainText(q.expl).slice(0, 1500),
+  };
+  const ask = chosen == null || chosen === '' ? 'Help me understand this question.' : right ? 'I got it right. Can you check my reasoning is solid, and show me why the other choices are wrong?' : 'I got this wrong. Help me find my mistake. Don’t just tell me the answer.';
+  return `<div class="ft-askrow"><button type="button" class="ft-ask" data-fox="${esc(JSON.stringify(ctx))}" data-fox-ask="${esc(ask)}">${sfIcon('tutor', 24)} Ask your fox about this question</button></div>`;
 }
