@@ -1,0 +1,271 @@
+[
+ {
+  "n": 1,
+  "name": "Opposite",
+  "what": "The choice says the reverse of the text, or does the reverse of what the question asks. On a “support” question, it weakens. On a “weaken” question, it supports.",
+  "type": "Command of Evidence: Textual",
+  "passage": "Ecologist Dana Whitfield compared meadow plots in Montana where bison grazed with plots where they did not. She hypothesizes that grazing by bison increases the variety of wildflower species in a meadow, because bison eat the fast-growing grasses that would otherwise crowd out smaller flowering plants.",
+  "question": "Which finding, if true, would most directly support Whitfield’s hypothesis?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "Grazed plots had an average of 31 wildflower species, while ungrazed plots had an average of 19.",
+    "tag": "Correct",
+    "why": "More grazing, more wildflower variety. That’s the claim."
+   },
+   {
+    "letter": "B",
+    "text": "Ungrazed plots had about 12 more wildflower species than grazed plots did.",
+    "tag": "This lesson’s trap: Opposite",
+    "why": "Right topic, wrong direction. This weakens the hypothesis."
+   },
+   {
+    "letter": "C",
+    "text": "Bison in the grazed plots ate fast-growing grasses more often than any other plant.",
+    "tag": "Trap: Recycled language",
+    "why": "Reuses “fast-growing grasses,” but says nothing about how many wildflower species there are."
+   },
+   {
+    "letter": "D",
+    "text": "Meadows grazed by bison always have more wildflower species than any ungrazed meadow in North America.",
+    "tag": "Trap: Extreme language",
+    "why": "“Always” and “any meadow in North America” go far past one study in Montana."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "name": "Recycled language",
+  "what": "The choice reuses exact words or phrases from the text, so it looks supported. But it says something the text doesn’t, or answers a different question.",
+  "type": "Central Ideas and Details",
+  "passage": "In the 1920s, many American cities built their first public parking garages. Planners at the time described the garages as a way to clear crowded downtown streets. Historian Lena Ortiz argues that the garages had a different effect: by making it easier to drive downtown, they drew even more cars into city centers, and streets became more crowded than before.",
+  "question": "Which choice best states the main idea of the text?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "Planners in the 1920s described parking garages as a way to clear crowded downtown streets.",
+    "tag": "This lesson’s trap: Recycled language",
+    "why": "Copied almost word for word, and it’s the planners’ idea. The text is about Ortiz’s argument against it."
+   },
+   {
+    "letter": "B",
+    "text": "According to Ortiz, parking garages that were meant to reduce downtown traffic ended up increasing it.",
+    "tag": "Correct",
+    "why": "Ortiz’s claim, said in new words. That’s the main idea."
+   },
+   {
+    "letter": "C",
+    "text": "Parking garages were the main reason American cities grew in the 1920s.",
+    "tag": "Trap: Beyond the text",
+    "why": "The text never says why cities grew."
+   },
+   {
+    "letter": "D",
+    "text": "Ortiz argues that public parking garages should be torn down.",
+    "tag": "Trap: Beyond the text",
+    "why": "Ortiz describes an effect. She never says what to do about it."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "name": "Extreme language",
+  "what": "The choice says something stronger than the text can back up. The text says “some” or “often” and the choice says “all” or “always.”",
+  "type": "Inferences",
+  "passage": "A team of marine biologists tagged 40 green sea turtles that nest on a beach in Costa Rica. Over three years, 34 of the tagged turtles returned to nest on the same beach, and the other 6 nested on beaches within 20 kilometers of it. The researchers note that this is consistent with earlier studies suggesting that green sea turtles tend to return to the area where they first nested.",
+  "question": "Which choice is best supported by the text?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "Most of the tagged turtles returned to nest on the same beach.",
+    "tag": "Correct",
+    "why": "34 of 40 is most. Nothing more is claimed."
+   },
+   {
+    "letter": "B",
+    "text": "All green sea turtles return to the exact beach where they first nested.",
+    "tag": "This lesson’s trap: Extreme language",
+    "why": "“All” and “exact.” Even in this study, 6 turtles nested somewhere else."
+   },
+   {
+    "letter": "C",
+    "text": "Green sea turtles cannot find their way to a beach more than 20 kilometers from where they first nested.",
+    "tag": "Trap: Extreme language",
+    "why": "“Cannot” is a rule the study never tested. It only shows where these turtles went."
+   },
+   {
+    "letter": "D",
+    "text": "The 6 turtles that nested elsewhere were younger than the other turtles.",
+    "tag": "Trap: Beyond the text",
+    "why": "The text never mentions age."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "name": "Beyond the text",
+  "what": "The choice could be true in real life, but nothing in the text supports it. It needs outside knowledge or a guess.",
+  "type": "Inferences",
+  "passage": "Libraries in several Finnish towns began lending tools, like drills and sewing machines, alongside books. A 2022 survey of one town’s library found that 60 percent of people who borrowed a tool had not checked out anything from the library in the previous year.",
+  "question": "Based on the text, what can most reasonably be concluded about the tool-lending program in the surveyed town?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "It brought some people to the library who had not recently used it.",
+    "tag": "Correct",
+    "why": "60% of tool borrowers hadn’t checked anything out in a year. That’s exactly this."
+   },
+   {
+    "letter": "B",
+    "text": "It caused people in the town to buy fewer tools from local stores.",
+    "tag": "This lesson’s trap: Beyond the text",
+    "why": "Maybe true in real life, but the text says nothing about stores."
+   },
+   {
+    "letter": "C",
+    "text": "It was more popular than the library’s book collection.",
+    "tag": "Trap: Wrong comparison",
+    "why": "The text never compares tool borrowing to book borrowing."
+   },
+   {
+    "letter": "D",
+    "text": "It was started because fewer people in the town were borrowing books.",
+    "tag": "Trap: Beyond the text",
+    "why": "The text never says why the program started."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "name": "Right answer, wrong question",
+  "what": "The choice is true according to the text, but it doesn’t answer the question that was asked. It describes the wrong sentence, the wrong person, or a detail instead of the main idea.",
+  "type": "Text Structure and Purpose",
+  "passage": "Most people picture glaciers as slow and silent. But when a large block of ice breaks off the front of a glacier into the sea, a process called calving, it can make a sound as loud as thunder. Scientists in Greenland now record these sounds with underwater microphones, and they use the recordings to estimate how much ice a glacier is losing.",
+  "question": "Which choice best describes the function of the first sentence in the text as a whole?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "It presents a common view that the rest of the text complicates.",
+    "tag": "Correct",
+    "why": "“Most people picture…” then “But…” The rest pushes back on it."
+   },
+   {
+    "letter": "B",
+    "text": "It explains how scientists estimate the amount of ice a glacier is losing.",
+    "tag": "This lesson’s trap: Right answer, wrong question",
+    "why": "True about the text, but that’s the last sentence, not the first."
+   },
+   {
+    "letter": "C",
+    "text": "It shows that glaciers are slow and silent.",
+    "tag": "Trap: Recycled language",
+    "why": "Copies the first sentence’s words, but the text says that view is incomplete."
+   },
+   {
+    "letter": "D",
+    "text": "It argues that scientists should study glaciers more closely.",
+    "tag": "Trap: Beyond the text",
+    "why": "No one argues for anything in the first sentence."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "name": "Half right",
+  "what": "The choice has two parts. One matches the text, and the other is wrong. One wrong part makes the whole choice wrong.",
+  "type": "Central Ideas and Details",
+  "passage": "Urban beekeeping has grown in many cities, and some residents assume that more hives means more help for bees. Researcher Tomas Keel found that in neighborhoods with many hives, wild bee species visited fewer flowers, likely because honeybees collected most of the pollen and nectar. Keel suggests that cities can support bees better by planting more flowers than by adding more hives.",
+  "question": "Which choice best states the main idea of the text?",
+  "table": [],
+  "tableTitle": "",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "Keel’s research suggests that adding hives may hurt wild bees and that planting flowers may help bees more.",
+    "tag": "Correct",
+    "why": "Both halves match Keel."
+   },
+   {
+    "letter": "B",
+    "text": "Urban beekeeping has grown in many cities, and Keel recommends adding more hives.",
+    "tag": "This lesson’s trap: Half right",
+    "why": "The first half is true. The second half is the opposite of what Keel suggests."
+   },
+   {
+    "letter": "C",
+    "text": "Honeybees are more important to cities than wild bees are.",
+    "tag": "Trap: Wrong comparison",
+    "why": "The text never ranks honeybees against wild bees."
+   },
+   {
+    "letter": "D",
+    "text": "Keel found that wild bees visited fewer flowers in neighborhoods with many hives.",
+    "tag": "Trap: Right answer, wrong question",
+    "why": "True, but it’s one finding, not the main idea."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "name": "Wrong comparison",
+  "what": "The choice compares two things, but the text or table doesn’t compare them, or compares them the other way.",
+  "type": "Command of Evidence: Quantitative",
+  "passage": "A student tested whether coffee grounds help basil seeds sprout. She planted 50 seeds in each of three soils and counted sprouts after 10 days. She claims that adding a small amount of coffee grounds helps basil sprout, but adding a large amount does not.",
+  "question": "Which choice most effectively uses data from the table to support the student’s claim?",
+  "table": [
+   [
+    "Soil",
+    "Seeds sprouted (of 50)"
+   ],
+   [
+    "Plain soil",
+    "31"
+   ],
+   [
+    "5% coffee grounds",
+    "42"
+   ],
+   [
+    "25% coffee grounds",
+    "18"
+   ]
+  ],
+  "tableTitle": "Basil seeds sprouted after 10 days",
+  "choices": [
+   {
+    "letter": "A",
+    "text": "42 seeds sprouted in soil with 5% coffee grounds, compared with 31 in plain soil and 18 in soil with 25% coffee grounds.",
+    "tag": "Correct",
+    "why": "Shows both halves: small amount up, large amount down."
+   },
+   {
+    "letter": "B",
+    "text": "More seeds sprouted in plain soil than in soil with 25% coffee grounds.",
+    "tag": "Trap: Half right",
+    "why": "True, but it only supports the “large amount” half."
+   },
+   {
+    "letter": "C",
+    "text": "Basil seeds sprouted better in coffee grounds than tomato seeds did.",
+    "tag": "This lesson’s trap: Wrong comparison",
+    "why": "There are no tomato seeds in the table."
+   },
+   {
+    "letter": "D",
+    "text": "Coffee grounds help every kind of seed sprout faster.",
+    "tag": "Trap: Extreme language",
+    "why": "“Every kind” from one test on basil."
+   }
+  ]
+ }
+]

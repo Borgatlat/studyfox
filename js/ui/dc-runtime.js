@@ -96,6 +96,8 @@ function morph(from, to) {
   if (from.nodeType === 3) { if (from.data !== to.data) from.data = to.data; return; }
   // Math the page already typeset (KaTeX fills .tx[data-tex] itself): keep it while the formula is the same.
   if (from.hasAttribute('data-tex') && from.getAttribute('data-tex') === to.getAttribute('data-tex')) return;
+  // A spot the host page fills itself (a video player, say): keep it while its key is the same.
+  if (from.hasAttribute('data-keep') && from.getAttribute('data-keep') === to.getAttribute('data-keep')) return;
   for (const a of [...from.attributes]) if (!to.hasAttribute(a.name)) from.removeAttribute(a.name);
   for (const a of to.attributes) if (from.getAttribute(a.name) !== a.value) from.setAttribute(a.name, a.value);
   from.__dc = to.__dc;
@@ -119,9 +121,10 @@ function morphKids(parent, next) {
 
 /**
  * Mount a canvas page. page = { css, html, props, make } from js/canvas/<key>.js.
+ * afterRender(host) runs after every render, for parts the site fills in itself ([data-keep] spots).
  * Returns a cleanup function.
  */
-export function mountCanvasPage(host, page, propsOverride = {}) {
+export function mountCanvasPage(host, page, propsOverride = {}, { afterRender } = {}) {
   const Component = page.make(DCLogic);
   const inst = new Component({ ...page.props, ...propsOverride });
   const tpl = document.createElement('template');
@@ -140,6 +143,7 @@ export function mountCanvasPage(host, page, propsOverride = {}) {
     if (first) { host.replaceChildren(...nodes); nodes.forEach(wire); first = false; }
     else morphKids(host, nodes);
     refs.forEach(([fn, el]) => { const real = el.isConnected ? el : null; if (real) fn(real); });
+    afterRender?.(host);
   };
   // setState batches: several calls in a row cause one render.
   inst.__schedule = () => { if (!queued) { queued = true; queueMicrotask(render); } };

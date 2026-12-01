@@ -1,4 +1,4 @@
-"""Render the Desmos videos at 720p and copy them to the site:
+"""Render the Desmos (or, with --reading, Reading traps) videos at 720p and copy them to the site:
   assets/desmos/<scene>.mp4        the video (no words drawn in except the problem and answer)
   assets/desmos/<scene>.jpg        a poster frame
   assets/desmos/<scene>.<lang>.vtt subtitles: English plus every language in captions/<lang>.json
@@ -6,6 +6,7 @@
     .venv/Scripts/python render.py            (all)
     .venv/Scripts/python render.py L03 L05    (some)
     .venv/Scripts/python render.py --subs     (rewrite subtitles only, from the last render's cues)
+    .venv/Scripts/python render.py --reading  (the Reading traps videos -> assets/reading/t1..t7)
 """
 import json
 import shutil
@@ -13,13 +14,22 @@ import subprocess
 import sys
 from pathlib import Path
 import av
-from desmos_videos import ORDER
+import desmos_videos
+import reading_videos
 
 HERE = Path(__file__).parent
-OUT = HERE.parent / "assets" / "desmos"
+READING = "--reading" in sys.argv
+MODULE, ORDER = ("reading_videos.py", reading_videos.ORDER) if READING else ("desmos_videos.py", desmos_videos.ORDER)
+OUT = HERE.parent / "assets" / ("reading" if READING else "desmos")
 OUT.mkdir(parents=True, exist_ok=True)
 manim = HERE / ".venv" / "Scripts" / "manim"
 LANGS = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in sorted((HERE / "captions").glob("*.json"))}
+# Reading captions are lists in the same order as captions/reading/_en.json (their English has curly quotes).
+_en = json.loads((HERE / "captions" / "reading" / "_en.json").read_text(encoding="utf8"))
+for p in (HERE / "captions" / "reading").glob("[!_]*.json"):
+    tr = json.loads(p.read_text(encoding="utf8"))
+    assert len(tr) == len(_en), f"{p.name}: {len(tr)} lines, expected {len(_en)}"
+    LANGS[p.stem].update(dict(zip(_en, tr)))
 
 
 def ts(t):
@@ -51,8 +61,8 @@ def main():
     subs_only = "--subs" in sys.argv
     for name in args or ORDER:
         if not subs_only:
-            subprocess.run([str(manim), "-qm", "--disable_caching", "-o", name, "desmos_videos.py", name], cwd=HERE, check=True)
-            src = HERE / "media" / "videos" / "desmos_videos" / "720p30" / f"{name}.mp4"
+            subprocess.run([str(manim), "-qm", "--disable_caching", "-o", name, MODULE, name], cwd=HERE, check=True)
+            src = HERE / "media" / "videos" / MODULE[:-3] / "720p30" / f"{name}.mp4"
             dst = OUT / f"{name.lower()}.mp4"
             shutil.copy(src, dst)
             # Poster: a frame two thirds of the way in, after the graph is drawn.

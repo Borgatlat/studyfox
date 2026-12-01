@@ -432,3 +432,17 @@ None yet.
   Vietnamese, Korean, Arabic and Hindi (on by default in the student's language). See `video/README.md`.
 - Translations were written by Claude, not checked by a native speaker [CHECK].
 - Reading traps videos wait on the Reading traps course (canvas ReadingCourse), which isn't built yet.
+
+## Reading traps course (Dec 1)
+
+- `#/reading` (canvas ReadingCourse, ReadingDrill, ReadingTypes): Question types, Trap answers and Spot the
+  trap, running as the canvas page (tools/build-canvas-pages.mjs -> js/canvas/reading.js, js/views/reading.js).
+  `?view=types|traps|drill` opens a tab. The SAT hub's "Question types and traps" tile links here.
+- Only StudyFox's own trap examples are kept. The canvas's second set ("modeled closely" on official
+  practice-test items) is stripped out at build time. Canvas [CHECK] notes removed; "Practice 10" goes to
+  the SAT question bank.
+- A video for each trap (assets/reading/t1..t7, `video/reading_videos.py`): text, question and choices from
+  the first frame, then Step 1 read the question, Step 2 highlight the key sentence and say it in your own
+  words, Step 3 name the trap in each wrong choice, Step 4 the answer. Subtitles in the same 7 languages.
+- New: `js/ui/sub-video.js` (shared subtitled player) and `data-keep` / `afterRender` in dc-runtime, so a
+  canvas page can hold a player that survives redraws.

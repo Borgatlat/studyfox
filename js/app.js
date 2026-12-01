@@ -64,6 +64,7 @@ const learnHubView = lazy(load_learn, 'learnHubView');
 const courseView = lazy(load_learn, 'courseView');
 const desmosCourseView = lazy(() => import('./views/desmos-course.js'), 'desmosCourseView');
 const load_focus = () => import('./views/focus.js');
+const readingView = lazy(() => import('./views/reading.js'), 'readingView');
 const focusSetupView = lazy(load_focus, 'focusSetupView');
 const focusSessionView = lazy(load_focus, 'focusSessionView');
 const load_physics = () => import('./views/physics.js');
@@ -104,7 +105,7 @@ const routes = [
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
-  ['/desmos', desmosCourseView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
+  ['/desmos', desmosCourseView], ['/reading', readingView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
