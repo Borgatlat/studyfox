@@ -6,6 +6,7 @@ import { store } from '../store.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
 import { PHYSICS_1, PHYSICS_C } from '../content/physics-courses.js';
 import { mountCanvasPage } from '../ui/dc-runtime.js';
+import { examBox } from './ap.js';
 
 // Built lessons: key -> where it sits in the courses. `topics` are "unit.topic" numbers it covers.
 export const PHYSICS_LESSONS = {
@@ -39,7 +40,7 @@ function coursePage(root, key) {
     <div class="ph sf-wrap">
       <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><span aria-current="page">${C.title}</span></nav>
       <div class="cp-head">
-        <div class="cp-t"><div class="cp-title">${sfIcon('physics', 48)}<h1 class="qb-h1">${C.title}</h1></div><p class="sf-lead">${C.blurb(total)}</p></div>
+        <div class="cp-t"><div class="cp-title">${sfIcon('physics', 48)}<h1 class="qb-h1">${C.title}</h1></div><p class="sf-lead">${C.blurb(total)}</p>${examBox(key === 'p1' ? 'ap-physics-1' : 'ap-physics-c-mech')}</div>
         <div class="ph-cta">
           <div class="cp-prog"><span class="hd-bar"><i style="width:${built.length ? (100 * opened) / built.length : 0}%"></i></span><span><b>${opened} of ${built.length}</b> full lessons opened</span></div>
           ${next ? `<a class="go green lg" href="#/physics/${next[0]}">${opened ? 'Continue' : 'Start'}: ${esc(PHYSICS_LESSONS[next[0]].title)}</a><a class="ph-step" href="#/physics/${next[0]}?step">Step by step ${uiIcon('chevron-forward')}</a>` : ''}

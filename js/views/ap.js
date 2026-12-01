@@ -1,5 +1,6 @@
 // AP question bank: multiple-choice practice for every AP class, organized by unit and concept.
 // Questions live in Supabase (table ap_questions) and are cached per course in localStorage.
+import { AP_EXAM_WINDOW, examDatesFor, examCardLabel, daysUntil, fmtExamDate } from '../content/ap-exam-dates.js';
 import { icon, courseIcon } from '../ui/icon-map.js';
 // Practice mode cards name a feature, so they use StudyFox icons.
 const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
@@ -68,13 +69,13 @@ export function apHubView(root) {
     const list = apCourses().map((c) => ({ c, n: Object.values(cnt[c.id] || {}).reduce((a, b) => a + b, 0), units: Object.keys(cnt[c.id] || {}).length })).filter((x) => x.n);
     if (!list.length) { el.innerHTML = `<p class="hd-empty">The AP question bank couldn't load. Check your connection and try again.</p>`; return; }
     const total = list.reduce((a, x) => a + x.n, 0);
-    const lead = $('#aphLead', root); if (lead) lead.innerHTML = `<b>${list.length} classes</b>, all free. <b>${total.toLocaleString()} questions</b> by unit, in the same order as the official course.`;
+    const lead = $('#aphLead', root); if (lead) lead.innerHTML = `<b>${list.length} classes</b>, all free. <b>${total.toLocaleString()} questions</b> by unit, in the same order as the official course.${daysUntil(AP_EXAM_WINDOW.last) >= 0 ? ` The ${AP_EXAM_WINDOW.year} AP exams run <b>May 3–7 and May 10–14</b>.` : ''}`;
     const mineIds = myStudying();
     const subjects = SUBJECTS.filter((sj) => list.some((x) => x.c.subject === sj));
     const card = ({ c, n, units }) => {
       const d = doneBy[c.id] || 0, pct = Math.min(100, Math.round((100 * d) / n));
       return `<a class="cr-card" href="#/ap/${c.id}">${icon(courseIcon(c), { size: 32 })}
-        <span class="cr-t"><b>${esc(name(c))}</b><span>${n} questions · ${units} units</span></span>
+        <span class="cr-t"><b>${esc(name(c))}</b><span>${n} questions · ${units} units${examCardLabel(c.id) ? `<em class="ap-exam-tag">${esc(examCardLabel(c.id))}</em>` : ''}</span></span>
         <span class="cr-p"><span class="hd-bar"><i style="width:${pct}%"></i></span><span class="${d ? 'on' : ''}">${d ? `${d} done · ${pct}%` : 'Not started'}</span></span></a>`;
     };
     const draw = () => {
@@ -126,6 +127,7 @@ export function apCourseView(main, { course: cid }) {
           <div class="cp-title">${hard ? sfIcon('race', 40) : icon(courseIcon(course), { size: 40 })}<h1 class="qb-h1">${esc(course.title)}</h1></div>
           <p class="sf-lead">${hard ? `<b>${all.n} max-difficulty</b> SAT and AP questions, harder than the hardest real exam items. Every one is fair, with every choice explained. Expect to miss some.`
             : `<b>${units.length} units</b> in the same order as the official course. <b>${all.n} questions</b>, every answer explained.`}</p>
+          ${hard ? '' : examBox(course.id)}
           <div class="cp-prog"><span class="hd-bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></span><span><b>${all.did} of ${all.n}</b> questions done${all.did ? `, ${all.right} right` : ''}.${!hard && units.length ? ` ${unitDone} of ${units.length} units finished${curUnit >= 0 ? `. You're on unit ${curUnit + 1}.` : '.'}` : ''}</span></div>
         </div>
         <div class="ap-fast">
@@ -330,4 +332,14 @@ export function apCourseView(main, { course: cid }) {
     else drawIndex();
   });
   return () => removeEventListener('keydown', onKey);
+}
+
+// The class's 2027 exam date(s), with a countdown. Hidden once they've passed.
+export function examBox(id) {
+  const l = examDatesFor(id);
+  if (!l.length) return '';
+  const left = daysUntil(l[l.length - 1][0]);
+  return `<div class="ap-exam"><span class="ap-exam-k">${sfIcon('calendar', 24)} ${AP_EXAM_WINDOW.year} AP exam</span>
+    <ul>${l.map(([d, what]) => `<li><b>${esc(fmtExamDate(d, { weekday: 'long', month: 'long', day: 'numeric' }))}</b> <span>${esc(what)}</span></li>`).join('')}</ul>
+    <span class="ap-exam-n">${left === 0 ? 'Today. Good luck!' : `${left} day${left === 1 ? '' : 's'} to go.`} Your school's AP coordinator confirms the start time.</span></div>`;
 }

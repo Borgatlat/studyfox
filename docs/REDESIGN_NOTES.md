@@ -389,3 +389,12 @@ None yet.
   basics video. The video keeps playing while you pick answers or change steps.
 - Source and render steps: `video/README.md`. Voice-over not done yet [CHECK].
 - The **Video** tab inside each problem is unchanged (it plays the steps in the real Desmos).
+
+## Course count and AP exam dates (Nov 30)
+
+- **Course count:** keep it the same as studyfox.org (49 today). The redesign already counts from the course
+  data, which on the live site comes from Supabase, so it matches automatically. No change needed.
+- **AP exam dates:** the 2027 dates from the College Board are in `js/content/ap-exam-dates.js`. They show
+  on each AP class page and both physics course pages (with a countdown), on the class cards, and in the AP
+  hub's intro. Dates only: start times come from each school's AP coordinator. Past dates hide themselves.
+  Update the file each fall for the next year.
