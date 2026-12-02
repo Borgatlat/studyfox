@@ -51,6 +51,12 @@ function practiceHTML(b, i) {
       <div class="ft-q-fb" role="status"></div></div></div>`;
 }
 
+// Only what the server really did: arithmetic it recomputed, and practice questions a second solve agreed with.
+function checkedHTML(c) {
+  const t = [c?.calcs ? `Recomputed ${c.calcs} calculation${c.calcs === 1 ? '' : 's'}: all match.` : '', c?.practice ? `Solved the practice question${c.practice === 1 ? '' : 's'} again: same answer.` : ''].filter(Boolean);
+  return t.length ? `<p class="ft-checked">${t.join(' ')}</p>` : '';
+}
+
 /** Render into el. onFollow(text) runs when a follow-up chip is tapped. Returns cleanup. */
 export function renderAnswer(el, ans, { onFollow, onPractice } = {}) {
   const stops = [];
@@ -67,7 +73,7 @@ export function renderAnswer(el, ans, { onFollow, onPractice } = {}) {
         case 'practice': return practiceHTML(b, i);
         default: return '';
       }
-    }).join('')}`;
+    }).join('')}${checkedHTML(ans.checked)}`;
   // Simulations
   el.querySelectorAll('[data-sim]').forEach((h) => {
     const b = blocks[+h.dataset.sim], params = {};

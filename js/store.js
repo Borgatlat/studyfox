@@ -1,5 +1,6 @@
 // Local persistence + accounts. Everything lives in this browser's localStorage.
 // Swap this module for a real backend (e.g. Supabase) to sync across devices.
+import { betterSpeed } from './speed-best.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -59,14 +60,34 @@ function merge(a, b) {
   for (const k in a.activity) out.activity[k] = Math.max(a.activity[k], out.activity[k] || 0);
   const sa = a.speed || blank().speed, sb = b.speed || blank().speed;
   out.speed = { best: { ...sb.best }, runs: byId(sa.runs, sb.runs).sort((p, q) => q.date - p.date).slice(0, 100) };
-  for (const k in sa.best) out.speed.best[k] = Math.max(sa.best[k], out.speed.best[k] || 0);
-  out.settings = Object.assign(blank().settings, b.settings, a.settings);
+  for (const k in sa.best) out.speed.best[k] = betterSpeed(k, sa.best[k], out.speed.best[k]);
+  mergeSettings(out, a, b);
   delete out.settings.dob; // no longer collected (age is a yes/no question now)
   out.learned = { ...b.learned, ...a.learned };
   out.bank = { ...b.bank };
   for (const k in a.bank) if (!out.bank[k] || a.bank[k].ts > out.bank[k].ts) out.bank[k] = a.bank[k];
+  // AP answers: the newest result for each question. (Without this, a new device's empty list replaced the cloud's.)
+  out.ap = { ...b.ap };
+  for (const k in a.ap) if (!out.ap[k] || (a.ap[k].ts || 0) > (out.ap[k].ts || 0)) out.ap[k] = a.ap[k];
+  if (a.focusLog || b.focusLog) out.focusLog = [...new Map([...(b.focusLog || []), ...(a.focusLog || [])].map((x) => [x.ts, x])).values()].sort((p, q) => q.ts - p.ts).slice(0, 60);
   out.inProgress = a.inProgress || b.inProgress;
   return out;
+}
+
+// Settings, one at a time: the newest change wins (settingsTs holds when each was last changed). With no times to
+// compare, a real choice beats an untouched default, so a new device can't blank out a saved test date or goal.
+function mergeSettings(out, a, b) {
+  const def = blank().settings, sa = a.settings || {}, sb = b.settings || {}, ta = a.settingsTs || {}, tb = b.settingsTs || {};
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  out.settings = { ...def };
+  out.settingsTs = { ...tb };
+  for (const k of new Set([...Object.keys(sb), ...Object.keys(sa)])) {
+    const inA = sa[k] !== undefined, inB = sb[k] !== undefined, x = ta[k] || 0, y = tb[k] || 0;
+    const useA = x !== y ? x > y : !inB || (inA && !same(sa[k], def[k]));
+    const v = useA ? sa[k] : sb[k];
+    if (v !== undefined) out.settings[k] = v;
+    if (x > y) out.settingsTs[k] = x;
+  }
 }
 
 let cache = null, cacheKey = null;
@@ -75,8 +96,16 @@ let cache = null, cacheKey = null;
 // Snapshots are taken when data loads or merges; each save compares against them.
 const setSnap = new Map();
 const progJSON = (p) => JSON.stringify({ ...p, edited: undefined });
-function snapSets(d) { setSnap.clear(); for (const [id, p] of Object.entries(d.setProgress || {})) setSnap.set(id, progJSON(p)); }
+let settingSnap = {};
+function snapSets(d) {
+  settingSnap = Object.fromEntries(Object.entries(d.settings || {}).map(([k, v]) => [k, JSON.stringify(v)]));
+  setSnap.clear(); for (const [id, p] of Object.entries(d.setProgress || {})) setSnap.set(id, progJSON(p));
+}
 function stampSets(d) {
+  for (const k of new Set([...Object.keys(settingSnap), ...Object.keys(d.settings || {})])) {
+    const j = JSON.stringify(d.settings[k]);
+    if (settingSnap[k] !== j) { (d.settingsTs ||= {})[k] = Date.now(); settingSnap[k] = j; }
+  }
   for (const [id, p] of Object.entries(d.setProgress || {})) {
     const j = progJSON(p);
     if (setSnap.get(id) !== j) { p.edited = Date.now(); setSnap.set(id, j); }

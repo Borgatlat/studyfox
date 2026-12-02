@@ -3,6 +3,7 @@
 // mastery, the question of the day, news and recent activity further down.
 import { esc, timeAgo, toast } from '../util.js';
 import { store, today } from '../store.js';
+import { speedCard } from '../speed-best.js';
 import { taxonomy, SECTIONS, keysFor } from '../gen/index.js';
 import { launchPractice } from './practice.js';
 import { hasInProgress, discardInProgress } from './runner.js';
@@ -126,8 +127,7 @@ export function dashboardView(root) {
   const acc = totals.t ? Math.round((100 * totals.c) / totals.t) : null;
   // Speed card: real runs only (best ever, last run, and the score to beat next).
   const speedRuns = d.speed?.runs || [];
-  const bestSpeed = Math.max(0, ...Object.values(d.speed?.best || {}));
-  const lastSpeed = speedRuns[0]?.score || 0;
+  const { best: bestSpeed, last: lastSpeed } = speedCard(d.speed);
   const speedRows = [['Best', 'B', bestSpeed, 'fox'], ['Last run', 'L', lastSpeed, 'mint'], ['To beat', 'N', bestSpeed + 1, 'lilac']];
   const scorePts = exams.slice(0, 10).reverse().map((a) => a.headline);
 

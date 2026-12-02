@@ -1,0 +1,69 @@
+// Progress sync: combining this device's progress with the cloud copy must never lose either side's work.
+// Uses store.mergeIn(), the call js/cloud.js makes after signing in.
+import assert from 'node:assert/strict';
+
+const mem = new Map();
+globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+globalThis.window ??= globalThis;
+const { store } = await import('../js/store.js');
+
+const KEY = 'fm_data_guest';
+// Start with `local` saved on this device, pull `remote`, and return the result.
+function sync(local, remote) {
+  store.logout(); // clears the in-memory copy
+  mem.set(KEY, JSON.stringify(local));
+  store.mergeIn(JSON.parse(JSON.stringify(remote)));
+  return store.data();
+}
+
+const fails = [];
+function test(name, fn) { try { fn(); console.log(`  ok   ${name}`); } catch (e) { fails.push(name); console.log(`  FAIL ${name}: ${e.message.split('\n')[0]}`); } }
+
+console.log('Progress sync');
+const ans = (c, ts) => ({ c, ts, cid: 'ap-bio' });
+test('a new device keeps the AP history in the cloud', () => {
+  assert.deepEqual(sync({}, { ap: { 1: ans(1, 10), 2: ans(0, 20) } }).ap, { 1: ans(1, 10), 2: ans(0, 20) });
+});
+test('AP answers from both devices combine, newest result wins', () => {
+  assert.deepEqual(sync({ ap: { 1: ans(1, 50), 3: ans(1, 5) } }, { ap: { 1: ans(0, 10), 2: ans(0, 20) } }).ap, { 1: ans(1, 50), 2: ans(0, 20), 3: ans(1, 5) });
+  assert.deepEqual(sync({ ap: { 1: ans(0, 10) } }, { ap: { 1: ans(1, 50) } }).ap, { 1: ans(1, 50) });
+});
+test('focus sessions from both devices combine without repeats, newest 60 kept', () => {
+  const log = (a, n) => Array.from({ length: n }, (_, i) => ({ ts: a + i, mins: 10 })).reverse();
+  assert.deepEqual(sync({ focusLog: log(3, 2) }, { focusLog: log(1, 3) }).focusLog.map((x) => x.ts), [4, 3, 2, 1]);
+  const many = sync({ focusLog: log(1000, 50) }, { focusLog: log(1, 50) }).focusLog;
+  assert.equal(many.length, 60); assert.equal(many[0].ts, 1049);
+});
+test('the best sprint is the lower time; other modes keep the higher score', () => {
+  const s = (best) => ({ speed: { best, runs: [] } });
+  const b = sync(s({ 'sprint|SAT|math||mixed': 90, 'clock|SAT|math|120|mixed': 5 }), s({ 'sprint|SAT|math||mixed': 70, 'clock|SAT|math|120|mixed': 9, 'sprint|SAT|rw||mixed': 80 })).speed.best;
+  assert.deepEqual(b, { 'sprint|SAT|math||mixed': 70, 'clock|SAT|math|120|mixed': 9, 'sprint|SAT|rw||mixed': 80 });
+});
+test('a new device’s default settings don’t replace saved ones', () => {
+  const st = sync({}, { settings: { testDate: '2027-03-13', target: { SAT: 1520, ACT: 33 }, lang: 'es' } }).settings;
+  assert.equal(st.testDate, '2027-03-13'); assert.deepEqual(st.target, { SAT: 1520, ACT: 33 }); assert.equal(st.lang, 'es');
+});
+test('a setting changed on this device wins over an older cloud copy', () => {
+  store.logout(); mem.set(KEY, JSON.stringify({}));
+  store.data().settings.testDate = '2027-05-01'; store.save();
+  store.mergeIn({ settings: { testDate: '2027-03-13' } });
+  assert.equal(store.data().settings.testDate, '2027-05-01');
+});
+test('clearing the test date stays cleared after a sync', () => {
+  store.logout(); mem.set(KEY, JSON.stringify({ settings: { testDate: '2027-03-13' } }));
+  store.data().settings.testDate = ''; store.save();
+  store.mergeIn({ settings: { testDate: '2027-03-13' } });
+  assert.equal(store.data().settings.testDate, '');
+});
+test('a newer change in the cloud wins over an older change here', () => {
+  const local = { settings: { testDate: 'A' }, settingsTs: { testDate: 100 } }, remote = { settings: { testDate: 'B' }, settingsTs: { testDate: 200 } };
+  assert.equal(sync(local, remote).settings.testDate, 'B');
+  assert.equal(sync(remote, local).settings.testDate, 'B');
+});
+test('other progress still combines as before', () => {
+  const d = sync({ activity: { '2026-12-01': 2 }, learned: { 'a/1': 5 } }, { activity: { '2026-12-01': 7, '2026-11-30': 1 }, learned: { 'b/1': 6 } });
+  assert.deepEqual(d.activity, { '2026-12-01': 7, '2026-11-30': 1 }); assert.deepEqual(d.learned, { 'a/1': 5, 'b/1': 6 });
+});
+
+if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }
+console.log('Progress sync OK.');

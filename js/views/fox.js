@@ -28,7 +28,7 @@ export function foxView(root, params = {}) {
         <button type="button" class="go green ft-new" id="ftNew">New chat</button>
         <div class="ft-k">YOUR CHATS</div>
         <div class="ft-list">${list.length ? list.map((c) => `<div class="ft-ci${chat && c.id === chat.id ? ' on' : ''}"><button type="button" data-open="${esc(c.id)}" ${chat && c.id === chat.id ? 'aria-current="true"' : ''}><b>${esc(c.title || 'New chat')}</b><span>${esc(timeAgo(c.ts))}</span></button><button type="button" class="ft-del" data-del="${esc(c.id)}" aria-label="Delete this chat">×</button></div>`).join('') : '<p class="ft-none">Your chats show up here.</p>'}</div>
-        <div class="ft-see"><b>What your fox can see:</b> the page you ask from, your practice results on StudyFox, and this chat. Nothing else. Chats stay on this device.</div>
+        <div class="ft-see"><b>What your fox sees:</b> your messages, the page and question you ask from, the skills you miss most, and your fox’s name. StudyFox sends these to OpenAI, the AI company that writes the answers. Don’t share your name, school or anything private. Your chat list is saved on this device.</div>
       </nav>
       <section class="ft-main" aria-label="Chat">
         <div class="ft-head">

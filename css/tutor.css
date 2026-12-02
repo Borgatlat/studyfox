@@ -116,3 +116,4 @@
 .gl-pop { position: absolute; z-index: 70; padding: 14px 16px; border-radius: 18px; background: var(--card, #fff); border: 1px solid var(--line, #e1e4e2); box-shadow: 0 16px 40px rgba(17, 22, 19, .16); font-size: 15px; line-height: 1.5; color: var(--ink-2, #2b322e); }
 .gl-pop b { font-size: 16px; color: var(--ink, #111613); }
 .gl-pop p { margin: 6px 0 0; }
+.ft-checked { margin: 10px 0 0; font-size: 13px; color: var(--gray, #5b635e); }

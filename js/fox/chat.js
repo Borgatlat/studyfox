@@ -27,7 +27,7 @@ export function mountChat(el, opts = {}) {
       <label class="ft-in"><span class="sr-only">Ask your fox</span><textarea rows="1" placeholder="${esc(opts.placeholder || 'Ask anything, or paste a problem…')}"></textarea></label>
       <button type="submit" class="ft-send" aria-label="Send"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15 V3 M3.5 8.5 L9 3 L14.5 8.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <div class="ft-foot"><span class="ft-left"></span><span>Your fox can be wrong. Check important answers.</span></div>`;
+    <div class="ft-foot"><span class="ft-left"></span><span>Your fox can be wrong. Check important answers.</span><span>Messages are sent to OpenAI. Don’t share private details.</span></div>`;
   const log = el.querySelector('.ft-log'), ta = el.querySelector('textarea'), form = el.querySelector('form');
   const left = () => { el.querySelector('.ft-left').textContent = `${leftToday()} of ${DAILY} questions left today`; };
 

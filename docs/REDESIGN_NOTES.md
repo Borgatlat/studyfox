@@ -473,3 +473,12 @@ None yet.
 - The engine lessons' "(parallel-axis theorem)" shorthand now says what the theorem is
   (`EXPAND` in tools/build-physics.mjs); all physics lessons were rebuilt from the canvas.
 - `#/fox` stays the avatar maker; the tutor is `#/ask`.
+
+## Progress sync and tutor fixes (Dec 2)
+
+- `store.js` merge() now combines AP answers and focus sessions, keeps the lower sprint time, and settles settings by newest
+  change (`settingsTs`). Before, signing in on a new device could erase AP history, the test date and goals.
+- Home and SAT hub speed cards use the last points mode only (`js/speed-best.js`), never a sprint time.
+- Tutor: honest wording, privacy policy draft [CHECK], safer limits, refunds and real math checks (`docs/AI_TUTOR.md`).
+  TERMS_VERSION went to 2026-12-02, so signed-in users are asked to accept again once this ships.
+- `npm test` now runs `tests/store.test.js` and `tests/fox.test.js`. Prompts for the next features: `docs/prompts/`.

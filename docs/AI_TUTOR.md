@@ -8,8 +8,8 @@ The student's own fox is their tutor. Full page at `#/ask` (canvas: Tutor), a si
 1. Netlify > Site configuration > Environment variables, add `OPENAI_API_KEY` (the OpenAI key). Only the
    server function reads it; it never reaches the browser and must never be committed.
 2. Optional: `OPENAI_MODEL` (default `gpt-6.2-sol`, OpenAI's balanced model; `gpt-6.2-astra` is stronger and
-   pricier, `gpt-6-luna` cheapest), `FOX_DAILY_LIMIT` (questions per student per day, default 20) and
-   `FOX_GLOBAL_LIMIT` (questions per day for the whole site, a budget cap, default 3000).
+   pricier, `gpt-6-luna` cheapest), `FOX_DAILY_LIMIT` (questions per browser per day, default 20), `FOX_IP_LIMIT`
+   (per internet address, default 100) and `FOX_GLOBAL_LIMIT` (questions per day for the whole site, a budget cap, default 3000).
 3. Deploy. Until the key is set, the tutor says "The tutor isn't set up yet." On localhost there is no
    server, so it shows a labeled demo answer to preview the layout.
 
@@ -42,7 +42,7 @@ The rules are in `SYSTEM` in `netlify/functions/fox.mjs`. They follow the resear
 - **Define every term.** If it uses "parallel-axis theorem", it says what it is and why it applies.
 - **Retrieval practice.** Most answers end with a quick check or a new practice problem (new numbers,
   never copied from real tests).
-- **Accuracy.** It checks math a second way and says when it isn't sure. The page reminds students it can be
+- **Accuracy.** Arithmetic is recomputed by code (see below), and it's told to say when it isn't sure. The page reminds students it can be
   wrong.
 
 Sources:
@@ -58,16 +58,26 @@ that worked were built, and it keeps the content current without retraining.
 
 ## Privacy and safety
 
-- The model sees: the chat, the page the student asked from, the question on screen, and their weakest
-  skill names. No names, emails or account data. Chats are stored only in the browser.
-- It stays on schoolwork, won't help cheat on a live test, doesn't ask for personal info, and points a
-  student who seems upset toward a trusted adult or counselor.
-- Limits: 20 questions per student per day (by hashed IP + a random browser id, in Netlify Blobs) and a
-  site-wide daily cap, so a bug or abuse can't run up the OpenAI bill. Set a monthly budget in the OpenAI
-  dashboard too.
+- Sent to OpenAI with each question: the recent chat, the page, the question on screen with the student's pick and our
+  explanation, their weakest skill names, and the fox's name. We don't add names, emails or account ids, but a student
+  could type them. `store: false` asks OpenAI not to store it; OpenAI may still keep some data for a limited time.
+- A copy of the chats is saved in the browser, not in our database.
+- It stays on schoolwork, won't help cheat on a live test, and points a student who seems upset toward a trusted adult.
+- Limits per day, counted in Netlify Blobs before any money is spent: 20 per browser, 100 per internet address, 3000 for
+  the site. If counting fails, the tutor says no. Failed answers are given back. Also set a monthly budget at OpenAI.
+
+## How math is checked
+
+- The model lists its arithmetic, and `netlify/lib/calc.mjs` recomputes it. A mismatch gets one fix. If it's still wrong,
+  the answer isn't shown and isn't charged. Arithmetic it can't read isn't counted as checked.
+- A practice question is solved again without its answer and dropped if the two disagree. That's one extra OpenAI call.
+- This doesn't catch a wrong method, a wrong concept, or arithmetic the model didn't list. Students still see "can be wrong".
 
 ## Open items
 
-- [CHECK] A teacher should try it on real questions before launch, especially the physics math.
-- [CHECK] Daily limit and model choice depend on the budget.
-- Signed-in students could get a higher limit once Supabase is connected.
+- [CHECK] The tutor text in the privacy policy needs a parent or lawyer to read it: users include minors.
+- [CHECK] Run `docs/TUTOR_CHECKLIST.md` on the live site. No real OpenAI answer has been tested.
+- [CHECK] An answer can take up to 50 seconds at worst. Confirm the Netlify plan allows a function to run that long.
+- Proposal, needs your OK: count by StudyFox account instead of browser. It means checking the student's Supabase sign-in on
+  the server. It's the only limit clearing the browser can't reset.
+- Old daily counters (scrambled, no names) aren't deleted yet.
