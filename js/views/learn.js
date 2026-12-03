@@ -7,6 +7,7 @@ import { keysFor } from '../gen/index.js';
 import { mountLessonPlayer } from './lesson-player.js';
 import { blocksFor } from '../content/blocks.js';
 import { withSims } from '../content/physics-sims.js';
+import { saveLessonDone } from '../next-lesson.js';
 import { launchPractice } from './practice.js';
 import { classesBar, myStudying } from '../studying.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
@@ -177,11 +178,7 @@ export function lessonView(root, { course, lesson }) {
   };
   const stop = mountLessonPlayer($('#player', root), {
     lesson: l, blocks: withSims(blocksFor(l), c.id, l.id), key, finishHTML, onProgress,
-    onFinish: (score) => {
-      learned()[key] = Date.now();
-      (store.data().lessonState ||= {})[key] = { screen: 0, ts: Date.now(), score };
-      store.save();
-    },
+    onFinish: (score) => saveLessonDone(key, score),
   });
   const onClick = (e) => {
     if (!e.target.closest('[data-practice]')) return;

@@ -9,8 +9,9 @@ import { launchPractice } from './practice.js';
 import { hasInProgress, discardInProgress } from './runner.js';
 import { qotdRaceWidget } from './qotd-card.js';
 import { confirmBox } from '../tools.js';
-import { COURSES } from '../content/courses.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
+import { myCourses } from '../next-lesson.js';
+import { lastDays } from '../days.js';
 import { newsWidget } from './news.js';
 import { cloudEnabled, cloudSignOut } from '../cloud.js';
 import { reviewCardHTML, reviewBannerHTML, wireReview } from '../review.js';
@@ -24,20 +25,6 @@ const pct = (s) => (s && s.t ? Math.round((100 * s.c) / s.t) : null);
 const tone = (p) => (p == null ? '' : p >= 75 ? 'good' : p >= 60 ? 'mid' : 'low');
 const check = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.5 3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const shortTitle = (t) => t.replace(/^AP /, 'AP ');
-
-// Courses with at least one lesson done, most recent first, with the next lesson to open.
-function myCourses(learned) {
-  const last = {};
-  for (const [k, t] of Object.entries(learned)) { const id = k.split('/')[0]; last[id] = Math.max(last[id] || 0, t); }
-  return Object.keys(last).sort((a, b) => last[b] - last[a]).map((id) => {
-    const c = COURSES.find((x) => x.id === id);
-    if (!c) return null;
-    const done = c.lessons.filter((l) => learned[`${c.id}/${l.id}`]).length;
-    const i = c.lessons.findIndex((l) => !learned[`${c.id}/${l.id}`]);
-    const next = i >= 0 ? c.lessons[i] : null;
-    return { c, done, next, nextNum: i + 1, href: next ? `#/learn/${c.id}/${next.id}` : `#/learn/${c.id}`, when: last[id] };
-  }).filter(Boolean);
-}
 
 function recentSets(d) {
   const seen = (s) => d.setProgress[s.id]?.last || s.updated || 0;
@@ -77,11 +64,7 @@ export function dashboardView(root) {
   const friends = Math.min(data.unlockProgress().friends || 0, INVITE_GOAL);
 
   // The week, Monday first, ending today.
-  const week = [...Array(7)].map((_, i) => {
-    const dt = new Date(); dt.setDate(dt.getDate() - (6 - i));
-    const k = dt.toISOString().slice(0, 10);
-    return { done: (d.activity[k] || 0) > 0, today: i === 6, lbl: i === 6 ? 'Today' : dt.toLocaleDateString(undefined, { weekday: 'narrow' }) };
-  });
+  const week = lastDays(7).map((x) => ({ done: (d.activity[x.key] || 0) > 0, today: x.today, lbl: x.today ? 'Today' : x.date.toLocaleDateString(undefined, { weekday: 'narrow' }) }));
   const didToday = (d.activity[today()] || 0) > 0;
 
   // The big dark card: a test in progress wins, then the course you were in, then a first course.
@@ -160,6 +143,7 @@ export function dashboardView(root) {
         <div class="hd-week">${week.map((w) => `<span class="hd-day${w.done ? ' done' : ''}${w.today ? ' today' : ''}"><i>${w.done ? check : ''}</i>${w.lbl}</span>`).join('')}</div>
       </div>
     </div>
+    <div class="fcs-jump"><span><b>Can’t get started?</b> Do 5 minutes of one thing. We pick it.</span><button type="button" class="go green" id="quick5">Just start: 5 minutes</button></div>
     ${cont.discard ? '<p class="hd-discard"><button type="button" id="discard">Discard the test in progress</button></p>' : ''}
 
     <section class="hd-sec">
@@ -253,6 +237,7 @@ export function dashboardView(root) {
   root.querySelector('#dashLogout')?.addEventListener('click', async () => { if (u?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; });
   root.querySelector('#moveCloud')?.addEventListener('click', () => { const em = u.email; store.logout(); location.hash = '#/login'; setTimeout(() => { const f = document.querySelector('[name=email]'); if (f) f.value = em; }, 50); });
   root.querySelector('#focusSeg').onclick = (e) => { const f = e.target.dataset.f; if (f) { d.settings.focus = f; store.save(); dashboardView(root); } };
+  root.querySelector('#quick5').addEventListener('click', async () => { try { (await import('./focus.js')).quickStart(5); } catch { toast('That didn’t load. Check your connection and try again.'); } });
   root.querySelector('#discard')?.addEventListener('click', async () => { if (await confirmBox('Discard your in-progress test? Your answers will be lost.', { ok: 'Discard', danger: true })) { discardInProgress(); dashboardView(root); } });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sec]');

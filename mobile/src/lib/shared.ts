@@ -6,6 +6,7 @@ import * as bankMod from '../../../js/gen/bank.js';
 import type { BankEntry, Course, Q, Test } from './types';
 
 export { store, today } from '../../../js/store.js';
+export { lastDays } from '../../../js/days.js';
 export { BUILTIN_DECKS } from '../../../js/content/decks.js';
 export { initContent, onContent, live } from '../../../js/content/live.js';
 export { parseImport as parseImportShared, importPrefs } from '../../../js/cardimport.js';

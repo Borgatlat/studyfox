@@ -15,7 +15,7 @@ import { fetchNews, syncNow, type NewsPost } from '../../../../lib/cloud';
 import { mistakes, quickSet, setSession, skillSet, type Q } from '../../../../lib/questions';
 import { getPrefs, markAsked, setReminders } from '../../../../lib/reminders';
 import ReviewCard from '../../../../components/ReviewCard';
-import { COURSES, courseIcon, SECTIONS, store, today } from '../../../../lib/shared';
+import { COURSES, courseIcon, lastDays, SECTIONS, store, today } from '../../../../lib/shared';
 import { useStore } from '../../../../lib/store-hooks';
 import { fonts, type, useColors } from '../../../../lib/theme';
 import type { Test } from '../../../../lib/types';
@@ -84,7 +84,7 @@ export default function Today() {
   const hello = hour < 5 ? 'Up late,' : hour < 12 ? 'Good morning,' : hour < 17 ? 'Good afternoon,' : 'Good evening,';
   const first = u ? u.name.split(' ')[0] : 'friend';
   const [nameW, setNameW] = useState(0);
-  const week = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - (6 - i)); return d.activity[dt.toISOString().slice(0, 10)] || 0; });
+  const week = lastDays(7).map((x) => d.activity[x.key] || 0);
 
   return (
     <Screen backdrop contentInsetAdjustmentBehavior="never" style={{ paddingTop: ins.top + 6, paddingBottom: 120 }}

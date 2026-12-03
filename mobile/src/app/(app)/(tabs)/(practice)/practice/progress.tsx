@@ -8,7 +8,7 @@ import { Bar, Card, Empty, Row, Screen, Section, Segmented, Stat } from '../../.
 import { syncNow } from '../../../../../lib/cloud';
 import { setSession } from '../../../../../lib/questions';
 import { SECTION_NAMES } from '../../../../../lib/exams';
-import { keysFor, buildSet, newSeed, SECTIONS, store, taxonomy, timeAgo, today } from '../../../../../lib/shared';
+import { keysFor, buildSet, lastDays, newSeed, SECTIONS, store, taxonomy, timeAgo, today } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
 import { type, useColors } from '../../../../../lib/theme';
 import type { Test } from '../../../../../lib/types';
@@ -31,7 +31,7 @@ export default function Progress() {
   const recent = (d.attempts as any[]).filter((a) => a.test === test).slice(0, 8);
   const runs = (d.speed?.runs || []).filter((r: any) => r.test === test).slice(0, 5);
   const color = (p: number | null) => (p == null ? c.fill2 : p >= 80 ? c.green : p >= 60 ? c.orange : c.red);
-  const week = [...Array(7)].map((_, i) => { const dt = new Date(); dt.setDate(dt.getDate() - (6 - i)); const k = dt.toISOString().slice(0, 10); return { k, n: d.activity[k] || 0, l: dt.toLocaleDateString(undefined, { weekday: 'narrow' }) }; });
+  const week = lastDays(7).map((x) => ({ k: x.key, n: d.activity[x.key] || 0, l: x.date.toLocaleDateString(undefined, { weekday: 'narrow' }) }));
   const maxN = Math.max(10, ...week.map((w) => w.n));
   const drill = (sec: string, dom: string) => {
     const keys = keysFor(test, sec, [dom]);

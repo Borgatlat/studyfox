@@ -1,6 +1,7 @@
 // Local persistence + accounts. Everything lives in this browser's localStorage.
 // Swap this module for a real backend (e.g. Supabase) to sync across devices.
 import { betterSpeed } from './speed-best.js';
+import { dayKey, streakOf } from './days.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -114,7 +115,7 @@ function stampSets(d) {
 const dataKey = () => 'fm_data_' + (read(K_SESSION, null) || 'guest');
 const listeners = new Set(), saveListeners = new Set();
 
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => dayKey();
 
 export const store = {
   onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
@@ -206,11 +207,7 @@ export const store = {
     else d.mistakes[q.id] = { ts: Date.now(), test: q.test, section: q.section, domain: q.domain, skill: q.skill, difficulty: q.difficulty };
   },
   streak() {
-    const act = this.data().activity;
-    let n = 0; const dt = new Date();
-    if (!act[today()]) dt.setDate(dt.getDate() - 1); // today not done yet: streak still alive from yesterday
-    while (act[dt.toISOString().slice(0, 10)]) { n++; dt.setDate(dt.getDate() - 1); }
-    return n;
+    return streakOf(this.data().activity);
   },
   addAttempt(a) { const d = this.data(); a.id ||= uid(); d.attempts.unshift(a); d.attempts = trimAttempts(d.attempts); this.save(); return a.id; },
   getAttempt(id) { return this.data().attempts.find((a) => a.id === id); },

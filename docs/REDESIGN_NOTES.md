@@ -482,3 +482,17 @@ None yet.
 - Tutor: honest wording, privacy policy draft [CHECK], safer limits, refunds and real math checks (`docs/AI_TUTOR.md`).
   TERMS_VERSION went to 2026-12-02, so signed-in users are asked to accept again once this ships.
 - `npm test` now runs `tests/store.test.js` and `tests/fox.test.js`. Prompts for the next features: `docs/prompts/`.
+
+## Focus v2 (Dec 2)
+
+- Home has "Just start: 5 minutes": one tap, one block. The finish screen offers "Keep going: 10 more".
+- New blocks: AP questions for the classes a student picked, and the next lesson in a course (normal lesson player, kept
+  through every redraw; finishing marks it learned). AP questions that don't load in 8 seconds are swapped, with a note.
+- The finish screen gives one next step from that session: go over the misses, finish the lesson, or stop (`nextStep`).
+- Reminders: a repeating .ics file with an alarm, or a Google Calendar link. No push notifications.
+- Focus with a friend: `#/focus/go?t=<start, seconds>&len=<minutes>`. Both timers follow the link, so there is no pause or
+  break. It doesn't show who joined. It trusts each device's clock. Late joiners get the time that's left.
+- `js/focus-tools.js` (clock, .ics, links, next step) and `js/days.js` (days, week, streak) have no DOM: `tests/focus.test.js`.
+- Streak days are now the student's local day, on the website and in the app (they were UTC). Old days aren't rewritten,
+  so right after the update an evening from the day before can show as today.
+- [CHECK] The app's week strip uses `lastDays` from shared.ts. Not run on a phone.
