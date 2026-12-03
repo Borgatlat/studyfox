@@ -15,6 +15,7 @@ import { getStore } from '@netlify/blobs';
 import { SIMS } from '../../js/ui/sims/index.js';
 import { recompute } from '../lib/calc.mjs';
 import { take } from '../lib/limits.mjs';
+import { askJSON } from '../lib/openai.mjs';
 
 export const config = { path: '/api/fox' };
 
@@ -86,18 +87,8 @@ async function hash(s) {
 
 /** One OpenAI call. Returns the parsed JSON answer, { refusal: true }, or throws. Nothing is stored for later on OpenAI's side. */
 async function ask(doFetch, input, name, schema, maxTokens, until) {
-  const r = await doFetch('https://api.openai.com/v1/responses', {
-    method: 'POST',
-    signal: AbortSignal.timeout(Math.max(1000, until - Date.now())),
-    headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL(), input, store: false, max_output_tokens: maxTokens, text: { format: { type: 'json_schema', name, schema, strict: true } } }),
-  });
-  if (!r.ok) throw new Error(`openai ${r.status}: ${(await r.text()).slice(0, 300)}`);
-  const data = await r.json();
-  const parts = (data.output || []).flatMap((o) => o.content || []);
-  if (parts.some((p) => p.type === 'refusal')) return { refusal: true };
-  if (data.status === 'incomplete') throw new Error('answer was cut off');
-  return JSON.parse(data.output_text || parts.find((p) => p.type === 'output_text')?.text || '');
+  const r = await askJSON(doFetch, { model: MODEL(), input, name, schema, maxTokens, until });
+  return r.refusal ? { refusal: true } : r.value;
 }
 
 // Solve a practice question without seeing its answer. True only if the answer is the same.

@@ -118,6 +118,9 @@ function stampSets(d) {
   }
 }
 const dataKey = () => 'fm_data_' + (read(K_SESSION, null) || 'guest');
+// Things kept on this device only, per account (js/mock.js). They aren't in the synced progress.
+const LOCAL_ONLY = ['sf_mock_'];
+const localKeys = () => LOCAL_ONLY.map((p) => p + (read(K_SESSION, null) || 'guest'));
 const listeners = new Set(), saveListeners = new Set();
 
 export const today = () => dayKey();
@@ -184,6 +187,7 @@ export const store = {
     const key = e.startsWith('cloud:') ? K_CLOUD : K_USERS;
     const all = read(key, {}); delete all[e]; write(key, all);
     localStorage.removeItem('fm_data_' + e); localStorage.removeItem('fm_data_guest');
+    localKeys().forEach((k) => localStorage.removeItem(k));
     this.logout();
   },
   updateProfile({ name }) {
@@ -191,6 +195,10 @@ export const store = {
     if (e.startsWith('cloud:')) { const c = read(K_CLOUD, {}); c[e].name = name; write(K_CLOUD, c); this.emit(); return; }
     const users = read(K_USERS, {}); users[e].name = name; write(K_USERS, users); this.emit();
   },
+
+  /** Device-only data for this account, like mock exams. readLocal gives def when there's none; writeLocal is false when storage is full. */
+  readLocal(name, def) { return read(name + (read(K_SESSION, null) || 'guest'), def); },
+  writeLocal(name, v) { return write(name + (read(K_SESSION, null) || 'guest'), v); },
 
   data() {
     const k = dataKey();
@@ -241,5 +249,5 @@ export const store = {
     if (o.app !== 'fullmark' || !o.data) throw new Error('Not a StudyFox backup file.');
     cache = Object.assign(blank(), o.data); cacheKey = dataKey(); this.save(); this.emit();
   },
-  resetAll() { localStorage.removeItem(dataKey()); cache = null; this.save(); this.emit(); },
+  resetAll() { localStorage.removeItem(dataKey()); localKeys().forEach((k) => localStorage.removeItem(k)); cache = null; this.save(); this.emit(); },
 };

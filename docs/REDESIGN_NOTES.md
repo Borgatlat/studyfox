@@ -530,3 +530,11 @@ None yet.
   content we don't have. Real lessons and "old misses" are used instead. The 18-question check is a mixed check that fits the minutes.
 - [CHECK] The app shares the merge rule but has no plan screen, and wasn't run. An AP class with fewer questions than a task asks for
   has to be ticked by hand.
+
+## Mock exams (Dec 2)
+
+- `#/mock`: a student uploads homework or a past test and gets a new exam of the same types, timed, scored, explained and printable. Math and physics.
+- Design, limits, costs, how to turn it on and what differs from the canvas: `docs/MOCK_EXAMS.md`. Tests: `tests/mock.test.js`.
+- $25 a month, 1 free exam, then 3 friends, then 1 a week. Pages are never saved by us. Exams live on the device, outside the synced progress.
+- One simple font (the owner asked), not the canvas's serif.
+- [CHECK] Never run with a real key, on Netlify, or with the real Supabase. Not in the iPhone app.

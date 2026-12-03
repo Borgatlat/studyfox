@@ -1,6 +1,6 @@
 # Mock exams: plan and cost
 
-Status: **waiting for an OK. Nothing is built yet.** Written December 2, 2026.
+Status: **built, approved plan, but never run with a real OpenAI key.** See "What was built" at the end. Written December 2, 2026.
 
 A student uploads their own homework or a past test. StudyFox writes a new exam like it, with different numbers and
 wording, then scores it and explains every answer.
@@ -35,8 +35,8 @@ wording, then scores it and explains every answer.
    skill, difficulty and points. It doesn't return the original wording. The pages are then dropped. Unreadable pages, unsupported
    subjects and work that looks like a live test are refused.
 3. **Check.** The student fixes the class and topics and picks difficulty, length, timer, and test or practice mode (canvas: MockSettings).
-4. **Write and check,** about 5 questions at a time. Each question is solved again without seeing its answer, and its arithmetic is
-   recomputed by `netlify/lib/calc.mjs`. Mismatches are replaced, up to two tries, then left out. The student is told if the
+4. **Write and check,** 3 questions at a time. Each question is solved again without seeing its answer, and its arithmetic is
+   recomputed by `netlify/lib/calc.mjs`. Mismatches are replaced, up to three tries in all, then left out. The student is told if the
    exam came out shorter.
 5. **Take it,** then results by topic, every answer worked out, print with a separate answer key, library, and "Report a bad question".
 
@@ -45,14 +45,14 @@ results would have to be stored somewhere. Small calls also make cancel and reco
 and it continues from there. The catch is that the tab must stay open while the exam is made.
 
 **Storage:** exams are saved in full in their own store on the device, not in the synced progress data. They don't appear on the
-student's other devices. `regen()` learns to find these questions, and a missed one is skipped in the Review set on a device that
-doesn't have its exam.
+student's other devices. Misses stay in the exam's own results (see the end).
 
 ## Limits and budget
 
 - The server checks the student's sign-in and asks the existing `my_member()` function how many friends joined. No migration.
 - Counters use `netlify/lib/limits.mjs`. A signed ticket ties the write calls to one paid-for exam, so they can't be called freely.
-- Each exam reserves its highest likely cost before it starts. The real cost replaces it afterward, from the token counts OpenAI returns.
+- Each call sets aside the most it could cost before it runs. The real cost replaces it afterward, from the token counts OpenAI returns.
+  A new exam only starts when at least $1 is left. A very full month can still end one early, and the finished questions can be used.
 - If counting fails, the server says no. If making the exam fails, the student gets the try back.
 - Also set a spending limit in the OpenAI account. The $25 covers mock exams only; **the AI tutor is separate.**
 
@@ -118,3 +118,34 @@ This needs a real key, so I can build the runner and samples, but you run it.
   [under-18 guidance](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance),
   [Services Agreement](https://openai.com/policies/services-agreement/)
 - Netlify: [function limits](https://docs.netlify.com/build/functions/configuration/)
+
+## What was built
+
+- Pages: `#/mock` (library), `#/mock/new`, `#/mock/<id>`, `/results`, `/print`. Linked from Home and the account menu.
+- Files: `js/mock.js` (saving, making, scoring), `js/mock-math.js` (typed answers), `js/mock-api.js`, `js/mock-rules.js` (limits), `js/views/mock.js`,
+  `js/views/mock-exam.js`, `css/mock.css`, `netlify/functions/mock.mjs`, `netlify/lib/mock-prompts.mjs`, `netlify/lib/openai.mjs` (shared with the tutor).
+- Localhost shows a labeled sample exam (`js/mock-demo.js`), because there's no server there.
+- Exams are kept per account on the device (`sf_mock_`, 20 at most) and erased with "Reset all progress" and "Delete account".
+- Free response is checked by a second AI read, not a blind second solve, because code can't compare two essays. The results page says which check each question had.
+
+Different from the plan or the canvas:
+- **Misses aren't added to the Review set.** It's organized by SAT and ACT, so class questions would never show there, and they'd sync to
+  devices without the exam. The results page has a "Missed or to score" filter. So `regen()`, the test runner and its results page didn't change.
+- No "similar question" under each miss (it would cost more per question) and no grading of handwriting photos.
+- No pictures in questions. A graph or diagram is described in words, so geometry and physics questions that need a figure will be weaker.
+- Uploading works 3 times a day per student. Making an exam harder, or on weak topics, uses a turn like any other.
+- "Download PDF" is the browser's print window (Save as PDF).
+
+### Turning it on
+
+1. Set `OPENAI_API_KEY` in Netlify, plus a spending limit in the OpenAI account. Optional: `MOCK_MONTHLY_BUDGET` (default 25).
+2. Run the quality check (an estimated $3 to $6, and it stops at $15). Set the key only in your own terminal, never in chat or a file.
+   `python tools/mock-sample-pages.py ../mock-check/pages`, then `node tools/check-mock-exams.mjs ../mock-check`. The report lists what a person must check.
+   The worksheets in `tools/mock-samples.json` were written for this. They're typed, so also try a few real handwritten pages.
+3. A parent or lawyer reads the new part of the privacy page (marked [CHECK] in `js/views/legal.js`).
+4. Reports from students are in Netlify > Blobs > `mock-exams` > `reports/`. Look at them every week.
+
+### Not tested
+
+Any real OpenAI answer, cost or speed; PDFs, HEIC and a phone camera; the function on Netlify (its time limit and counters); sign-in and the
+friend count against the real Supabase; a real printout. The iPhone app has no mock exams.

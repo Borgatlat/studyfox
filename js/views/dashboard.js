@@ -188,6 +188,7 @@ export function dashboardView(root) {
           <div class="hd-tool-f"><span><b>Flashcards</b><span>Paste your notes and they turn into cards.</span></span><em>Study →</em></div>
         </a>
       </div>
+      <a class="mck-home" href="#/mock">${sfIcon('mockexam', 48)}<span><b>Mock exams from your own work</b><span>Upload homework or a past test. Get a new exam like it, with every answer worked out.</span></span><em>Make one →</em></a>
     </section>
 
     <a class="hd-invite" href="#/" id="hdInvite">
