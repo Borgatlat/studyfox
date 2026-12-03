@@ -1,6 +1,6 @@
-# Deep Dig prompts to approve
+# Deep Dig prompts
 
-**Status: waiting for the owner's OK.** Made by `node tools/dig-prompts-doc.mjs` from `js/content/dig-prompts.js`.
+**Status: approved by the owner on December 3, 2026.** Facts not yet checked by a teacher. Made by `node tools/dig-prompts-doc.mjs` from `js/content/dig-prompts.js`.
 
 Depth 1 is an answer most people give. Depth 5 is one almost nobody gives. The depths are StudyFox's own ratings. "Also" shows other spellings that count.
 "Never counts" lists wrong answers that the typo check must not accept. Prompts marked "checked by code" accept every answer that fits, and the rarest is the one nobody else gave.

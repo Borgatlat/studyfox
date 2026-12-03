@@ -545,7 +545,7 @@ None yet.
   players: Deep Dig and Quiz round. The owner also asked for a subject picker: SAT, ACT, Physics (all AP physics classes together, or one), or any AP class.
 - Bank questions now come from the question bank, not straight from the generators, so questions added or hidden in Supabase show up (`js/views/party-questions.js`).
   Physics and AP come from `ap_questions`. Quiz round answers don't change anyone's stats, because the phone is shared.
-- Deep Dig: `js/content/dig-prompts.js` (60 prompts), `js/dig-check.js` (grading), `js/party.js` (rules). **The prompts wait for the owner's OK:** `docs/DIG_PROMPTS.md`.
+- Deep Dig: `js/content/dig-prompts.js` (60 prompts), `js/dig-check.js` (grading), `js/party.js` (rules). The owner approved the prompts on Dec 3: `docs/DIG_PROMPTS.md`. [CHECK] A teacher hasn't checked the facts.
   Change them live in `content_settings`, key `dig_prompts`: `{ "add": [...], "hide": ["p1"] }`. No migration.
 - The depths are our own ratings, and the page says so. Math: alone in the party with an answer digs 5, shared 2, solo play 3.
 - "My answer should count" is saved in the new store key `digReview` (own merge rule). **Nothing collects these across students yet.** That needs a table.
