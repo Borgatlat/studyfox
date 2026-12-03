@@ -496,3 +496,16 @@ None yet.
 - Streak days are now the student's local day, on the website and in the app (they were UTC). Old days aren't rewritten,
   so right after the update an evening from the day before can show as today.
 - [CHECK] The app's week strip uses `lastDays` from shared.ts. Not run on a phone.
+
+## Skill history and Progress (Dec 2)
+
+- `js/skills.js` (no DOM): the last 10 answers per skill in the new store key `skillLog`, for SAT, ACT and AP (by unit). It has
+  its own merge rule. `stats`, `skillStats` and `ap` keep their shapes. The Hardest set isn't logged.
+- One rule everywhere: under 5 answers "Not enough yet", under 60% "Weak", 60 to 79% "Shaky", 80% and up "Good". Home, the
+  question bank, Review, results, Focus, the tutor and the app now use it (they used 75% and 3 answers, or 8).
+- Until a skill has 5 logged answers, the all-time totals are used and the row says so. Nothing is guessed about the past.
+- `#/progress` (canvas Progress): start, now and goal from full practice tests only, skills, focus time, next steps. Opened from
+  Home's "Your progress" card and the account menu. `#/review` is unchanged.
+- Different from the canvas: no "estimated score" or "course mastery" line, because we don't have real numbers for them. AP
+  classes show lessons, questions right and the exam date. Change is the 5 answers before the latest 5, not "a month ago".
+- [CHECK] The app uses the new rule and list, but wasn't run on a phone. It has no new Progress page.

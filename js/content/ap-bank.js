@@ -2,6 +2,7 @@
 // No DOM here: callers pass their own Supabase client. Each course is cached in localStorage
 // and only re-downloaded when the server's ap_bank_version(course) changes.
 import { store, today } from '../store.js';
+import { apKey, logAnswer } from '../skills.js';
 import { CHALLENGE, HARDEST_TITLES } from './challenge-bank.js';
 
 // "Hardest questions": max-difficulty SAT and AP items flagged challenge = true in Supabase
@@ -122,6 +123,8 @@ export function pickAP(pool, n, mode = 'smart') {
 export function recordAP(cid, q, ok) {
   apDone()[q.id] = { c: ok ? 1 : 0, ts: Date.now(), cid };
   const d = store.data();
+  // History by unit. The Hardest set isn't a class, so it doesn't count here.
+  if (q.unit && cid !== HARDEST_ID) logAnswer(d, apKey(cid, q.unit), ok);
   d.activity[today()] = (d.activity[today()] || 0) + 1;
 }
 

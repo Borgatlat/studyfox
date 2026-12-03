@@ -8,7 +8,7 @@ import { Bar, Card, Empty, Row, Screen, Section, Segmented, Stat } from '../../.
 import { syncNow } from '../../../../../lib/cloud';
 import { setSession } from '../../../../../lib/questions';
 import { SECTION_NAMES } from '../../../../../lib/exams';
-import { keysFor, buildSet, lastDays, newSeed, SECTIONS, store, taxonomy, timeAgo, today } from '../../../../../lib/shared';
+import { keysFor, buildSet, lastDays, level, newSeed, SECTIONS, store, taxonomy, timeAgo, today } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
 import { type, useColors } from '../../../../../lib/theme';
 import type { Test } from '../../../../../lib/types';
@@ -30,7 +30,7 @@ export default function Progress() {
   for (const t of tests) for (const [k, v] of Object.entries(t.sections as Record<string, { score: number }>)) best[k] = Math.max(best[k] || 0, v.score);
   const recent = (d.attempts as any[]).filter((a) => a.test === test).slice(0, 8);
   const runs = (d.speed?.runs || []).filter((r: any) => r.test === test).slice(0, 5);
-  const color = (p: number | null) => (p == null ? c.fill2 : p >= 80 ? c.green : p >= 60 ? c.orange : c.red);
+  const color = (s?: { c: number; t: number }) => ({ good: c.green, mid: c.orange, low: c.red } as Record<string, string>)[level(s?.c, s?.t).tone] || c.fill2;
   const week = lastDays(7).map((x) => ({ k: x.key, n: d.activity[x.key] || 0, l: x.date.toLocaleDateString(undefined, { weekday: 'narrow' }) }));
   const maxN = Math.max(10, ...week.map((w) => w.n));
   const drill = (sec: string, dom: string) => {
@@ -72,7 +72,7 @@ export default function Progress() {
               const p = pct(s);
               return (
                 <Row key={dom} title={dom} onPress={() => drill(sec, dom)} value={<Text style={[type.subhead, { color: c.label2, fontVariant: ['tabular-nums'] }]}>{p == null ? 'New' : `${p}%`}</Text>}
-                  subtitle={<View style={{ marginTop: 6 }}><Bar value={(p ?? 0) / 100} color={color(p)} /></View>} />
+                  subtitle={<View style={{ marginTop: 6 }}><Bar value={(p ?? 0) / 100} color={color(s)} /></View>} />
               );
             })}
           </Section>

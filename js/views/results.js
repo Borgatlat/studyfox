@@ -3,12 +3,13 @@ import { esc, fmtTime, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { regen, SECTIONS } from '../gen/index.js';
 import { isCorrect } from '../exams.js';
+import { level } from '../skills.js';
 import { reviewHTML, answerText, correctText } from '../qview.js';
 import { launchPractice } from './practice.js';
 import { codeFor } from './exams.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
 
-const tone = (c, t) => (t && c / t >= 0.75 ? 'good' : t && c / t >= 0.6 ? 'mid' : 'low');
+const tone = (c, t) => level(c, t).tone; // gray when there are fewer than 5 questions
 
 export function resultsView(root, { id }) {
   const a = store.getAttempt(id);

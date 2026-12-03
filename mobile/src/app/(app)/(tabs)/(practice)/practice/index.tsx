@@ -7,7 +7,7 @@ import APList, { rushAP, useAPCounts } from '../../../../../components/APList';
 import { myStudying } from '../../../../../components/StudyPicker';
 import { Bar, cardStyle, Icon, Row, Screen, Section, Segmented, tap } from '../../../../../components/ui';
 import { mistakes, quickSet, setSession, skillSet, type Q } from '../../../../../lib/questions';
-import { bank, getCourse, SECTIONS, store } from '../../../../../lib/shared';
+import { bank, getCourse, SECTIONS, store, weakSkills } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
 import { fonts, type, useColors } from '../../../../../lib/theme';
 import type { Test } from '../../../../../lib/types';
@@ -30,10 +30,7 @@ export default function Practice() {
   const all = bank(focus);
   const done = d.bank as Record<string, { c: number }>;
   const miss = mistakes(focus).length;
-  const weak = Object.entries(d.skillStats as Record<string, { c: number; t: number }>)
-    .filter(([k, s]) => k.startsWith(focus + '|') && s.t >= 3)
-    .map(([k, s]) => ({ sec: k.split('|')[1], skill: k.split('|')[2], p: Math.round((100 * s.c) / s.t), t: s.t }))
-    .sort((a, b) => a.p - b.p).slice(0, 3);
+  const weak = (weakSkills(d, focus) as { sec: string; skill: string; p: number; t: number }[]).slice(0, 3);
   const go = (title: string, section: string, questions: Q[]) => { setSession({ title, test: focus, section, questions }); router.push('/quiz'); };
   const didAll = all.filter((e) => done[e.id]).length;
 

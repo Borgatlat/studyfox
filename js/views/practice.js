@@ -4,6 +4,7 @@
 import { esc, toast, newSeed, rng, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { speedCard } from '../speed-best.js';
+import { ENOUGH, level, percent, skillList } from '../skills.js';
 import { taxonomy, SECTIONS, buildSet, regen } from '../gen/index.js';
 import { bank, bankNo } from '../gen/bank.js';
 import { startRun } from './runner.js';
@@ -18,7 +19,6 @@ const DL = { 1: 'E', 2: 'M', 3: 'H' };
 const STATUS = { new: 'Not done', miss: 'Incorrect', right: 'Correct' };
 const ORDERS = ['Normal', 'Random', 'Hardest first', 'Easiest first', 'Missed first'];
 const lessons = (id) => COURSES.find((c) => c.id === id)?.lessons.length || 0;
-const accTone = (p) => (p < 60 ? 'low' : p < 75 ? 'mid' : 'good');
 
 export function launchPractice({ test, section, keys, count = 10, difficulty = 'mixed', title, feedback = true, timed = false, questions }) {
   const qs = questions || buildSet({ test, keys, difficulty, count, seed: newSeed() });
@@ -73,7 +73,7 @@ export function practiceView(root) {
       const right = qs.filter((e) => status(e) === 'right').length, miss = qs.filter((e) => status(e) === 'miss').length;
       skills.push({ key: `${dom}|${name}`, dom, name, qs, total: qs.length, right, miss, tried: right + miss, matches: qs.filter(match) });
     }
-    const ranked = skills.filter((k) => k.tried >= 8).sort((a, b) => a.right / a.tried - b.right / b.tried);
+    const ranked = skills.filter((k) => k.tried >= ENOUGH).sort((a, b) => a.right / a.tried - b.right / b.tried);
     const W = ranked[0] && ranked[0].right / ranked[0].tried < 0.8 ? ranked[0] : null;
     const filtered = Object.values(st.diff).some((v) => !v) || Object.values(st.status).some((v) => !v);
     const pool = (st.sel.size ? skills.filter((k) => st.sel.has(k.key)) : skills).flatMap((k) => k.matches);
@@ -136,8 +136,8 @@ export function practiceView(root) {
         <div class="qb-weak-t">
           <span class="k">${sfIcon('mistakes', 24)} YOUR WEAKEST SKILL RIGHT NOW</span>
           <b class="n">${esc(W.name)}</b>
-          <p>You got <b>${W.right} of ${W.tried}</b> right (${Math.round((100 * W.right) / W.tried)}%).${(() => { const byD = { 1: 0, 2: 0, 3: 0 }; W.qs.forEach((e) => { if (status(e) === 'miss') byD[e.difficulty]++; }); const top = [1, 2, 3].sort((a, b) => byD[b] - byD[a])[0]; return byD[top] ? ` Most of your misses (${byD[top]} of ${W.miss}) were ${DN[top].toLowerCase()} questions, so start there.` : ''; })()}</p>
-          ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).length ? `<p class="also">Also worth a look: ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).map((k) => `<button type="button" data-open="${esc(k.key)}">${esc(k.name)} · ${Math.round((100 * k.right) / k.tried)}%</button>`).join('')}</p>` : ''}
+          <p>You got <b>${W.right} of ${W.tried}</b> right (${percent(W.right, W.tried)}%).${(() => { const byD = { 1: 0, 2: 0, 3: 0 }; W.qs.forEach((e) => { if (status(e) === 'miss') byD[e.difficulty]++; }); const top = [1, 2, 3].sort((a, b) => byD[b] - byD[a])[0]; return byD[top] ? ` Most of your misses (${byD[top]} of ${W.miss}) were ${DN[top].toLowerCase()} questions, so start there.` : ''; })()}</p>
+          ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).length ? `<p class="also">Also worth a look: ${ranked.slice(1, 3).filter((k) => k.right / k.tried < 0.7).map((k) => `<button type="button" data-open="${esc(k.key)}">${esc(k.name)} · ${percent(k.right, k.tried)}%</button>`).join('')}</p>` : ''}
         </div>
         <div class="qb-weak-b"><button type="button" class="go red" data-weak="new">Practice 10 on this skill</button>${W.miss ? `<button type="button" class="go line" data-weak="miss">Redo my ${W.miss} mistake${W.miss === 1 ? '' : 's'}</button>` : ''}</div>
       </div>` : ''}
@@ -155,14 +155,14 @@ export function practiceView(root) {
       <div class="qb-th"><span class="t">Topic</span><span class="qb-col">Progress <span class="lg"><i class="r"></i>right</span><span class="lg"><i class="w"></i>wrong</span></span><span class="qb-acc">Accuracy</span></div>
       ${Object.keys(tax[st.section]).map((dom) => `<section class="qb-dom"><h3>${esc(dom)}</h3>
         ${skills.filter((k) => k.dom === dom).map((k) => {
-          const on = st.sel.has(k.key), open = st.open === k.key, acc = k.tried >= 3 ? Math.round((100 * k.right) / k.tried) : null;
+          const on = st.sel.has(k.key), open = st.open === k.key, acc = k.tried >= ENOUGH ? percent(k.right, k.tried) : null;
           const tiles = open ? ordered(k.matches).slice(0, 48) : [];
           return `<div class="qb-skill">
             <div class="qb-skill-r">
               <button type="button" role="checkbox" class="qb-box${on ? ' on' : ''}" aria-checked="${on}" aria-label="Select ${esc(k.name)}" data-sel="${esc(k.key)}">${on ? '✓' : ''}</button>
-              <button type="button" class="qb-skill-n" data-open="${esc(k.key)}" aria-expanded="${open}"><span>${esc(k.name)}</span>${W && W.key === k.key ? '<em>WEAK SPOT</em>' : ''}${filtered ? `<small>${k.matches.length} match</small>` : ''}<small class="qb-m">${k.tried}/${k.total} done</small></button>
+              <button type="button" class="qb-skill-n" data-open="${esc(k.key)}" aria-expanded="${open}"><span>${esc(k.name)}</span>${W && W.key === k.key ? '<em>${level(W.right, W.tried).label.toUpperCase()}</em>' : ''}${filtered ? `<small>${k.matches.length} match</small>` : ''}<small class="qb-m">${k.tried}/${k.total} done</small></button>
               <div class="qb-col"><span class="qb-prog"><i class="r" style="width:${k.total ? (100 * k.right) / k.total : 0}%"></i><i class="w" style="width:${k.total ? (100 * k.miss) / k.total : 0}%"></i></span><span class="n">${k.tried}/${k.total}</span></div>
-              <span class="qb-acc ${acc == null ? '' : accTone(acc)}">${acc == null ? '—' : acc + '%'}</span>
+              <span class="qb-acc ${level(k.right, k.tried).tone}">${acc == null ? '—' : acc + '%'}</span>
             </div>
             ${open ? `<div class="qb-tiles">
               <div class="qb-legend"><span>Showing ${tiles.length} of ${k.matches.length} matching questions, ${st.order.toLowerCase()} order.</span><span><i class="right"></i>Correct</span><span><i class="miss"></i>Incorrect</span><span><i class="new"></i>Not done</span><span>E / M / H = difficulty</span></div>
@@ -246,8 +246,7 @@ export function reviewView(root) {
     const skills = [...new Set(items.map(([, m]) => m.skill))];
     if (!skills.includes(st.skill)) st.skill = 'All';
     const shown = items.filter(([, m]) => st.skill === 'All' || m.skill === st.skill);
-    const acc = Object.entries(d.skillStats).filter(([k, s]) => k.startsWith(st.test + '|') && s.t >= 3)
-      .map(([k, s]) => ({ name: k.split('|')[2], p: Math.round((100 * s.c) / s.t) })).sort((a, b) => a.p - b.p).slice(0, 8);
+    const acc = skillList(d, st.test).filter((s) => s.level.id !== 'none').slice(0, 8);
     const batch = Math.max(1, Math.min(5, items.length));
     root.innerHTML = `
     <div class="rv sf-wrap">
@@ -283,8 +282,8 @@ export function reviewView(root) {
         <section class="rv-acc" aria-label="Accuracy by skill">
           <h2 class="qb-h2">Accuracy by skill</h2>
           <div class="rv-acc-box">
-            ${acc.length ? acc.map((k) => `<div class="rv-a"><div><span>${esc(k.name)}</span><b>${k.p}%</b></div><span class="qb-track light"><i class="${accTone(k.p)}" style="width:${k.p}%"></i></span></div>`).join('') : '<p class="rv-empty">Answer a few questions in a skill and its accuracy shows up here.</p>'}
-            <p class="rv-note">Green is 75% and up, yellow 60 to 74%, red under 60%.</p>
+            ${acc.length ? acc.map((k) => `<div class="rv-a"><div><span>${esc(k.skill)}</span><b>${k.p}%</b></div><span class="qb-track light"><i class="${k.level.tone}" style="width:${k.p}%"></i></span></div>`).join('') : '<p class="rv-empty">Answer a few questions in a skill and its accuracy shows up here.</p>'}
+            <p class="rv-note">Your last 10 answers on each skill, once you have 5. Green (Good) is 80% and up, yellow (Shaky) 60 to 79%, red (Weak) under 60%. <a href="#/progress">See all your progress</a></p>
           </div>
         </section>
       </div>

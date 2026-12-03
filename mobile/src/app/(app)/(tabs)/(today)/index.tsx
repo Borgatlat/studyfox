@@ -15,7 +15,7 @@ import { fetchNews, syncNow, type NewsPost } from '../../../../lib/cloud';
 import { mistakes, quickSet, setSession, skillSet, type Q } from '../../../../lib/questions';
 import { getPrefs, markAsked, setReminders } from '../../../../lib/reminders';
 import ReviewCard from '../../../../components/ReviewCard';
-import { COURSES, courseIcon, lastDays, SECTIONS, store, today } from '../../../../lib/shared';
+import { COURSES, courseIcon, lastDays, SECTIONS, store, today, weakSkills } from '../../../../lib/shared';
 import { useStore } from '../../../../lib/store-hooks';
 import { fonts, type, useColors } from '../../../../lib/theme';
 import type { Test } from '../../../../lib/types';
@@ -68,10 +68,7 @@ export default function Today() {
   const sets = recentSets(3);
   const course = continueCourse();
   const miss = mistakes(focus).length;
-  const weak = Object.entries(d.skillStats || {})
-    .filter(([k, s]: [string, any]) => k.startsWith(focus + '|') && s.t >= 3)
-    .map(([k, s]: [string, any]) => ({ sec: k.split('|')[1], skill: k.split('|')[2], p: Math.round((100 * s.c) / s.t) }))
-    .sort((a, b) => a.p - b.p)[0];
+  const weak = (weakSkills(d, focus) as { sec: string; skill: string; p: number }[])[0];
   const lastRun = d.speed?.runs?.[0];
   const best = lastRun ? d.speed.best[lastRun.key || `${lastRun.test}|${lastRun.section}|${lastRun.dur}|${lastRun.diff}`] || 0 : 0;
   const [askReminders, setAskReminders] = useState(!getPrefs().asked && !getPrefs().on);

@@ -2,6 +2,7 @@
 // Swap this module for a real backend (e.g. Supabase) to sync across devices.
 import { betterSpeed } from './speed-best.js';
 import { dayKey, streakOf } from './days.js';
+import { logAnswer, mergeSkillLog } from './skills.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -21,7 +22,7 @@ async function hashPw(email, pw) {
 const blank = () => ({
   attempts: [], mistakes: {}, saved: {}, stats: {}, skillStats: {}, activity: {},
   sets: [], setProgress: {}, settings: { theme: 'system', target: { SAT: 1400, ACT: 30 }, testDate: '', focus: 'SAT', lang: 'en', english: '' },
-  inProgress: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, deletedSets: {},
+  inProgress: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, skillLog: {}, deletedSets: {},
 });
 
 // Practice tests are kept forever so score history stays complete; other sessions keep the latest 200.
@@ -70,6 +71,7 @@ function merge(a, b) {
   // AP answers: the newest result for each question. (Without this, a new device's empty list replaced the cloud's.)
   out.ap = { ...b.ap };
   for (const k in a.ap) if (!out.ap[k] || (a.ap[k].ts || 0) > (out.ap[k].ts || 0)) out.ap[k] = a.ap[k];
+  out.skillLog = mergeSkillLog(a.skillLog, b.skillLog);
   if (a.focusLog || b.focusLog) out.focusLog = [...new Map([...(b.focusLog || []), ...(a.focusLog || [])].map((x) => [x.ts, x])).values()].sort((p, q) => q.ts - p.ts).slice(0, 60);
   out.inProgress = a.inProgress || b.inProgress;
   return out;
@@ -200,6 +202,7 @@ export const store = {
     for (const [obj, k] of [[d.stats, k1], [d.skillStats, k2]]) {
       const s = (obj[k] ||= { c: 0, t: 0 }); s.t++; if (correct) s.c++;
     }
+    if (q.test && q.skill) logAnswer(d, k2, correct); // the last 10 answers per skill (js/skills.js)
     d.activity[today()] = (d.activity[today()] || 0) + 1;
     // Numbered bank questions remember their latest result so the bank can show what's done
     if (bankNo(q.id)) d.bank[q.id] = { c: correct ? 1 : 0, ts: Date.now() };

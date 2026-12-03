@@ -6,7 +6,7 @@ import * as Notifications from 'expo-notifications';
 import { Linking, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { recentSets } from './cards';
-import { COURSES, store, today } from './shared';
+import { COURSES, store, today, weakSkills } from './shared';
 
 // Kinds of reminder, each with its own switch in Me. Each day's reminder picks something useful from the
 // kinds that are on: keep a streak, drill a weak skill, fix mistakes, Rush, review a flashcard set,
@@ -78,8 +78,8 @@ function ideas(k: Record<Kind, boolean>): Note[] {
     if (n) out.push({ title: `${n} mistake${n === 1 ? '' : 's'} to fix`, body: 'Retry the questions you missed while they are fresh.', url: '/practice/mistakes' });
   }
   if (k.practice) {
-    const weak = Object.entries(d.skillStats || {}).filter(([key, v]: any) => key.startsWith(focus + '|') && v.t >= 3).sort((a: any, b: any) => a[1].c / a[1].t - b[1].c / b[1].t)[0];
-    if (weak) out.push({ title: `Drill ${weak[0].split('|')[2]}`, body: `It's your weakest ${focus} skill right now. Ten questions will help.`, url: '/practice' });
+    const weak = weakSkills(d, focus)[0] as { skill: string } | undefined;
+    if (weak) out.push({ title: `Drill ${weak.skill}`, body: `It's your weakest ${focus} skill right now. Ten questions will help.`, url: '/practice' });
     out.push({ title: `${focus} Rush`, body: 'Two minutes, as many right as you can. Beat your best.', url: `/speed?test=${focus}&go=1` });
     for (const id of (s.studying || []) as string[]) {
       const c = COURSES.find((x) => x.id === id && x.ap);

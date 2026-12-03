@@ -12,6 +12,7 @@ import { confirmBox } from '../tools.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { myCourses } from '../next-lesson.js';
 import { lastDays } from '../days.js';
+import { level, percent, weakSkills } from '../skills.js';
 import { newsWidget } from './news.js';
 import { cloudEnabled, cloudSignOut } from '../cloud.js';
 import { reviewCardHTML, reviewBannerHTML, wireReview } from '../review.js';
@@ -21,8 +22,7 @@ import { courseIcon, icon } from '../ui/icon-map.js';
 import { data } from '../data/index.js';
 import { INVITE_GOAL } from '../ui/shell.js';
 
-const pct = (s) => (s && s.t ? Math.round((100 * s.c) / s.t) : null);
-const tone = (p) => (p == null ? '' : p >= 75 ? 'good' : p >= 60 ? 'mid' : 'low');
+const pct = (s) => (s ? percent(s.c, s.t) : null);
 const check = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.5 3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const shortTitle = (t) => t.replace(/^AP /, 'AP ');
 
@@ -54,10 +54,7 @@ export function dashboardView(root) {
   const streak = store.streak();
   const days = d.settings.testDate ? Math.ceil((new Date(d.settings.testDate + 'T08:00') - Date.now()) / 86400000) : null;
   const mistakes = Object.values(d.mistakes).filter((m) => m.test === focus).length;
-  const weak = Object.entries(d.skillStats)
-    .filter(([k, s]) => k.startsWith(focus + '|') && s.t >= 3)
-    .map(([k, s]) => ({ sec: k.split('|')[1], skill: k.split('|')[2], p: pct(s), t: s.t }))
-    .sort((a, b) => a.p - b.p).slice(0, 3);
+  const weak = weakSkills(d, focus).slice(0, 3);
   const courses = myCourses(d.learned || {});
   const lc = courses[0];
   const sets = recentSets(d);
@@ -161,13 +158,13 @@ export function dashboardView(root) {
           </div>
           <div class="hd-tool-f"><span><b>Practice tests</b><span>Full ${focus} tests, timed and scored, with every answer explained.</span></span><em>Start →</em></div>
         </a>
-        <a class="hd-tool mint" href="#/review">
+        <a class="hd-tool mint" href="#/progress">
           <div class="hd-tool-art pad">
             <div class="hd-big">${latest ? `<b>${latest.headline}</b><span>latest ${focus}</span>` : acc != null ? `<b>${acc}%</b><span>right so far</span>` : `<b>0</b><span>questions yet</span>`}</div>
             ${sparkline(scorePts.length > 1 ? scorePts : [], focus === 'SAT' ? 400 : 1, focus === 'SAT' ? 1600 : 36) || '<div class="hd-spark-empty"></div>'}
-            <div class="hd-skills">${weak.length ? weak.map((w) => `<div><span>${esc(w.skill)}</span><span class="hd-bar sm"><i class="${tone(w.p)}" style="width:${w.p}%"></i></span><span>${w.p}%</span></div>`).join('') : '<p>Answer a few questions and your weakest skills show up here.</p>'}</div>
+            <div class="hd-skills">${weak.length ? weak.map((w) => `<div><span>${esc(w.skill)}</span><span class="hd-bar sm"><i class="${w.level.tone}" style="width:${w.p}%"></i></span><span>${w.p}%</span></div>`).join('') : '<p>Skills under 80% show up here after 5 answers.</p>'}</div>
           </div>
-          <div class="hd-tool-f"><span><b>Your progress</b><span>${weak.length ? `These ${weak.length} skill${weak.length === 1 ? ' is' : 's are'} costing you the most points.` : 'Every question you miss is saved to review.'}</span></span><em>Review →</em></div>
+          <div class="hd-tool-f"><span><b>Your progress</b><span>${weak.length ? `These ${weak.length} skill${weak.length === 1 ? ' is' : 's are'} costing you the most points.` : 'Your scores, your skills and what to do next.'}</span></span><em>See all →</em></div>
         </a>
         <a class="hd-tool ink" href="#/speed">
           <div class="hd-tool-art pad">
@@ -212,7 +209,7 @@ export function dashboardView(root) {
         <summary><h3>Skill mastery</h3><span class="hd-muted">Every ${focus} skill area</span>${uiIcon('chevron-down')}</summary>
         ${Object.entries(tax).map(([sec, doms]) => `<h4>${SECTIONS[focus][sec]}</h4>${Object.keys(doms).map((dom) => {
           const s = d.stats[`${focus}|${sec}|${dom}`]; const p = pct(s);
-          return `<div class="hd-m"><span class="hd-m-t"><span>${esc(dom)}</span><span class="hd-muted">${p == null ? 'Not started' : `${p}% · ${s.t} answered`}</span></span><span class="hd-bar sm"><i class="${tone(p)}" style="width:${p ?? 0}%"></i></span><button class="hd-mini" type="button" data-sec="${sec}" data-dom="${esc(dom)}">Practice</button></div>`;
+          return `<div class="hd-m"><span class="hd-m-t"><span>${esc(dom)}</span><span class="hd-muted">${p == null ? 'Not started' : `${p}% · ${s.t} answered`}</span></span><span class="hd-bar sm"><i class="${level(s?.c, s?.t).tone}" style="width:${p ?? 0}%"></i></span><button class="hd-mini" type="button" data-sec="${sec}" data-dom="${esc(dom)}">Practice</button></div>`;
         }).join('')}`).join('')}
       </details>
     </section>

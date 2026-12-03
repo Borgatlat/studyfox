@@ -1,6 +1,7 @@
 // Talk to "Ask your fox" (netlify/functions/fox.mjs at /api/fox). Chats are kept on this device.
 // On localhost there's no function, so a clearly labeled demo answer shows how every block type looks.
 import { store } from '../store.js';
+import { weakSkills as weakest } from '../skills.js';
 import { DATA_MODE } from '../data/mode.js';
 
 const ID = 'sf_fox_id', CHATS = 'sf_fox_chats', LEFT = 'sf_fox_left';
@@ -21,7 +22,7 @@ const setLeft = (left) => localStorage.setItem(LEFT, JSON.stringify({ day: new D
 /** The skills this student misses most, so the fox can aim its help. */
 export function weakSkills() {
   const d = store.data();
-  return Object.entries(d.skillStats || {}).filter(([, s]) => s.t >= 3).map(([k, s]) => [k.split('|')[2], s.c / s.t]).sort((a, b) => a[1] - b[1]).slice(0, 5).map(([k]) => k);
+  return ['SAT', 'ACT'].flatMap((t) => weakest(d, t)).sort((a, b) => a.c / a.t - b.c / b.t).slice(0, 5).map((s) => s.skill);
 }
 export const foxName = () => store.data().settings.foxName || '';
 export function setFoxName(name) { store.data().settings.foxName = name.trim().slice(0, 30); store.save(); }

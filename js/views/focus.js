@@ -15,6 +15,7 @@ import { withSims } from '../content/physics-sims.js';
 import { myStudying } from '../studying.js';
 import { myCourses, nextIn, saveLessonDone } from '../next-lesson.js';
 import { lastDays } from '../days.js';
+import { weakSkills } from '../skills.js';
 import { FOCUS_LENGTHS, WEEKDAYS, focusClock, friendHash, friendStart, googleCalendarUrl, icsFile, nextStep, readFriend, reminder } from '../focus-tools.js';
 import { apCounts, apQuestions, pickAP, recordAP, rich } from './ap.js';
 import { mountLessonPlayer } from './lesson-player.js';
@@ -29,7 +30,6 @@ const SECTION_NAMES = { rw: 'Reading and Writing', math: 'Math', english: 'Engli
 
 const prefs = () => { try { return { len: 20, mode: 'auto', quiet: true, nudge: true, sound: 'off', picked: {}, ...JSON.parse(localStorage.getItem(PREFS) || '{}') }; } catch { return { len: 20, mode: 'auto', quiet: true, nudge: true, sound: 'off', picked: {} }; } };
 const savePrefs = (p) => { try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch { /* private mode */ } };
-const pct = (s) => Math.round((100 * s.c) / s.t);
 
 // ---------- What there is to work on, from this student's data ----------
 function recentSets(d) {
@@ -41,11 +41,10 @@ function sources() {
   const d = store.data();
   const test = d.settings.focus || 'SAT';
   const misses = Object.entries(d.mistakes).filter(([, m]) => m.test === test).sort((a, b) => a[1].ts - b[1].ts);
-  const weak = Object.entries(d.skillStats).filter(([k, s]) => k.startsWith(test + '|') && s.t >= 3)
-    .map(([k, s]) => ({ sec: k.split('|')[1], skill: k.split('|')[2], s })).sort((a, b) => pct(a.s) - pct(b.s));
+  const weak = weakSkills(d, test);
   const out = [];
   if (misses.length) out.push({ id: 'review', kind: 'review', icon: 'mistakes', name: 'Review set', meta: `${misses.length} question${misses.length === 1 ? '' : 's'} to fix`, ids: misses.map(([id]) => id), test });
-  if (weak[0]) out.push({ id: 'weak', kind: 'skill', icon: 'traps', name: weak[0].skill, meta: `Your weakest skill: ${weak[0].s.c} of ${weak[0].s.t} right`, test, sec: weak[0].sec, skills: [weak[0].skill] });
+  if (weak[0]) out.push({ id: 'weak', kind: 'skill', icon: 'traps', name: weak[0].skill, meta: `Your weakest skill: ${weak[0].c} of ${weak[0].t} right`, test, sec: weak[0].sec, skills: [weak[0].skill] });
   for (const sec of Object.keys(SECTIONS[test] || {})) out.push({ id: `sec-${sec}`, kind: 'skill', icon: sec === 'math' ? 'formulas' : 'books', name: `${test} ${SECTION_NAMES[sec] || sec}`, meta: 'Mixed practice questions', test, sec });
   // AP classes they study, and the next lesson in courses they've started (or an AP class they haven't yet).
   const ap = myStudying().map((id) => COURSES.find((c) => c.id === id && c.ap)).filter(Boolean);
