@@ -7,6 +7,7 @@ import type { BankEntry, Course, Q, Test } from './types';
 
 export { store, today } from '../../../js/store.js';
 export { lastDays } from '../../../js/days.js';
+export { currentPlan } from '../../../js/plan-data.js';
 export { endRun, setAside } from '../../../js/paused.js';
 export { level, weakSkills } from '../../../js/skills.js';
 export { BUILTIN_DECKS } from '../../../js/content/decks.js';

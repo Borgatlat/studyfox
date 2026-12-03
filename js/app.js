@@ -64,6 +64,9 @@ const learnHubView = lazy(load_learn, 'learnHubView');
 const courseView = lazy(load_learn, 'courseView');
 const desmosCourseView = lazy(() => import('./views/desmos-course.js'), 'desmosCourseView');
 const load_focus = () => import('./views/focus.js');
+const load_plan = () => import('./views/plan.js');
+const planView = lazy(load_plan, 'planView');
+const planSetupView = lazy(load_plan, 'planSetupView');
 const progressView = lazy(() => import('./views/progress.js'), 'progressView');
 const readingView = lazy(() => import('./views/reading.js'), 'readingView');
 const foxTutorView = lazy(() => import('./views/fox.js'), 'foxView');
@@ -107,7 +110,7 @@ const routes = [
   ['/test', runnerView], ['/results/:id', resultsView],
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
-  ['/desmos', desmosCourseView], ['/reading', readingView], ['/ask', foxTutorView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/progress', progressView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
+  ['/desmos', desmosCourseView], ['/reading', readingView], ['/ask', foxTutorView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/progress', progressView], ['/plan', planView], ['/plan/setup', planSetupView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
   ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
@@ -201,7 +204,7 @@ function router() {
   reveal(main);
   foxCorner(path);
   glossaryFor(path, main);
-  const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/progress': 'Your progress', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
+  const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/progress': 'Your progress', '/plan': 'Study plan', '/plan/setup': 'Study plan', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
 

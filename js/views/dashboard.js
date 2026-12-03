@@ -12,6 +12,9 @@ import { confirmBox } from '../tools.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { myCourses } from '../next-lesson.js';
 import { lastDays } from '../days.js';
+import { currentPlan } from '../plan-data.js';
+import { movedHTML } from './plan.js';
+import { canFocus, focusToday, startTask } from '../plan-start.js';
 import { level, percent, weakSkills } from '../skills.js';
 import { newsWidget } from './news.js';
 import { cloudEnabled, cloudSignOut } from '../cloud.js';
@@ -81,16 +84,20 @@ export function dashboardView(root) {
   if (sets[0]) tasks.push({ title: `Study ${esc(sets[0].title)}`, tag: 'Flashcards', t: 'deck', min: 5, href: `#/flashcards/${encodeURIComponent(sets[0].id)}` });
   tasks.push({ title: `${focus} practice test, one module`, tag: `${focus} practice`, t: 'test', min: 32, href: '#/exams' });
   if (!lc) tasks.unshift({ title: 'Pick a course and do lesson 1', tag: 'Courses', t: 'course', min: 10, href: '#/learn' });
-  const todayList = tasks.slice(0, 5);
+  // With a study plan, today's list is the plan's. On a rest day (or after the test) it's the usual suggestions.
+  const plan = currentPlan(), planned = plan && !plan.over && plan.tasks.length ? plan.tasks : null;
+  const KIND = { lesson: ['Lesson', 'course'], cards: ['Flashcards', 'deck'], review: ['Review', 'test'], mock: ['Mini mock', 'test'], check: ['Quick check', 'test'], practice: ['Practice', 'test'] };
+  const todayList = planned ? planned.map((t) => ({ title: esc(t.title), tag: KIND[t.kind][0], t: KIND[t.kind][1], min: t.min, plan: t.id, done: t.done })) : tasks.slice(0, 5);
+  const firstOpen = todayList.findIndex((t) => !t.done);
   const todayMin = todayList.reduce((a, t) => a + t.min, 0);
 
   const taskRow = (t, i) => {
-    const attrs = t.drill ? `button type="button" data-sec="${t.drill.sec}" data-skill="${esc(t.drill.skill)}"` : `a href="${t.href}"`;
-    const tag = t.drill ? 'button' : 'a';
-    return `<${attrs} class="hd-task">
-      <span class="hd-box" aria-hidden="true"></span>
+    const attrs = t.plan ? `button type="button" data-plan="${esc(t.plan)}"` : t.drill ? `button type="button" data-sec="${t.drill.sec}" data-skill="${esc(t.drill.skill)}"` : `a href="${t.href}"`;
+    const tag = t.plan || t.drill ? 'button' : 'a';
+    return `<${attrs} class="hd-task${t.done ? ' done' : ''}">
+      <span class="hd-box${t.done ? ' on' : ''}" ${t.done ? 'role="img" aria-label="Done"' : 'aria-hidden="true"'}>${t.done ? check : ''}</span>
       <span class="hd-task-t"><b>${t.title}</b><span class="hd-meta"><span class="hd-dot ${t.t}"></span>${t.tag}<span aria-hidden="true">·</span>${t.min} min</span></span>
-      <span class="hd-mini${i === 0 ? ' on' : ''}">Start</span></${tag}>`;
+      <span class="hd-mini${i === firstOpen ? ' on' : ''}">${t.done ? 'Again' : 'Start'}</span></${tag}>`;
   };
 
   // Your classes and decks
@@ -144,7 +151,8 @@ export function dashboardView(root) {
     ${cont.discard ? '<p class="hd-discard"><button type="button" id="discard">Discard the test in progress</button></p>' : ''}
 
     <section class="hd-sec">
-      <div class="hd-sec-h"><h2>Today <span>${todayList.length} things, about ${todayMin} minutes</span></h2><span class="hd-sec-links"><a href="#/ask">${sfIcon('tutor', 24)} Ask your fox ›</a><a href="#/focus">${sfIcon('focus', 24)} Focus session ›</a><a href="#/practice">Build your own set ›</a></span></div>
+      <div class="hd-sec-h"><h2>Today <span>${planned ? `${todayList.filter((t) => t.done).length} of ${todayList.length} done, about ${todayMin} minutes in all` : plan && !plan.over ? 'Rest day in your plan. If you feel like it:' : `${todayList.length} things, about ${todayMin} minutes`}</span></h2><span class="hd-sec-links"><a href="#/plan">${sfIcon('plan', 24)} ${plan ? 'Your plan' : 'Make a study plan'} ›</a>${planned && canFocus(planned).length ? '<button type="button" id="planFocus">Do today as a focus session ›</button>' : ''}<a href="#/ask">${sfIcon('tutor', 24)} Ask your fox ›</a><a href="#/focus">${sfIcon('focus', 24)} Focus session ›</a><a href="#/practice">Build your own set ›</a></span></div>
+      ${planned ? movedHTML(plan.moved, plan.plan.mins) : ''}
       <div class="hd-list">${todayList.map(taskRow).join('')}</div>
     </section>
 
@@ -234,6 +242,8 @@ export function dashboardView(root) {
   root.querySelector('#dashLogout')?.addEventListener('click', async () => { if (u?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; });
   root.querySelector('#moveCloud')?.addEventListener('click', () => { const em = u.email; store.logout(); location.hash = '#/login'; setTimeout(() => { const f = document.querySelector('[name=email]'); if (f) f.value = em; }, 50); });
   root.querySelector('#focusSeg').onclick = (e) => { const f = e.target.dataset.f; if (f) { d.settings.focus = f; store.save(); dashboardView(root); } };
+  root.querySelector('#planFocus')?.addEventListener('click', () => focusToday(planned));
+  root.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => startTask(planned.find((t) => t.id === b.dataset.plan))));
   root.querySelector('#quick5').addEventListener('click', async () => { try { (await import('./focus.js')).quickStart(5); } catch { toast('That didn’t load. Check your connection and try again.'); } });
   root.querySelector('#discard')?.addEventListener('click', async () => { if (await confirmBox('Discard your in-progress test? Your answers will be lost.', { ok: 'Discard', danger: true })) { discardInProgress(); dashboardView(root); } });
   root.addEventListener('click', (e) => {

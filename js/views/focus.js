@@ -183,7 +183,7 @@ export function focusSetupView(root) {
 // Some blocks have to load (AP questions come from the server), so this can take a moment.
 async function itemsFor(block) {
   const d = store.data();
-  const n = Math.max(2, Math.round(block.min / 1.5) + 1);
+  const n = block.n || Math.max(2, Math.round(block.min / 1.5) + 1); // study-plan tasks say how many
   if (block.kind === 'review') {
     const qs = block.ids.map(regen).filter((q) => q && q.type === 'mc');
     if (qs.length) return qs.slice(0, n).map((q) => ({ kind: 'q', q }));
@@ -196,7 +196,7 @@ async function itemsFor(block) {
       return order.slice(0, Math.max(4, block.min * 3)).map((i) => ({ kind: 'card', set: s.id, i, front: s.cards[i].t, back: s.cards[i].d }));
     }
   }
-  if (block.kind === 'lesson') return lessonItems(block.cid);
+  if (block.kind === 'lesson') return lessonItems(block.cid, block.lid);
   if (block.kind === 'ap') {
     let late;
     block.pool = await Promise.race([apQuestions(block.cid).catch(() => []), new Promise((r) => { late = setTimeout(() => r([]), AP_WAIT); })]);
@@ -205,8 +205,10 @@ async function itemsFor(block) {
   }
   return questionsFor(block, n);
 }
-const apItems = (block, n) => pickAP(block.pool || [], n).map((q) => ({ kind: 'q', q, ap: block.cid }));
-function lessonItems(cid) {
+const apItems = (block, n) => pickAP((block.pool || []).filter((q) => (block.only ? block.only.map(String).includes(String(q.id)) : !block.unit || q.unit === block.unit)), n).map((q) => ({ kind: 'q', q, ap: block.cid }));
+function lessonItems(cid, lid) {
+  const c = lid && COURSES.find((x) => x.id === cid), i = c ? c.lessons.findIndex((l) => l.id === lid) : -1;
+  if (i >= 0) return [{ kind: 'lesson', c, l: c.lessons[i], num: i + 1, href: `#/learn/${cid}/${lid}` }];
   const p = nextIn(cid);
   return p ? [{ kind: 'lesson', c: p.c, l: p.next, num: p.nextNum, href: p.href }] : [];
 }
@@ -214,9 +216,9 @@ function questionsFor(block, n) {
   const test = block.test || store.data().settings.focus || 'SAT';
   const secs = Object.keys(taxonomy(test));
   const sec = block.sec || (secs.includes('math') ? 'math' : secs[0]);
-  const keys = keysFor(test, sec, null, block.skills || null);
+  const keys = block.mixed ? secs.flatMap((s) => keysFor(test, s)) : keysFor(test, sec, null, block.skills || null);
   if (!keys.length) return [];
-  return buildSet({ test, keys, count: n * 2, seed: newSeed() }).filter((q) => q.type === 'mc').slice(0, n).map((q) => ({ kind: 'q', q }));
+  return buildSet({ test, keys, count: n * 4, seed: newSeed() }).filter((q) => q.type === 'mc').slice(0, n).map((q) => ({ kind: 'q', q }));
 }
 /** Load every block. An AP block that comes back empty is swapped for something that works, and says so. */
 async function loadBlocks(plan) {
@@ -237,6 +239,12 @@ async function loadBlocks(plan) {
 // ---------- Session ----------
 const save = (cfg) => { try { sessionStorage.setItem(PLAN, JSON.stringify(cfg)); } catch { /* ignore */ } };
 const planFor = (len) => { const p = prefs(); return { len, plan: autoPlan(len), quiet: p.quiet, nudge: p.nudge, sound: p.sound }; };
+/** Start a session that's already planned: { len, plan: [blocks], noBreak }. Used by the study plan. */
+export function startFocus(cfg) {
+  const { quiet, nudge, sound } = prefs();
+  save({ quiet, nudge, sound, ...cfg });
+  if (location.hash === '#/focus/go') dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = '#/focus/go';
+}
 /** One tap from Home: one block, picked for them, starting now. */
 export function quickStart(len = 5) { save(planFor(len)); location.hash = '#/focus/go'; }
 
@@ -283,7 +291,7 @@ export function focusSessionView(root) {
 
 function runSession(root, cfg, blocks, friend) {
   // With a friend both timers follow the link, so there are no pauses or breaks to pull them apart.
-  const withBreak = !friend && cfg.len >= 30 && blocks.length > 1;
+  const withBreak = !friend && !cfg.noBreak && cfg.len >= 30 && blocks.length > 1;
   const total = (cfg.len - (withBreak ? BREAK_MIN : 0)) * 60;
   const breakAfter = withBreak ? Math.min(1, blocks.length - 2) : -1;
   const startLeft = friend ? Math.max(1, Math.ceil((friend.start + friend.len * 60000 - Date.now()) / 1000)) : total;

@@ -515,3 +515,18 @@ None yet.
 - Quick practice no longer erases a paused test. `js/paused.js` sets it aside (`pausedTest`) and brings it back when the quick one is
   finished, ended or discarded. One is kept, and a full test beats a practice set. Starting a new full test still discards both,
   after asking. `runTs` settles two devices, so a finished test doesn't come back after a sync. App code changed too, not run [CHECK].
+
+## Study plan (Dec 2)
+
+- `#/plan` and `#/plan/setup` (canvas StudyPlan, PlanSetup), linked from Home and the account menu. SAT, ACT or an AP class, a date, days and
+  minutes. Dates come from Settings or the AP schedule. Saving an SAT/ACT plan for the main test also sets the test date in Settings.
+- `js/plan.js` (no DOM, no clock): same inputs, same plan. `js/plan-data.js` collects the inputs, `js/plan-start.js` opens tasks and hands today
+  to Focus. Store key `plan` has its own merge rule. Today's list is saved when first opened and stays put; later days are recomputed.
+- Never over the minutes (tested for every length and test). Times are estimates: 1.5 min a question, 3 cards a minute.
+- Tasks tick off from real answers, lessons, cards and tests, or by tapping. A missed day's open tasks move on; what came off is named.
+- The mini mock is timed (70 seconds a question), mixed, with no answers until the end, and not scored. AP gets a mixed check in Focus with feedback, because the AP
+  questions can't run in the test screen. It's on the last study day before the test, which can be earlier than the day before.
+- Different from the canvas: no unit picker, no "made from your mistakes" mini course (PlanLesson) or slip tracking (PlanPractice). They need
+  content we don't have. Real lessons and "old misses" are used instead. The 18-question check is a mixed check that fits the minutes.
+- [CHECK] The app shares the merge rule but has no plan screen, and wasn't run. An AP class with fewer questions than a task asks for
+  has to be ticked by hand.
