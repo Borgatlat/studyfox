@@ -143,6 +143,24 @@ export function keysFor(test, section, domains, skills) {
   return [...keys];
 }
 
+/**
+ * A new question like this one: same kind and difficulty with different numbers or text. If that kind has no other one, the same
+ * skill, then (for passage and science-set questions, which have no skill pool) the same topic. null when there's nothing.
+ */
+export function similar(q, avoid = new Set()) {
+  const r = rng(newSeed()), skill = keysFor(q.test, q.section, null, [q.skill]);
+  const tries = [[GENS[q.key] ? [q.key] : [], q.difficulty], [skill, q.difficulty], [skill, 'mixed'], [keysFor(q.test, q.section, [q.domain]), q.difficulty]];
+  for (const [keys, diff] of tries) {
+    for (let i = 0; keys.length && i < 60; i++) {
+      const n = makeQuestion(r.pick(keys), q.test, pickDiff(r, diff), r.int(1, 2 ** 30));
+      if (n.uid === q.uid || (n.stem === q.stem && n.passage === q.passage) || avoid.has(n.uid) || live.hidden.has(n.id)) continue;
+      if (diff !== 'mixed' && n.difficulty !== q.difficulty) continue;
+      return n;
+    }
+  }
+  return null;
+}
+
 export function questionOfTheDay(test = 'SAT') {
   const day = Math.floor(Date.now() / 86400000);
   const r = rng(day * 7919 + (test === 'SAT' ? 1 : 2));

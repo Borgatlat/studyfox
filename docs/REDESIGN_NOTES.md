@@ -509,3 +509,6 @@ None yet.
 - Different from the canvas: no "estimated score" or "course mastery" line, because we don't have real numbers for them. AP
   classes show lessons, questions right and the exam date. Change is the 5 answers before the latest 5, not "a month ago".
 - [CHECK] The app uses the new rule and list, but wasn't run on a phone. It has no new Progress page.
+
+- Review set rows have "Try similar": a new question of the same skill and difficulty (`similar()` in js/gen/index.js). The original
+  miss stays until it's answered right or marked fixed. Not in the canvas; the owner asked for it.

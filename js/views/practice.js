@@ -5,7 +5,7 @@ import { esc, toast, newSeed, rng, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { speedCard } from '../speed-best.js';
 import { ENOUGH, level, percent, skillList } from '../skills.js';
-import { taxonomy, SECTIONS, buildSet, regen } from '../gen/index.js';
+import { taxonomy, SECTIONS, buildSet, regen, similar } from '../gen/index.js';
 import { bank, bankNo } from '../gen/bank.js';
 import { startRun } from './runner.js';
 import { reviewHTML } from '../qview.js';
@@ -271,7 +271,7 @@ export function reviewView(root) {
               return `<div class="rv-row-w">
                 <div class="rv-row"><span class="dot"></span><span class="num">${no ? `#${no}` : 'Test'}</span>
                   <span class="sk"><b>${esc(m.skill)}</b><span>${no ? `${st.test} question bank` : `${st.test} practice test`} · ${esc(m.domain || SECTIONS[st.test]?.[m.section] || '')}${DIFF_LABEL[m.difficulty] ? ` · ${DIFF_LABEL[m.difficulty]}` : ''}</span></span>
-                  <span class="acts"><button type="button" class="rv-b" data-why="${esc(id)}" aria-expanded="${open}">See why</button><button type="button" class="rv-b" data-retry="${esc(id)}">Retry</button><button type="button" class="rv-b gray" data-fix="${esc(id)}">Mark fixed</button></span>
+                  <span class="acts"><button type="button" class="rv-b" data-why="${esc(id)}" aria-expanded="${open}">See why</button><button type="button" class="rv-b" data-retry="${esc(id)}">Retry</button><button type="button" class="rv-b" data-similar="${esc(id)}">Try similar</button><button type="button" class="rv-b gray" data-fix="${esc(id)}">Mark fixed</button></span>
                 </div>
                 ${open ? `<div class="rv-why" data-body="${esc(id)}"></div>` : ''}
               </div>`;
@@ -303,6 +303,12 @@ export function reviewView(root) {
     else if (t.dataset.fix) { st.fixed.push([t.dataset.fix, d.mistakes[t.dataset.fix]]); delete d.mistakes[t.dataset.fix]; store.save(); }
     else if (t.id === 'undo') { const [id, m] = st.fixed.pop(); d.mistakes[id] = m; store.save(); }
     else if (t.dataset.retry) { const q = regen(t.dataset.retry); const m = d.mistakes[t.dataset.retry]; if (!q) return toast('This question could not be loaded.'); return launchPractice({ test: st.test, section: m?.section || 'mixed', questions: [q], title: 'Mistake retry', feedback: true }); }
+    else if (t.dataset.similar) {
+      // A new question of the same kind. The original stays in the set until it's answered right or marked fixed.
+      const q = regen(t.dataset.similar), n = q && similar(q, new Set(Object.keys(d.mistakes)));
+      if (!n) return toast('No similar question for this one yet.');
+      return launchPractice({ test: st.test, section: n.section, questions: [n], title: 'Similar question', feedback: true });
+    }
     else if (t.id === 'start') {
       const ids = mine().slice(0, 5).map(([id]) => id);
       const qs = ids.map(regen).filter(Boolean);

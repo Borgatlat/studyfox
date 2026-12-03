@@ -168,7 +168,7 @@ html.motion-ok .qb-rt { transition: transform 250ms var(--ease-out), box-shadow 
 .rv-row .sk { flex: 1 1 180px; min-width: 0; }
 .rv-row .sk b { display: block; font-size: 15px; font-weight: 500; }
 .rv-row .sk span { display: block; font-size: 13px; color: var(--gray); }
-.rv-row .acts { flex: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.rv-row .acts { flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 6px; }
 .rv-b { font: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; }
 .rv-b:hover { border-color: var(--green); color: var(--green); }
 .rv-b.gray { color: var(--gray); }
