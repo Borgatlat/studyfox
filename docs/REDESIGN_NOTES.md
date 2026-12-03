@@ -512,3 +512,6 @@ None yet.
 
 - Review set rows have "Try similar": a new question of the same skill and difficulty (`similar()` in js/gen/index.js). The original
   miss stays until it's answered right or marked fixed. Not in the canvas; the owner asked for it.
+- Quick practice no longer erases a paused test. `js/paused.js` sets it aside (`pausedTest`) and brings it back when the quick one is
+  finished, ended or discarded. One is kept, and a full test beats a practice set. Starting a new full test still discards both,
+  after asking. `runTs` settles two devices, so a finished test doesn't come back after a sync. App code changed too, not run [CHECK].

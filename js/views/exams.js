@@ -51,7 +51,7 @@ export function examsView(root) {
     </section>
   </div>`;
   async function begin(key, seed = newSeed()) {
-    if (hasInProgress() && !(await confirmBox('You already have a test in progress. Starting a new one will discard it.', { ok: 'Start new test', danger: true }))) return;
+    if (hasInProgress() && !(await confirmBox(store.data().pausedTest ? 'You have practice in progress and a paused test. Starting a new test will discard both.' : 'You already have a test in progress. Starting a new one will discard it.', { ok: 'Start new test', danger: true }))) return;
     const e = EXAMS[key];
     const m = modal(`
       <p>You're about to start <b>${esc(createExam(key, seed).title)}</b>.</p>

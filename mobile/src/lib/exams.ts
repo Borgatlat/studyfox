@@ -2,7 +2,7 @@
 // A test in progress is kept in store.data().inProgress in the website runner's shape, so it can be
 // resumed on either the app or studyfox.org.
 import { isRight, type Q } from './questions';
-import { createExam, ensureModule, EXAMS, regen, scoreExam, store, uid } from './shared';
+import { createExam, endRun, ensureModule, EXAMS, regen, scoreExam, setAside, store, uid } from './shared';
 
 export type ExamModule = { name: string; section: string; count: number; minutes: number; adaptive?: number; route?: string | null; questions: Q[] | null; answers: Record<number, number | string | null>; marked: number[]; elim: Record<number, number[]>; timeLeft: number; done: boolean } | { break: number; left?: number };
 export type Run = { id: string; kind: 'exam'; examKey: string; title: string; test: 'SAT' | 'ACT'; seed: number; startedAt: number; modules: ExamModule[]; current: number; qi: number; view?: string };
@@ -20,12 +20,13 @@ let run: Run | null = null;
 
 export const hasInProgress = () => !!store.data().inProgress;
 export const inProgressTitle = () => store.data().inProgress?.title as string | undefined;
-export function discardInProgress() { run = null; store.data().inProgress = null; store.save(); }
+export function discardInProgress() { run = null; endRun(store.data()); store.save(); }
 
 export function startExam(key: string, seed?: number) {
   const r = createExam(key, seed) as Run;
   r.id = uid(); r.current = 0; r.qi = 0; r.view = 'q';
   ensureModule(r, 0);
+  setAside(store.data(), 'exam', r.id);
   run = r;
   persist();
 }
@@ -44,6 +45,7 @@ export function currentRun(): Run | null {
 export function persist() {
   if (!run) return;
   store.data().inProgress = { ...run, modules: run.modules.map((m: any) => (m.break ? m : { ...m, qids: m.questions ? m.questions.map((q: Q) => q.id) : null, questions: undefined, hl: undefined })) };
+  store.data().runTs = Date.now();
   store.save();
 }
 
@@ -69,7 +71,7 @@ export function finishExam(r: Run): string {
     ...scoreExam(r),
   };
   const id = store.addAttempt(attempt);
-  store.data().inProgress = null; store.save();
+  endRun(store.data()); store.save();
   run = null;
   return id;
 }

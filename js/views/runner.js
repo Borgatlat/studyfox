@@ -3,6 +3,7 @@ import { lookOnByDefault, lookStyle, setLook, lookSwitchHTML } from '../test-loo
 import { icon } from '../ui/icon-map.js';
 import { $, $$, tex, esc, fmtTime, toast, uid, checkSpr, parseSpr } from '../util.js';
 import { store } from '../store.js';
+import { endRun, setAside } from '../paused.js';
 import { regen } from '../gen/index.js';
 import { bankNo } from '../gen/bank.js';
 import { ensureModule, scoreExam, isCorrect } from '../exams.js';
@@ -29,14 +30,17 @@ function persist(force) {
   if (!force && Date.now() - lastSave < 4000) return;
   lastSave = Date.now();
   store.data().inProgress = serialize(run);
+  store.data().runTs = Date.now();
   store.save();
 }
 export function hasInProgress() { return !!store.data().inProgress; }
-export function discardInProgress() { store.data().inProgress = null; store.save(); }
+export function discardInProgress() { run = null; endRun(store.data()); store.save(); }
 
 export function startRun(r) {
+  if (run && store.data().inProgress?.id === run.id) persist(true); // the last few seconds of the one being set aside
   run = r;
   run.id ||= uid();
+  setAside(store.data(), run.kind, run.id);
   run.startedAt ||= Date.now();
   run.current ||= 0; run.qi ||= 0; run.view = 'q';
   if (run.kind === 'exam') ensureModule(run, 0);
@@ -371,7 +375,8 @@ export function runnerView(root) {
     attempt.correct = all.filter(Boolean).length; attempt.total = all.length;
     if (run.kind === 'exam') Object.assign(attempt, scoreExam(run));
     const id = store.addAttempt(attempt);
-    store.data().inProgress = null; store.save();
+    const back = endRun(store.data()); store.save();
+    if (back) toast(`${back.title} is still saved. Resume it from Home.`);
     run = null;
     cleanup();
     location.hash = '#/results/' + id;
@@ -438,7 +443,7 @@ export function runnerView(root) {
         hm.el.addEventListener('click', (ev) => {
           const x = ev.target.closest('[data-x]')?.dataset.x;
           if (x === 'stay') hm.close();
-          if (x === 'leave') { hm.close(); run = null; store.data().inProgress = null; store.save(); cleanup(); location.hash = '#/'; }
+          if (x === 'leave') { hm.close(); run = null; endRun(store.data()); store.save(); cleanup(); location.hash = '#/'; }
         });
         break;
       }

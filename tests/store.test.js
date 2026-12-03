@@ -6,6 +6,7 @@ const mem = new Map();
 globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
 globalThis.window ??= globalThis;
 const { store } = await import('../js/store.js');
+const { endRun, setAside } = await import('../js/paused.js');
 
 const KEY = 'fm_data_guest';
 // Start with `local` saved on this device, pull `remote`, and return the result.
@@ -59,6 +60,24 @@ test('a newer change in the cloud wins over an older change here', () => {
   const local = { settings: { testDate: 'A' }, settingsTs: { testDate: 100 } }, remote = { settings: { testDate: 'B' }, settingsTs: { testDate: 200 } };
   assert.equal(sync(local, remote).settings.testDate, 'B');
   assert.equal(sync(remote, local).settings.testDate, 'B');
+});
+const T = (id, kind = 'exam', n = 2) => ({ id, kind, title: id, modules: [{ qids: Array(n).fill('q') }] });
+test('a paused test comes back after quick practice', () => {
+  const d = { inProgress: T('exam') };
+  setAside(d, 'practice', 'q1'); d.inProgress = T('q1', 'practice', 1);
+  setAside(d, 'practice', 'q2'); d.inProgress = T('q2', 'practice', 10); // a second quick one doesn't push it out
+  assert.equal(d.pausedTest.id, 'exam'); assert.equal(endRun(d).id, 'exam'); assert.equal(d.pausedTest, null); assert.equal(endRun(d), null);
+});
+test('paused sets are kept, one-question runs aren’t, and a new full test replaces everything', () => {
+  let d = { inProgress: T('set', 'practice', 10) }; setAside(d, 'practice', 'x'); assert.equal(d.pausedTest.id, 'set');
+  d.inProgress = T('exam'); setAside(d, 'practice', 'y'); assert.equal(d.pausedTest.id, 'exam');
+  d = { inProgress: T('one', 'practice', 1) }; setAside(d, 'practice', 'x'); assert.ok(!d.pausedTest);
+  d = { inProgress: T('a'), pausedTest: T('b') }; setAside(d, 'exam', 'c'); assert.equal(d.pausedTest, null);
+});
+test('tests in progress sync: the latest change wins, and nothing is lost without times', () => {
+  let s = sync({ inProgress: null, runTs: 20 }, { inProgress: T('old'), pausedTest: T('p'), runTs: 10 }); assert.equal(s.inProgress, null); assert.equal(s.pausedTest, null);
+  s = sync({ inProgress: T('old'), runTs: 10 }, { inProgress: T('q', 'practice'), pausedTest: T('p'), runTs: 20 }); assert.equal(s.inProgress.id, 'q'); assert.equal(s.pausedTest.id, 'p');
+  assert.equal(sync({}, { inProgress: T('c'), runTs: 10 }).inProgress.id, 'c'); assert.equal(sync({ runTs: 10 }, { inProgress: T('c') }).inProgress.id, 'c');
 });
 test('other progress still combines as before', () => {
   const d = sync({ activity: { '2026-12-01': 2 }, learned: { 'a/1': 5 } }, { activity: { '2026-12-01': 7, '2026-11-30': 1 }, learned: { 'b/1': 6 } });

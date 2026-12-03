@@ -3,6 +3,7 @@
 import { betterSpeed } from './speed-best.js';
 import { dayKey, streakOf } from './days.js';
 import { logAnswer, mergeSkillLog } from './skills.js';
+import { mergeRuns } from './paused.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -22,7 +23,7 @@ async function hashPw(email, pw) {
 const blank = () => ({
   attempts: [], mistakes: {}, saved: {}, stats: {}, skillStats: {}, activity: {},
   sets: [], setProgress: {}, settings: { theme: 'system', target: { SAT: 1400, ACT: 30 }, testDate: '', focus: 'SAT', lang: 'en', english: '' },
-  inProgress: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, skillLog: {}, deletedSets: {},
+  inProgress: null, pausedTest: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, skillLog: {}, deletedSets: {},
 });
 
 // Practice tests are kept forever so score history stays complete; other sessions keep the latest 200.
@@ -73,7 +74,7 @@ function merge(a, b) {
   for (const k in a.ap) if (!out.ap[k] || (a.ap[k].ts || 0) > (out.ap[k].ts || 0)) out.ap[k] = a.ap[k];
   out.skillLog = mergeSkillLog(a.skillLog, b.skillLog);
   if (a.focusLog || b.focusLog) out.focusLog = [...new Map([...(b.focusLog || []), ...(a.focusLog || [])].map((x) => [x.ts, x])).values()].sort((p, q) => q.ts - p.ts).slice(0, 60);
-  out.inProgress = a.inProgress || b.inProgress;
+  mergeRuns(out, a, b);
   return out;
 }
 
