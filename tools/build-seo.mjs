@@ -141,7 +141,7 @@ page({
 <h2>Practice in the app</h2><ul class="plain">
 <li><a href="/#/practice">SAT and ACT question bank</a>: practice by skill with explanations for every answer.</li>
 <li><a href="/#/exams">Practice tests</a>: numbered SAT and ACT tests and subject half tests, scored like the real thing.</li>
-<li><a href="/#/speed">Speed practice</a>: timed drills to build pace.</li>
+<li><a href="/#/party">Study Party</a>: timed games to play alone or by passing one phone around.</li>
 <li><a href="/#/formulas">Formula sheets</a> and the built-in <a href="/#/calculator">Desmos calculator</a>.</li></ul>
 <h2>Flashcards</h2><ul class="plain">${BUILTIN_DECKS.filter((d) => /SAT|ACT/.test(d.tag)).map((d) => `<li><a href="${deckUrl(d)}">${esc(d.title)}</a>: ${esc(d.desc)}</li>`).join('')}</ul>`,
 });

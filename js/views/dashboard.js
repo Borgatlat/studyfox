@@ -174,12 +174,12 @@ export function dashboardView(root) {
           </div>
           <div class="hd-tool-f"><span><b>Your progress</b><span>${weak.length ? `These ${weak.length} skill${weak.length === 1 ? ' is' : 's are'} costing you the most points.` : 'Your scores, your skills and what to do next.'}</span></span><em>See all →</em></div>
         </a>
-        <a class="hd-tool ink" href="#/speed">
+        <a class="hd-tool ink" href="#/party">
           <div class="hd-tool-art pad">
-            <div class="hd-race-h"><span>Beat the clock</span><span class="t">${speedRuns.length} run${speedRuns.length === 1 ? '' : 's'}</span></div>
+            <div class="hd-race-h"><span>Your solo games</span><span class="t">${speedRuns.length} run${speedRuns.length === 1 ? '' : 's'}</span></div>
             ${speedRows.map(([n, ini, pts, c]) => `<div class="hd-racer"><span class="av ${c}">${ini}</span><span class="r"><span><span>${n}</span><span>${pts}</span></span><span class="hd-bar dark"><i class="${c}" style="width:${Math.min(100, pts * 8)}%"></i></span></span></div>`).join('')}
           </div>
-          <div class="hd-tool-f"><span><b>Speed rounds</b><span>Answer as many as you can before time runs out.</span></span><em>Play →</em></div>
+          <div class="hd-tool-f"><span><b>Study Party</b><span>Race the clock alone, or pass the phone with friends.</span></span><em>Play →</em></div>
         </a>
         <a class="hd-tool cream" href="#/flashcards">
           <div class="hd-tool-art">

@@ -14,7 +14,7 @@ export function appRouteFor(hash: string): string | null {
   if (p[0] === 'privacy' || p[0] === 'terms') return `/doc/${p[0]}`;
   if (p[0] === 'calculator') return '/calculator';
   if (p[0] === 'formulas') return '/practice/formulas';
-  if (p[0] === 'speed') return '/speed';
+  if (p[0] === 'speed' || p[0] === 'party') return '/speed'; // Study Party's solo games; the app has no Deep Dig yet
   if (p[0] === 'review') return '/practice/mistakes';
   if (p[0] === 'practice') return '/practice';
   if (p[0] === 'news') return '/news';

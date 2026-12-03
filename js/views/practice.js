@@ -106,7 +106,7 @@ export function practiceView(root) {
             <div class="qb-bars">${[30, 45, 60, 70, 80, 88, 100].map((h, i) => `<i style="height:${h}%" class="${i < 3 ? 'on' : ''}"></i>`).join('')}</div></a>
           <a class="qb-rt paper" href="#/formulas"><div class="qb-rt-t"><b class="k">FORMULAS</b><b>Every formula on one sheet</b><span>The reference sheet plus the ones they don't give you.</span></div>
             <div class="qb-sheet"><i></i><span>A = πr²</span><i></i><span>a² + b² = c²</span><i class="s"></i></div></a>
-          <a class="qb-rt ink" href="#/speed"><div class="qb-rt-t"><b class="k">AGAINST THE CLOCK</b><b>Speed rounds</b><span>Same questions, a running clock. ${best ? `Your best is <b>${best}</b>.` : 'Set your first score.'}</span></div>
+          <a class="qb-rt ink" href="#/party"><div class="qb-rt-t"><b class="k">ALONE OR WITH FRIENDS</b><b>Study Party</b><span>Beat the clock, or pass the phone around. ${best ? `Your best is <b>${best}</b>.` : 'Set your first score.'}</span></div>
             <div class="qb-race">${[['Best', best, 'mint'], ['Last', lastSpeed, 'fox'], ['To beat', best + 1, 'lilac']].map(([n, v, c]) => `<div><span><span>${n}</span><span>${v}</span></span><span class="qb-track"><i class="${c}" style="width:${Math.min(100, v * 6)}%"></i></span></div>`).join('')}</div></a>
         </div>
       </section>

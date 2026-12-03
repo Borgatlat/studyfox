@@ -538,3 +538,18 @@ None yet.
 - $25 a month, 1 free exam, then 3 friends, then 1 a week. Pages are never saved by us. Exams live on the device, outside the synced progress.
 - One simple font (the owner asked), not the canvas's serif.
 - [CHECK] Never run with a real key, on Netlify, or with the real Supabase. Not in the iPhone app.
+
+## Study Party (Dec 2)
+
+- `#/party` replaces Speed rounds; `#/speed` opens the same page. Solo: Beat the clock, Survival, Sprint (same saved bests) and Deep Dig. Pass the phone, 2 to 6
+  players: Deep Dig and Quiz round. The owner also asked for a subject picker: SAT, ACT, Physics (all AP physics classes together, or one), or any AP class.
+- Bank questions now come from the question bank, not straight from the generators, so questions added or hidden in Supabase show up (`js/views/party-questions.js`).
+  Physics and AP come from `ap_questions`. Quiz round answers don't change anyone's stats, because the phone is shared.
+- Deep Dig: `js/content/dig-prompts.js` (60 prompts), `js/dig-check.js` (grading), `js/party.js` (rules). **The prompts wait for the owner's OK:** `docs/DIG_PROMPTS.md`.
+  Change them live in `content_settings`, key `dig_prompts`: `{ "add": [...], "hide": ["p1"] }`. No migration.
+- The depths are our own ratings, and the page says so. Math: alone in the party with an answer digs 5, shared 2, solo play 3.
+- "My answer should count" is saved in the new store key `digReview` (own merge rule). **Nothing collects these across students yet.** That needs a table.
+- Solo Deep Dig saves only a best (`dig|<kind>`), not a run, because the app's speed screen would crash on a mode it doesn't know.
+- Name, prompts, scoring words and the burrow look are ours. The lobby layout follows the canvas. Online play is only designed: `docs/PARTY_ONLINE.md`.
+- Fixed on the way: a run with 0 points no longer counts as a personal best.
+- [CHECK] App: a `/party` link opens its Speed screen. It has no Deep Dig, pass the phone or Physics group, and still uses generated questions. Not run on a phone.

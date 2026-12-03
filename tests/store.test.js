@@ -79,6 +79,10 @@ test('tests in progress sync: the latest change wins, and nothing is lost withou
   s = sync({ inProgress: T('old'), runTs: 10 }, { inProgress: T('q', 'practice'), pausedTest: T('p'), runTs: 20 }); assert.equal(s.inProgress.id, 'q'); assert.equal(s.pausedTest.id, 'p');
   assert.equal(sync({}, { inProgress: T('c'), runTs: 10 }).inProgress.id, 'c'); assert.equal(sync({ runTs: 10 }, { inProgress: T('c') }).inProgress.id, 'c');
 });
+test('Deep Dig answers saved for review combine', () => {
+  const s = sync({}, { digReview: [{ pid: 'p1', answer: 'x', ts: 1 }] }); assert.equal(s.digReview.length, 1);
+  assert.equal(sync({ digReview: [{ pid: 'p2', answer: 'y', ts: 2 }] }, { digReview: [{ pid: 'p1', answer: 'x', ts: 1 }] }).digReview.length, 2);
+});
 test('other progress still combines as before', () => {
   const d = sync({ activity: { '2026-12-01': 2 }, learned: { 'a/1': 5 } }, { activity: { '2026-12-01': 7, '2026-11-30': 1 }, learned: { 'b/1': 6 } });
   assert.deepEqual(d.activity, { '2026-12-01': 7, '2026-11-30': 1 }); assert.deepEqual(d.learned, { 'a/1': 5, 'b/1': 6 });

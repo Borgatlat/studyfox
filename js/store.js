@@ -5,6 +5,7 @@ import { dayKey, streakOf } from './days.js';
 import { logAnswer, mergeSkillLog } from './skills.js';
 import { mergeRuns } from './paused.js';
 import { mergePlan } from './plan.js';
+import { mergeDigReview } from './party.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -75,6 +76,7 @@ function merge(a, b) {
   for (const k in a.ap) if (!out.ap[k] || (a.ap[k].ts || 0) > (out.ap[k].ts || 0)) out.ap[k] = a.ap[k];
   out.skillLog = mergeSkillLog(a.skillLog, b.skillLog);
   if (a.focusLog || b.focusLog) out.focusLog = [...new Map([...(b.focusLog || []), ...(a.focusLog || [])].map((x) => [x.ts, x])).values()].sort((p, q) => q.ts - p.ts).slice(0, 60);
+  if (a.digReview || b.digReview) out.digReview = mergeDigReview(a.digReview, b.digReview);
   mergeRuns(out, a, b);
   out.plan = mergePlan(a.plan, b.plan);
   return out;
@@ -118,8 +120,8 @@ function stampSets(d) {
   }
 }
 const dataKey = () => 'fm_data_' + (read(K_SESSION, null) || 'guest');
-// Things kept on this device only, per account (js/mock.js). They aren't in the synced progress.
-const LOCAL_ONLY = ['sf_mock_'];
+// Things kept on this device only, per account (js/mock.js, js/views/party.js). They aren't in the synced progress.
+const LOCAL_ONLY = ['sf_mock_', 'sf_party_'];
 const localKeys = () => LOCAL_ONLY.map((p) => p + (read(K_SESSION, null) || 'guest'));
 const listeners = new Set(), saveListeners = new Set();
 

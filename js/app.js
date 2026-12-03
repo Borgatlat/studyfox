@@ -57,8 +57,7 @@ const importView = lazy(load_flashcards, 'importView');
 const load_formulas = () => import('./views/formulas.js');
 const formulasView = lazy(load_formulas, 'formulasView');
 const calculatorView = lazy(load_formulas, 'calculatorView');
-const load_speed = () => import('./views/speed.js');
-const speedView = lazy(load_speed, 'speedView');
+const partyView = lazy(() => import('./views/party.js'), 'partyView');
 const load_learn = () => import('./views/learn.js');
 const learnHubView = lazy(load_learn, 'learnHubView');
 const courseView = lazy(load_learn, 'courseView');
@@ -117,7 +116,7 @@ const routes = [
   ['/flashcards', libraryView], ['/flashcards/new', editView], ['/flashcards/:id', setView], ['/flashcards/:id/edit', editView],
   ['/flashcards/:id/learn', learnView], ['/flashcards/:id/test', testView], ['/flashcards/:id/match', matchView], ['/share/:data', importView],
   ['/desmos', desmosCourseView], ['/reading', readingView], ['/ask', foxTutorView], ['/focus', focusSetupView], ['/focus/go', focusSessionView], ['/progress', progressView], ['/mock', mockLibraryView], ['/mock/new', mockNewView], ['/mock/:id', mockExamView], ['/mock/:id/results', mockResultsView], ['/mock/:id/print', mockPrintView], ['/plan', planView], ['/plan/setup', planSetupView], ['/physics', physicsCourseView], ['/physics-c', physicsCCourseView], ['/physics/:lesson', physicsLessonView], ['/lab', labView], ['/learn', learnHubView], ['/learn/:course', courseView], ['/learn/:course/:lesson', lessonView],
-  ['/formulas', formulasView], ['/calculator', calculatorView], ['/speed', speedView],
+  ['/formulas', formulasView], ['/calculator', calculatorView], ['/party', partyView], ['/speed', partyView],
   ['/ap', apHubView], ['/ap/:course', apCourseView], ['/hardest', (m) => apCourseView(m, { course: 'hardest' })], ['/about', aboutView], ['/contributors', contributorsView], ['/contributors/sharers', sharersView], ['/news', newsView], ['/admin', adminView], ['/admin/content', contentAdminView], ['/contact', contactView],
   ['/donate', donateView], ['/sponsor', sponsorView], ['/privacy', privacyView], ['/terms', termsView], ['/welcome', welcomeView], ['/too-young', ageBlockedView],
 ];
@@ -147,10 +146,10 @@ function navHTML(path) { return headerHTML(path, { admin }); }
 // and every SAT/ACT tool under SAT & ACT.
 const TAB_GROUPS = {
   DASH: [['/dashboard', 'Home'], ['/classes', 'Classes'], ['/fox', 'Your fox'], ['/settings', 'Settings'], ['/contact', 'Support']],
-  SAT: [['/practice', 'Question bank', 'target'], ['/exams', 'Practice tests', 'clipboard'], ['/speed', 'Speed rounds', 'bolt'], ['/hardest', 'Hardest', 'flame'], ['/formulas', 'Formulas', 'ruler'], ['/calculator', 'Calculator', 'calculator']],
+  SAT: [['/practice', 'Question bank', 'target'], ['/exams', 'Practice tests', 'clipboard'], ['/party', 'Study Party', 'bolt'], ['/hardest', 'Hardest', 'flame'], ['/formulas', 'Formulas', 'ruler'], ['/calculator', 'Calculator', 'calculator']],
 };
-// Home and the SAT & ACT hub have no tab bar (canvas): the account menu and the hub's own tiles hold those links.
-const tabGroup = (pat) => !['/dashboard', '/practice', '/exams'].includes(pat) && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
+// Home, the SAT & ACT hub and Study Party have no tab bar (canvas): the account menu and the hub's own tiles hold those links.
+const tabGroup = (pat) => !['/dashboard', '/practice', '/exams', '/party'].includes(pat) && Object.entries(TAB_GROUPS).find(([g, tabs]) => (g !== 'DASH' || store.user()) && tabs.some(([p]) => p === pat));
 function tabShell(main, m, tabs) {
   main.innerHTML = `<div class="page dash-tabs"><nav class="tabs" aria-label="Sections">${tabs.map(([p, t, ic]) => `<a href="#${p}" class="${p === m.pat ? 'on' : ''}">${ic ? icon(ic) : ''}${t}</a>`).join('')}</nav></div><div id="dashBody"></div>`;
   // On phones the tab bar scrolls; keep the current tab in view.
@@ -210,7 +209,7 @@ function router() {
   reveal(main);
   foxCorner(path);
   glossaryFor(path, main);
-  const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Speed Practice', '/progress': 'Your progress', '/plan': 'Study plan', '/plan/setup': 'Study plan', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : path.startsWith('/mock') ? 'Mock exams' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
+  const title ={ '/': store.user() ? 'Dashboard' : 'Free Study Material for School', '/learn': 'Free Courses', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/speed': 'Study Party', '/party': 'Study Party', '/progress': 'Your progress', '/plan': 'Study plan', '/plan/setup': 'Study plan', '/donate': 'Donate', '/sponsor': 'Sponsor', '/news': 'News', '/contact': 'Contact', '/about': 'About', '/contributors': 'Contributors', '/contributors/sharers': 'Top sharers', '/admin': 'Admin', '/welcome': 'Welcome', '/too-young': 'Welcome' }[path] || (path.startsWith('/learn') ? 'Free Courses' : path.startsWith('/ap') ? 'AP Practice' : path.startsWith('/mock') ? 'Mock exams' : null) || path.split('/')[1]?.replace(/^\w/, (c) => c.toUpperCase());
   document.title = `${BRAND} · ${title || 'Free Study Material for School'}`;
 }
 

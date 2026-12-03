@@ -10,7 +10,7 @@ import { logoSVG } from './logo.js';
 import { STUDYFOX_INSTAGRAM, STUDYFOX_TIKTOK } from '../config.js';
 
 export const NAV = [
-  ['/practice', 'SAT &amp; ACT', ['/practice', '/review', '/exams', '/test', '/results', '/speed', '/hardest', '/formulas', '/calculator']],
+  ['/practice', 'SAT &amp; ACT', ['/practice', '/review', '/exams', '/test', '/results', '/party', '/speed', '/hardest', '/formulas', '/calculator']],
   ['/ap', 'AP', ['/ap']],
   ['/learn', 'Courses', ['/learn']],
   ['/flashcards', 'Flashcards', ['/flashcards', '/share']],
