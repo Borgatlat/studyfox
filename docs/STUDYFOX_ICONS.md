@@ -97,7 +97,7 @@ Name	Use for
 mockexam	Mock exams
 focus	Focus session
 plan	Study plan
-race	Krillian race
+race	Study Party
 guide	Study guide from notes
 invite	Invite friends
 tutor	Help on a question (the AI explanation helper). Never peer tutoring
