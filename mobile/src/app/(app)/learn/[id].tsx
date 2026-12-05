@@ -6,8 +6,8 @@ import { Text, TextInput } from '../../../components/AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ModalBar from '../../../components/ModalBar';
 import { Button, buzz, Icon, menu, tap } from '../../../components/ui';
-import { getSet, lvl, norm, progress, shuffle, touch, writtenOk } from '../../../lib/cards';
-import { newSeed, rng, store } from '../../../lib/shared';
+import { getSet, norm, shuffle, writtenOk } from '../../../lib/cards';
+import { deckProg, learnCard, learnLevel, newSeed, resetLearn, rng } from '../../../lib/shared';
 import { type, useColors } from '../../../lib/theme';
 import { useStore } from '../../../lib/store-hooks';
 
@@ -18,7 +18,8 @@ export default function Learn() {
   const ins = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = getSet(id)!;
-  const p = progress(s.id);
+  const ids = deckProg(s).ids as string[];
+  const lvl = (i: number) => learnLevel(s, ids[i]) as number; // Learn's own level, kept with each card
   const [withTerm, setWithTerm] = useState(false);
   const [round, setRound] = useState<number[]>([]);
   const [pos, setPos] = useState(0);
@@ -27,19 +28,19 @@ export default function Learn() {
   const [typed, setTyped] = useState('');
   const [, force] = useState(0);
 
-  const mastered = s.cards.filter((_, i) => lvl(p, i) >= 2).length;
+  const mastered = s.cards.filter((_, i) => lvl(i) >= 2).length;
   const promptOf = (i: number) => (withTerm ? s.cards[i].d : s.cards[i].t);
   const answerOf = (i: number) => (withTerm ? s.cards[i].t : s.cards[i].d);
 
   const newRound = () => {
-    const pool = shuffle(s.cards.map((_, i) => i).filter((i) => lvl(p, i) < 2));
-    pool.sort((a, b) => lvl(p, b) - lvl(p, a)); // finish nearly-learned terms first
+    const pool = shuffle(s.cards.map((_, i) => i).filter((i) => lvl(i) < 2));
+    pool.sort((a, b) => lvl(b) - lvl(a)); // finish nearly-learned terms first
     setRound(pool.slice(0, 7)); setPos(0); setResults([]); setAnswer(null); setTyped('');
   };
   useEffect(newRound, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const i = round[pos];
-  const written = i != null && lvl(p, i) >= 1;
+  const written = i != null && lvl(i) >= 1;
   const opts = useMemo(() => {
     if (i == null || written) return [];
     const others = shuffle(s.cards.map((_, j) => j).filter((j) => j !== i && norm(answerOf(j)) !== norm(answerOf(i)))).slice(0, 3);
@@ -48,16 +49,14 @@ export default function Learn() {
 
   const grade = (ok: boolean, extra: { pick?: number; typed?: string }) => {
     if (answer) return;
-    p.mastery[i] = ok ? Math.min(2, lvl(p, i) + 1) : 0;
-    p.studied = (p.studied || 0) + 1;
-    touch(s.id);
+    learnCard(s, ids[i], ok); // a miss brings a learned card back today (js/cards-data.js)
     buzz(ok);
     setResults((r) => [...r, ok]);
     if (!ok) setRound((r) => [...r, i]); // see it again this round
     setAnswer({ ok, ...extra });
   };
   const advance = () => { setPos(pos + 1); setAnswer(null); setTyped(''); };
-  const override = () => { p.mastery[i] = 2; store.save(); setRound((r) => r.slice(0, -1)); setResults((r) => [...r.slice(0, -1), true]); advance(); };
+  const override = () => { learnCard(s, ids[i], true); learnCard(s, ids[i], true); setRound((r) => r.slice(0, -1)); setResults((r) => [...r.slice(0, -1), true]); advance(); };
 
   let body;
   if (mastered === s.cards.length) {
@@ -67,7 +66,7 @@ export default function Learn() {
         <Text style={[type.title1, { color: c.label, textAlign: 'center' }]}>Every term mastered</Text>
         <Text style={[type.body, { color: c.label2, textAlign: 'center', marginBottom: 12 }]}>Keep them fresh with a practice test or a round of Match.</Text>
         <Button title="Take a test" onPress={() => router.replace(`/test/${encodeURIComponent(s.id)}`)} />
-        <Button title="Start over" kind="tinted" onPress={() => { p.mastery = {}; store.save(); newRound(); force((n) => n + 1); }} />
+        <Button title="Start over" kind="tinted" onPress={() => { resetLearn(s); newRound(); force((n) => n + 1); }} />
       </View>
     );
   } else if (i == null) {

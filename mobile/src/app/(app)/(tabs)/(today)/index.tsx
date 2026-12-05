@@ -10,12 +10,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 import { Bar, Button, cardStyle, Icon, IconTile, Logo, Row, Scribble, Screen, Section, Tag, tap } from '../../../../components/ui';
 import { ClassesBar } from '../../../../components/StudyPicker';
-import { masteredCount, recentSets } from '../../../../lib/cards';
+import { dueCount, masteredCount, recentSets } from '../../../../lib/cards';
 import { fetchNews, syncNow, type NewsPost } from '../../../../lib/cloud';
 import { mistakes, quickSet, setSession, skillSet, type Q } from '../../../../lib/questions';
 import { getPrefs, markAsked, setReminders } from '../../../../lib/reminders';
 import ReviewCard from '../../../../components/ReviewCard';
-import { COURSES, courseIcon, lastDays, SECTIONS, store, today, weakSkills } from '../../../../lib/shared';
+import { COURSES, courseIcon, dueDecks, lastDays, SECTIONS, store, today, weakSkills } from '../../../../lib/shared';
 import { useStore } from '../../../../lib/store-hooks';
 import { fonts, type, useColors } from '../../../../lib/theme';
 import type { Test } from '../../../../lib/types';
@@ -66,6 +66,8 @@ export default function Today() {
   const streak = store.streak();
   const todayN = d.activity[today()] || 0;
   const sets = recentSets(3);
+  // Flashcards due today, across every deck (js/srs.js): the deck with the most comes first.
+  const due = (dueDecks() as { set: { id: string; title: string }; due: number }[]).filter((x) => x.due), dueN = due.reduce((n, x) => n + x.due, 0);
   const course = continueCourse();
   const miss = mistakes(focus).length;
   const weak = (weakSkills(d, focus) as { sec: string; skill: string; p: number }[])[0];
@@ -191,16 +193,20 @@ export default function Today() {
         </View>
       </View>
 
-      {sets.length || course || weak ? (
+      {sets.length || course || weak || dueN ? (
         <Section header="Up next">
+          {dueN ? (
+            <Row icon="cards" iconColor={c.indigo} title={`Review ${dueN} flashcard${dueN === 1 ? '' : 's'}`} subtitle={due.length > 1 ? `Due today in ${due.length} decks. Start with ${due[0].set.title}.` : `Due today in ${due[0].set.title}`}
+              onPress={() => router.push(`/review/${encodeURIComponent(due[0].set.id)}`)} />
+          ) : null}
           {weak ? (
             <Row icon="target" iconColor={c.red} title={`Drill ${weak.skill}`} subtitle={`Your weakest skill: ${weak.p}% right`}
               onPress={() => go(`${weak.skill} drill`, weak.sec, skillSet(focus, weak.sec, { skills: [weak.skill] }))} />
           ) : null}
           {sets.map((s) => {
-            const m = masteredCount(s);
+            const m = masteredCount(s), due = dueCount(s);
             return (
-              <Row key={s.id} icon="cards" iconColor={c.indigo} title={s.title} onPress={() => router.push(`/study/${encodeURIComponent(s.id)}`)}
+              <Row key={s.id} icon="cards" iconColor={c.indigo} title={due ? `${s.title}: ${due} due` : s.title} onPress={() => router.push(`/${due ? 'review' : 'cards'}/${encodeURIComponent(s.id)}`)}
                 subtitle={<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 5 }}><View style={{ flex: 1 }}><Bar value={m / s.cards.length} color={c.good} /></View><Text style={[type.footnote, { color: c.label2 }]}>{m}/{s.cards.length}</Text></View>} />
             );
           })}

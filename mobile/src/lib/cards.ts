@@ -1,18 +1,27 @@
 // Flashcard helpers. Sets and progress live in the shared store (same shape as the website's
 // js/views/flashcards.js), so sets made on the phone show up on the site and vice versa.
-import { BUILTIN_DECKS, newSeed, parseImportShared, rng, SITE_URL, store } from './shared';
+import { BUILTIN_DECKS, deckCounts, deckProg, newSeed, parseImportShared, rng, SITE_URL, store, toggleStar } from './shared';
 
-export type CardT = { t: string; d: string };
+export type CardT = { t: string; d: string; id?: string };
 export type SetT = { id: string; title: string; desc?: string; tag?: string; cards: CardT[]; builtin?: boolean; updated?: number };
-export type Prog = { starred: number[]; mastery: Record<number, number>; matchBest: number | null; matchTimes?: { s: number; at: number }[]; studied: number; last?: number; edited?: number; session?: Session };
+// cards: each card's spaced repetition state by its id (js/srs.js). mastery and starred (by position) are only a copy for older app versions.
+export type CardState = { s?: 'learn' | 'review'; due?: number; ivl?: number; ease?: number; m?: number; ts?: number; first?: string };
+export type Prog = { cards?: Record<string, CardState>; stars?: string[]; v?: number; starred: number[]; mastery: Record<number, number>; matchBest: number | null; matchTimes?: { s: number; at: number }[]; studied: number; last?: number; edited?: number; session?: Session };
 export type Session = { queue: number[]; known: number[]; learning: number[]; size: number; shuffle?: boolean; starred?: boolean };
 
 export const getSet = (id: string): SetT | undefined => BUILTIN_DECKS.find((d: SetT) => d.id === id) || store.getSet(id);
 export const progress = (id: string): Prog => store.progress(id);
 export const norm = (s: string) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 export const shuffle = <T,>(a: T[]): T[] => rng(newSeed()).shuffle(a);
-export const masteredCount = (s: SetT) => Object.values(progress(s.id).mastery).filter((m) => m >= 2).length;
-export const lvl = (p: Prog, i: number) => p.mastery[i] || 0;
+// A deck nobody has opened has no progress; reading counts mustn't create it (the Me tab counts every free deck).
+const opened = (s: SetT) => !!store.data().setProgress[s.id];
+/** Cards learned: scheduled 4 or more days out. */
+export const masteredCount = (s: SetT) => (opened(s) ? (deckCounts(s).learned as number) : 0);
+export const dueCount = (s: SetT) => (opened(s) ? (deckCounts(s).due as number) : 0);
+/** Stars follow the card, not its position. */
+export const isStarred = (s: SetT, i: number) => { const { ids, p } = deckProg(s); return (p.stars as string[]).includes(ids[i]); };
+export const starAt = (s: SetT, i: number) => { toggleStar(s, deckProg(s).ids[i]); store.emit(); };
+export const starCount = (s: SetT) => (opened(s) ? (deckProg(s).p.stars as string[]).length : 0);
 
 /** Remember when a set was last studied, for "Continue" on the Today screen. */
 export function touch(id: string) { progress(id).last = Date.now(); store.save(); }

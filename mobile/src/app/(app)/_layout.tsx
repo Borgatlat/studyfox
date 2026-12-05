@@ -11,6 +11,7 @@ export default function AppLayout() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="study/[id]" options={full} />
+      <Stack.Screen name="review/[id]" options={full} />
       <Stack.Screen name="learn/[id]" options={full} />
       <Stack.Screen name="test/[id]" options={full} />
       <Stack.Screen name="match/[id]" options={full} />

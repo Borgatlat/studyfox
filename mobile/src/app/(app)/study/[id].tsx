@@ -1,5 +1,5 @@
-// Swipe study: tap to flip, swipe right if you know it, left if you're still learning.
-// "Know it" moves a card one step toward mastered (the same mastery scale as Learn mode on the site).
+// Practice: tap to flip, swipe right if you know it, left if you're still learning. It doesn't change when cards come
+// back (that's Review, review/[id].tsx). Like Practice every card on the website.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
@@ -11,8 +11,8 @@ import { scheduleOnRN } from 'react-native-worklets';
 import FlipCard from '../../../components/FlipCard';
 import ModalBar from '../../../components/ModalBar';
 import { Button, buzz, Icon, menu, tap } from '../../../components/ui';
-import { getSet, lvl, progress, shuffle, touch } from '../../../lib/cards';
-import { store } from '../../../lib/shared';
+import { getSet, isStarred, masteredCount, progress, shuffle, starAt, touch } from '../../../lib/cards';
+import { store, today } from '../../../lib/shared';
 import { type, useColors } from '../../../lib/theme';
 import { useStore } from '../../../lib/store-hooks';
 
@@ -32,7 +32,7 @@ export default function Study() {
   const [opts, setOpts] = useState<Opts>(() => ({ shuffle: saved?.shuffle ?? true, starred: saved?.starred ?? false, back: false }));
   const build = (o: Opts, only?: number[]) => {
     let idx = only || s.cards.map((_, k) => k);
-    if (o.starred && !only) idx = idx.filter((k) => p.starred.includes(k));
+    if (o.starred && !only) idx = idx.filter((k) => isStarred(s, k));
     return o.shuffle ? shuffle(idx) : idx;
   };
   const valid = (a: number[] = []) => a.filter((i) => i < s.cards.length);
@@ -45,7 +45,7 @@ export default function Study() {
     store.save();
   }, [queue, known, learning, roundSize, opts.shuffle, opts.starred]); // eslint-disable-line react-hooks/exhaustive-deps
   const [flipped, setFlipped] = useState(false);
-  const history = useRef<{ k: number; prev: number; dir: 1 | -1 }[]>([]);
+  const history = useRef<{ k: number; dir: 1 | -1 }[]>([]);
   const x = useSharedValue(0);
   const y = useSharedValue(0);
 
@@ -58,9 +58,9 @@ export default function Study() {
   const commit = (dir: 1 | -1) => {
     const k = queue[0];
     if (k == null) return;
-    history.current.push({ k, prev: p.mastery[k] || 0, dir });
-    p.mastery[k] = dir === 1 ? Math.min(2, lvl(p, k) + 1) : 0;
+    history.current.push({ k, dir });
     p.studied = (p.studied || 0) + 1;
+    const d = store.data(); d.activity[today()] = (d.activity[today()] || 0) + 1; // counts toward the streak
     touch(s.id);
     if (dir === 1) setKnown((a) => [...a, k]); else setLearning((a) => [...a, k]);
     setQueue((q) => q.slice(1));
@@ -71,7 +71,6 @@ export default function Study() {
     const h = history.current.pop();
     if (!h) return;
     tap();
-    p.mastery[h.k] = h.prev; store.save();
     if (h.dir === 1) setKnown((a) => a.slice(0, -1)); else setLearning((a) => a.slice(0, -1));
     setQueue((q) => [h.k, ...q]);
     setFlipped(false);
@@ -144,7 +143,7 @@ export default function Study() {
             <>
               <View style={{ alignSelf: 'center' }}><Icon name={learning.length ? 'checkCircle' : 'trophy'} size={56} color={learning.length ? c.tint : c.yellow} /></View>
               <Text style={[type.title1, { color: c.label, textAlign: 'center' }]}>{learning.length ? 'Round done' : 'You knew them all'}</Text>
-              <Text style={[type.body, { color: c.label2, textAlign: 'center', marginBottom: 12 }]}>{known.length} known, {learning.length} still learning. {Object.values(p.mastery).filter((v) => v >= 2).length} of {s.cards.length} mastered overall.</Text>
+              <Text style={[type.body, { color: c.label2, textAlign: 'center', marginBottom: 12 }]}>{known.length} known, {learning.length} still learning. {masteredCount(s)} of {s.cards.length} learned overall.</Text>
               {learning.length ? <Button title={`Keep studying ${learning.length}`} onPress={() => restart(opts, learning)} /> : null}
               <Button title="Restart all cards" kind="tinted" onPress={() => restart(opts)} />
               {s.cards.length >= 4 ? <Button title="Quiz me in Learn" kind="plain" icon="learn" onPress={() => router.replace(`/learn/${encodeURIComponent(s.id)}`)} /> : null}
@@ -158,7 +157,7 @@ export default function Study() {
             <GestureDetector gesture={pan}>
               <Animated.View style={[{ flex: 1 }, cardStyle]}>
                 <FlipCard key={k} front={face(k)[0]} back={face(k)[1]} flipped={flipped} onFlip={() => setFlipped(!flipped)} hint="Tap to flip · swipe to sort"
-                  starred={p.starred.includes(k)} onStar={() => { p.starred = p.starred.includes(k) ? p.starred.filter((z) => z !== k) : [...p.starred, k]; store.save(); }} style={{ flex: 1, height: undefined }} />
+                  starred={isStarred(s, k)} onStar={() => starAt(s, k)} style={{ flex: 1, height: undefined }} />
                 <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 24, borderWidth: 3, borderColor: c.green, backgroundColor: c.goodSoft, alignItems: 'center', justifyContent: 'center' }, knowStyle]}>
                   <Icon name="checkCircle" size={64} color={c.green} />
                   <Text style={[type.title2, { color: c.green, marginTop: 8 }]}>Know it</Text>

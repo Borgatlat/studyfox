@@ -4,8 +4,8 @@ import { FlatList, Pressable, Share, useWindowDimensions, View } from 'react-nat
 import { Text } from '../../../../../components/AppText';
 import FlipCard from '../../../../../components/FlipCard';
 import { Button, confirm, Empty, Icon, IconButton, menu, Row, Screen, Section, tap } from '../../../../../components/ui';
-import { getSet, masteredCount, progress, shareUrl } from '../../../../../lib/cards';
-import { store } from '../../../../../lib/shared';
+import { getSet, isStarred, shareUrl, starAt } from '../../../../../lib/cards';
+import { deckCounts, deckProg, KNOWN_DAYS, resetDeck, store } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
 import { type, useColors } from '../../../../../lib/theme';
 
@@ -19,18 +19,18 @@ export default function SetScreen() {
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
   if (!s) return <Screen><Stack.Screen options={{ title: '' }} /><Empty icon="cards" title="Set not found" body="It may have been deleted on another device." /></Screen>;
 
-  const p = progress(s.id);
-  const m = masteredCount(s);
+  const { ids, p } = deckProg(s);
+  const n = deckCounts(s), m = n.learned as number;
   const enc = encodeURIComponent(s.id);
   const small = s.cards.length < 4;
-  const star = (k: number) => { p.starred = p.starred.includes(k) ? p.starred.filter((x) => x !== k) : [...p.starred, k]; store.save(); };
+  const star = (k: number) => starAt(s, k);
   const cardW = width - 32;
 
   const more = () => menu(s.title, [
     ...(s.builtin
       ? [{ title: 'Make an Editable Copy', onPress: () => { const nid = store.upsertSet({ title: `${s.title} (copy)`, desc: s.desc, cards: s.cards.map((x) => ({ ...x })) }); router.push(`/edit-set?id=${encodeURIComponent(nid)}`); } }]
       : [{ title: 'Edit Set', onPress: () => router.push(`/edit-set?id=${enc}`) }]),
-    ...(m ? [{ title: 'Reset Progress', onPress: () => { p.mastery = {}; store.save(); } }] : []),
+    ...(Object.keys(p.cards || {}).length ? [{ title: 'Reset Progress', onPress: async () => { if (await confirm('Start this set over?', 'Every card goes back to new.', 'Reset')) { resetDeck(s); store.emit(); } } }] : []),
     ...(!s.builtin ? [{ title: 'Delete Set', destructive: true, onPress: async () => { if (await confirm(`Delete "${s.title}"?`, "This can't be undone.", 'Delete')) { store.deleteSet(s.id); router.back(); } } }] : []),
   ]);
 
@@ -48,7 +48,7 @@ export default function SetScreen() {
       <Screen>
         <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
           <Text style={[type.title2, { color: c.label }]}>{s.title}</Text>
-          <Text style={[type.subhead, { color: c.label2, marginTop: 4 }]}>{s.cards.length} terms · {m} mastered{s.builtin ? ' · Free study set' : ''}</Text>
+          <Text style={[type.subhead, { color: c.label2, marginTop: 4 }]}>{s.cards.length} terms · {n.due ? `${n.due} due today · ` : ''}{m} learned{s.builtin ? ' · Free study set' : ''}</Text>
         </View>
 
         <FlatList
@@ -63,13 +63,15 @@ export default function SetScreen() {
           onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / (cardW + 12)))}
           renderItem={({ item, index }) => (
             <FlipCard front={item.t} back={item.d} flipped={!!flipped[index]} onFlip={() => setFlipped({ ...flipped, [index]: !flipped[index] })}
-              starred={p.starred.includes(index)} onStar={() => star(index)} style={{ width: cardW, height: 230 }} />
+              starred={isStarred(s, index)} onStar={() => star(index)} style={{ width: cardW, height: 230 }} />
           )}
         />
         <Text style={[type.footnote, { color: c.label2, textAlign: 'center', marginTop: -6 }]}>{page + 1} of {s.cards.length} · swipe for more</Text>
 
         <View style={{ paddingHorizontal: 16, marginTop: 18, gap: 12 }}>
-          <Button title="Study" icon="swipe" onPress={() => router.push(`/study/${enc}`)} />
+          <Button title={n.ready ? `Review ${n.ready} card${n.ready === 1 ? '' : 's'}` : 'Review: all caught up'} icon="cards" disabled={!n.ready} onPress={() => router.push(`/review/${enc}`)} />
+          <Button title="Practice every card" kind="tinted" icon="swipe" onPress={() => router.push(`/study/${enc}`)} />
+          <Text style={[type.footnote, { color: c.label2, textAlign: 'center' }]}>Review brings cards back right before you’d forget them. Practice doesn’t change that.</Text>
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <Mode icon="learn" title="Learn" color={c.purple} disabled={small} onPress={() => router.push(`/learn/${enc}`)} />
             <Mode icon="test" title="Test" color={c.blue} disabled={small} onPress={() => router.push(`/test/${enc}`)} />
@@ -85,9 +87,9 @@ export default function SetScreen() {
               right={
                 <View style={{ alignItems: 'flex-end', gap: 6 }}>
                   <Pressable hitSlop={10} onPress={() => { tap(); star(k); }} accessibilityLabel="Star card">
-                    <Icon name={p.starred.includes(k) ? 'starFill' : 'star'} size={20} color={p.starred.includes(k) ? c.yellow : c.label3} />
+                    <Icon name={isStarred(s, k) ? 'starFill' : 'star'} size={20} color={isStarred(s, k) ? c.yellow : c.label3} />
                   </Pressable>
-                  {(p.mastery[k] || 0) >= 2 ? <Icon name="checkCircle" size={16} color={c.good} /> : null}
+                  {(p.cards?.[ids[k]]?.ivl || 0) >= KNOWN_DAYS && p.cards?.[ids[k]]?.s === 'review' ? <Icon name="checkCircle" size={16} color={c.good} /> : null}
                 </View>
               } />
           ))}

@@ -562,8 +562,11 @@ None yet.
   text keeps its id, so progress follows cards when a deck is changed, reordered or shortened.
 - Progress per card is in `setProgress[deck].cards[id]` and merges card by card across devices (newest wins). Old progress kept by position
   moves over once (`v: 2`): mastered cards are spread over the next 1 to 4 days, cards on their way come back tomorrow, stars follow their cards.
-- `setProgress.mastery` and `.starred` are still written by position for the iPhone app. [CHECK] The app hasn't changed: its own Learn and
-  study screens still write by position, and the website no longer reads those changes. The app needs the same update before it ships.
+- The iPhone app uses the same code (`js/srs.js`, `js/cards-data.js` through `mobile/src/lib/shared.ts`): a new Review screen
+  (`review/[id].tsx`, Again / Hard / Good / Easy), due cards on Today, the deck list and the set page. Its swipe screen is now practice and
+  doesn't change the schedule. Learn and Test use each card's id, the editor keeps ids, and stars follow cards.
+- `setProgress.mastery` and `.starred` are still written by position, only for app versions already on phones.
+  [CHECK] App changes were syntax-checked with esbuild, not type-checked or run: `mobile/` has no installed packages here.
 - Deck page: Review (due cards, then new ones, up to 20 new cards a day across all decks) is the default. "Practice every card" is the old
   Know / Still learning round and doesn't change the schedule. Learn and Test misses bring a learned card back today. Match is unchanged.
 - Cards due today show on Home (a Today task, and each deck's row), the deck list, Focus (due cards first, rated Good or Again), and the study

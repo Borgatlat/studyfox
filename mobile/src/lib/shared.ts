@@ -11,6 +11,8 @@ export { currentPlan } from '../../../js/plan-data.js';
 export { endRun, setAside } from '../../../js/paused.js';
 export { level, weakSkills } from '../../../js/skills.js';
 export { BUILTIN_DECKS } from '../../../js/content/decks.js';
+export { NEW_PER_DAY, KNOWN_DAYS, cardIds, counts, nextDue, nextText } from '../../../js/srs.js';
+export { deckProg, deckQueue, deckCounts, dueDecks, freshLeft, rateCard, learnCard, learnLevel, missCards, resetLearn, resetDeck, toggleStar } from '../../../js/cards-data.js';
 export { initContent, onContent, live } from '../../../js/content/live.js';
 export { parseImport as parseImportShared, importPrefs } from '../../../js/cardimport.js';
 export { isCorrect, EXAMS, createExam, ensureModule, scoreExam, numberedTests } from '../../../js/exams.js';

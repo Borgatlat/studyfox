@@ -6,7 +6,8 @@ import { Text, TextInput } from '../../../components/AppText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ModalBar from '../../../components/ModalBar';
 import { Button, buzz, Card, Icon, Section, Segmented, SwitchRow, tap } from '../../../components/ui';
-import { getSet, norm, progress, shuffle, touch } from '../../../lib/cards';
+import { getSet, norm, shuffle, touch } from '../../../lib/cards';
+import { deckProg, missCards } from '../../../lib/shared';
 import { type, useColors } from '../../../lib/theme';
 import { useStore } from '../../../lib/store-hooks';
 
@@ -48,8 +49,8 @@ export default function Test() {
   };
   const okAt = (q: TQ, k: number) => (q.type === 'wr' ? norm(ans[k] || '') === norm(String(q.correct)) : ans[k] === q.correct);
   const submit = () => {
-    const p = progress(s.id);
-    qs!.forEach((q, k) => { if (!okAt(q, k)) p.mastery[q.i] = 0; });
+    const ids = deckProg(s).ids as string[];
+    missCards(s, qs!.filter((q, k) => !okAt(q, k)).map((q) => ids[q.i])); // a missed card that was learned comes back today
     touch(s.id);
     setGraded(true);
     buzz(qs!.every(okAt));

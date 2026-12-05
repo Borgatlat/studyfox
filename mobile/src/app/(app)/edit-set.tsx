@@ -25,7 +25,7 @@ export default function EditSet() {
   const update = (i: number, f: 't' | 'd', v: string) => setCards(cards.map((x, k) => (k === i ? { ...x, [f]: v } : x)));
   const addCard = () => { setCards([...cards, { t: '', d: '' }]); setTimeout(() => scroll.current?.scrollToEnd(), 60); };
   const save = () => {
-    const clean = cards.map((x) => ({ t: x.t.trim(), d: x.d.trim() })).filter((x) => x.t || x.d);
+    const clean = cards.map((x) => ({ ...(x.id ? { id: x.id } : {}), t: x.t.trim(), d: x.d.trim() })).filter((x) => x.t || x.d); // keeps each card's id
     if (!title.trim()) return Alert.alert('Add a title', 'Give your set a name, like "Unit 3 vocab".');
     if (clean.length < 2) return Alert.alert('Add more cards', 'A set needs at least two cards.');
     const sid = store.upsertSet({ ...(existing || {}), title: title.trim(), desc: desc.trim(), cards: clean });

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { Text, TextInput } from '../../../../../components/AppText';
 import { Bar, Button, Empty, IconButton, menu, Row, Screen, SearchField, Section } from '../../../../../components/ui';
-import { masteredCount, norm, progress, type SetT } from '../../../../../lib/cards';
+import { dueCount, masteredCount, norm, starCount, type SetT } from '../../../../../lib/cards';
 import { BUILTIN_DECKS, store } from '../../../../../lib/shared';
 import { useStore } from '../../../../../lib/store-hooks';
 import { type, useColors } from '../../../../../lib/theme';
@@ -22,12 +22,12 @@ export default function Cards() {
 
   const row = (s: SetT) => {
     const m = masteredCount(s);
-    const star = progress(s.id).starred.length;
+    const star = starCount(s), due = dueCount(s);
     return (
       <Row key={s.id} title={s.title} onPress={() => router.push(`/cards/${encodeURIComponent(s.id)}`)}
         subtitle={
           <View style={{ gap: 6, marginTop: 2 }}>
-            <Text style={[type.subhead, { color: c.label2 }]}>{s.cards.length} terms{s.tag ? ` · ${s.tag}` : ''}{star ? ` · ${star} starred` : ''}</Text>
+            <Text style={[type.subhead, { color: c.label2 }]}>{due ? `${due} due today · ` : ''}{s.cards.length} terms{s.tag ? ` · ${s.tag}` : ''}{star ? ` · ${star} starred` : ''}</Text>
             {m ? <Bar value={m / s.cards.length} color={c.good} /> : null}
           </View>
         } />
