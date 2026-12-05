@@ -61,7 +61,7 @@ export function runnerView(root) {
   document.body.classList.add('testing');
   const ui = { hideTimer: false, elimMode: false, hlMode: false, navOpen: false, look: lookOnByDefault() };
   setLook(ui.look ? lookStyle(run.test) : null);
-  root.innerHTML = '<div class="tr" id="tr"></div>';
+  root.innerHTML = '<div class="tr" id="tr" translate="no"></div>'; // stays in English, like the real test
   const tr = $('#tr', root);
 
   const mod = () => run.modules[run.current];

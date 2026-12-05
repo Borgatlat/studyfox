@@ -280,3 +280,8 @@ html.motion-ok .faq2 p:not([hidden]) { animation: sf-fade var(--dur-fast) ease-o
 
 /* The signed-out pages (homepage, About, News, Make your fox, Share) sit on gray like the canvas; app pages are white. */
 body.page-mkt { --page: var(--page-mkt); --bg: var(--page-mkt); background: var(--page-mkt); }
+
+/* Google's site translator (js/site-translate.js): keep its toolbar and hover popups off the page. */
+body > .skiptranslate, iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; }
+font[style*="background-color"], .goog-text-highlight { background: none !important; box-shadow: none !important; }

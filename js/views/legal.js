@@ -1,9 +1,9 @@
 // Privacy Policy and Terms of Use.
 import { CONTACT_EMAIL } from '../config.js';
 
-const UPDATED = 'December 2, 2026';
+const UPDATED = 'December 5, 2026';
 // Bump when the Terms or Privacy Policy change materially; signed-in users are asked to accept again.
-export const TERMS_VERSION = '2026-12-02';
+export const TERMS_VERSION = '2026-12-05';
 const mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
 const page = (title, body) => `<div class="page narrow legal"><h1>${title}</h1><p class="muted">Last updated ${UPDATED}</p>${body}</div>`;
 
@@ -23,6 +23,8 @@ export function privacyView(root) {
     <li><b>If you use Ask your fox (the AI tutor):</b> when you send a message, we send it to OpenAI to get an answer, along with the recent messages in that chat, the page and question you asked from (including your answer and our explanation), the names of the skills you miss most, and your fox's name. We don't add your name, email, or account ID. Please don't type private information. We ask OpenAI not to store the conversation, but it may keep some data for a limited time under its own policies. Your chats are saved in your browser, not in our database, and you can delete them there. To limit use, we keep daily question counts under a scrambled code made from your internet address and a random browser ID. The AI can be wrong, and using it is optional.</li>
     <!-- [CHECK] by a parent or lawyer before mock exams launch -->
     <li><b>If you make a mock exam from your own homework or tests:</b> we send the photos or PDF you choose to OpenAI so it can be read, then an outline of the topics and question types so new questions can be written and checked. We don't save your photos or PDF. We ask OpenAI not to store them, but it may keep data for up to 30 days to check for misuse. Please cover names, schools, and grades first, and don't upload a test you're still taking. We don't send OpenAI your name, email, or account ID. The outline, the new exam, and your answers are saved in your browser, not in our database, and you can delete them there. To limit use, we check how many friends joined with your number, and keep counts of your exams and uploads under a scrambled code made from your account ID. If you report a question, we save the question and your reason without your name. The AI can be wrong, and using it is optional.</li>
+    <!-- [CHECK] by a parent or lawyer -->
+    <li><b>If you pick a language other than English:</b> the site is translated by Google Translate. Google's code loads in your browser and receives the text of the pages you open (the page you're on, such as a lesson, your progress, or your name on the screen), and it saves a small cookie called googtrans that remembers your language. We don't send Google your email or account ID. Practice tests and math aren't translated. If you choose English, Google's code isn't loaded. Machine translation can be wrong; the real tests are in English.</li>
     <li><b>If you're under 13:</b> we don't create an account. We delete what you entered and only remember on your device that you can't sign up for a year.</li>
     <li><b>Technical data:</b> our hosting and database providers may keep standard server logs (such as IP address, browser type, and time of request) for security and reliability.</li>
   </ul>
@@ -31,13 +33,13 @@ export function privacyView(root) {
   <p>We don't use advertising, analytics trackers, or tracking cookies, and we don't build profiles about you. We don't ask for your date of birth, school, address, or phone number.</p>
 
   <h2>Cookies and local storage</h2>
-  <p>StudyFox does not use advertising or analytics cookies. We use your browser's local storage, and our sign-in provider may set a session token, only to keep you signed in and to save your progress and settings. These are strictly necessary for the site to work, so we don't show a cookie banner. When pages load fonts, code libraries, or the Desmos calculator from the providers below, those providers receive your IP address as part of the normal web request.</p>
+  <p>StudyFox does not use advertising or analytics cookies. We use your browser's local storage, and our sign-in provider may set a session token, only to keep you signed in and to save your progress and settings. These are strictly necessary for the site to work, so we don't show a cookie banner. If you choose a language other than English, Google Translate also sets a cookie called googtrans to remember it. When pages load fonts, code libraries, or the Desmos calculator from the providers below, those providers receive your IP address as part of the normal web request.</p>
 
   <h2>How we use your information</h2>
   <p>To run the site and app: to sign you in, save and sync your progress, tailor what you see to your goals, show announcements, and keep the service secure. If you opt in, we use your email address to send occasional news about StudyFox and study opportunities; every email has a way to stop them, and you can turn them off in Settings. We do not sell, rent, or share your personal information for marketing.</p>
 
   <h2>Service providers</h2>
-  <p>We rely on a small number of providers to operate StudyFox: Supabase (authentication and database), Google, Apple, and Microsoft (sign-in), Expo and Apple Push Notification service (app notifications, only if you allow them), OpenAI (answers from the AI tutor and mock exams, only if you use them), our website host, and content delivery networks that serve fonts and code libraries (Google Fonts, jsDelivr). The built-in calculator is provided by Desmos and loads from their servers. Each provider handles data under its own privacy policy.</p>
+  <p>We rely on a small number of providers to operate StudyFox: Supabase (authentication and database), Google, Apple, and Microsoft (sign-in), Expo and Apple Push Notification service (app notifications, only if you allow them), OpenAI (answers from the AI tutor and mock exams, only if you use them), Google Translate (only if you choose a language other than English), our website host, and content delivery networks that serve fonts and code libraries (Google Fonts, jsDelivr). The built-in calculator is provided by Desmos and loads from their servers. Each provider handles data under its own privacy policy.</p>
 
   <h2>Students and children</h2>
   <p>StudyFox is intended for students and other learners aged 13 and older. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has created an account, contact us and we will delete it. Users under 18 should use StudyFox with the permission of a parent or guardian.</p>

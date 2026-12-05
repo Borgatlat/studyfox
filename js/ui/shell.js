@@ -65,7 +65,7 @@ export function headerHTML(path, { admin = false } = {}) {
       <a class="sfh-login" href="#/login">Log in</a>
       ${goBtn('Sign up free', { href: '#/signup' })}`;
   return `<div class="sfh-in">
-    <a href="#/" class="sfh-logo" aria-label="StudyFox home">${logoSVG()}StudyFox</a>
+    <a href="#/" class="sfh-logo" aria-label="StudyFox home" translate="no">${logoSVG()}StudyFox</a>
     <nav class="sfh-links" aria-label="Main">${links}</nav>
     <div class="sfh-right">${right}
       <button type="button" class="sfh-pill sfh-menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">${ICON.menu}</button>
@@ -77,7 +77,7 @@ export function headerHTML(path, { admin = false } = {}) {
 export function footerHTML() {
   return `<footer class="sff"><div class="sff-in">
     <div class="sff-cols">
-      <div class="sff-brand"><a href="#/" class="sfh-logo">${logoSVG()}StudyFox</a><p>Free study material for the SAT, ACT, AP, and school.</p></div>
+      <div class="sff-brand"><a href="#/" class="sfh-logo" translate="no">${logoSVG()}StudyFox</a><p>Free study material for the SAT, ACT, AP, and school.</p></div>
       <nav aria-label="Study"><h2>Study</h2><a href="#/practice">SAT &amp; ACT</a><a href="#/ap">AP</a><a href="#/learn">Courses</a><a href="#/flashcards">Flashcards</a></nav>
       <nav aria-label="StudyFox"><h2>StudyFox</h2><a href="#/about">About</a><a href="#/news">News</a><a href="#/contact">Contact</a><a href="#/donate">Donate</a></nav>
       <nav aria-label="Follow and legal"><h2>Follow</h2><a href="https://www.instagram.com/${STUDYFOX_INSTAGRAM}/" target="_blank" rel="noopener">Instagram @${STUDYFOX_INSTAGRAM}</a><a href="https://www.tiktok.com/@${STUDYFOX_TIKTOK}" target="_blank" rel="noopener">TikTok @${STUDYFOX_TIKTOK}</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></nav>

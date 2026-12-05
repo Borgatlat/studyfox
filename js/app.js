@@ -3,6 +3,7 @@ import { icon } from './ui/icon-map.js';
 import { $, esc } from './util.js';
 import { store } from './store.js';
 import { initI18n } from './i18n.js';
+import { initSiteTranslate, switchLanguage } from './site-translate.js';
 import { homeView } from './views/home.js';
 import { loginView, signupView, settingsView, requireAgreement } from './views/account.js';
 import { initCloud } from './cloud.js';
@@ -264,9 +265,10 @@ function boot() {
   applyTheme();
   applyA11y(); syncMotion();
   initI18n();
+  initSiteTranslate();
   initCloud();
   bindHeader($('#nav'), {
-    onLang: (c) => { store.data().settings.lang = c; store.save(); },
+    onLang: (c) => switchLanguage(c), // the whole site switches (js/site-translate.js)
     onSignOut: async () => { if (store.user()?.cloud) await cloudSignOut(); store.logout(); location.hash = '#/'; },
     onInvite: () => openShare('site'),
     onShare: () => openShare(store.user() ? 'streak' : 'site'),

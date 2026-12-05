@@ -30,7 +30,9 @@ function prefs() {
   const s = store.data().settings;
   return { lang: s.lang || 'en', prof: s.english || 'intermediate' };
 }
-export const needsHelp = () => prefs().lang !== 'en';
+// When Google already shows the whole site in their language (js/site-translate.js), these buttons aren't needed.
+const pageTranslated = () => prefs().lang !== 'en' && /(?:^|;\s*)googtrans=\/en\//.test(typeof document === 'undefined' ? '' : document.cookie);
+export const needsHelp = () => prefs().lang !== 'en' && !pageTranslated();
 // Beginner/intermediate readers get explanations translated automatically; everyone else taps a button.
 const autoExplain = () => needsHelp() && ['beginner', 'intermediate'].includes(prefs().prof);
 // Question translation is offered only while practicing, and not to fluent readers.

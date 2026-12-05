@@ -572,3 +572,14 @@ None yet.
 - Cards due today show on Home (a Today task, and each deck's row), the deck list, Focus (due cards first, rated Good or Again), and the study
   plan (it picks the deck with cards due). Every card studied counts toward the streak.
 - Not done: a setting for the 20 new cards a day.
+
+## Site language (Dec 5)
+
+- The header's language menu and Settings > Language only saved the choice; nothing translated the page (GitHub main never had full-page
+  translation either, only the "Explain in ..." buttons). Now `js/site-translate.js` loads Google's free Website Translator when the
+  language isn't English, sets its `googtrans` cookie and reloads. English never loads Google's code.
+- Kept in English: math (KaTeX), code, Desmos, the practice-test runner, and the StudyFox name. The "Explain in ..." buttons hide while the
+  whole page is translated.
+- Privacy page updated (Google Translate, the cookie); `TERMS_VERSION` is now 2026-12-05. [CHECK] by a parent or lawyer.
+- [CHECK] If a synced account brings a different language from another device, the page switches on the next load, not right away.
+  Google's widget isn't in the iPhone app.

@@ -5,6 +5,7 @@ import { sfIcon, uiIcon } from '../ui/icon.js';
 import { store } from '../store.js';
 import { confirmBox } from '../tools.js';
 import { langOptions, profOptions } from '../i18n.js';
+import { switchLanguage } from '../site-translate.js';
 import { TERMS_VERSION } from './legal.js';
 import { cloudEnabled, signInWith, cloudSignOut, deleteAccount, linkedProviders, linkProvider, emailSignUp, emailSignIn, resetPassword, updatePassword } from '../cloud.js';
 import { a11yCardHTML, wireA11y } from '../a11y.js';
@@ -216,10 +217,13 @@ export function settingsView(root) {
     if (u) store.updateProfile({ name: $('#name', root).value.trim() || u.name });
     if (u?.cloud) updateMemberProfile(db(), $('#name', root).value.trim() || u.name);
     const em = $('#emails', root).checked; if (em !== !!s.emails) { s.emails = em; s.emailsAt = new Date().toISOString(); }
-    Object.assign(s, { focus: $('#focus', root).value, testDate: $('#testDate', root).value, theme: $('#theme', root).value, practiceLook: $('#practiceLook', root).value, lang: $('#lang', root).value });
-    s.english = s.lang === 'en' ? '' : $('#english', root).value;
+    const lang = $('#lang', root).value, langChanged = lang !== (s.lang || 'en');
+    Object.assign(s, { focus: $('#focus', root).value, testDate: $('#testDate', root).value, theme: $('#theme', root).value, practiceLook: $('#practiceLook', root).value });
+    s.english = lang === 'en' ? '' : $('#english', root).value;
     s.target = { SAT: +$('#tSAT', root).value || 1400, ACT: +$('#tACT', root).value || 30 };
-    store.save(); store.emit(); toast('Saved.', 'good');
+    store.save(); store.emit();
+    if (langChanged) return switchLanguage(lang); // reloads in the new language
+    toast('Saved.', 'good');
   };
   root.querySelectorAll('[data-save]').forEach((b) => { b.onclick = save; });
   root.querySelector('.st-nav').addEventListener('click', (e) => {
