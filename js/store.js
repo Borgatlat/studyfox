@@ -6,6 +6,7 @@ import { logAnswer, mergeSkillLog } from './skills.js';
 import { mergeRuns } from './paused.js';
 import { mergePlan } from './plan.js';
 import { mergeDigReview } from './party.js';
+import { mergeCards, withIds } from './srs.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -58,6 +59,8 @@ function merge(a, b) {
     const t = (p) => p.edited || p.last || 0;
     const best = [x.matchBest, y.matchBest].filter((v) => v != null);
     out.setProgress[k] = { ...(t(x) >= t(y) ? x : y), studied: Math.max(x.studied || 0, y.studied || 0), matchBest: best.length ? Math.min(...best) : null };
+    // Spaced repetition: each card keeps its own latest copy (js/srs.js), so studying on two devices never loses a rating.
+    if (x.cards || y.cards) out.setProgress[k].cards = mergeCards(x.cards, y.cards);
   }
   out.stats = bigger(a.stats, b.stats);
   out.skillStats = bigger(a.skillStats, b.skillStats);
@@ -235,13 +238,17 @@ export const store = {
   upsertSet(set) {
     const d = this.data();
     set.updated = Date.now();
+    set.cards = withIds(set.cards || []); // stable ids, so progress follows a card when the deck changes
     const i = d.sets.findIndex((s) => s.id === set.id);
+    // A saved Know / Still learning round lists cards by position, so it ends when the cards change.
+    const before = i >= 0 ? d.sets[i].cards.map((c) => c.id).join() : '';
+    if (i >= 0 && before !== set.cards.map((c) => c.id).join() && d.setProgress[set.id]) d.setProgress[set.id].session = null;
     if (i >= 0) d.sets[i] = set; else { set.id ||= uid(); set.created = Date.now(); d.sets.unshift(set); }
     this.save(); return set.id;
   },
   deleteSet(id) { const d = this.data(); d.sets = d.sets.filter((s) => s.id !== id); delete d.setProgress[id]; (d.deletedSets ||= {})[id] = Date.now(); this.save(); },
   progress(setId) {
-    const p = (this.data().setProgress[setId] ||= { starred: [], mastery: {}, matchBest: null, studied: 0 });
+    const p = (this.data().setProgress[setId] ||= { starred: [], mastery: {}, matchBest: null, studied: 0, cards: {}, stars: [], v: 2 });
     return p;
   },
 

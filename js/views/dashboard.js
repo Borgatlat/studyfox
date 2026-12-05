@@ -24,6 +24,7 @@ import { sfIcon, uiIcon } from '../ui/icon.js';
 import { courseIcon, icon } from '../ui/icon-map.js';
 import { data } from '../data/index.js';
 import { INVITE_GOAL } from '../ui/shell.js';
+import { deckCounts, dueDecks } from '../cards-data.js';
 
 const pct = (s) => (s ? percent(s.c, s.t) : null);
 const check = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.5 3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -81,7 +82,10 @@ export function dashboardView(root) {
   if (lc && lc.next) tasks.push({ title: `Lesson: ${esc(lc.next.title)}`, tag: esc(lc.c.title), t: 'course', min: lc.next.mins || 10, href: lc.href });
   if (mistakes) tasks.push({ title: `Fix ${Math.min(5, mistakes)} of your ${mistakes} ${focus} mistake${mistakes === 1 ? '' : 's'}`, tag: `${focus} review`, t: 'test', min: 2 * Math.min(5, mistakes), href: '#/review' });
   if (weak[0]) tasks.push({ title: `10 questions on ${esc(weak[0].skill)}`, tag: `${focus} ${SECTION_NAMES[weak[0].sec] || ''}`.trim(), t: 'test', min: 12, drill: weak[0] });
-  if (sets[0]) tasks.push({ title: `Study ${esc(sets[0].title)}`, tag: 'Flashcards', t: 'deck', min: 5, href: `#/flashcards/${encodeURIComponent(sets[0].id)}` });
+  // Flashcards due today come first (js/srs.js): about 8 seconds a card.
+  const dueAll = dueDecks(), dueN = dueAll.reduce((n, x) => n + x.due, 0);
+  if (dueN) tasks.unshift({ title: `Review ${dueN} flashcard${dueN === 1 ? '' : 's'} due today`, tag: dueAll.filter((x) => x.due).length > 1 ? 'Flashcards' : esc(dueAll[0].set.title), t: 'deck', min: Math.max(2, Math.ceil(dueN / 7)), href: `#/flashcards/${encodeURIComponent(dueAll[0].set.id)}` });
+  else if (sets[0]) tasks.push({ title: `Study ${esc(sets[0].title)}`, tag: 'Flashcards', t: 'deck', min: 5, href: `#/flashcards/${encodeURIComponent(sets[0].id)}` });
   tasks.push({ title: `${focus} practice test, one module`, tag: `${focus} practice`, t: 'test', min: 32, href: '#/exams' });
   if (!lc) tasks.unshift({ title: 'Pick a course and do lesson 1', tag: 'Courses', t: 'course', min: 10, href: '#/learn' });
   // With a study plan, today's list is the plan's. On a rest day (or after the test) it's the usual suggestions.
@@ -104,8 +108,8 @@ export function dashboardView(root) {
   const rows = [
     ...courses.map((x) => ({ name: esc(x.c.title), tag: x.c.subject === 'AP' || /^AP /.test(x.c.title) ? 'AP' : 'Course', meta: x.next ? `Next: ${esc(x.next.title)}` : 'Finished', p: Math.round((100 * x.done) / x.c.lessons.length), href: x.href })),
     ...sets.slice(0, 4).map((s) => {
-      const known = d.setProgress[s.id]?.session?.known?.length || 0;
-      return { name: esc(s.title), tag: 'Deck', meta: `You know ${known} of ${s.cards.length} cards`, p: s.cards.length ? Math.round((100 * known) / s.cards.length) : 0, href: `#/flashcards/${encodeURIComponent(s.id)}` };
+      const c = deckCounts(s);
+      return { name: esc(s.title), tag: 'Deck', meta: c.due ? `${c.due} card${c.due === 1 ? '' : 's'} due today` : `${c.learned} of ${s.cards.length} cards learned`, p: s.cards.length ? Math.round((100 * c.learned) / s.cards.length) : 0, href: `#/flashcards/${encodeURIComponent(s.id)}` };
     }),
   ];
 

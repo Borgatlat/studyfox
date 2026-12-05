@@ -83,6 +83,11 @@ test('Deep Dig answers saved for review combine', () => {
   const s = sync({}, { digReview: [{ pid: 'p1', answer: 'x', ts: 1 }] }); assert.equal(s.digReview.length, 1);
   assert.equal(sync({ digReview: [{ pid: 'p2', answer: 'y', ts: 2 }] }, { digReview: [{ pid: 'p1', answer: 'x', ts: 1 }] }).digReview.length, 2);
 });
+test('flashcards: each card keeps its newest rating from either device', () => {
+  const s = sync({ setProgress: { d: { edited: 1, studied: 3, cards: { a: { ts: 9, ivl: 4 }, b: { ts: 1, ivl: 1 } } } } }, { setProgress: { d: { edited: 5, studied: 5, cards: { b: { ts: 7, ivl: 8 }, c: { ts: 2 } } } } });
+  assert.deepEqual(s.setProgress.d.cards, { a: { ts: 9, ivl: 4 }, b: { ts: 7, ivl: 8 }, c: { ts: 2 } }); assert.equal(s.setProgress.d.studied, 5);
+  assert.deepEqual(sync({ setProgress: { d: { edited: 1, mastery: { 0: 2 } } } }, { setProgress: {} }).setProgress.d.mastery, { 0: 2 }); // old progress without cards still syncs
+});
 test('other progress still combines as before', () => {
   const d = sync({ activity: { '2026-12-01': 2 }, learned: { 'a/1': 5 } }, { activity: { '2026-12-01': 7, '2026-11-30': 1 }, learned: { 'b/1': 6 } });
   assert.deepEqual(d.activity, { '2026-12-01': 7, '2026-11-30': 1 }); assert.deepEqual(d.learned, { 'a/1': 5, 'b/1': 6 });

@@ -553,3 +553,19 @@ None yet.
 - Name, prompts, scoring words and the burrow look are ours. The lobby layout follows the canvas. Online play is only designed: `docs/PARTY_ONLINE.md`.
 - Fixed on the way: a run with 0 points no longer counts as a personal best.
 - [CHECK] App: a `/party` link opens its Speed screen. It has no Deep Dig, pass the phone or Physics group, and still uses generated questions. Not run on a phone.
+
+## Flashcards: spaced repetition (Dec 5)
+
+- `js/srs.js` (no DOM, tested in `tests/srs.test.js`): Again, Hard, Good, Easy. New and forgotten cards come back in minutes; then 1 day, and the gap
+  grows with the card's ease (up to a year). A late review that was still known counts for more. Due means due by tonight.
+- Cards have stable ids. Saving a deck writes them in; a card without one gets an id from its text, the same on every device. Editing a card's
+  text keeps its id, so progress follows cards when a deck is changed, reordered or shortened.
+- Progress per card is in `setProgress[deck].cards[id]` and merges card by card across devices (newest wins). Old progress kept by position
+  moves over once (`v: 2`): mastered cards are spread over the next 1 to 4 days, cards on their way come back tomorrow, stars follow their cards.
+- `setProgress.mastery` and `.starred` are still written by position for the iPhone app. [CHECK] The app hasn't changed: its own Learn and
+  study screens still write by position, and the website no longer reads those changes. The app needs the same update before it ships.
+- Deck page: Review (due cards, then new ones, up to 20 new cards a day across all decks) is the default. "Practice every card" is the old
+  Know / Still learning round and doesn't change the schedule. Learn and Test misses bring a learned card back today. Match is unchanged.
+- Cards due today show on Home (a Today task, and each deck's row), the deck list, Focus (due cards first, rated Good or Again), and the study
+  plan (it picks the deck with cards due). Every card studied counts toward the streak.
+- Not done: a setting for the 20 new cards a day.

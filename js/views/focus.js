@@ -18,6 +18,7 @@ import { lastDays } from '../days.js';
 import { weakSkills } from '../skills.js';
 import { FOCUS_LENGTHS, WEEKDAYS, focusClock, friendHash, friendStart, googleCalendarUrl, icsFile, nextStep, readFriend, reminder } from '../focus-tools.js';
 import { apCounts, apQuestions, pickAP, recordAP, rich } from './ap.js';
+import { deckCounts, deckProg, deckQueue, rateCard } from '../cards-data.js';
 import { mountLessonPlayer } from './lesson-player.js';
 
 // Minutes per block (review, skill, cards) for each length; 30 and 45 add a 5-minute break after block 2.
@@ -57,9 +58,8 @@ function sources() {
   const sets = recentSets(d);
   const decks = sets.length ? sets.slice(0, 3) : BUILTIN_DECKS.filter((x) => x.tag === test || (x.title || '').includes(test)).slice(0, 2);
   for (const s of decks) {
-    const p = d.setProgress[s.id];
-    const left = s.cards.filter((_, i) => (p?.mastery?.[i] || 0) < 2).length;
-    out.push({ id: `deck-${s.id}`, kind: 'cards', icon: 'flashcards', name: s.title, meta: `Flashcards, ${left || s.cards.length} ${left ? 'not mastered yet' : 'cards'}`, set: s.id });
+    const c = deckCounts(s);
+    out.push({ id: `deck-${s.id}`, kind: 'cards', icon: 'flashcards', name: s.title, meta: c.due ? `Flashcards, ${c.due} due today` : c.ready ? `Flashcards, ${c.ready} new for today` : `Flashcards, nothing due. Practice ${s.cards.length} cards`, set: s.id });
   }
   return out;
 }
@@ -191,9 +191,10 @@ async function itemsFor(block) {
   if (block.kind === 'cards') {
     const s = [...d.sets, ...BUILTIN_DECKS].find((x) => x.id === block.set);
     if (s) {
-      const p = store.progress(s.id);
-      const order = s.cards.map((c, i) => i).sort((a, b) => (p.mastery[a] || 0) - (p.mastery[b] || 0));
-      return order.slice(0, Math.max(4, block.min * 3)).map((i) => ({ kind: 'card', set: s.id, i, front: s.cards[i].t, back: s.cards[i].d }));
+      // Due cards and today's new ones first (js/srs.js). With nothing due, the cards learned least, as practice.
+      const { ids, p } = deckProg(s), due = deckQueue(s), n = Math.max(4, block.min * 3);
+      const rest = ids.filter((id) => !due.includes(id)).sort((a, b) => (p.cards[a]?.ivl || 0) - (p.cards[b]?.ivl || 0));
+      return [...due, ...(due.length ? [] : rest)].slice(0, n).map((id) => { const i = ids.indexOf(id); return { kind: 'card', set: s.id, id, i, due: due.includes(id), front: s.cards[i].t, back: s.cards[i].d }; });
     }
   }
   if (block.kind === 'lesson') return lessonItems(block.cid, block.lid);
@@ -501,10 +502,11 @@ function runSession(root, cfg, blocks, friend) {
     if (b.id === 'next' || b.id === 'lessonNext') return advance();
     if (b.id === 'flip') { st.flipped = !st.flipped; return draw(); }
     if (b.dataset.know != null && cur.kind === 'card') {
-      const p = store.progress(cur.set), ok = b.dataset.know === '1';
-      p.mastery[cur.i] = ok ? Math.min(2, (p.mastery[cur.i] || 0) + 1) : 0;
-      p.studied = (p.studied || 0) + 1; p.last = Date.now(); st.cards++;
-      store.save();
+      const d = store.data(), s = [...d.sets, ...BUILTIN_DECKS].find((x) => x.id === cur.set), ok = b.dataset.know === '1';
+      // Due cards are rated Good or Again, the same as Review on the deck page. Extra practice doesn't change the schedule.
+      if (s && cur.due) rateCard(s, cur.id, ok ? 3 : 1);
+      else if (s) { const p = store.progress(s.id); p.studied = (p.studied || 0) + 1; p.last = Date.now(); d.activity[today()] = (d.activity[today()] || 0) + 1; store.save(); }
+      st.cards++;
       return advance();
     }
     if (b.id === 'cont') return nextBlock();

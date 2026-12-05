@@ -3,6 +3,7 @@ import { store } from './store.js';
 import { dayKey } from './days.js';
 import { COURSES } from './content/courses.js';
 import { BUILTIN_DECKS } from './content/decks.js';
+import { deckCounts } from './cards-data.js';
 import { taxonomy } from './gen/index.js';
 import { apKey, skillNow } from './skills.js';
 import { buildPlan, lookBack, saveToday, taskDone, validDate } from './plan.js';
@@ -32,7 +33,9 @@ export function planInputs(d, plan, now = Date.now()) {
   const seen = (s) => d.setProgress[s.id]?.last || 0, has = (s, x) => `${s.tag || ''} ${s.title || ''}`.includes(x);
   const fits = (s) => (c ? has(s, c.title.replace(/^AP /, '')) : has(s, plan.test));
   const decks = [...d.sets, ...BUILTIN_DECKS].filter((s) => s.cards?.length);
-  const deck = decks.filter(fits).sort((a, b) => seen(b) - seen(a))[0] || (c ? null : decks.filter(seen).sort((a, b) => seen(b) - seen(a))[0]);
+  // A deck for this test with cards due today comes first, then the one studied last (js/srs.js).
+  const due = (s) => (d.setProgress[s.id] ? deckCounts(s, now).due : 0), order = (a, b) => due(b) - due(a) || seen(b) - seen(a);
+  const deck = decks.filter(fits).sort(order)[0] || (c ? null : decks.filter(seen).sort(order)[0]);
   return { now, today, cid: c?.id || null, skills, lessons, misses, deck: deck ? { id: deck.id, title: deck.title, base: d.setProgress[deck.id]?.studied || 0 } : null };
 }
 
