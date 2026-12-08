@@ -74,10 +74,10 @@ drop policy if exists "students read their own number" on public.members;
 create policy "students read their own number" on public.members for select to authenticated using (user_id = (select auth.uid()) or (select public.is_admin()));
 -- No insert/update/delete policies: rows are created by the trigger below and changed only through the functions.
 
--- A deleted account keeps its number, but nothing that identifies the person.
+-- A deleted account keeps its number, but nothing that identifies the person (name and fox avatar are cleared).
 create or replace function public.scrub_deleted_member() returns trigger language plpgsql set search_path = '' as $$
 begin
-  if new.user_id is null and old.user_id is not null then new.display_name := ''; new.show_on_leaderboard := false; end if;
+  if new.user_id is null and old.user_id is not null then new.display_name := ''; new.show_on_leaderboard := false; new.avatar := null; end if;
   return new;
 end $$;
 drop trigger if exists scrub_deleted_member on public.members;
