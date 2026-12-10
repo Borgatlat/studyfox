@@ -25,30 +25,51 @@ below before changing anything. Gold examples: docs/courses/EM_GOLD_TWINS.md.
 <explanation_standard>
 1. Steps stand alone: each step writes out its own math. Never "as before", "see the previous step" or a placeholder.
 2. A figure whenever the question needs one, and step figures where a picture explains better.
-3. Every choice gets a reason. Wrong choices name what the student was thinking and the exact flaw.
-4. A "Common mistake" box with a picture.
+3. Every choice gets a reason and its own "Explain more". Wrong choices name what the student was thinking, the exact
+   flaw, and a mistake id from js/content/mistakes.js (tools/em-gold/mistakes.mjs until Prompt 10 moves it).
+4. Two or three common mistakes, each with a picture. A figure on every step except at most one.
 5. "Explain more": the deeper reason, a limiting case, a units check.
 6. Define every symbol the first time. Recompute every number with a script.
+7. Each question is a remix template (make, params, solve), like tools/em-gold/gold.mjs, and passes
+   node tools/em-gold/check.mjs (or tools/qcheck/ once it exists) for the gold version and 40 remixes.
 </explanation_standard>
 <escape_hatch>
 If you are not sure a physics fact, an answer, or the current AP course framework is right, do not guess. Mark it
 [CHECK], keep going, and list every [CHECK] at the end for a teacher.
 </escape_hatch>
-<goal>Questions and lesson checks can show diagrams, step diagrams, a Common mistake box and Explain more.</goal>
-<files>js/views/ap.js (rich, stepsHTML, drawQ), js/content/ap-bank.js (apQuestions), js/explain.js, js/content/blocks.js
-(validateBlock, mcq), the lesson player, supabase/schema.sql (ap_questions), supabase/interactive_courses.sql.</files>
+<goal>Questions and lesson checks show the full gold-twin format: diagrams in the question and in every step, a reason
+and its own "Explain more" for every choice, common mistakes with pictures, Explain more, a Remix button, and a record of
+each student's mistakes so they can practice their weak spots later.</goal>
+<files>tools/em-gold/gold.mjs and mistakes.mjs (the format to support), js/views/ap.js (rich, stepsHTML, drawQ),
+js/qview.js (choiceFeedbackHTML, whatWentWrongHTML, the existing mistakeTags), js/content/ap-bank.js (apQuestions,
+recordAP), js/explain.js, js/content/blocks.js (validateBlock, mcq), the lesson player, js/store.js (merge),
+supabase/schema.sql (ap_questions), supabase/interactive_courses.sql, mobile/src/lib/shared.ts.</files>
 <steps>
-1. DOM-free figure kit in js/content/figures/: figure({ kind, params }) returns SVG with alt text. Kinds: charges on
-   shapes, spheres on stands (rod, ground wire, hand), electroscope, field lines, equipotentials, arcs and rings, plates
-   with optional slab, V or E vs x graph, force arrows. Lines in currentColor; labels match KaTeX.
-2. Question field `extra` = { figure, stepFigures[], more, mistake: { text, figure } }. Write
+1. DOM-free figure kit in js/content/figures/: figure({ kind, params }) returns SVG with alt text, for every kind the
+   gold twins use (pendulum-field, force-arrows, force-components, force-triangle(-compare), ratio-bars, spheres-stands,
+   dipoles, charges-shape, charges-axes, energy-bars, energy-flow, bar-compare, plates, falloff-graph) plus electroscope,
+   field lines, equipotentials, arcs and rings, V or E vs x graph. Lines in currentColor; labels match KaTeX.
+2. Move tools/em-gold/mistakes.mjs to js/content/mistakes.js (DOM-free). Question field `extra` = { figure,
+   steps: [{ text, figure }], choices: [{ more, mistake }], mistakes: [{ id, text }], more, template }. Write
    supabase/question_extra.sql (add column if not exists extra jsonb) for me to run; don't run it. apQuestions must work
-   with or without the column.
-3. Render in the practice bank and in lesson mcq blocks: figure above the stem, figures in steps, the mistake box, and
-   Explain more as <details>. validateBlock accepts the new fields.
-4. Rebuild the 6 gold twins as data with these fields, as the first test fixtures.
+   with or without the column, and old questions without `extra` look exactly as they do now.
+3. Render in the practice bank and in lesson mcq blocks: figure above the stem; a figure in each step; under each
+   choice's reason, an "Explain more" <details>; the Common mistakes box with pictures; Explain more for the question.
+   validateBlock accepts the new fields.
+4. Remix: questions with a `template` get a "Try a remix" button after answering. It builds a new version in the
+   browser with the template's make()/params() (move the templates to js/content/remix/, DOM-free), seeded so the same
+   remix can be shown again. Remixes count toward practice but not toward the bank's question count.
+5. Mistake record: when a student picks a wrong choice that has a mistake id, save it in a new store key
+   `misconceptions` = { [mistakeId]: { n, last, qids: [last 10], fixed } } with its own merge() rule and a test.
+   Answering a later question with the same trap correctly counts toward "fixed" (3 in a row). Keep the existing
+   "What went wrong?" chips: they ask why; this records what. Show "Your mistakes" on the AP course page: each mistake's
+   name, how often, its fix and picture, and a "Practice this" button that serves remixes and bank questions whose
+   choices carry that mistake id. Feed the top unfixed mistakes to the study plan as weak spots.
+6. Load the 6 gold twins as the first test fixtures and as the first E&M bank questions.
 </steps>
-<evidence>Tests for every figure kind and for old questions without `extra`. Screenshots of a gold twin, phone and desktop.</evidence>
+<evidence>Tests: every figure kind renders valid SVG; old questions without `extra`; the misconceptions merge rule; remix
+is deterministic per seed. Screenshots of a gold twin before and after answering, a remix, and Your mistakes, phone and
+desktop.</evidence>
 <done_when>
 `npm test` and the build pass (restore index.html after the build). Checked in the browser at 375 px and desktop, light
 and dark: no console errors, no sideways scroll. Show the evidence, list what was not tested and every [CHECK], update

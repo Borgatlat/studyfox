@@ -1,84 +1,144 @@
-// Checks the gold twins and writes docs/courses/EM_GOLD_TWINS.md.
-//   node tools/em-gold/check.mjs [path to private reference.json]
-// Checks: the stored answer matches check(); every choice has a reason; at least 2 steps; no "see above"-style steps;
-// required parts present; word overlap with the private reference question (if the file is found) under 25%.
+// Checks the gold twins and their remixes, and writes docs/courses/EM_GOLD_TWINS.md.
+//   node tools/em-gold/check.mjs [path to private reference.json] [--remixes N]
+// For the gold version and N remixes of every template (default 40):
+//   - the choice marked right equals solve(), recomputed independently, and no other choice does
+//   - 4 or 5 choices, no repeats, no "NaN" / "undefined" anywhere
+//   - every choice has a reason and its own "explain more"; every wrong choice names a mistake from mistakes.mjs
+//   - at least 3 steps; every step has a figure except at most one (the final arithmetic)
+//   - no step leans on another ("see above", "as before", "previous step")
+//   - at least 2 common mistakes, a figure, a hint and Explain more
+// Gold only: shared phrasing with its private reference under 15% (3-word runs) and shared words under 35%.
+// Physics terms like "electric potential" can't be avoided, so single shared words alone are not copying.
 // Prompt 11 grows this into tools/qcheck/.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { GOLD } from './gold.mjs';
+import { GOLD, TEMPLATES, remix } from './gold.mjs';
+import { MISTAKES } from './mistakes.mjs';
 
-const refPath = process.argv[2] || new URL('../../../em-reference/reference.json', import.meta.url);
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+const N_REMIX = +arg('--remixes', 40);
+const refArg = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : null;
+const refPath = refArg || new URL('../../../em-reference/reference.json', import.meta.url);
 const refs = existsSync(refPath) ? JSON.parse(readFileSync(refPath, 'utf8')).questions : null;
-// Copying: phrase overlap (shared 3-word runs) under 15% and shared content words (Jaccard) under 35%. Physics terms
-// like "electric potential" can't be avoided, so single shared words alone are not copying; shared phrasing is.
+
 const BANNED = /see (above|the previous|step)|as before|previous step|same as above|\bTODO\b|\.\.\./i;
 const toks = (s) => String(s).toLowerCase().replace(/\$[^$]*\$/g, ' ').replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(Boolean);
 const runs = (t) => new Set(t.slice(0, Math.max(0, t.length - 2)).map((_, i) => t.slice(i, i + 3).join(' ')));
 const share = (A, B, jac) => { let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, jac ? A.size + B.size - n : A.size); };
 const overlap = (a, b) => ({ phrase: share(runs(toks(a)), runs(toks(b))), words: share(new Set(toks(a).filter((w) => w.length > 3)), new Set(toks(b).filter((w) => w.length > 3)), true) });
 const pct = (o) => `phrases ${(o.phrase * 100).toFixed(0)}%, words ${(o.words * 100).toFixed(0)}%`;
+const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a)) : a === b);
+
+function problems(q, t) {
+  const out = [];
+  const truth = t.solve(q.params);
+  const hits = q.choices.map((c, i) => (same(c.val, truth) || c.text === truth ? i : -1)).filter((i) => i >= 0);
+  if (hits.length !== 1 || hits[0] !== q.answer) out.push(`solve() gives ${JSON.stringify(truth)}, matching choice(s) ${hits.map((i) => 'ABCDE'[i]).join(',') || 'none'}; marked ${'ABCDE'[q.answer]}`);
+  if (q.choices.length < 4 || q.choices.length > 5) out.push(`${q.choices.length} choices`);
+  if (new Set(q.choices.map((c) => c.text)).size !== q.choices.length) out.push('repeated choices');
+  const all = JSON.stringify(q);
+  if (/NaN|undefined|Infinity/.test(all)) out.push('NaN/undefined in text');
+  q.choices.forEach((c, i) => {
+    if (String(c.why || '').length < 60) out.push(`choice ${'ABCDE'[i]} has no real reason`);
+    if (String(c.more || '').length < 60) out.push(`choice ${'ABCDE'[i]} has no "explain more"`);
+    if (i !== q.answer && !MISTAKES[c.mistake]) out.push(`choice ${'ABCDE'[i]} names no known mistake (${c.mistake})`);
+    if (i === q.answer && c.mistake) out.push('the right choice has a mistake id');
+  });
+  if (q.steps.length < 3) out.push('fewer than 3 steps');
+  if (q.steps.filter((s) => !s.figure).length > 1) out.push('more than one step without a figure');
+  q.steps.forEach((s, i) => { if (s.figure && !s.figure.alt) out.push(`step ${i + 1} figure has no alt text`); });
+  [...q.steps.map((s) => s.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)].forEach((s) => { if (BANNED.test(s)) out.push(`leans on another part: "${String(s).match(BANNED)[0]}"`); });
+  if (q.mistakes.length < 2) out.push('fewer than 2 common mistakes');
+  q.mistakes.forEach((m) => { if (!MISTAKES[m.id]) out.push(`unknown mistake ${m.id}`); });
+  for (const f of ['figure', 'hint', 'more']) if (!q[f]) out.push(`missing ${f}`);
+  if (/shown/.test(q.stem) && !q.figure) out.push('says "shown" but has no figure');
+  return out;
+}
 
 let fails = 0;
 const rows = [];
-for (const q of GOLD) {
-  const probs = [];
-  const c = q.check();
-  if (c.answer !== q.answer) probs.push(`check() says ${c.answer}, stored ${q.answer}`);
-  if (q.choiceExpl.length !== q.choices.length || q.choiceExpl.some((x) => String(x).trim().length < 40)) probs.push('a choice lacks a real reason');
-  if (q.steps.length < 2) probs.push('fewer than 2 steps');
-  [...q.steps, ...q.choiceExpl, q.more, q.mistake?.text].forEach((s, i) => { if (BANNED.test(s)) probs.push(`banned phrase in part ${i}`); });
-  for (const f of ['figure', 'mistake', 'more', 'hint']) if (!q[f]) probs.push(`missing ${f}`);
-  if (/shown/.test(q.stem) && !q.figure) probs.push('says "shown" but has no figure');
-  if (new Set(q.choices).size !== q.choices.length) probs.push('repeated choices');
+for (const t of TEMPLATES) {
+  const g = GOLD.find((x) => x.id === t.id);
+  const probs = problems(g, t);
   let ov = null;
-  if (refs) { const r = refs.find((x) => x.id === q.ref); if (r?.stem) { ov = overlap(q.stem, r.stem); if (ov.phrase >= 0.15 || ov.words >= 0.35) probs.push(`too close to ${q.ref} (${pct(ov)})`); } }
-  if (probs.length) fails++;
-  rows.push({ q, probs, ov });
-  console.log(`${probs.length ? 'FAIL' : 'pass'} ${q.id} (${q.concept})${ov != null ? `, overlap ${pct(ov)}` : ''}${probs.length ? ': ' + probs.join('; ') : ''}`);
+  if (refs) { const r = refs.find((x) => x.id === t.ref); if (r?.stem) { ov = overlap(g.stem, r.stem); if (ov.phrase >= 0.15 || ov.words >= 0.35) probs.push(`too close to ${t.ref} (${pct(ov)})`); } }
+  const remixFails = [], seen = new Set(), answers = new Set();
+  for (let s = 1; s <= N_REMIX; s++) {
+    const q = remix(t, s);
+    seen.add(q.stem); answers.add(q.answer);
+    const p = problems(q, t);
+    if (p.length) remixFails.push(`seed ${s}: ${p.join('; ')}`);
+  }
+  if (probs.length || remixFails.length) fails++;
+  rows.push({ t, g, ov, distinct: seen.size });
+  console.log(`${probs.length || remixFails.length ? 'FAIL' : 'pass'} ${t.id} (${t.concept}): gold ${probs.length ? probs.join('; ') : 'ok'}${ov ? ` [${pct(ov)}]` : ''}; remixes ${N_REMIX - remixFails.length}/${N_REMIX} ok, ${seen.size} different, right answer in ${answers.size} positions`);
+  remixFails.slice(0, 3).forEach((x) => console.log('   ' + x));
 }
-if (!refs) console.log('(Private reference file not found, so the overlap check was skipped.)');
+if (!refs) console.log('(Private reference file not found, so the copying check was skipped.)');
 
-const L = (i) => String.fromCharCode(65 + i);
-const md = [`# Gold twins: AP Physics C E&M
+// ---- The review document ----
+const L = (i) => 'ABCDE'[i];
+const fig = (f) => (f ? `\n   *Figure (\`${f.kind}\`):* ${f.alt}` : '');
+const render = (q, full) => `${q.stem}
 
-Six original questions written to the full explanation standard (\`docs/courses/EM_QUESTION_STYLE.md\`). Each one keeps
-the skill, figure type, difficulty and trap of a private reference question, with a new situation, numbers and wording.
-They are the examples every later E&M prompt copies, and the first test fixtures.
-
-Generated by \`node tools/em-gold/check.mjs\` from \`tools/em-gold/gold.mjs\`. Edit the .mjs, not this file.
-Figures are specs here; Prompt 10 draws them.
-
-**Check results:** ${GOLD.length - fails} of ${GOLD.length} pass (answer recomputed by script, every choice explained, steps stand alone${refs ? ', shared phrasing with the reference under 15% and shared words under 35%' : ''}).
-`];
-for (const { q, ov } of rows) {
-  md.push(`---
-
-## ${q.id}: ${q.concept}
-
-Unit ${q.unit} · difficulty ${q.difficulty} · format: ${q.format}${ov != null ? ` · overlap with its reference: ${pct(ov)}` : ''}
-
-**Figure** (\`${q.figure.kind}\`): ${q.figure.alt}
-
-${q.stem}
-
-${q.choices.map((c, i) => `${L(i)}. ${c}${i === q.answer ? ' ✓' : ''}`).join('\n')}
-
+${q.choices.map((c, i) => `${L(i)}. ${c.text}${i === q.answer ? ' ✓' : ''}`).join('\n')}
+${full ? `
 **Hint:** ${q.hint}
 
-**Why each choice**
+**Why each choice** (each has an "Explain more" that opens below it)
 
-${q.choiceExpl.map((x, i) => `- **${L(i)}.** ${x}`).join('\n')}
+${q.choices.map((c, i) => `- **${L(i)}.** ${c.why}${c.mistake ? ` *Mistake: ${MISTAKES[c.mistake].name}.*` : ''}\n  <details><summary>Explain more</summary>\n\n  ${c.more}\n\n  </details>`).join('\n')}
 
 **Step by step**
 
-${q.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+${q.steps.map((s, i) => `${i + 1}. ${s.text}${fig(s.figure)}`).join('\n')}
 
-${(q.stepFigures || []).map((f) => `*Figure in step ${f.step + 1}:* ${f.alt}`).join('\n\n')}
+**Common mistakes**
 
-> **Common mistake.** ${q.mistake.text}
+${q.mistakes.map((m) => `> ${m.text}`).join('\n>\n')}
 
 <details><summary>Explain more</summary>
 
 ${q.more}
+
+</details>` : ''}`;
+
+const md = [`# Gold twins: AP Physics C E&M
+
+Six original questions written to the full explanation standard (\`docs/courses/EM_QUESTION_STYLE.md\`). Each keeps the
+skill, figure type, difficulty and trap of a private reference question, with a new situation, numbers and wording.
+They are the examples every later E&M prompt copies, and the first test fixtures.
+
+Generated by \`node tools/em-gold/check.mjs\` from \`tools/em-gold/gold.mjs\`. Edit the .mjs, not this file.
+Figures are described in words here; Prompt 10 draws them.
+
+**What each question has:** a figure; a hint; a reason for every choice with its own "Explain more"; a mistake tag on
+every wrong choice (from \`tools/em-gold/mistakes.mjs\`) so a student's misses build a list of weaknesses to practice;
+steps with a figure on each one; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
+with new numbers or a new situation, checked the same way.
+
+**Check results:** ${TEMPLATES.length - fails} of ${TEMPLATES.length} templates pass, gold and ${N_REMIX} remixes each.
+`];
+for (const { t, g, ov, distinct } of rows) {
+  const r1 = remix(t, 7), r2 = remix(t, 23);
+  md.push(`---
+
+## ${g.id}: ${g.concept}
+
+Unit ${g.unit} · difficulty ${g.difficulty} · format: ${g.format}${ov ? ` · overlap with its reference: ${pct(ov)}` : ''} · ${distinct} different remixes in ${N_REMIX} tries
+
+**Figure** (\`${g.figure.kind}\`): ${g.figure.alt}
+
+${render(g, true)}
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+${render(r1, false)}
+
+**Remix B**
+
+${render(r2, false)}
 
 </details>
 `);

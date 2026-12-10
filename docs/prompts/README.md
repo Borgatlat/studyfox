@@ -38,7 +38,7 @@ and evals treated as the most valuable asset. How it all works is explained in `
 | # | Prompt | Needs from you |
 |---|---|---|
 | 9 | Reference catalog, style guide, 6 gold twins | Approve the gold twins |
-| 10 | Diagrams, Common mistake box, Explain more | Run `supabase/question_extra.sql` |
+| 10 | Diagrams in every step, Explain more on every choice, Remix, Your mistakes | Run `supabase/question_extra.sql` |
 | 11 | Question quality loop (`tools/qcheck/`) | Review 20 questions |
 | 12 | Unit 8: charges, fields, Gauss's law | Review 20 questions |
 | 13 | Unit 9: electric potential | Review 20 questions |

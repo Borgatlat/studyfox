@@ -25,10 +25,13 @@ below before changing anything. Gold examples: docs/courses/EM_GOLD_TWINS.md.
 <explanation_standard>
 1. Steps stand alone: each step writes out its own math. Never "as before", "see the previous step" or a placeholder.
 2. A figure whenever the question needs one, and step figures where a picture explains better.
-3. Every choice gets a reason. Wrong choices name what the student was thinking and the exact flaw.
-4. A "Common mistake" box with a picture.
+3. Every choice gets a reason and its own "Explain more". Wrong choices name what the student was thinking, the exact
+   flaw, and a mistake id from js/content/mistakes.js (tools/em-gold/mistakes.mjs until Prompt 10 moves it).
+4. Two or three common mistakes, each with a picture. A figure on every step except at most one.
 5. "Explain more": the deeper reason, a limiting case, a units check.
 6. Define every symbol the first time. Recompute every number with a script.
+7. Each question is a remix template (make, params, solve), like tools/em-gold/gold.mjs, and passes
+   node tools/em-gold/check.mjs (or tools/qcheck/ once it exists) for the gold version and 40 remixes.
 </explanation_standard>
 <escape_hatch>
 If you are not sure a physics fact, an answer, or the current AP course framework is right, do not guess. Mark it
