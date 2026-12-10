@@ -23,6 +23,11 @@ below before changing anything. Gold examples: docs/courses/EM_GOLD_TWINS.md.
 - Build what is listed and nothing extra. If something is impossible, say so instead of faking it.
 </rules>
 <explanation_standard>
+0. Clear first. Students said clear written explanations matter most, so write so a 10-year-old can follow the idea
+   and an AP student can follow the math. Every question has: a one-sentence big idea (no math); an "Explain it like
+   I'm 10" version (no math, short sentences, an everyday comparison); a plain title on every step; a plain one-line
+   reason on every choice; and the key ideas it uses (tools/em-gold/concepts.mjs), each explained simply and then
+   properly. Never use a hard word without its key idea. Sentences under 30 words. The checker enforces all of this.
 1. Steps stand alone: each step writes out its own math. Never "as before", "see the previous step" or a placeholder.
 2. A figure whenever the question needs one, and step figures where a picture explains better.
 3. Every choice gets a reason and its own "Explain more". Wrong choices name what the student was thinking, the exact
@@ -53,8 +58,10 @@ supabase/schema.sql (ap_questions), supabase/interactive_courses.sql, mobile/src
    steps: [{ text, figure }], choices: [{ more, mistake }], mistakes: [{ id, text }], more, template }. Write
    supabase/question_extra.sql (add column if not exists extra jsonb) for me to run; don't run it. apQuestions must work
    with or without the column, and old questions without `extra` look exactly as they do now.
-3. Render in the practice bank and in lesson mcq blocks: figure above the stem; a figure in each step; under each
-   choice's reason, an "Explain more" <details>; the Common mistakes box with pictures; Explain more for the question.
+3. Render in the practice bank and in lesson mcq blocks: figure above the stem; after answering, the big idea first,
+   then an "Explain it like I'm 10" button; each step's plain title in bold above its math, with its figure; each
+   choice's plain one-liner first, then its full reason and an "Explain more" <details>; a "The ideas behind this"
+   list (simple, then in physics) inside Explain more. Move concepts.mjs to js/content/concepts.js too; the Common mistakes box with pictures; Explain more for the question.
    validateBlock accepts the new fields.
 4. Remix: questions with a `template` get a "Try a remix" button after answering. It builds a new version in the
    browser with the template's make()/params() (move the templates to js/content/remix/, DOM-free), seeded so the same

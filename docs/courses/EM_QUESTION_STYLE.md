@@ -59,6 +59,12 @@ Roughly 60% have a figure. Difficulty mix: 25% level 1, 50% level 2, 25% level 3
 Ratio reasoning with two changing quantities, conductor vs insulator grounding, and signs of external work.
 Each gets extra practice and a gold twin.
 
+## Clear first
+
+Every explanation is written so a 10-year-old can follow the idea and an AP student can follow the math: a big idea in
+one sentence, an "Explain it like I'm 10" version with an everyday comparison, plain step titles, a plain one-liner for
+every choice, and every hard word explained twice (simply, then properly) from `tools/em-gold/concepts.mjs`.
+
 ## Twin rules
 
 A twin keeps the skill, figure type, format, difficulty and trap. It changes the situation, every number, the wording
