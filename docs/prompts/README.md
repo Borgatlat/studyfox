@@ -28,3 +28,23 @@ The survey (29 responses, `docs/SURVEY_PLAN.md`) shows focus, knowing what to st
 | 8 | Courses: SAT math, AP Calc, physics | Your lesson content |
 
 On hold, as you asked: tutor hint ladder, study guides, other polish.
+
+## AP Physics C: E&M, Units 8–10 (Prompts 9–16)
+
+Built from the practice questions you sent. The prompts follow YC Lightcone's prompting advice (the prompt Parahelp shared):
+a role, a step-by-step plan, XML sections, examples (the gold twins), an escape hatch (`[CHECK]` instead of guessing),
+and evals treated as the most valuable asset. How it all works is explained in `docs/AI_PLAYBOOK.md`.
+
+| # | Prompt | Needs from you |
+|---|---|---|
+| 9 | Reference catalog, style guide, 6 gold twins | Approve the gold twins |
+| 10 | Diagrams, Common mistake box, Explain more | Run `supabase/question_extra.sql` |
+| 11 | Question quality loop (`tools/qcheck/`) | Review 20 questions |
+| 12 | Unit 8: charges, fields, Gauss's law | Review 20 questions |
+| 13 | Unit 9: electric potential | Review 20 questions |
+| 14 | Unit 10: conductors and capacitors | Review 20 questions |
+| 15 | E&M simulations | Nothing |
+| 16 | Manim videos | Nothing |
+
+Copyright: the reference questions are College Board's. They stay in `C:\Users\sborg\Downloads\em-reference\`, outside
+the repo, and StudyFox only gets original "twins" (same skill and trap, new situation, numbers, wording and figure).
