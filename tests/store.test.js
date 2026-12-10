@@ -25,6 +25,14 @@ const ans = (c, ts) => ({ c, ts, cid: 'ap-bio' });
 test('a new device keeps the AP history in the cloud', () => {
   assert.deepEqual(sync({}, { ap: { 1: ans(1, 10), 2: ans(0, 20) } }).ap, { 1: ans(1, 10), 2: ans(0, 20) });
 });
+test('the mistake record syncs: newest copy of each mistake wins, counts never drop', () => {
+  const m = (n, last, fixed = false) => ({ n, last, qids: [], fixed, streak: fixed ? 3 : 0 });
+  const out = sync({ misconceptions: { 'r-not-r2': m(1, 90, true), 'scalar-add': m(2, 5) } }, { misconceptions: { 'r-not-r2': m(4, 10), 'U-sign': m(1, 1) } }).misconceptions;
+  assert.deepEqual(Object.keys(out).sort(), ['U-sign', 'r-not-r2', 'scalar-add']);
+  assert.equal(out['r-not-r2'].fixed, true);
+  assert.equal(out['r-not-r2'].n, 4);
+  assert.equal(sync({}, {}).misconceptions, undefined);
+});
 test('AP answers from both devices combine, newest result wins', () => {
   assert.deepEqual(sync({ ap: { 1: ans(1, 50), 3: ans(1, 5) } }, { ap: { 1: ans(0, 10), 2: ans(0, 20) } }).ap, { 1: ans(1, 50), 2: ans(0, 20), 3: ans(1, 5) });
   assert.deepEqual(sync({ ap: { 1: ans(0, 10) } }, { ap: { 1: ans(1, 50) } }).ap, { 1: ans(1, 50) });

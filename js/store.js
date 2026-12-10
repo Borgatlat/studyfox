@@ -7,6 +7,7 @@ import { mergeRuns } from './paused.js';
 import { mergePlan } from './plan.js';
 import { mergeDigReview } from './party.js';
 import { mergeCards, withIds } from './srs.js';
+import { mergeMisconceptions } from './misconceptions.js';
 import { uid, hashStr, passwordProblem } from './util.js';
 import { bankNo } from './gen/bank.js';
 
@@ -47,6 +48,8 @@ function merge(a, b) {
   out.mistakes = { ...b.mistakes, ...a.mistakes };
   out.saved = { ...b.saved, ...a.saved };
   out.mistakeTags = { ...b.mistakeTags, ...a.mistakeTags };
+  // Mistake record (js/misconceptions.js): the copy changed last wins, counts never drop.
+  if (a.misconceptions || b.misconceptions) out.misconceptions = mergeMisconceptions(a.misconceptions, b.misconceptions);
   // Interactive lesson progress: keep the furthest screen reached on either device.
   out.lessonState = { ...b.lessonState };
   for (const k in a.lessonState || {}) if (!out.lessonState[k] || (a.lessonState[k].ts || 0) > (out.lessonState[k].ts || 0)) out.lessonState[k] = a.lessonState[k];

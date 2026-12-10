@@ -26,16 +26,16 @@ below before changing anything. Gold examples: docs/courses/EM_GOLD_TWINS.md.
 0. Clear first. Students said clear written explanations matter most, so write so a 10-year-old can follow the idea
    and an AP student can follow the math. Every question has: a one-sentence big idea (no math); an "Explain it like
    I'm 10" version (no math, short sentences, an everyday comparison); a plain title on every step; a plain one-line
-   reason on every choice; and the key ideas it uses (tools/em-gold/concepts.mjs), each explained simply and then
+   reason on every choice; and the key ideas it uses (js/content/em/concepts.js), each explained simply and then
    properly. Never use a hard word without its key idea. Sentences under 30 words. The checker enforces all of this.
 1. Steps stand alone: each step writes out its own math. Never "as before", "see the previous step" or a placeholder.
 2. A figure whenever the question needs one, and step figures where a picture explains better.
 3. Every choice gets a reason and its own "Explain more". Wrong choices name what the student was thinking, the exact
-   flaw, and a mistake id from js/content/mistakes.js (tools/em-gold/mistakes.mjs until Prompt 10 moves it).
+   flaw, and a mistake id from js/content/em/mistakes.js.
 4. Two or three common mistakes, each with a picture. A figure on every step except at most one.
 5. "Explain more": the deeper reason, a limiting case, a units check.
 6. Define every symbol the first time. Recompute every number with a script.
-7. Each question is a remix template (make, params, solve), like tools/em-gold/gold.mjs, and passes
+7. Each question is a remix template (make, params, solve), like js/content/em/templates.js, and passes
    node tools/em-gold/check.mjs (or tools/qcheck/ once it exists) for the gold version and 40 remixes.
 </explanation_standard>
 <escape_hatch>

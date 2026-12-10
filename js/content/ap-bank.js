@@ -64,7 +64,9 @@ export async function apCounts(client) {
   return read(COUNTS) || {};
 }
 
-/** All questions for one AP course: [{ id, unit, concept, difficulty, stem, choices, answer, expl, choiceExpl?, hint, steps }]. */
+/** All questions for one AP course: [{ id, unit, concept, difficulty, stem, choices, answer, expl, choiceExpl?, hint, steps, extra? }].
+ * extra (figures, step titles, Explain more, mistakes; see js/content/em/bank.js) comes from the ap_questions.extra
+ * column once supabase/question_extra.sql has run; without it, questions simply have no extra. */
 export async function apQuestions(client, cid) {
   if (cid === HARDEST_ID) return hardestQuestions(client);
   const cached = read(CACHE(cid));
@@ -104,9 +106,11 @@ const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math
 
 /** Copy of a question with its choices in a fresh random order (the answer index follows). */
 export function shuffled(q) {
-  if (q.choices.some((c) => /\b(all|none|both) of the above\b/i.test(c))) return { ...q };
+  // Number and table choices (extra.ordered) stay in order, smallest first.
+  if (q.extra?.ordered || q.choices.some((c) => /\b(all|none|both) of the above\b/i.test(c))) return { ...q };
   const order = shuffle(q.choices.map((_, i) => i));
-  return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer), ...(q.choiceExpl ? { choiceExpl: order.map((i) => q.choiceExpl[i] ?? '') } : {}) };
+  const extra = q.extra?.choices ? { extra: { ...q.extra, choices: order.map((i) => q.extra.choices[i]) } } : {};
+  return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer), ...(q.choiceExpl ? { choiceExpl: order.map((i) => q.choiceExpl[i] ?? '') } : {}), ...extra };
 }
 
 export const apDone = () => (store.data().ap ||= {});
@@ -121,7 +125,8 @@ export function pickAP(pool, n, mode = 'smart') {
 
 /** Remember the latest result for a question and count it toward today's activity. Caller saves. */
 export function recordAP(cid, q, ok) {
-  apDone()[q.id] = { c: ok ? 1 : 0, ts: Date.now(), cid };
+  // Remixes (made on the spot, extra.seed set) aren't in the bank, so only their activity counts.
+  if (q.extra?.seed == null) apDone()[q.id] = { c: ok ? 1 : 0, ts: Date.now(), cid };
   const d = store.data();
   // History by unit. The Hardest set isn't a class, so it doesn't count here.
   if (q.unit && cid !== HARDEST_ID) logAnswer(d, apKey(cid, q.unit), ok);

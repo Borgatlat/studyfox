@@ -1,0 +1,303 @@
+// Figure kit for physics questions: figure({ kind, params, alt }) returns an SVG string. No DOM, so the website, the
+// iOS app (as an SVG string) and the checker can all use it. Lines and text use currentColor so figures follow the
+// theme; colored parts use the qf-* classes in css/sims.css (red = positive, blue = negative, amber = forces).
+// Every figure carries its alt text as role="img" + <title>. Unknown kinds return ''.
+
+const W = 320, H = 200;
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const r1 = (x) => Math.round(x * 10) / 10;
+let uid = 0;
+
+/** A label with simple subscripts: U_E, W_{ext}, F₁ (already Unicode) all work. */
+function label(x, y, s, o = {}) {
+  const t = String(s ?? '');
+  const m = t.match(/^(.*?)_\{?([^}\s]+)\}?(.*)$/);
+  const body = m ? `${esc(m[1])}<tspan baseline-shift="sub" font-size="${(o.size || 13) * 0.75}">${esc(m[2])}</tspan>${esc(m[3])}` : esc(t);
+  return `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.size || 13}" text-anchor="${o.anchor || 'middle'}"${o.cls ? ` class="${o.cls}"` : ' fill="currentColor"'}${o.italic ? ' font-style="italic"' : ''}${o.weight ? ` font-weight="${o.weight}"` : ''}>${body}</text>`;
+}
+function arrow(x1, y1, x2, y2, cls = 'qf-acc', w = 3) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 9 + w;
+  const p = (d, s) => `${r1(x2 - h * Math.cos(a + s * 0.42))},${r1(y2 - h * Math.sin(a + s * 0.42))}`;
+  const bx = x2 - (h - 2) * Math.cos(a), by = y2 - (h - 2) * Math.sin(a);
+  return `<g class="${cls}"><line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(bx)}" y2="${r1(by)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/><path d="M${r1(x2)},${r1(y2)} L${p(0, 1)} L${p(0, -1)} Z" fill="currentColor"/></g>`;
+}
+const dash = (x1, y1, x2, y2, o = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5" opacity=".6"${o}/>`;
+const line = (x1, y1, x2, y2, w = 2, extra = '') => `<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"${extra}/>`;
+const sign = (q) => (/^\s*[−-]/.test(String(q)) ? -1 : /^\s*\+/.test(String(q)) ? 1 : 0);
+function charge(x, y, q, r = 15) {
+  const s = sign(q), cls = s > 0 ? 'qf-pos' : s < 0 ? 'qf-neg' : 'qf-mut';
+  return `<g class="${cls}"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="currentColor" opacity=".9"/></g>${label(x, y + 5, s > 0 ? '+' : s < 0 ? '−' : '', { size: 16, cls: 'qf-on', weight: 700 })}`;
+}
+/** Dimension line between two points with a label in the middle. */
+function dim(x1, y1, x2, y2, t) {
+  return `${line(x1, y1, x2, y2, 1.2, ' opacity=".7"')}${line(x1, y1 - 5, x1, y1 + 5, 1.2, ' opacity=".7"')}${line(x2, y2 - 5, x2, y2 + 5, 1.2, ' opacity=".7"')}${label((x1 + x2) / 2, (y1 + y2) / 2 - 7, t, { italic: true })}`;
+}
+const caption = (x, y, t) => label(x, y, t, { size: 12 });
+const panelSplit = (n) => Array.from({ length: n }, (_, i) => ((i + 0.5) * W) / n);
+
+// ---- force arrows -------------------------------------------------------------------------------------------
+const DIRS = [[/along thread/i, 125], [/(toward )?[−-]x\b|\bleft\b/i, 180], [/(toward )?\+x\b|\bright\b/i, 0], [/(toward )?[−-]y\b|\bdown\b/i, -90], [/(toward )?\+y\b|\bup\b/i, 90]];
+function parseForce(s) {
+  const t = String(s);
+  for (const [re, deg] of DIRS) if (re.test(t)) return { deg, label: t.replace(re, '').replace(/\btoward\b/i, '').replace(/\s+/g, ' ').trim() };
+  return { deg: null, label: t.trim() };
+}
+function forceArrows(p) {
+  if (p.compare) return compareArrows(p.compare);
+  if (p.same != null) { // two beads, motion arrows inward, force arrows same or opposite to the motion
+    const [f] = p.forces || ['F'];
+    let s = charge(110, 100, '+') + charge(210, 100, '+');
+    s += arrow(80, 140, 105, 140, 'qf-mut', 2) + arrow(240, 140, 215, 140, 'qf-mut', 2) + caption(160, 160, 'motion');
+    s += p.same ? arrow(80, 100, 93, 100) + arrow(240, 100, 227, 100) : arrow(127, 100, 155, 100) + arrow(193, 100, 165, 100);
+    s = p.same ? `${arrow(60, 100, 92, 100)}${arrow(260, 100, 228, 100)}${charge(110, 100, '+')}${charge(210, 100, '+')}${arrow(80, 140, 105, 140, 'qf-mut', 2)}${arrow(240, 140, 215, 140, 'qf-mut', 2)}`
+      : `${charge(110, 100, '+')}${charge(210, 100, '+')}${arrow(110, 100, 60, 100)}${arrow(210, 100, 260, 100)}${arrow(80, 140, 105, 140, 'qf-mut', 2)}${arrow(240, 140, 215, 140, 'qf-mut', 2)}`;
+    return s + label(160, 60, `${f}: ${p.same ? 'same way as the motion' : 'opposite to the motion'}`, { size: 12 }) + caption(160, 165, 'motion');
+  }
+  if (p.opposite) return `${charge(160, 100, '+')}${arrow(145, 100, 70, 100)}${arrow(175, 100, 250, 100, 'qf-net')}${label(95, 88, (p.forces || [])[0] || 'F₁')}${label(225, 88, (p.forces || [])[1] || 'F₂')}`;
+  const list = (p.forces || ['F₁ left', 'F₂ up', 'net']).map(parseForce);
+  const cx = 160, cy = 105, L = 70;
+  const vecs = [];
+  let s = `<circle cx="${cx}" cy="${cy}" r="9" fill="currentColor"/>`;
+  list.forEach((f, i) => {
+    let deg = f.deg;
+    if (/^net\b/i.test(f.label) || /\bnet\b/i.test(f.label)) {
+      const sx = vecs.reduce((a, v) => a + Math.cos(v), 0), sy = vecs.reduce((a, v) => a + Math.sin(v), 0);
+      const len = Math.hypot(sx, sy) || 1;
+      const ex = cx + (L * sx) / Math.max(1, len / 1.15), ey = cy - (L * sy) / Math.max(1, len / 1.15);
+      s += arrow(cx, cy, ex, ey, 'qf-net') + label(ex + 10 * Math.sign(sx || 1), ey - 8, f.label);
+      return;
+    }
+    if (deg == null) deg = [0, 90, 180, -90][i % 4];
+    const a = (deg * Math.PI) / 180;
+    vecs.push(a);
+    const ex = cx + L * Math.cos(a), ey = cy - L * Math.sin(a);
+    s += arrow(cx + 10 * Math.cos(a), cy - 10 * Math.sin(a), ex, ey, i === 0 ? 'qf-acc' : i === 1 ? 'qf-acc2' : 'qf-acc3');
+    const lx = cx + (L + 20) * Math.cos(a), ly = cy - (L + 14) * Math.sin(a) + 4;
+    s += label(Math.max(30, Math.min(W - 30, lx)), Math.max(14, Math.min(H - 6, ly)), f.label, { anchor: Math.abs(Math.cos(a)) < 0.3 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end' });
+  });
+  return s;
+}
+function compareArrows(caps) {
+  const xs = panelSplit(caps.length);
+  return caps.map((c, i) => {
+    const x = xs[i], y = 95;
+    if (/like|unlike|apart|together/i.test(c)) {
+      const apart = /apart/i.test(c) || /^like/i.test(c);
+      return `${charge(x - 22, y, '+', 12)}${charge(x + 22, y, apart ? '+' : '−', 12)}${apart ? arrow(x - 36, y, x - 58, y) + arrow(x + 36, y, x + 58, y) : arrow(x - 8, y + 28, x + 4, y + 28) + arrow(x + 8, y + 28, x - 4, y + 28)}${caption(x, 160, c)}`;
+    }
+    const ang = /perp/i.test(c) ? 90 : /opp/i.test(c) ? 180 : 0, a = (ang * Math.PI) / 180;
+    const ox = x - 30, L = 40;
+    return `${arrow(ox, y, ox + L, y, 'qf-acc')}${arrow(ox + L, y, ox + L + L * Math.cos(a), y - L * Math.sin(a), 'qf-acc2')}${ang === 180 ? '' : arrow(ox, y, ox + L + L * Math.cos(a), y - L * Math.sin(a), 'qf-net', 2)}${caption(x, 160, c)}`;
+  }).join('');
+}
+function forceComponents(p) {
+  const top = [200, 20], bead = [130, 130];
+  const [a, b] = p.parts || ['T cos θ up', 'T sin θ left'];
+  return `${line(150, 20, 250, 20, 4)}${line(top[0], top[1], bead[0], bead[1], 1.5, ' opacity=".5"')}<circle cx="${bead[0]}" cy="${bead[1]}" r="9" fill="currentColor"/>
+    ${arrow(bead[0], bead[1], bead[0] + 50, bead[1] - 78)}${label(bead[0] + 62, bead[1] - 80, p.force || 'T', { anchor: 'start', italic: true })}
+    ${arrow(bead[0], bead[1], bead[0], bead[1] - 78, 'qf-acc2', 2)}${label(bead[0] - 8, bead[1] - 60, parseForce(a).label, { anchor: 'end' })}
+    ${arrow(bead[0], bead[1], bead[0] + 50, bead[1], 'qf-acc3', 2)}${label(bead[0] + 56, bead[1] + 18, parseForce(b).label, { anchor: 'start' })}
+    ${dash(bead[0] + 50, bead[1] - 78, bead[0] + 50, bead[1])}${dash(bead[0], bead[1] - 78, bead[0] + 50, bead[1] - 78)}`;
+}
+
+// ---- triangles and ratios ------------------------------------------------------------------------------------
+function triangle(x0, y0, wpx, hpx, a, b, h, ang) {
+  // horizontal leg a (left to right), then vertical leg b (down), hypotenuse from start to end
+  return `${arrow(x0, y0, x0 + wpx, y0, 'qf-acc')}${arrow(x0 + wpx, y0, x0 + wpx, y0 + hpx, 'qf-acc2')}${arrow(x0, y0, x0 + wpx, y0 + hpx, 'qf-net', 2.5)}
+    ${label(x0 + wpx / 2, y0 - 8, a)}${label(x0 + wpx + 8, y0 + hpx / 2 + 4, b, { anchor: 'start' })}${h ? label(x0 + wpx / 2 - 12, y0 + hpx / 2 + 16, h, { anchor: 'end' }) : ''}
+    <path d="M${x0 + wpx - 10},${y0} v10 h10" fill="none" stroke="currentColor" stroke-width="1"/>${ang ? label(x0 + wpx - 16, y0 + hpx - 18, ang, { italic: true }) : ''}`;
+}
+function forceTriangle(p) {
+  const [a, b] = p.legs || ['a', 'b'];
+  return triangle(70, 40, 150, 120, a, b, p.hyp || (p.legs ? '' : '√(a² + b²)'), p.angle);
+}
+function triangleCompare(p) {
+  const shorter = /smaller|weaker/i.test(p.right || '');
+  return `${triangle(30, 40, 90, 110, 'qE', 'mg', '', 'θ')}${caption(80, 185, p.left || 'before')}${triangle(185, 40, 90, shorter ? 45 : 150 > 140 ? 140 : 150, 'qE', 'mg', '', '')}${caption(240, 185, p.right || 'after')}`;
+}
+function ratioBars(p) {
+  const bars = (p.bars && p.bars.length ? p.bars : [0.25, 1, 4]);
+  const lg = (v) => Math.log(v) / Math.log(4);
+  const mid = 160, unit = 34, n = bars.length, rowH = Math.min(36, 150 / n);
+  let s = `${line(mid, 12, mid, 24 + n * rowH, 2)}${label(mid, 10 + n * rowH + 28, '×1 (same as before)', { size: 11 })}`;
+  bars.forEach((v, i) => {
+    const y = 24 + i * rowH, wpx = lg(v) * unit, x = wpx >= 0 ? mid : mid + wpx;
+    const ok = Math.abs(v - 1) < 1e-9;
+    s += `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(4, Math.abs(wpx)))}" height="${r1(rowH * 0.6)}" rx="3" class="${ok ? 'qf-net' : 'qf-acc'}" fill="currentColor"/>`;
+    s += label(20, y + rowH * 0.45, 'ABCDE'[i], { anchor: 'start', weight: 700 }) + label(W - 12, y + rowH * 0.45, v >= 1 ? `×${+v.toFixed(2)}` : `×1/${Math.round(1 / v)}`, { anchor: 'end', size: 12 });
+  });
+  return s;
+}
+
+// ---- charges, spheres, materials -----------------------------------------------------------------------------
+function sphereSetup(x, sp, p, w) {
+  const cy = 105, r = 28, rodSign = p.rod || '+';
+  const metal = sp.fill !== 'hatched' && !/insul|I$/.test(sp.label || '') || sp.fill === 'solid';
+  let s = `${line(x - w / 2 + 10, 175, x + w / 2 - 10, 175, 2)}${line(x, cy + r, x, 175, 4)}`;
+  if (p.rod !== null) s += `<rect x="${x - r - 52}" y="${cy - 8}" width="36" height="16" rx="3" class="${sign(rodSign) > 0 ? 'qf-pos' : 'qf-neg'}" fill="currentColor"/>${label(x - r - 34, cy + 5, sign(rodSign) > 0 ? '+ + +' : '− − −', { size: 11, cls: 'qf-on', weight: 700 })}`;
+  s += metal ? `<circle cx="${x}" cy="${cy}" r="${r}" class="qf-metal" fill="currentColor" stroke="currentColor"/>` : `<circle cx="${x}" cy="${cy}" r="${r}" fill="url(#qfh${uid})" stroke="currentColor" stroke-width="1.5"/>`;
+  // Charges show only when asked for, or in an explanation picture (electron arrows): a question picture must not give the answer away.
+  const ch = sp.charges || (p.rod && p.arrows ? (metal ? (sign(rodSign) > 0 ? 'minus near rod' : 'plus near rod') : 'dipoles') : '');
+  if (/near rod/.test(ch)) { const m = /minus/.test(ch) ? '−' : '+'; [-0.6, 0, 0.6].forEach((t) => { s += label(x - r * 0.62 * Math.cos(t), cy + r * 0.62 * Math.sin(t) + 5, m, { size: 15, cls: m === '−' ? 'qf-neg' : 'qf-pos', weight: 700 }); }); }
+  if (ch === 'dipoles') [[-12, -10], [8, -12], [-8, 10], [12, 8]].forEach(([dx, dy]) => { s += `<ellipse cx="${x + dx}" cy="${cy + dy}" rx="8" ry="4.5" fill="none" stroke="currentColor" stroke-width="1"/>${label(x + dx - 4, cy + dy + 3, '−', { size: 8, cls: 'qf-neg' })}${label(x + dx + 4, cy + dy + 3, '+', { size: 8, cls: 'qf-pos' })}`; });
+  if (p.ground) {
+    const gx = x + r + 26;
+    s += `<path d="M${x + r * 0.7},${cy + r * 0.7} Q${gx},${cy + 30} ${gx},${170}" fill="none" stroke="currentColor" stroke-width="1.6"/>${line(gx - 10, 172, gx + 10, 172, 2)}${line(gx - 6, 176, gx + 6, 176, 2)}${line(gx - 2, 180, gx + 2, 180, 2)}`;
+    if (p.arrows) { const up = /up/.test(p.arrows); s += arrow(gx + 10, up ? 160 : 128, gx + 10, up ? 128 : 160, 'qf-neg', 2) + label(gx + 16, 148, 'e⁻', { anchor: 'start', size: 12, cls: 'qf-neg' }); }
+  }
+  return s + label(x, cy - r - 10, sp.label || '', { weight: 700 });
+}
+function spheresStands(p) {
+  uid++;
+  const sps = p.spheres && p.spheres.length ? p.spheres : [{ label: '', fill: 'solid' }];
+  const xs = panelSplit(sps.length).map((x) => x + 14);
+  const hatch = `<defs><pattern id="qfh${uid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.2" opacity=".55"/></pattern></defs>`;
+  return hatch + sps.map((sp, i) => sphereSetup(xs[i], sp, p, W / sps.length)).join('') + (sps.length > 1 ? line(W / 2, 20, W / 2, 180, 1, ' opacity=".3"') : '');
+}
+function dipoles(p) {
+  const caps = p.compare || (p.material === 'insulator' ? ['insulator: molecules stretch'] : ['metal: free electrons drift', 'insulator: molecules stretch']);
+  const xs = panelSplit(caps.length);
+  return caps.map((c, i) => {
+    const x = xs[i], metal = /metal|conduct/i.test(c);
+    let s = `<rect x="${x - 62}" y="40" width="124" height="96" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) {
+      const cx = x - 45 + k * 30, cy = 60 + r * 28;
+      s += metal ? `${label(cx, cy + 4, '+', { size: 12, cls: 'qf-pos' })}` : `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="6" fill="none" stroke="currentColor" stroke-width="1"/>${label(cx - 5, cy + 3, '−', { size: 9, cls: 'qf-neg' })}${label(cx + 5, cy + 3, '+', { size: 9, cls: 'qf-pos' })}`;
+    }
+    if (metal) [[-30, 72], [0, 100], [28, 58], [-12, 120], [40, 112]].forEach(([dx, y], j) => { s += `<circle cx="${x + dx}" cy="${y}" r="3.5" class="qf-neg" fill="currentColor"/>${j % 2 ? arrow(x + dx + 5, y, x + dx + 18, y - 4, 'qf-neg', 1.2) : ''}`; });
+    return s + caption(x, 160, c);
+  }).join('');
+}
+function chargesShape(p) {
+  if (p.shape === 'line') {
+    const [a, b] = p.charges || ['+q', '+q'];
+    return `${charge(90, 100, a)}${charge(230, 100, b)}${label(90, 70, a, { weight: 600 })}${label(230, 70, b, { weight: 600 })}${dim(90, 140, 230, 140, p.gap || 'd')}`;
+  }
+  // a point between two charges, the second twice (or more) as far
+  const [a, b] = p.charges || ['+q', '+q'];
+  const [d1, d2] = p.dist || ['r₁', 'r₂'];
+  const P = 120, A = 60, B = 280;
+  let s = `<circle cx="${P}" cy="100" r="4" fill="currentColor"/>${label(P, 88, p.point || 'X', { weight: 700 })}${charge(A, 100, a)}${charge(B, 100, b)}`;
+  s += p.labels ? `${label(A, 66, p.labels[0])}${label(B, 66, p.labels[1])}` : `${label(A, 70, a, { weight: 600 })}${label(B, 70, b, { weight: 600 })}`;
+  return s + dim(A, 140, P, 140, d1) + dim(P, 140, B, 140, d2);
+}
+function chargesAxes(p) {
+  const list = p.charges || [];
+  const ox = 80, oy = 160, sc = 90 / Math.max(...list.flatMap((c) => c.at).concat([p.r || 0.3]).map(Math.abs).filter(Boolean));
+  let s = `${arrow(ox - 20, oy, 290, oy, 'qf-mut', 1.5)}${arrow(ox, oy + 20, ox, 18, 'qf-mut', 1.5)}${label(296, oy + 4, 'x', { anchor: 'start', italic: true })}${label(ox, 12, 'y', { italic: true })}`;
+  list.forEach((c) => {
+    const x = ox + c.at[0] * sc, y = oy - c.at[1] * sc;
+    s += charge(x, y, c.q, 12) + label(x + (c.at[0] || c.at[1] ? 18 : -18), y - 14, c.q, { anchor: c.at[0] || c.at[1] ? 'start' : 'end', size: 12, weight: 600 });
+    if (p.distances && (c.at[0] || c.at[1])) s += c.at[0] ? dim(ox, oy + 30, x, oy + 30, `${c.at[0]} ${p.unit || 'm'}`) : dim(ox - 40, oy, ox - 40, y, '').replace(/<text[^]*<\/text>/, '') + label(ox - 46, (oy + y) / 2, `${c.at[1]} ${p.unit || 'm'}`, { anchor: 'end', size: 12 });
+  });
+  return s;
+}
+
+// ---- energy, bars, plates, graphs -----------------------------------------------------------------------------
+function energyBars(p) {
+  const cases = p.cases || [`${p.label || 'U'}: ${p.to > 0 ? '+' : '−'}`];
+  const xs = panelSplit(cases.length), zero = 100;
+  return `${line(30, zero, 290, zero, 1.5)}${label(26, zero + 4, '0', { anchor: 'end', size: 12 })}` + cases.map((c, i) => {
+    const up = /\+|positive/.test(c.split(':')[1] ?? c) && !/−/.test(c.split(':')[1] ?? '');
+    const h = 62, x = xs[i] - 22;
+    return `<rect x="${x}" y="${up ? zero - h : zero}" width="44" height="${h}" rx="4" class="${up ? 'qf-pos' : 'qf-neg'}" fill="currentColor" opacity=".85"/>${label(xs[i], up ? zero - h - 8 : zero + h + 16, c.split(':')[0].trim(), { size: 12 })}`;
+  }).join('') + (p.cases ? '' : label(250, zero - 40, 'far apart: 0', { size: 11 }));
+}
+function energyFlow(p) {
+  const fwd = (p.sign ?? 1) > 0;
+  const box = (x, t) => `<rect x="${x - 55}" y="75" width="110" height="50" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, 105, t, { weight: 600 })}`;
+  return `${box(70, p.from === 'field' ? 'electric force' : p.from || 'hands')}${box(250, p.to || 'U')}${fwd ? arrow(130, 100, 190, 100, 'qf-net') : arrow(190, 100, 130, 100, 'qf-neg')}${label(160, 86, 'energy', { size: 11 })}${caption(160, 160, fwd ? 'work is positive: energy goes in' : 'work is negative: energy comes out')}`;
+}
+function barCompare(p) {
+  const groups = p.before ? [['before', p.before], ['after', p.after]] : p.stack ? [[p.label || '', p.stack]] : [['before', [1, 1.5]], ['after', [2, 4.5]]];
+  const max = Math.max(...groups.map(([, a]) => a.reduce((x, y) => x + y, 0)));
+  const sc = 130 / max, xs = panelSplit(groups.length), base = 165;
+  return `${line(30, base, 290, base, 1.5)}` + groups.map(([g, parts], i) => {
+    let y = base, s = '';
+    parts.forEach((v, k) => { const h = v * sc; y -= h; s += `<rect x="${xs[i] - 28}" y="${r1(y)}" width="56" height="${r1(h)}" class="${k ? 'qf-acc2' : 'qf-acc'}" fill="currentColor" opacity=".9"/>${h > 16 ? label(xs[i], y + h / 2 + 4, `${+v.toFixed(2)}`, { size: 11, cls: 'qf-on' }) : ''}`; });
+    const tot = parts.reduce((a, b) => a + b, 0);
+    return s + label(xs[i], y - 7, `${+tot.toFixed(2)}${p.unit ? ' ' + p.unit : ''}`, { size: 12, weight: 600 }) + caption(xs[i], base + 18, g);
+  }).join('') + (groups.length > 1 || p.stack ? `${label(300, 30, 'bead 1', { anchor: 'end', size: 11, cls: 'qf-acc' })}${label(300, 45, 'bead 2', { anchor: 'end', size: 11, cls: 'qf-acc2' })}` : '');
+}
+function platesOne(x, p, w = W) {
+  const L = x - 40, R = x + 40, top = 40, bot = 150;
+  let s = `<rect x="${L - 6}" y="${top}" width="6" height="${bot - top}" class="qf-pos" fill="currentColor"/><rect x="${R}" y="${top}" width="6" height="${bot - top}" class="qf-neg" fill="currentColor"/>`;
+  s += label(L - 14, top + 14, '+', { cls: 'qf-pos', weight: 700 }) + label(R + 16, top + 14, '−', { cls: 'qf-neg', weight: 700 });
+  if (p.slab) s += `<rect x="${L + 6}" y="${top + 6}" width="${R - L - 12}" height="${bot - top - 12}" rx="3" class="qf-slab" fill="currentColor" opacity=".35"/>`;
+  const weak = p.slab && p.field !== 'strong';
+  const rows = weak ? [70, 120] : [58, 82, 106, 130];
+  rows.forEach((y) => { s += arrow(L + 4, y, R - 4, y, 'qf-acc', 1.6); });
+  if (p.bound) [60, 95, 130].forEach((y) => { s += label(L + 16, y + 4, '−', { size: 10, cls: 'qf-neg' }) + label(R - 16, y + 4, '+', { size: 10, cls: 'qf-pos' }); });
+  if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, p.meter === true ? 'V' : String(p.meter).length > 3 ? 'V' : p.meter, { size: 12, weight: 700 })}${String(p.meter).length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
+  if (p.battery === true || p.battery === 'on') s += `<path d="M${L - 3},${top} V${top - 18} H${x - 6} M${x + 6},${top - 18} H${R + 3} V${top}" fill="none" stroke="currentColor" stroke-width="1.4"/>${line(x - 6, top - 28, x - 6, top - 8, 2)}${line(x + 6, top - 23, x + 6, top - 13, 3)}`;
+  if (p.battery === 'removed') s += `<g opacity=".4">${line(x - 30, top - 18, x - 10, top - 18, 1.4)}${line(x + 10, top - 22, x + 30, top - 30, 1.4)}</g>${label(x, top - 33, "unhooked", { size: 11 })}`;
+  if (p.labels) s += label(L - 20, bot - 10, p.labels[0], { anchor: 'end', size: 12 }) + label(R + 20, bot - 10, p.labels[1], { anchor: 'start', size: 12 });
+  return s;
+}
+function plates(p) {
+  if (p.compare) { const xs = panelSplit(p.compare.length); return p.compare.map((c, i) => platesOne(xs[i], { ...p, slab: i > 0 || /on/.test(c), meter: null, battery: /battery on/.test(c) ? 'on' : /battery off/.test(c) ? 'removed' : undefined }) + caption(xs[i], 190, c)).join(''); }
+  return platesOne(160, p);
+}
+function falloff(p) {
+  const x0 = 40, y0 = 170, sx = 250, sy = 140;
+  const path = (f) => Array.from({ length: 60 }, (_, i) => { const r = 0.35 + (i / 59) * 2.65; return `${i ? 'L' : 'M'}${r1(x0 + (r / 3) * sx)},${r1(y0 - Math.min(1, f(r) / f(0.35)) * sy)}`; }).join(' ');
+  return `${arrow(x0, y0, 300, y0, 'qf-mut', 1.5)}${arrow(x0, y0, x0, 18, 'qf-mut', 1.5)}${label(304, y0 + 4, 'r', { anchor: 'start', italic: true })}
+    <path d="${path((r) => 1 / r)}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2.5"/><path d="${path((r) => 1 / (r * r))}" fill="none" class="qf-neg" stroke="currentColor" stroke-width="2.5"/>
+    ${label(230, 112, (p.curves || [])[0] || '1/r', { cls: 'qf-acc' })}${label(140, 150, (p.curves || [])[1] || '1/r²', { cls: 'qf-neg' })}`;
+}
+function pendulumField(p) {
+  const top = [160, 22], ang = (28 * Math.PI) / 180, L = 120, bx = top[0] + L * Math.sin(ang), by = top[1] + L * Math.cos(ang);
+  let s = `${line(110, 22, 210, 22, 5)}${line(top[0], top[1], bx, by, 1.8)}${dash(top[0], top[1], top[0], top[1] + L + 10)}<circle cx="${r1(bx)}" cy="${r1(by)}" r="10" class="qf-pos" fill="currentColor"/>${label(bx, by + 5, '+', { size: 13, cls: 'qf-on', weight: 700 })}`;
+  s += `<path d="M${top[0]},${top[1] + 40} A40,40 0 0 0 ${r1(top[0] + 40 * Math.sin(ang))},${r1(top[1] + 40 * Math.cos(ang))}" fill="none" stroke="currentColor" stroke-width="1.2"/>${label(top[0] + 10, top[1] + 58, p.angle || 'θ', { italic: true })}`;
+  [60, 110, 160].forEach((y) => { s += arrow(20, y, 80, y, 'qf-acc', 1.6); });
+  return s + label(50, 186, p.label || 'E', { italic: true, weight: 600 });
+}
+// Later units (not used by the gold twins yet): field lines of two charges, an arc of charge, a graph, an electroscope.
+function fieldLines(p) {
+  const qs = (p.charges || [{ x: 110, y: 100, q: 1 }, { x: 210, y: 100, q: -1 }]);
+  let s = '';
+  for (const c of qs.filter((c) => c.q > 0)) for (let k = 0; k < 12; k++) {
+    let x = c.x + 16 * Math.cos((k * Math.PI) / 6), y = c.y + 16 * Math.sin((k * Math.PI) / 6), d = `M${r1(x)},${r1(y)}`;
+    for (let i = 0; i < 300; i++) {
+      let ex = 0, ey = 0;
+      for (const o of qs) { const dx = x - o.x, dy = y - o.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) || 1; ex += (o.q * dx) / r3; ey += (o.q * dy) / r3; }
+      const m = Math.hypot(ex, ey) || 1; x += (3 * ex) / m; y += (3 * ey) / m;
+      if (x < 0 || x > W || y < 0 || y > H || qs.some((o) => o.q < 0 && Math.hypot(x - o.x, y - o.y) < 14)) break;
+      d += ` L${r1(x)},${r1(y)}`;
+    }
+    s += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>`;
+  }
+  return s + qs.map((c) => charge(c.x, c.y, c.q > 0 ? '+' : '−', 13)).join('');
+}
+function arc(p) {
+  const deg = p.degrees || 180, R = 80, cx = 160, cy = 130, a0 = (-90 - deg / 2) * (Math.PI / 180), a1 = (-90 + deg / 2) * (Math.PI / 180);
+  return `<path d="M${r1(cx + R * Math.cos(a0))},${r1(cy + R * Math.sin(a0))} A${R},${R} 0 ${deg > 180 ? 1 : 0} 1 ${r1(cx + R * Math.cos(a1))},${r1(cy + R * Math.sin(a1))}" fill="none" class="qf-pos" stroke="currentColor" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>${label(cx + 10, cy + 16, p.point || 'P', { anchor: 'start', weight: 700 })}${label(cx, cy - R - 12, p.label || '+λ', { italic: true })}`;
+}
+function graph(p) {
+  const pts = p.points || [[0, 2], [1, 2], [2, -1], [3, 1], [4, -2]];
+  const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(0, ...ys), Math.max(0, ...ys)];
+  const X = (x) => 40 + ((x - x0) / (x1 - x0 || 1)) * 250, Y = (y) => 170 - ((y - y0) / (y1 - y0 || 1)) * 140;
+  return `${arrow(36, Y(0), 300, Y(0), 'qf-mut', 1.5)}${arrow(40, 178, 40, 16, 'qf-mut', 1.5)}${label(44, 14, p.y || 'V', { anchor: 'start', italic: true })}${label(304, Y(0) + 4, p.x || 'x', { anchor: 'start', italic: true })}<path d="${pts.map((q, i) => `${i ? 'L' : 'M'}${r1(X(q[0]))},${r1(Y(q[1]))}`).join(' ')}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2.5"/>${(p.marks || []).map((m) => `<circle cx="${r1(X(m[0]))}" cy="${r1(Y(m[1]))}" r="3.5" fill="currentColor"/>${label(X(m[0]), Y(m[1]) - 9, m[2], { size: 12, weight: 600 })}`).join('')}`;
+}
+function electroscope(p) {
+  const spread = p.spread ?? 1;
+  return `<circle cx="160" cy="34" r="12" fill="none" stroke="currentColor" stroke-width="2"/>${line(160, 46, 160, 110, 3)}<circle cx="160" cy="130" r="58" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+    ${line(160, 110, 160 - 22 * spread, 150, 2.5)}${line(160, 110, 160 + 22 * spread, 150, 2.5)}${p.leaves ? label(160 - 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) + label(160 + 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) : ''}`;
+}
+
+const KINDS = {
+  'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
+  'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
+  'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
+  'field-lines': fieldLines, arc, graph, electroscope,
+};
+export const FIGURE_KINDS = Object.keys(KINDS);
+
+/** The SVG for a figure spec, or '' if the kind is unknown. */
+export function figure(spec) {
+  const fn = spec && KINDS[spec.kind];
+  if (!fn) return '';
+  const alt = esc(spec.alt || '');
+  return `<svg class="qf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><title>${alt}</title>${fn(spec.params || {})}</svg>`;
+}

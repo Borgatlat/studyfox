@@ -5,7 +5,7 @@
   "description": "Free SAT & ACT prep: generated practice questions, adaptive practice tests, Desmos, and flashcards.",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node tests/store.test.js && node tests/fox.test.js && node tests/focus.test.js && node tests/skills.test.js && node tests/plan.test.js && node tests/mock.test.js && node tests/party.test.js && node tests/srs.test.js && node tests/courses.test.js && node tests/generators.test.js && node tests/icons.test.js && node mobile/scripts/check-shared.mjs",
+    "test": "node tests/store.test.js && node tests/fox.test.js && node tests/focus.test.js && node tests/skills.test.js && node tests/plan.test.js && node tests/mock.test.js && node tests/party.test.js && node tests/srs.test.js && node tests/courses.test.js && node tests/generators.test.js && node tests/icons.test.js && node tests/em.test.js && node mobile/scripts/check-shared.mjs",
     "icons": "node tools/build-icons.mjs",
     "physics": "node tools/build-physics.mjs",
     "canvas-pages": "node tools/build-canvas-pages.mjs",

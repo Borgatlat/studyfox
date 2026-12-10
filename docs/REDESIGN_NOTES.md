@@ -583,3 +583,53 @@ None yet.
 - Privacy page updated (Google Translate, the cookie); `TERMS_VERSION` is now 2026-12-05. [CHECK] by a parent or lawyer.
 - [CHECK] If a synced account brings a different language from another device, the page switches on the next load, not right away.
   Google's widget isn't in the iPhone app.
+
+## E&M figures and richer explanations (Prompt 10, Dec 10)
+
+- **Figure kit** `js/content/em/figures.js`: `figure({ kind, params, alt })` returns an SVG string with no DOM, so the
+  app can share it. Lines use `currentColor`, colored parts use `.qf-*` classes (css/sims.css, with dark-mode colors),
+  and every figure has `role="img"`, `aria-label` and `<title>`. There are 19 kinds: every kind the gold questions and
+  mistakes use, plus field lines, arcs, V/E–x graphs and an electroscope for later units. A question picture never
+  draws induced charges unless the spec asks for them, so it can't give the answer away.
+- **Shared question code** moved from tools/em-gold into `js/content/em/`: `templates.js` (the six gold twins as remix
+  templates), `mistakes.js`, `concepts.js`, and `bank.js`.
+  - `bank.js` turns a template into a bank question: the usual fields, plus `extra` in the shape of the new
+    `ap_questions.extra` column.
+  - `tools/em-gold/check.mjs` imports from there.
+- **Built-in E&M questions:** the six gold twins appear in AP Physics C: E&M in both mock and live mode
+  (`withLocal`). A server row with the same id replaces the built-in copy.
+- **Migration** `supabase/question_extra.sql` adds `extra jsonb`. **Not run yet.** The app works without it:
+  questions with no `extra` look exactly as before.
+- **Practice bank** (`js/views/ap.js`, rendering in `js/qextra.js`):
+  - Before answering: the picture above the question.
+  - After answering:
+    - the big idea, with an "Explain it like I'm 10" button;
+    - each choice's one-line reason, its full reason, its mistake tag, and "Explain more";
+    - steps with titles and pictures;
+    - common mistakes with pictures, with the one you made first;
+    - "Explain more", including "The ideas behind this" (each idea explained simply, then in physics terms);
+    - a "Try a remix" button. A remix is inserted next, seeded by position, so it is deterministic.
+- **Number choices stay in order:** `shuffled()` keeps `extra.ordered` questions in order, and otherwise moves
+  `extra.choices` along with the choices.
+- **Remixes don't count as bank answers:** they aren't written to `d.ap`, so "Retry missed" and the plan never point
+  at a question that doesn't exist. They still count toward activity and the skill history.
+- **Mistake record** (`js/misconceptions.js`, store key `misconceptions`):
+  - Each entry is `{ n, last, qids (last 10), fixed, streak }`.
+  - A wrong pick tagged with a mistake counts it. A right first try on a question that tests the mistake adds to its
+    streak, and 3 in a row marks it fixed.
+  - Merge rule: the copy changed last wins, and the count never drops.
+  - The "What went wrong?" chips (`mistakeTags`) are unchanged.
+- **"Your mistakes"** on the E&M class page shows the top 4 open mistakes, each with "Practice this", which gives
+  5 remixes aimed at that trap.
+- **Study plan:** retries of questions tied to your top 3 open mistakes come before older misses (`js/plan-data.js`).
+- **Lesson checks:** mcq blocks accept the same optional fields (figure, idea, simple, steps
+  `[{ title, text, figure }]`, mistakes, more, concepts, and short / more / mistake on choices), and the lesson player
+  renders them. `validateBlock` checks figure kinds, step text and mistake text. No lesson uses them yet; Prompts 12–14
+  will add them.
+- **Fixed in passing:** `rich()` turned newlines inside KaTeX's SVG paths (for example √) into `<br>`, which caused
+  console errors.
+- **Tests:** `tests/em.test.js` covers every figure kind, old questions without `extra`, shuffling, remix determinism,
+  Practice this, the mistake record and its merge, and the lesson block fields. `tests/store.test.js` has a sync test
+  for `misconceptions`.
+- **Browser check:** 375 px in dark mode and desktop in light mode, with no new console errors. Because onboarding
+  asks the user to agree to the Terms, the check mounted the views directly instead of clicking through it.

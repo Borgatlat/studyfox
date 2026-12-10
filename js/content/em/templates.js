@@ -1,5 +1,6 @@
 // The 6 gold twins: original StudyFox questions modeled on the skill and trap of a private reference question
-// (docs/courses/EM_QUESTION_STYLE.md). Each one is a template:
+// (docs/courses/EM_QUESTION_STYLE.md). DOM-free, shared by the website, the app and tools/em-gold/check.mjs.
+// Each one is a template:
 //   make(p)    builds the full question from parameters: stem, figure, choices (each with why, "explain more" and,
 //              for wrong ones, the mistake id from mistakes.mjs), steps with figures, common mistakes, Explain more
 //   params(r)  picks fresh parameters for a remix, from a random function r()
@@ -79,7 +80,7 @@ const pendulum = {
         { title: 'The bead is still, so the pulls balance.', text: 'The bead is at rest, so the forces balance. Split the tension into parts. Vertical: $T\\cos\\theta = mg$. Horizontal: $T\\sin\\theta = qE$.',
           figure: { kind: 'force-components', params: { force: 'T', parts: ['T cos θ up', 'T sin θ left'] }, alt: 'The tension arrow split into an upward part T cos θ, which balances mg, and a sideways part T sin θ, which balances qE.' } },
         { title: 'Find the one number that sets the angle.', text: 'Divide the horizontal equation by the vertical one; $T$ cancels: $\\tan\\theta = \\frac{qE}{mg}$. The angle stays the same only if $\\frac{qE}{mg}$ stays the same.',
-          figure: { kind: 'force-triangle', params: { legs: ['mg', 'qE'], angle: 'θ' }, alt: 'A right triangle with a vertical side mg and a horizontal side qE. The angle at the top is θ, and tan θ = qE/mg.' } },
+          figure: { kind: 'force-triangle', params: { legs: ['qE', 'mg'], angle: 'θ' }, alt: 'A right triangle with a vertical side mg and a horizontal side qE. The angle at the top is θ, and tan θ = qE/mg.' } },
         { title: 'See what the new gravity does by itself.', text: `There, $g$ becomes $${gTxt}$. With nothing else changed, $\\frac{qE}{m(${gTxt})} = ${fx(1 / G)}\\cdot\\frac{qE}{mg}$. To bring it back, $\\frac{q}{m}$ must be multiplied by $${fx(G)}$.`,
           figure: { kind: 'force-triangle-compare', params: { left: 'Earth: θ', right: p.weaker ? 'smaller mg: bigger angle' : 'bigger mg: smaller angle' }, alt: `Two force triangles. On Earth the angle is θ. With ${p.weaker ? 'weaker gravity the vertical side is shorter, so the angle is bigger' : 'stronger gravity the vertical side is longer, so the angle is smaller'}.` } },
         { title: 'Test each choice.', text: `Test each choice by how it changes $\\frac{qE}{mg}$. ${choices.map((c) => `"${c.text.replace(/\.$/, '')}" gives $\\times ${fx(c.val)}$.`).join(' ')} Only "${act(M, C).replace(/\.$/, '')}" gives exactly 1.`,
@@ -258,7 +259,7 @@ const coulomb = {
       ...ordered(vals),
       steps: [
         { title: 'Get the rule and the distances.', text: `Coulomb's law gives the size of the force between two charges: $F = \\frac{k|q_1q_2|}{r^2}$, with $k = 8.99\\times10^9\\ \\text{N·m}^2/\\text{C}^2$. Convert microcoulombs: $1\\ \\mu\\text{C} = 10^{-6}$ C. Both other beads are $${rr}$ m from the origin.`,
-          figure: { kind: 'charges-axes', params: { highlight: 'distances', r: p.r }, alt: `The two outer beads, each ${rr} m from the origin, one along each axis.` } },
+          figure: { kind: 'charges-axes', params: { charges: [{ at: [0, 0], q: qtxt(p.q0) }, { at: [p.r, 0], q: qtxt(p.q1) }, { at: [0, p.r], q: qtxt(p.q2) }], unit: 'm', distances: true }, alt: `The two outer beads, each ${rr} m from the origin, one along each axis.` } },
         { title: 'Find the push from the bead on the x-axis.', text: `Force from the $${qtex(p.q1)}$ bead: $F_1 = \\frac{(8.99\\times10^9)(${Math.abs(p.q0)}.0\\times10^{-6})(${Math.abs(p.q1)}.0\\times10^{-6})}{(${rr})^2} = ${sig2(F1)}$ N. The charges ${p.q0 * p.q1 > 0 ? 'have the same sign, so they repel' : 'have opposite signs, so they attract'}: this force on the origin bead points in the $${dir1}$ direction.`,
           figure: { kind: 'force-arrows', params: { at: [0, 0], forces: [`F₁ = ${sig2(F1)} N toward ${dir1}`] }, alt: `At the origin, an arrow of ${sig2(F1)} N pointing ${lr}.` } },
         { title: 'Find the push from the bead on the y-axis.', text: `Force from the $${qtex(p.q2)}$ bead: $F_2 = \\frac{(8.99\\times10^9)(${Math.abs(p.q0)}.0\\times10^{-6})(${Math.abs(p.q2)}.0\\times10^{-6})}{(${rr})^2} = ${sig2(F2)}$ N. The charges ${p.q0 * p.q2 > 0 ? 'have the same sign, so they repel' : 'have opposite signs, so they attract'}: this force points in the $${dir2}$ direction.`,

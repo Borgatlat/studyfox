@@ -1,4 +1,5 @@
 // Feeds the study plan (js/plan.js) from the student's saved work: skills, misses, lessons and flashcards. No DOM.
+import { openMistakes } from './misconceptions.js';
 import { store } from './store.js';
 import { dayKey } from './days.js';
 import { COURSES } from './content/courses.js';
@@ -29,7 +30,11 @@ export function planInputs(d, plan, now = Date.now()) {
       : COURSES.flatMap((x) => x.lessons.map((l) => [x, l])).find(([x, l]) => l.practice?.test === plan.test && l.practice.skills?.includes(s.skill) && !d.learned[`${x.id}/${l.id}`]);
     if (hit?.[1]) lessons[s.key] = { course: hit[0].id, lid: hit[1].id, title: hit[1].title, min: hit[1].mins || 10 };
   }
-  const misses = (c ? Object.entries(d.ap || {}).filter(([, x]) => x.cid === c.id && !x.c) : Object.entries(d.mistakes).filter(([, m]) => m.test === plan.test)).sort((a, b) => a[1].ts - b[1].ts).map(([id]) => id);
+  // Oldest misses first, except that questions where the student fell for one of their top open mistakes
+  // (js/misconceptions.js) come before the rest, so retries aim at real weak spots.
+  const hot = new Set(openMistakes(d, 3).flatMap((m) => m.qids));
+  const misses = (c ? Object.entries(d.ap || {}).filter(([, x]) => x.cid === c.id && !x.c) : Object.entries(d.mistakes).filter(([, m]) => m.test === plan.test))
+    .sort((a, b) => hot.has(String(b[0])) - hot.has(String(a[0])) || a[1].ts - b[1].ts).map(([id]) => id);
   const seen = (s) => d.setProgress[s.id]?.last || 0, has = (s, x) => `${s.tag || ''} ${s.title || ''}`.includes(x);
   const fits = (s) => (c ? has(s, c.title.replace(/^AP /, '')) : has(s, plan.test));
   const decks = [...d.sets, ...BUILTIN_DECKS].filter((s) => s.cards?.length);

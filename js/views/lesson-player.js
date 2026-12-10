@@ -7,6 +7,8 @@ import { store } from '../store.js';
 import { setting } from '../content/settings.js';
 import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
+import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt } from '../qextra.js';
+import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
 import { mountSim } from '../ui/sims/index.js';
@@ -54,15 +56,26 @@ export function mountLessonPlayer(host, opts) {
     const q = { choices: b.choices.map((c) => c.text), answer: b.answer, choiceExpl: b.choices.map((c) => c.why || '') };
     const notes = choiceNotes(q);
     const last = s.wrong[s.wrong.length - 1];
-    return `<div class="lb-q">${tex(b.q)}</div>
+    const x = mcqExtra(b), rich = (t) => tex(String(t || ''));
+    return `${stemFigureHTML(x)}<div class="lb-q">${tex(b.q)}</div>
       <ol class="choices">${b.choices.map((c, i) => {
         const cls = s.done && i === b.answer ? 'correct' : s.wrong.includes(i) ? 'wrong' : '';
         return `<li class="${cls}"><button class="choice" data-act="mcq" data-v="${i}" ${s.done || s.wrong.includes(i) ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${tex(c.text)}</span></button></li>`;
       }).join('')}</ol>
       ${!s.done && last != null ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${notes[last].why ? tex(notes[last].why) : 'Take another look.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
-      ${s.done ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
+      ${s.done && x.extra ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}${ideaHTML(x, rich)}${choicesXHTML(x, s.wrong[0] ?? null, rich)}${stepsXHTML(x, rich) || ''}${mistakesHTML(x, rich, mistakeAt(x, s.wrong[0]))}${moreHTML(x, rich)}` : ''}
+      ${s.done && !x.extra ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
         ${cfg.explain_every_choice && notes.some((n) => n.why) ? `<details class="choice-why"${s.wrong.length ? ' open' : ''}><summary>${icon('clipboard')} Why each choice is right or wrong</summary><ol>${b.choices.map((c, i) => `<li class="${i === b.answer ? 'right' : s.wrong.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${i === b.answer ? '<span class="tag good">Correct</span>' : s.wrong.includes(i) ? '<span class="tag bad">You picked</span>' : ''}</div><div class="cw-why">${notes[i].why ? tex(notes[i].why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}` : ''}`;
+  }
+
+  // A check block with the richer fields (figure, idea, simple, steps [{ title, text, figure }], mistakes, more,
+  // concepts, and short / more / mistake on choices) in the shape js/qextra.js reads. extra is null for plain checks.
+  function mcqExtra(b) {
+    const rich = b.figure || b.idea || b.simple || b.more || b.mistakes?.length || b.steps?.length || b.choices.some((c) => c.short || c.more || c.mistake);
+    return { choices: b.choices.map((c) => c.text), answer: b.answer, choiceExpl: b.choices.map((c) => c.why || ''), steps: b.steps?.map((t) => t.text) || null,
+      extra: rich ? { figure: b.figure || null, idea: b.idea || '', simple: b.simple || '', more: b.more || '', concepts: b.concepts || [], mistakes: b.mistakes || [],
+        steps: (b.steps || []).map((t) => ({ title: t.title || '', figure: t.figure || null })), choices: b.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null })) } : null };
   }
 
   function multiHTML(b, s) {
@@ -226,7 +239,9 @@ export function mountLessonPlayer(host, opts) {
   function act(t, i) {
     const b = flat[i]?.b, s = st[i];
     const a = t.dataset.act, v = +t.dataset.v;
-    if (a === 'mcq' && !s.done) { if (v !== b.answer) s.wrong.push(v); settle(i, v === b.answer); return paint(i); }
+    if (a === 'mcq' && !s.done) {
+      if (v !== b.answer) { s.wrong.push(v); noteMistake(store.data(), b.choices[v]?.mistake, `lesson:${b.q.slice(0, 40)}`); } else if (!s.wrong.length) noteRight(store.data(), b.choices.filter((c, i) => i !== b.answer).map((c) => c.mistake).filter(Boolean));
+      settle(i, v === b.answer); return paint(i); }
     if (a === 'multi' && !s.done) { s.picked = s.picked.includes(v) ? s.picked.filter((x) => x !== v) : [...s.picked, v]; s.last = null; return paint(i); }
     if (a === 'check') {
       if (b.type === 'multi') { s.last = gradeMulti(b, s.picked); settle(i, s.last.ok); }

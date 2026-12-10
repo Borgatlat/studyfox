@@ -1,5 +1,5 @@
 // The E&M mistake catalog. Every wrong answer choice names one of these ids, so when a student picks it, StudyFox can
-// record the mistake (not just "wrong") and later offer practice aimed at it. Prompt 10 moves this to js/content/.
+// record the mistake (not just "wrong") and later offer practice aimed at it. Shared by the website and tools/em-gold/check.mjs.
 //   name: what the student sees in "Your mistakes"
 //   idea: the wrong belief, in one sentence
 //   fix: the right idea to practice

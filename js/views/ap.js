@@ -18,16 +18,25 @@ import { sfIcon, uiIcon } from '../ui/icon.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
+import { EM_COURSE, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
+import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
+import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
 
 const client = () => (cloudEnabled ? db() : null);
 // Mock mode (localhost) uses a small sample bank; the real bank lives in StudyFox's Supabase.
-export const apCounts = () => (DATA_MODE === 'mock' ? Promise.resolve(mockApCounts()) : bankCounts(client()));
-export const apQuestions = (cid) => (DATA_MODE === 'mock' && MOCK_AP[cid] ? Promise.resolve(MOCK_AP[cid].map((x) => ({ ...x }))) : bankQuestions(client(), cid));
+export const apCounts = () => (DATA_MODE === 'mock' ? Promise.resolve(mockApCounts()) : bankCounts(client())).then((c) => {
+  const out = { ...c }, em = { ...(out[EM_COURSE] || {}) };
+  if (!Object.keys(em).length) for (const q of withLocal(EM_COURSE, [])) em[q.unit] = (em[q.unit] || 0) + 1;
+  out[EM_COURSE] = em;
+  return out;
+});
+// E&M also has built-in questions (js/content/em/bank.js), shown in both modes.
+export const apQuestions = (cid) => (DATA_MODE === 'mock' && (MOCK_AP[cid] || cid === EM_COURSE) ? Promise.resolve((MOCK_AP[cid] || []).map((x) => ({ ...x }))) : bankQuestions(client(), cid)).then((qs) => withLocal(cid, qs));
 export { pickAP, recordAP };
 
 // Plain-text question fields: escape, write \$ for a literal dollar sign, and $...$ for math.
 const unesc = (x) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-export const rich = (s) => tex(esc(s).replace(/\\\$/g, '&#36;').replace(/\$([^$]+)\$/g, (m, x) => '$' + unesc(x) + '$')).replace(/\n/g, '<br>');
+export const rich = (s) => tex(esc(s).replace(/\\\$/g, '&#36;').replace(/\$([^$]+)\$/g, (m, x) => '$' + unesc(x) + '$')).replace(/\n(?![^<]*>)/g, '<br>'); // not inside tags (KaTeX's SVG paths have newlines)
 
 const apData = apDone;
 const unitOrder = apUnits;
@@ -169,6 +178,7 @@ export function apCourseView(main, { course: cid }) {
           ${units.length > 1 ? '<button type="button" class="go line ap-mixed" data-start="*">Mixed review from every unit</button>' : ''}
         </div>
         <aside class="cp-side" aria-label="More for this class">
+          ${mistakesBox(course.id)}
           ${hard ? '' : `<div class="cp-box">
             <span class="ap-side-h">${sfIcon('flashcards', 32)}<b>Flashcards</b></span>
             ${decks.map((d) => { const k = store.data().setProgress?.[d.id]?.session?.known?.length || 0; return `<a class="cp-link" href="#/flashcards/${encodeURIComponent(d.id)}"><span><b>${esc(d.title)}</b><span>${d.cards.length} cards · ${k ? `you know ${k}` : 'not started'}</span></span></a>`; }).join('')}
@@ -182,12 +192,26 @@ export function apCourseView(main, { course: cid }) {
     host()._units = units;
   }
 
-  function start(pool, title) {
-    const qs = pickAP(pool, st.count, st.mode);
-    if (!qs.length) return toast(st.mode === 'missed' ? 'Nothing missed here yet.' : st.mode === 'new' ? "You've done every question here. Try New first." : 'No questions here yet.');
+  // "Your mistakes": traps this student fell for that this class can drill, with a button to practice each.
+  function mistakesBox(id) {
+    if (id !== EM_COURSE) return '';
+    const list = openMistakes(store.data()).filter((m) => templatesFor(m.id).length).slice(0, 4);
+    if (!list.length) return '';
+    return `<div class="cp-box qx-yours"><span class="ap-side-h">${sfIcon('mistakes', 32)}<b>Your mistakes</b></span>
+      ${list.map((m) => `<div class="qx-yours-i"><span><b>${esc(mistakeName(m.id))}</b><span>${m.n} time${m.n === 1 ? '' : 's'}${m.streak ? ` · ${m.streak} of 3 right since` : ''}</span></span><button type="button" class="go line sm" data-mistake="${esc(m.id)}">Practice this</button></div>`).join('')}
+      <p class="ap-fast-n">Get 3 in a row right and it's marked fixed.</p></div>`;
+  }
+
+  function begin(qs, title) {
     st.session = { title, qs: qs.map((q) => ({ ...q })), i: 0, picked: null, right: 0, log: [] };
     st.look = lookOnByDefault(); setLook(st.look ? lookStyle('AP') : null);
     drawQ();
+  }
+
+  function start(pool, title) {
+    const qs = pickAP(pool, st.count, st.mode);
+    if (!qs.length) return toast(st.mode === 'missed' ? 'Nothing missed here yet.' : st.mode === 'new' ? "You've done every question here. Try New first." : 'No questions here yet.');
+    begin(qs, title);
   }
 
   // Solution steps, if the question has them.
@@ -210,7 +234,7 @@ export function apCourseView(main, { course: cid }) {
         <div class="ap-qbar" aria-hidden="true"><i style="width:${(100 * s.i) / s.qs.length}%"></i></div>
         <section class="qp-card" aria-label="Question">
           <div class="qp-top"><b>Question ${s.i + 1}</b><span class="grow"></span>${q.hint && fb.show_hint_button && !shown && !s.hint ? '<button type="button" class="qp-tool" id="apHint">Hint</button>' : ''}</div>
-          <div class="qp-stem">${rich(q.stem)}</div>
+          ${stemFigureHTML(q)}<div class="qp-stem">${rich(q.stem)}</div>
           <div class="qp-choices" role="radiogroup" aria-label="Answer choices">${q.choices.map((c, i) => {
             const cls = shown ? (i === q.answer ? 'right' : i === s.picked || i === s.firstWrong ? 'wrong' : '') : i === s.firstWrong ? 'wrong struck' : '';
             return `<div class="qp-ch-row"><button type="button" class="qp-ch ${cls}" role="radio" aria-checked="${i === s.picked}" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="qp-l">${L(i)}</span><span class="qp-t">${rich(c)}</span></button></div>${shown && s.peek === i ? `<div class="qp-opt ${i === q.answer ? 'right' : ''}"><div class="qp-why">${choiceNoteHTML(q, i, rich)}</div></div>` : ''}`;
@@ -220,9 +244,13 @@ export function apCourseView(main, { course: cid }) {
           ${!shown ? `<p class="qp-note">Pick an answer. Keys A to ${L(q.choices.length - 1)} work too.</p>` : `<div class="qp-expl">
             <div class="qp-expl-h"><h3>Step-by-step explanation</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? `Right${s.firstWrong != null ? ' on the second try' : ''}.` : `The answer is ${L(q.answer)}.`}</span></div>
             <p class="qp-note">Tap any choice above to see why it's right or wrong.</p>
-            ${choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
-            ${(() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
+            ${ideaHTML(q, rich)}
+            ${q.extra?.choices ? choicesXHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich) : choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
+            ${stepsXHTML(q, rich) ?? (() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
             ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${rich(q.expl)}</div>` : ''}
+            ${mistakesHTML(q, rich, mistakeAt(q, s.picked === q.answer ? s.firstWrong : s.picked))}
+            ${moreHTML(q, rich)}
+            ${q.extra?.template ? `<div class="qx-remix"><span><b>Want another like this?</b> Same idea, new numbers.</span><button type="button" class="go line" data-remix>Try a remix</button></div>` : ''}
             <p class="qp-end">End of explanation</p>
             ${s.picked !== q.answer || s.firstWrong != null ? whatWentWrongHTML('ap:' + q.id) : ''}
           </div>`}
@@ -243,6 +271,7 @@ export function apCourseView(main, { course: cid }) {
     // One retry (question_feedback.second_try): the first miss is what counts for progress.
     if (!ok && s.firstWrong == null && setting('question_feedback').second_try) {
       s.firstWrong = i;
+      noteMistake(store.data(), mistakeAt(q, i), q.id);
       recordAP(cid, q, false); store.save();
       s.log.push({ q, a: i, ok: false });
       return drawQ();
@@ -250,6 +279,7 @@ export function apCourseView(main, { course: cid }) {
     s.picked = i;
     if (s.firstWrong != null) return drawQ();
     if (ok) s.right++;
+    if (ok) noteRight(store.data(), mistakeIds(q)); else noteMistake(store.data(), mistakeAt(q, i), q.id);
     s.log.push({ q, a: i, ok });
     recordAP(cid, q, ok);
     store.save();
@@ -276,7 +306,7 @@ export function apCourseView(main, { course: cid }) {
       </div>
       <div class="sr-ctas"><button type="button" class="go green lg" id="apAgain">Another set</button><button type="button" class="go lg" id="apBack3">Back to units</button></div>
       ${missed.length ? `<h2 class="qb-h2 ap-rev-h">What you missed</h2><div class="sr-list">${missed.map(({ q, a }) => `<details class="sr-item ap-miss"><summary class="sr-row"><span class="dot no"></span><span class="s">${esc(q.concept || q.unit)}<small>${esc(q.unit)}</small></span><span class="why">See why</span>${uiIcon('chevron-down')}</summary>
-        <div class="sr-body"><div class="qp-stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
+        <div class="sr-body">${stemFigureHTML(q)}<div class="qp-stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
         ${choiceFeedbackHTML(q, a, rich, { open: true })}
         <div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>${stepsHTML(q)}${whatWentWrongHTML('ap:' + q.id)}</div></details>`).join('')}</div>` : ''}`;
     st.lastPool = st.lastPool || null;
@@ -285,6 +315,17 @@ export function apCourseView(main, { course: cid }) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-act="look"]')) { st.look = !st.look; setLook(st.look ? lookStyle('AP') : null); return drawQ(); }
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
+    if (e.target.closest('[data-remix]')) {
+      // A remix goes in right after this question. Seeded by position, so the same set gives the same remixes.
+      const s = st.session, q = s.qs[s.i];
+      s.remixes = (s.remixes || 0) + 1;
+      const rq = remixOf(q, 1000 * (s.i + 1) + s.remixes);
+      if (!rq) return;
+      s.qs.splice(s.i + 1, 0, rq);
+      return next();
+    }
+    const mk = e.target.closest('[data-mistake]');
+    if (mk) { const qs = practiceFor(mk.dataset.mistake, 5); if (!qs.length) return toast('No practice for this one yet.'); st.lastPool = null; return begin(qs, `Practice: ${mistakeName(mk.dataset.mistake)}`); }
     const pk = e.target.closest('[data-apeek]');
     if (pk) { const i = +pk.dataset.apeek; st.session.peek = st.session.peek === i ? null : i; return drawQ(); }
     const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack,#apBack2,#apBack3');
@@ -314,7 +355,7 @@ export function apCourseView(main, { course: cid }) {
     }
     if (t.dataset.pick) return pick(+t.dataset.pick);
     if (t.id === 'apNext') return next();
-    if (t.id === 'apAgain') return start(st.lastPool, st.lastTitle);
+    if (t.id === 'apAgain') return st.lastPool ? start(st.lastPool, st.lastTitle) : drawIndex();
     if (['apQuit', 'apBack', 'apBack2', 'apBack3'].includes(t.id)) { st.session = null; return drawIndex(); }
   });
   const onKey = (e) => {

@@ -63,7 +63,7 @@ Each gets extra practice and a gold twin.
 
 Every explanation is written so a 10-year-old can follow the idea and an AP student can follow the math: a big idea in
 one sentence, an "Explain it like I'm 10" version with an everyday comparison, plain step titles, a plain one-liner for
-every choice, and every hard word explained twice (simply, then properly) from `tools/em-gold/concepts.mjs`.
+every choice, and every hard word explained twice (simply, then properly) from `js/content/em/concepts.js`.
 
 ## Twin rules
 

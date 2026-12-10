@@ -8,6 +8,8 @@
 //   text     { html }
 //   callout  { kind: 'tip' | 'rule' | 'warning' | 'example' | 'key', title?, html }
 //   mcq      { q, choices: [{ text, why }], answer, hint? }          one right answer; `why` explains each choice
+//            optional: figure { kind, params, alt } (js/content/em/figures.js), idea, simple, more, concepts [ids],
+//            steps [{ title, text, figure }], mistakes [{ id, text }], and short / more / mistake on each choice (js/qextra.js)
 //   multi    { q, choices: [{ text, correct, why }], hint? }         select every correct choice
 //   input    { q, answers: [..], numeric?, tolerance?, placeholder?, why, hint?, mistakes?: [{ answer, why }] }
 //            `mistakes` lists common wrong answers and the slip that produces each one
@@ -22,6 +24,7 @@
 //   sim      { kind, params?, try? }                                    a physics simulation (js/ui/sims/index.js
 //            lists the kinds and their params); try is a "Try this:" prompt under it
 //   break    { title? }                                                new screen
+import { FIGURE_KINDS } from './em/figures.js';
 
 export const BLOCK_TYPES = {
   text: { label: 'Text', interactive: false, template: () => ({ type: 'text', html: '<p></p>' }) },
@@ -125,6 +128,11 @@ export function validateBlock(b) {
     if (!b.q) p.push('Add the question.');
     if (!b.choices || b.choices.length < 2 || b.choices.some((c) => !String(c.text).trim())) p.push('Fill in every choice.');
     if (!(b.answer >= 0 && b.answer < (b.choices || []).length)) p.push('Pick the correct choice.');
+    // Optional richer fields (js/qextra.js): a figure, titled steps with figures, mistakes, Explain more.
+    const figs = [b.figure, ...(b.steps || []).map((x) => x?.figure)].filter(Boolean);
+    if (figs.some((f) => !FIGURE_KINDS.includes(f.kind))) p.push('A figure has an unknown kind.');
+    if (b.steps != null && (!Array.isArray(b.steps) || b.steps.some((x) => !String(x?.text || '').trim()))) p.push('Every step needs text.');
+    if (b.mistakes != null && (!Array.isArray(b.mistakes) || b.mistakes.some((m) => !m?.text))) p.push('Every common mistake needs text.');
   }
   if (b.type === 'multi') {
     if (!b.q) p.push('Add the question.');
