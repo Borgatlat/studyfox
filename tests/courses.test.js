@@ -2,6 +2,7 @@
 // unbalanced $...$ math (a stray dollar sign breaks KaTeX rendering), and unknown subjects or icons.
 import { COURSES, SUBJECTS } from '../js/content/courses.js';
 import { icon } from '../js/icons.js';
+import { validateBlock } from '../js/content/blocks.js';
 
 const bad = [];
 const fail = (where, msg) => bad.push(`${where}: ${msg}`);
@@ -26,6 +27,12 @@ for (const c of COURSES) {
     if (!l.title || !l.body) fail(where, 'missing title or body');
     if (!(l.mins > 0)) fail(where, 'missing mins');
     const texts = [l.body];
+    // Interactive lessons: every block valid, and every text in it checked like the body.
+    for (const b of l.blocks || []) {
+      for (const p of validateBlock(b)) fail(where, `${b.type} block: ${p}`);
+      const strs = (o) => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(strs) : []);
+      texts.push(...strs(b));
+    }
     if (l.check) {
       const k = l.check;
       if (k.choices?.length !== 4) fail(where, `quick check has ${k.choices?.length} choices`);

@@ -9,6 +9,13 @@ export const EM_CONDUCTORS = {
   id: 'conductors-equilibrium',
   title: 'Conductors in electrostatic equilibrium',
   mins: 18,
+  // Short version for anything that shows lessons as plain text (older app versions, search). The lesson itself is `blocks`.
+  body: R`<ul>
+  <li>In electrostatic equilibrium, the field inside a conductor's material is zero, and any extra charge sits on its surface.</li>
+  <li>Just outside, the field is perpendicular to the surface, with size $E = \frac{\sigma}{\varepsilon_0}$.</li>
+  <li>The whole conductor is one equipotential. For a charged sphere, $V = \frac{kQ}{R}$ everywhere inside, not zero.</li>
+  <li>A charge $+q$ in a cavity puts $-q$ on the inner surface. Joined conductors share one potential, so charge piles up where the surface curves most.</li>
+</ul>`,
   blocks: [
     { type: 'break', title: 'Why a car is safe in lightning' },
     { type: 'reveal', prompt: 'Lightning hits a car. The people inside are usually fine, even though millions of volts hit the metal. Why do you think the charge stays on the outside?', label: 'Show me', html: R`<p>Charges in metal are free to move, and they push each other as far apart as they can. They end up on the <b>outside surface</b>, and the field inside the metal box cancels to zero. That's the whole lesson in one picture: a conductor arranges its charge so the field inside it is zero.</p>` },
