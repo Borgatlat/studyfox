@@ -1,5 +1,6 @@
 // AP science courses: Biology, Chemistry, Environmental Science, and the four Physics courses.
 import { rule, tip, worked } from './lesson-kit.js';
+import { EM_CONDUCTORS } from './lessons/em-conductors.js';
 
 export const AP_SCIENCE_COURSES = [
   {
@@ -824,6 +825,7 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
 ${worked('Example', '<p>If $V(x) = 3x^2$ volts, then $E_x = -\\frac{dV}{dx} = -6x$ V/m.</p>')}`,
         check: { q: 'If $V(x) = 5x^3$, what is $E_x$?', choices: ['$15x^2$', '$-15x^2$', '$-5x^3$', '$\\frac{5}{4}x^4$'], answer: 1, why: '$E_x = -\\frac{dV}{dx} = -15x^2$.' },
       },
+      EM_CONDUCTORS, // the sample interactive lesson (docs/courses/AP_PHYSICS_C_EM.md)
       {
         id: 'conductors',
         title: 'Conductors, capacitors, and dielectrics',
