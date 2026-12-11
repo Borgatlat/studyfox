@@ -21,3 +21,15 @@
 - The r02 twin asks for a final charge instead of a ranking: after A touches B and then B touches C, B and C always tie, so every wrong method gave the same ranking. The skill and the "halving instead of sharing" trap are unchanged.
 - Figures: spheres can carry their own rod, ground wire and charge label; `point` draws a small fixed charge instead of a rod; the electroscope can show a rod, a grounding finger and a caption. Fixed: the plates meter printed "true" when `meter: true`.
 - New mistakes: `share-halve`, `positive-moves`.
+
+## E&M Unit 8 lesson questions (lessons 2–5)
+- Every E&M template now has a `lesson` (1–10, from `docs/courses/AP_PHYSICS_C_EM.md`). Older templates get theirs from `LESSON_OF` in `js/content/em/all.js`; new ones set it themselves.
+- The practice page groups E&M questions by lesson name (`EM_LESSONS` in `bank.js`). The template's own skill moves to `extra.skill`.
+- `js/content/em/unit8-lessons.js` adds 11 original questions (not twins):
+  - Lesson 2: charge accelerating in a field, scaling a point charge's field, zero field outside two opposite charges.
+  - Lesson 3: field on a ring's axis, setting up the integral for a charged rod.
+  - Lesson 4: flux through a tilted surface, flux through a closed surface, flux through one face of a cube.
+  - Lesson 5: inside and outside a charged ball, two charged sheets, a ball with changing charge density.
+- New figure kinds: ring, rod-point, flux-surface, gauss-surface, cube, sheets, sphere-r; the plates figure can show a particle.
+- New key ideas: flux, Gauss's law, charge density, integral, acceleration. New mistakes: wrong-mass, wrong-limits, outside-counts, whole-flux, inside-like-point, flux-angle, closed-zero, sheet-conductor, assume-uniform.
+- Still to write: more questions for lessons 1, 7, 9 and 10 (capacitors, stored energy, series/parallel, dielectrics).

@@ -1,111 +1,58 @@
 # Question check report
 
-`node tools/qcheck/run.mjs tools/qcheck/fixtures/broken.mjs`. 7 templates, each checked as its gold version plus 40 remixes.
+`node tools/qcheck/run.mjs `. 43 templates, each checked as its gold version plus 40 remixes.
 Copying was checked against the private reference questions (only percentages are shown here).
 
-**7 of 7 failed.**
+**All 43 pass.**
 
 | Template | Concept | Gold | Remixes ok | Different remixes | Answer positions | Overlap with reference |
 |---|---|---|---|---|---|---|
-| broken-wrong-key | Dielectric with the battery disconnected | FAIL | 0/40 | 20 | 2 | phrases 8%, words 16% |
-| broken-trap-mismatch | Net Coulomb force from perpendicular forces | FAIL | 0/40 | 40 | 2 | phrases 0%, words 12% |
-| broken-leans | Potential from two charges at different distances | FAIL | 0/40 | 19 | 3 | phrases 2%, words 23% |
-| broken-no-figure | Charged pendulum in a uniform field | FAIL | 0/40 | 37 | 4 | phrases 2%, words 26% |
-| broken-figure-labels | Grounding a conductor vs an insulator | FAIL | 0/40 | 39 | 4 | phrases 2%, words 27% |
-| broken-unclear | Signs of potential energy and work | FAIL | 0/40 | 27 | 4 | phrases 5%, words 18% |
-| broken-position | Grounding a conductor vs an insulator | FAIL | 0/40 | 39 | 4 | phrases 2%, words 27% |
+| em-gold-1 | Charged pendulum in a uniform field | ok | 40/40 | 37 | 4 | phrases 2%, words 26% |
+| em-gold-2 | Grounding a conductor vs an insulator | ok | 40/40 | 39 | 4 | phrases 2%, words 27% |
+| em-gold-3 | Signs of potential energy and work | ok | 40/40 | 27 | 4 | phrases 5%, words 18% |
+| em-gold-4 | Net Coulomb force from perpendicular forces | ok | 40/40 | 40 | 2 | phrases 0%, words 12% |
+| em-gold-5 | Potential from two charges at different distances | ok | 40/40 | 19 | 3 | phrases 2%, words 23% |
+| em-gold-6 | Dielectric with the battery disconnected | ok | 40/40 | 20 | 2 | phrases 8%, words 16% |
+| em-u8-zero-point | Where the field from two charges is zero | ok | 40/40 | 36 | 4 | not checked |
+| em-u8-triangle | Net force on a corner of an equilateral triangle | ok | 40/40 | 12 | 2 | not checked |
+| em-u8-attract-proof | What a push or a pull proves about charge | ok | 40/40 | 28 | 4 | not checked |
+| em-u8-square | Direction of the net force on a corner of a square | ok | 40/40 | 40 | 5 | not checked |
+| em-u8-hanging | Thread tension with a charge below | ok | 40/40 | 29 | 4 | not checked |
+| em-u8-arc-direction | Field direction at the center of a charged arc | ok | 40/40 | 39 | 4 | not checked |
+| em-u8-two-arcs | Comparing the fields of two charged arcs | ok | 40/40 | 8 | 2 | not checked |
+| em-u8-lines-strong | Reading field strength from field lines | ok | 40/40 | 31 | 5 | not checked |
+| em-u9-tetra-total | Total potential energy of four charges | ok | 40/40 | 6 | 3 | not checked |
+| em-u9-release | Energy of a charge released from a group | ok | 40/40 | 6 | 2 | not checked |
+| em-u9-same-volt | Particles pushed through the same voltage | ok | 40/40 | 34 | 4 | not checked |
+| em-u9-sign-du | Sign of the change in potential energy | ok | 40/40 | 40 | 4 | not checked |
+| em-u9-uniform-k | Kinetic energy gained in a uniform field | ok | 40/40 | 26 | 2 | not checked |
+| em-u9-flipped | Potential energy when every sign is flipped | ok | 40/40 | 36 | 4 | not checked |
+| em-u9-speed | Speed from energy conservation near a charge | ok | 40/40 | 35 | 4 | not checked |
+| em-u9-path-graph | Potential along a path past two equal charges | ok | 40/40 | 30 | 4 | not checked |
+| em-u9-dipole-points | Potential at points equally far from opposite charges | ok | 40/40 | 26 | 4 | not checked |
+| em-u9-equi-move | Which way a released charge moves | ok | 40/40 | 30 | 4 | not checked |
+| em-u9-vx-slope | Ranking field strength from a V–x graph | ok | 40/40 | 30 | 4 | not checked |
+| em-u10-electroscope | Charging an electroscope by induction | ok | 40/40 | 28 | 4 | not checked |
+| em-u10-share-rank | Charge after identical spheres touch in turn | ok | 40/40 | 6 | 2 | not checked |
+| em-u10-share-times | One sphere's charge over a series of touches | ok | 40/40 | 37 | 4 | not checked |
+| em-u10-ground-order | When the ground wire is removed matters | ok | 40/40 | 29 | 4 | not checked |
+| em-u10-grounded-near | Net charge of a grounded conductor near a charge | ok | 40/40 | 34 | 4 | not checked |
+| em-u10-plate-voltage | Voltage across a parallel-plate capacitor | ok | 40/40 | 36 | 4 | not checked |
+| em-u10-induction-reason | Why a sphere charged by induction has its sign | ok | 40/40 | 28 | 4 | not checked |
+| em-l2-accel | Acceleration of a charge in a uniform field | ok | 40/40 | 36 | 4 | not checked |
+| em-l2-field-ratio | Scaling the field of a point charge | ok | 40/40 | 8 | 2 | not checked |
+| em-l2-zero-outside | Zero field near two opposite charges | ok | 40/40 | 34 | 4 | not checked |
+| em-l3-ring | Field on the axis of a charged ring | ok | 40/40 | 3 | 2 | not checked |
+| em-l3-rod | Setting up the integral for a charged rod | ok | 40/40 | 28 | 4 | not checked |
+| em-l4-flux-tilt | Flux through a tilted surface | ok | 40/40 | 21 | 2 | not checked |
+| em-l4-gauss-count | Flux through a closed surface | ok | 40/40 | 40 | 3 | not checked |
+| em-l4-cube | Flux through one face of a cube | ok | 40/40 | 6 | 2 | not checked |
+| em-l5-ball | Field inside and outside a charged ball | ok | 40/40 | 4 | 2 | not checked |
+| em-l5-sheets | Field of two parallel charged sheets | ok | 40/40 | 36 | 4 | not checked |
+| em-l5-density | Field inside a ball with changing charge density | ok | 40/40 | 5 | 2 | not checked |
 
 What is checked: 4–5 different choices; solve() matches only the marked answer; every wrong choice equals what its
 mistake gives (traps()); a reason and "Explain more" on every choice; a known mistake on every wrong choice; at least
 3 steps, each standing alone, with a figure on all but one; 2+ common mistakes; the clarity rules (big idea, kid
 version, plain titles and one-liners, short sentences, every hard word explained); a figure whose labels all appear
 in the stem; under 15% shared phrases and 35% shared words with the reference, and not the reference's numbers.
-
-## broken-wrong-key: problems
-
-Gold version:
-- solve() gives "$4$", matching choice(s) B; marked C
-- choice B claims mistake null, which traps() does not compute
-- choice B names no known mistake (null)
-- the right choice has a mistake id
-
-Remixes (40 failed; first 5):
-- seed 1: solve() gives "$2$", matching choice(s) B; marked C; choice B claims mistake null, which traps() does not compute; choice B names no known mistake (null); the right choice has a mistake id
-- seed 2: solve() gives "$3$", matching choice(s) B; marked C; choice B claims mistake null, which traps() does not compute; choice B names no known mistake (null); the right choice has a mistake id
-- seed 3: solve() gives "$2$", matching choice(s) B; marked C; choice B claims mistake null, which traps() does not compute; choice B names no known mistake (null); the right choice has a mistake id
-- seed 4: solve() gives "$3$", matching choice(s) B; marked C; choice B claims mistake null, which traps() does not compute; choice B names no known mistake (null); the right choice has a mistake id
-- seed 5: solve() gives "$5$", matching choice(s) B; marked C; choice B claims mistake null, which traps() does not compute; choice B names no known mistake (null); the right choice has a mistake id
-
-## broken-trap-mismatch: problems
-
-Gold version:
-- choice E is 3.596, but mistake scalar-add gives 2.3973333333333335
-
-Remixes (40 failed; first 5):
-- seed 1: choice E is 8.091, but mistake scalar-add gives 5.393999999999999
-- seed 2: choice E is 1.6856249999999997, but mistake scalar-add gives 1.1237499999999998
-- seed 3: choice E is 1.1986666666666665, but mistake scalar-add gives 0.7991111111111111
-- seed 4: choice E is 1.2642187499999997, but mistake scalar-add gives 0.8428124999999999
-- seed 5: choice E is 2.696999999999999, but mistake scalar-add gives 1.7979999999999996
-
-## broken-leans: problems
-
-Gold version:
-- leans on another part: "As before"
-
-Remixes (40 failed; first 5):
-- seed 1: leans on another part: "As before"
-- seed 2: leans on another part: "As before"
-- seed 3: leans on another part: "As before"
-- seed 4: leans on another part: "As before"
-- seed 5: leans on another part: "As before"
-
-## broken-no-figure: problems
-
-Gold version:
-- stem points to a figure but there is none
-
-Remixes (40 failed; first 5):
-- seed 1: stem points to a figure but there is none
-- seed 2: stem points to a figure but there is none
-- seed 3: stem points to a figure but there is none
-- seed 4: stem points to a figure but there is none
-- seed 5: stem points to a figure but there is none
-
-## broken-figure-labels: problems
-
-Gold version:
-- figure label "A" is not in the question text
-- figure label "B" is not in the question text
-
-Remixes (40 failed; first 5):
-- seed 1: figure label "A" is not in the question text; figure label "B" is not in the question text
-- seed 2: figure label "A" is not in the question text; figure label "B" is not in the question text
-- seed 3: figure label "A" is not in the question text; figure label "B" is not in the question text
-- seed 4: figure label "A" is not in the question text; figure label "B" is not in the question text
-- seed 5: figure label "A" is not in the question text; figure label "B" is not in the question text
-
-## broken-unclear: problems
-
-Gold version:
-- big idea missing, has math, or is over 25 words
-- kid version missing, too short, or has math
-
-Remixes (40 failed; first 5):
-- seed 1: big idea missing, has math, or is over 25 words; kid version missing, too short, or has math
-- seed 2: big idea missing, has math, or is over 25 words; kid version missing, too short, or has math
-- seed 3: big idea missing, has math, or is over 25 words; kid version missing, too short, or has math
-- seed 4: big idea missing, has math, or is over 25 words; kid version missing, too short, or has math
-- seed 5: big idea missing, has math, or is over 25 words; kid version missing, too short, or has math
-
-## broken-position: problems
-
-Gold version:
-- points at a choice by position ("Only the first"), which breaks when choices are shuffled
-
-Remixes (40 failed; first 5):
-- seed 1: points at a choice by position ("Only the first"), which breaks when choices are shuffled
-- seed 2: points at a choice by position ("Only the first"), which breaks when choices are shuffled
-- seed 3: points at a choice by position ("Only the first"), which breaks when choices are shuffled
-- seed 4: points at a choice by position ("Only the first"), which breaks when choices are shuffled
-- seed 5: points at a choice by position ("Only the first"), which breaks when choices are shuffled

@@ -386,7 +386,7 @@ const speedEnergy = {
     return {
       idea: 'The stored energy lost between the two distances becomes kinetic energy. Then solve one-half m v squared for the speed.',
       simple: 'A sled at the top of a hill speeds up as it slides down. It trades height for speed. A charged bead trades stored energy for speed the same way.',
-      concepts: ['charge', 'potentialEnergy', 'kinetic', 'conservation', 'force', 'field', 'work'],
+      concepts: ['charge', 'potentialEnergy', 'kinetic', 'conservation', 'force', 'field', 'work', 'acceleration'],
       figure: { kind: 'charges-shape', params: { shape: 'line', charges: ['+Q', qb], gap: p.out ? 'r' : `${n}r` }, alt: `A fixed charge +Q and a small bead ${qb}. The bead moves from ${a0} to ${b0} away from the fixed charge.` },
       stem: `A small bead of mass $m$ and charge $${qbx}$ is released from rest a distance ${p.out ? '$r$' : `$${n}r$`} from a fixed charge $+Q$, as shown. It ${p.out ? 'is pushed away' : 'is pulled in'}. Ignoring gravity, how fast is it moving when it is a distance ${p.out ? `$${n}r$` : '$r$'} from the fixed charge?`,
       hint: 'Write the pair\'s stored energy at both distances.',

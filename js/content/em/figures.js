@@ -267,6 +267,11 @@ function platesOne(x, p, w = W) {
   if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, typeof p.meter !== 'string' || p.meter.length > 3 ? 'V' : p.meter, { size: 12, weight: 700, symbol: true })}${typeof p.meter === 'string' && p.meter.length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
   if (p.battery === true || p.battery === 'on') s += `<path d="M${L - 3},${top} V${top - 18} H${x - 6} M${x + 6},${top - 18} H${R + 3} V${top}" fill="none" stroke="currentColor" stroke-width="1.4"/>${line(x - 6, top - 28, x - 6, top - 8, 2)}${line(x + 6, top - 23, x + 6, top - 13, 3)}`;
   if (p.battery === 'removed') s += `<g opacity=".4">${line(x - 30, top - 18, x - 10, top - 18, 1.4)}${line(x + 10, top - 22, x + 30, top - 30, 1.4)}</g>${label(x, top - 33, "unhooked", { size: 11 })}`;
+  if (p.particle) {
+    const y = 95, d = p.particle.move === 'left' ? -1 : 1;
+    s += charge(x, y, p.particle.sign || '−', 9) + label(x, 176, p.particle.label || '', { size: 12, weight: 600 });
+    if (p.particle.move) s += arrow(x + d * 12, y + 22, x + d * 36, y + 22, 'qf-net', 2.5);
+  }
   if (p.labels) s += label(L - 20, bot - 10, p.labels[0], { anchor: 'end', size: 12 }) + label(R + 20, bot - 10, p.labels[1], { anchor: 'start', size: 12 });
   return s;
 }
@@ -420,11 +425,76 @@ function pathCharges(p) {
   return s;
 }
 
+// A ring seen edge-on, with its axis. at: 'center' | 'far'; R and x labels; net: 'right' | 'left' draws the field at P.
+function ring(p) {
+  const cx = 90, cy = 100, px = p.at === 'center' ? cx : 270;
+  let s = line(20, cy, 305, cy, 1.2, ' opacity=".5"') + `<ellipse cx="${cx}" cy="${cy}" rx="14" ry="62" fill="none" class="${/−|-/.test(p.sign || '+') ? 'qf-neg' : 'qf-pos'}" stroke="currentColor" stroke-width="5"/>`;
+  s += dash(cx, cy, cx, cy - 62) + label(cx - 22, cy - 30, p.R || 'R', { italic: true, anchor: 'end' });
+  s += `<circle cx="${px}" cy="${cy}" r="4" fill="currentColor"/>` + label(px + (p.at === 'center' ? 12 : 0), cy - 12, 'P', { weight: 700, anchor: p.at === 'center' ? 'start' : 'middle' });
+  if (p.at !== 'center') s += dim(cx, 182, px, 182, p.x || 'x');
+  if (p.net) s += arrow(px, cy + 18, px + (p.net === 'left' ? -40 : 40), cy + 18, 'qf-net', 3);
+  if (p.pieces) s += `<circle cx="${cx}" cy="${cy - 62}" r="5" class="qf-acc" fill="currentColor"/><circle cx="${cx}" cy="${cy + 62}" r="5" class="qf-acc" fill="currentColor"/>` + arrow(px, cy, px + 36, cy + 30, 'qf-acc', 2) + arrow(px, cy, px + 36, cy - 30, 'qf-acc', 2);
+  return s;
+}
+// A rod of charge along x with point P beyond its right end. a: gap label; L: length label; slice: show a piece dx at distance x from P.
+function rodPoint(p) {
+  const x0 = 40, x1 = 200, P = 272, y = 96;
+  let s = `<rect x="${x0}" y="${y - 7}" width="${x1 - x0}" height="14" rx="3" class="qf-pos" fill="currentColor" opacity=".85"/>${label((x0 + x1) / 2, y - 14, p.Q || 'Q', { italic: true })}`;
+  s += `<circle cx="${P}" cy="${y}" r="4" fill="currentColor"/>${label(P, y - 12, 'P', { weight: 700 })}`;
+  s += dim(x0, 150, x1, 150, p.L || 'L') + dim(x1, 150, P, 150, p.a || 'a');
+  if (p.slice) s += `<rect x="128" y="${y - 9}" width="10" height="18" class="qf-acc" fill="currentColor"/>${label(133, y + 26, 'dx', { italic: true, size: 12 })}${dim(133, 180, P, 180, 'x')}`;
+  return s;
+}
+// Uniform field (arrows to the right) through a flat surface seen edge-on, tilted alpha degrees from the field; with its normal.
+function fluxSurface(p) {
+  const a = ((p.alpha ?? 30) * Math.PI) / 180, cx = 160, cy = 100, L = 70;
+  let s = [40, 70, 100, 130, 160].map((y) => arrow(20, y, 300, y, 'qf-mut', 1.3)).join('') + label(306, 44, 'E', { italic: true, anchor: 'start' });
+  const dx = L * Math.cos(a), dy = L * Math.sin(a);
+  s += line(cx - dx, cy + dy, cx + dx, cy - dy, 5) + label(cx + dx + 6, cy - dy - 6, p.A || 'A', { italic: true, anchor: 'start' });
+  s += arrow(cx, cy, cx + 50 * Math.sin(a), cy + 50 * Math.cos(a), 'qf-net', 2.5) + label(cx + 62 * Math.sin(a), cy + 62 * Math.cos(a) + 4, 'n', { italic: true, weight: 700 });
+  s += `<path d="M${cx + 34},${cy} A34,34 0 0 0 ${r1(cx + 34 * Math.cos(a))},${r1(cy - 34 * Math.sin(a))}" fill="none" stroke="currentColor" stroke-width="1.4"/>` + label(cx + 44, cy - 8, `${p.alpha ?? 30}°`, { size: 12, anchor: 'start' });
+  return s;
+}
+// Charges [{ x, y, q }] (q is a label) and a closed dashed surface S (an ellipse).
+function gaussSurface(p) {
+  let s = `<ellipse cx="150" cy="100" rx="${p.rx || 96}" ry="${p.ry || 62}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 5"/>${label(150 + (p.rx || 96) * 0.72 + 8, 100 - (p.ry || 62) * 0.72 - 6, 'S', { weight: 700, anchor: 'start' })}`;
+  for (const c of p.charges || []) s += charge(c.x, c.y, c.q, 12) + label(c.x, c.y - 18, c.q, { size: 12, weight: 600 });
+  return s;
+}
+// A cube drawn at an angle, with a charge q at its center or at its front-bottom-left corner; face: shade the far right face.
+function cube(p) {
+  const o = [100, 150], e = 100, k = [42, -34];
+  const P = (x, y, z) => [o[0] + x * e + z * k[0], o[1] - y * e + z * k[1]];
+  const v = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]].map(([x, y, z]) => P(x, y, z));
+  let s = '';
+  if (p.face) s += `<path d="M${v[1]} L${v[5]} L${v[6]} L${v[2]} Z" class="qf-acc" fill="currentColor" opacity=".25"/>` + label((v[5][0] + v[2][0]) / 2 + 2, (v[5][1] + v[2][1]) / 2 + 4, 'F', { weight: 700 });
+  for (const [a, b, hidden] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5, 1], [5, 6], [6, 7], [7, 4, 1], [0, 4, 1], [1, 5], [2, 6], [3, 7]]) s += hidden ? dash(...v[a], ...v[b]) : line(...v[a], ...v[b], 1.6);
+  const at = p.at === 'corner' ? v[0] : P(0.5, 0.5, 0.5);
+  return s + charge(at[0], at[1], p.q || '+', 10) + label(at[0] + (p.at === 'corner' ? -14 : 14), at[1] + 18, p.label || 'q', { italic: true, size: 13 });
+}
+// Two large parallel sheets seen edge-on: signs [left, right] labels; regions I, II, III; fields: ['left' | 'right' | 0] per region.
+function sheets(p) {
+  const xs = [120, 200], [a, b] = p.signs || ['+σ', '−σ'];
+  let s = xs.map((x, i) => `<rect x="${x - 3}" y="24" width="6" height="150" class="${/−|-/.test(i ? b : a) ? 'qf-neg' : 'qf-pos'}" fill="currentColor"/>`).join('');
+  s += label(xs[0], 18, a, { weight: 600, size: 12 }) + label(xs[1], 18, b, { weight: 600, size: 12 });
+  [60, 160, 262].forEach((x, i) => { s += label(x, 190, ['I', 'II', 'III'][i], { weight: 700 }); const f = p.fields?.[i]; if (f) s += f === 'left' ? arrow(x + 26, 100, x - 26, 100, 'qf-net', 3) : arrow(x - 26, 100, x + 26, 100, 'qf-net', 3); else if (p.fields) s += label(x, 104, '0', { size: 13 }); });
+  return s;
+}
+// A charged ball of radius R with a dashed sphere of radius r (r in units of R) and point P on it.
+function sphereR(p) {
+  const r = p.r ?? 0.5, sc = 76 / Math.max(1, r), R = sc, rr = sc * r, cx = 150, cy = 100;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="qf-pos" fill="currentColor" opacity="${p.hollow ? 0 : 0.28}" stroke="currentColor" stroke-width="2"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r1(rr)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+  s += line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.35 - 8, cy + R * 0.35 + 14, 'R', { italic: true, anchor: 'end' });
+  s += `<circle cx="${r1(cx + rr)}" cy="${cy}" r="4" fill="currentColor"/>` + line(cx, cy, cx + rr, cy, 1.2, ' opacity=".7"') + label(cx + rr / 2, cy - 8, 'r', { italic: true }) + label(cx + rr + 10, cy + 4, 'P', { weight: 700, anchor: 'start' });
+  return s;
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
-  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges,
+  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 

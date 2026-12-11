@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 32 of 32 templates pass, gold and 40 remixes each.
+**Check results:** 43 of 43 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -2327,6 +2327,7 @@ A sled at the top of a hill speeds up as it slides down. It trades height for sp
 - **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
 - **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
 - **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Acceleration from a force.** *Simply:* Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass. *In physics:* Newton's second law: $a = \frac{F}{m}$. In a field, $F = qE$, so $a = \frac{qE}{m}$.
 
 **Going deeper**
 
@@ -3218,7 +3219,7 @@ Unit 10 · difficulty 2 · format: sign · 6 different remixes in 40 tries
 
 **Figure** (`spheres-stands`): A metal can on a non-conducting stand, connected by a wire to the ground, near a small fixed charge +Q.
 
-A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it, as shown. What is the net charge on the metal can?
 
 A. It is negative. ✓
 B. It is neutral, because it is connected to the ground.
@@ -3265,7 +3266,7 @@ Picture a magnet near a bowl of iron filings. The magnet pulls filings toward it
 **Step by step**
 
 1. **The nearby charge pushes or pulls electrons.** The positive charge attracts the metal's free electrons.
-   *Figure (`bead-pairs`):* The fixed charge +Q.
+   *Figure (`spheres-stands`):* The fixed charge +Q next to the grounded metal can.
 2. **Electrons flow through the ground wire.** Electrons flow up from the ground onto the metal can.
    *Figure (`spheres-stands`):* Electrons flow up the wire.
 3. **Read the net charge.** The metal can gained electrons, so its net charge is negative.
@@ -3298,7 +3299,7 @@ Why it is the opposite sign: the metal can must stay at the ground's potential, 
 
 **Remix A**
 
-A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it, as shown. What is the net charge on the metal can?
 
 A. It is negative. ✓
 B. It is neutral, because it is connected to the ground.
@@ -3308,7 +3309,7 @@ D. It is neutral overall, with negative charge on the near side and positive cha
 
 **Remix B**
 
-A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it, as shown. What is the net charge on the metal can?
 
 A. It is neutral, because it is connected to the ground.
 B. It is neutral overall, with negative charge on the near side and positive charge on the far side.
@@ -3529,6 +3530,1190 @@ A. It is neutral, because it was connected to the ground.
 B. It is positive, because charge moved from the rod to the sphere.
 C. It is negative, because positive charges flowed off the sphere into the ground.
 D. It is negative, because electrons flowed from the ground onto the sphere while the rod was near. ✓
+
+
+</details>
+
+---
+
+## em-l2-accel: Acceleration of a charge in a uniform field
+
+Unit 8 · difficulty 1 · format: number and direction · 10 different remixes in 40 tries
+
+**Figure** (`plates`): A uniform field between two plates, pointing right, with an electron between them.
+
+A uniform electric field of $4 \times 10^{3}\ \text{N/C}$ points to the right between two large plates. An electron is released from rest between them. What are the size and direction of its acceleration? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg.)
+
+A. $7.03 \times 10^{14}\ \text{m/s}^2$, to the left ✓
+B. $7.03 \times 10^{14}\ \text{m/s}^2$, to the right
+C. $3.83 \times 10^{11}\ \text{m/s}^2$, to the left
+D. $3.83 \times 10^{11}\ \text{m/s}^2$, to the right
+
+**Hint:** a = qE/m. Which mass? Which way does a negative charge go?
+
+**The big idea:** A field pushes a charge with force qE. Divide by the mass to get the acceleration; the charge's sign sets the direction.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A strong wind pushes a balloon and a bowling ball equally hard. The light balloon shoots off; the bowling ball barely moves. An electron is the balloon of particles.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The force on a negative charge points against the field, and an electron is very light.** Right. $a = \frac{qE}{m} = \frac{(1.6 \times 10^{-19})(4 \times 10^{3})}{9.11 \times 10^{-31}} = 7.03 \times 10^{14}\ \text{m/s}^2$. The electron is negative, so it accelerates opposite to the field: to the left.
+  <details><summary>Explain more</summary>
+
+  The acceleration is enormous because the electron's mass is so tiny. Gravity, at about 10 m/s², is completely negligible next to it.
+
+  </details>
+- **B. Field arrows show the push on a positive charge; an electron goes the other way.** The size is right, but the direction is not. $\vec F = q\vec E$ with $q < 0$, so the force on the electron points opposite to the field: to the left. *Mistake: Thinking every charge moves along the field.*
+  <details><summary>Explain more</summary>
+
+  Write the force as F = qE with the sign of q included. The sign tells you the direction.
+
+  </details>
+- **C. This divides by the proton's mass instead of the electron's.** The direction is right, but this uses the mass of a proton, $1.67 \times 10^{-27}$ kg. The electron's mass is $9.11 \times 10^{-31}$ kg, so $a = 7.03 \times 10^{14}\ \text{m/s}^2$. *Mistake: Using the wrong mass.*
+  <details><summary>Explain more</summary>
+
+  Electrons and protons carry the same size of charge, so they feel the same force. Their masses differ by about 1800 times, and so do their accelerations.
+
+  </details>
+- **D. Both the mass and the direction are off here.** This uses the wrong mass, $1.67 \times 10^{-27}$ kg, and the wrong direction. For the electron: $a = \frac{qE}{m} = 7.03 \times 10^{14}\ \text{m/s}^2$, to the left. *Mistake: Using the wrong mass.*
+  <details><summary>Explain more</summary>
+
+  Do size and direction as two separate steps: the size from qE/m with the right mass, then the direction from the sign of the charge.
+
+  </details>
+
+**Step by step**
+
+1. **Find the force.** $F = qE = (1.6 \times 10^{-19})(4 \times 10^{3}) = 6.4 \times 10^{-16}$ N.
+   *Figure (`plates`):* A uniform field between two plates, pointing right, with an electron between them.
+2. **Divide by the right mass.** $a = \frac{F}{m} = \frac{6.4 \times 10^{-16}}{9.11 \times 10^{-31}} = 7.03 \times 10^{14}\ \text{m/s}^2$.
+   *Figure (`bar-compare`):* An electron and a proton feel the same size of force; the lighter one accelerates far more.
+3. **Find the direction.** The electron is negative, so it accelerates opposite to the field: to the left.
+
+**Common mistakes**
+
+> **Use the mass of the particle you have.** Electrons are about 1800 times lighter than protons.
+>
+> **Negative charges go against the field.** F = qE with q negative.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Acceleration from a force.** *Simply:* Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass. *In physics:* Newton's second law: $a = \frac{F}{m}$. In a field, $F = qE$, so $a = \frac{qE}{m}$.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Why it is so large: $\frac{q}{m}$ for an electron is about $1.8 \times 10^{11}$ C/kg. **Limiting case:** with no field, no force and no acceleration. **Units check:** $\frac{\text{C} \cdot \text{N/C}}{\text{kg}} = \frac{\text{N}}{\text{kg}} = \text{m/s}^2$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A uniform electric field of $2 \times 10^{3}\ \text{N/C}$ points to the right between two large plates. An electron is released from rest between them. What are the size and direction of its acceleration? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg.)
+
+A. $3.51 \times 10^{14}\ \text{m/s}^2$, to the left ✓
+B. $3.51 \times 10^{14}\ \text{m/s}^2$, to the right
+C. $1.92 \times 10^{11}\ \text{m/s}^2$, to the left
+D. $1.92 \times 10^{11}\ \text{m/s}^2$, to the right
+
+
+**Remix B**
+
+A uniform electric field of $2 \times 10^{3}\ \text{N/C}$ points to the right between two large plates. An electron is released from rest between them. What are the size and direction of its acceleration? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg.)
+
+A. $3.51 \times 10^{14}\ \text{m/s}^2$, to the right
+B. $1.92 \times 10^{11}\ \text{m/s}^2$, to the right
+C. $3.51 \times 10^{14}\ \text{m/s}^2$, to the left ✓
+D. $1.92 \times 10^{11}\ \text{m/s}^2$, to the left
+
+
+</details>
+
+---
+
+## em-l2-field-ratio: Scaling the field of a point charge
+
+Unit 8 · difficulty 1 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`bead-pairs`): Before: a point charge q. After: a charge 2 times as big.
+
+A small bead with charge $q$ makes an electric field of size $E$ at a point a distance $r$ away (before). The bead's charge is changed to $2q$ and the point is moved to a distance $3r$ (after). What is the field there now?
+
+A. $\frac{2}{27}E$
+B. $\frac{2}{9}E$ ✓
+C. $\frac{2}{3}E$
+D. $\frac{18}{4}E$
+
+**Hint:** Write E = kq/r² before and after, and divide.
+
+**The big idea:** A point charge's field grows with the charge and falls with the square of the distance.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A flashlight looks dimmer the farther away you stand. Twice as far, and it looks four times dimmer. A brighter flashlight looks brighter at every distance.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field of a point charge goes as one over r squared, not r cubed.** This divides by the distance factor cubed. Coulomb's law has $r^2$ in the bottom, so the new field is $\frac{2}{3^2}E = \frac{2}{9}E$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  One over r cubed shows up for a dipole far away, not for a single point charge.
+
+  </details>
+- **B. The field grows with the charge and shrinks with the square of the distance.** Right. $E = \frac{kq}{r^2}$. Multiplying the charge by 2 and the distance by 3 gives $\frac{2}{3^2} = \frac{2}{9}$ times the field.
+  <details><summary>Explain more</summary>
+
+  Change one thing at a time: the charge alone scales the field by its own factor; the distance alone scales it by one over that factor squared. Then multiply.
+
+  </details>
+- **C. The distance appears squared in a point charge's field.** This divides by the distance factor, 3, instead of its square, 9. The field goes as $\frac{1}{r^2}$, so the answer is $\frac{2}{9}E$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  One over r belongs to potential. Field and force use one over r squared.
+
+  </details>
+- **D. This is the old field divided by the new one, upside down.** This flips the ratio. More charge must make the field bigger and more distance smaller, so the new field is $\frac{2}{3^2}E = \frac{2}{9}E$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check one change at a time: does more charge make your answer bigger? Does more distance make it smaller?
+
+  </details>
+
+**Step by step**
+
+1. **Write the field before and after.** Before: $E = \frac{kq}{r^2}$. After: $E' = \frac{k(2q)}{(3r)^2}$.
+   *Figure (`falloff-graph`):* The field of a point charge falls off as one over the distance squared.
+2. **Divide to cancel what didn't change.** $\frac{E'}{E} = \frac{2}{3^2} = \frac{2}{9}$.
+   *Figure (`ratio-bars`):* Bars comparing the field before and after.
+3. **Check each change on its own.** More charge (2×) raises the field; more distance (3×) lowers it by 9×. Together: $\frac{2}{9}E$.
+
+**Common mistakes**
+
+> **Square the distance factor.** Field goes as 1/r².
+>
+> **Check the direction of each change.** More distance means less field.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why a ratio is easiest: k and the original q and r cancel, leaving only the factors. **Limiting case:** change nothing and the ratio is 1. **Units check:** a ratio of two fields has no units.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small bead with charge $q$ makes an electric field of size $E$ at a point a distance $r$ away (before). The bead's charge is changed to $2q$ and the point is moved to a distance $2r$ (after). What is the field there now?
+
+A. $\frac{1}{4}E$
+B. $\frac{1}{2}E$ ✓
+C. $1E$
+D. $2E$
+
+
+**Remix B**
+
+A small bead with charge $q$ makes an electric field of size $E$ at a point a distance $r$ away (before). The bead's charge is changed to $2q$ and the point is moved to a distance $2r$ (after). What is the field there now?
+
+A. $\frac{1}{4}E$
+B. $\frac{1}{2}E$ ✓
+C. $1E$
+D. $2E$
+
+
+</details>
+
+---
+
+## em-l2-zero-outside: Zero field near two opposite charges
+
+Unit 8 · difficulty 2 · format: where · 6 different remixes in 40 tries
+
+**Figure** (`charges-shape`): Two small charges a distance d apart: +4q on the left and −q on the right.
+
+A charge $+4q$ and a charge $-q$ are fixed a distance $d$ apart, as shown. Besides very far away, where is the one point on the line through them where the net electric field is zero?
+
+A. A distance $d$ beyond the $-q$ charge, on the side away from the other charge ✓
+B. A distance $\frac{d}{3}$ beyond the $-q$ charge, on the side away from the other charge
+C. Between the charges, a distance $\frac{d}{3}$ from the $-q$ charge
+D. A distance $d$ beyond the $+4q$ charge, on the side away from the other charge
+
+**Hint:** Where do the two fields point opposite ways? Then make their sizes equal.
+
+**The big idea:** For opposite charges, the field can only vanish outside the pair, on the side of the smaller charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A big dog and a small dog pull a rope in opposite directions. To balance, you must stand much closer to the small dog. And you have to stand outside, past the small one.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Outside the pair, on the side of the smaller charge, the two fields point opposite ways and can balance.** Right. Beyond the smaller charge, at distance $x$ from it, the fields point opposite ways. Equal sizes need $\frac{4}{(x + d)^2} = \frac{1}{x^2}$, so $2x = x + d$ and $x = d$.
+  <details><summary>Explain more</summary>
+
+  The weaker charge must be closer to the point to match the stronger one, so the zero point sits on the weaker charge's side.
+
+  </details>
+- **B. The right side, but the distances must be squared when the fields are matched.** This sets $\frac{4}{x + d} = \frac{1}{x}$, using one over the distance. The field goes as one over the distance squared, so $\frac{4}{(x + d)^2} = \frac{1}{x^2}$, giving $x = d$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Taking the square root of both sides is the quick way through: $\frac{2}{x + d} = \frac{1}{x}$.
+
+  </details>
+- **C. Between opposite charges, both fields point the same way, so they add.** Between a positive and a negative charge, the positive one's field points away from it and the negative one's field points toward the negative charge: the same direction. They never cancel there. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Between charges is where like charges' fields can cancel. For opposite charges, look outside the pair.
+
+  </details>
+- **D. Next to the bigger charge, its field always wins, so nothing cancels there.** Beyond the bigger charge, the point is closer to it and it is also stronger, so its field always wins. The balance point must be on the smaller charge's side. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  For a zero, the stronger charge must be farther away. That only happens on the side of the weaker charge.
+
+  </details>
+
+**Step by step**
+
+1. **Find where the fields point opposite ways.** Between opposite charges both fields point the same way, so they add. Outside the pair, they point opposite ways.
+   *Figure (`field-lines`):* Field lines from a big positive charge, some ending on a small negative charge.
+2. **Pick the side of the smaller charge.** Beside the bigger charge, its field always wins. Beside the smaller charge, the bigger charge is farther away, so the two can balance.
+   *Figure (`charges-shape`):* Two small charges a distance d apart: +4q on the left and −q on the right.
+3. **Make the sizes equal.** At distance $x$ beyond the smaller charge: $\frac{4}{(x + d)^2} = \frac{1}{x^2}$. Square roots: $2x = x + d$, so $x = d$.
+
+**Common mistakes**
+
+> **Between opposite charges, fields add.** Look outside the pair.
+>
+> **Square the distances.** Then take a square root to solve.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why only one point: on the smaller charge's side, the small charge wins up close and the big one wins far away, so they cross exactly once. **Limiting case:** if the charges were equal in size, the point would move off to infinity. **Check:** at $x = d$, the distances are in the ratio 1 to 2, and the charges in the ratio 1 to 4.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A charge $+4q$ and a charge $-q$ are fixed a distance $d$ apart, as shown. Besides very far away, where is the one point on the line through them where the net electric field is zero?
+
+A. A distance $d$ beyond the $-q$ charge, on the side away from the other charge ✓
+B. A distance $\frac{d}{3}$ beyond the $-q$ charge, on the side away from the other charge
+C. Between the charges, a distance $\frac{d}{3}$ from the $-q$ charge
+D. A distance $d$ beyond the $+4q$ charge, on the side away from the other charge
+
+
+**Remix B**
+
+A charge $+4q$ and a charge $-q$ are fixed a distance $d$ apart, as shown. Besides very far away, where is the one point on the line through them where the net electric field is zero?
+
+A. A distance $\frac{d}{3}$ beyond the $-q$ charge, on the side away from the other charge
+B. A distance $d$ beyond the $+4q$ charge, on the side away from the other charge
+C. A distance $d$ beyond the $-q$ charge, on the side away from the other charge ✓
+D. Between the charges, a distance $\frac{d}{3}$ from the $-q$ charge
+
+
+</details>
+
+---
+
+## em-l3-ring: Field on the axis of a charged ring
+
+Unit 8 · difficulty 2 · format: symbolic · 3 different remixes in 40 tries
+
+**Figure** (`ring`): A ring of radius R carrying charge Q, seen edge-on, with point P on its axis a distance \frac{R}{2} from its center.
+
+A thin ring of radius $R$ carries total charge $+Q$ spread evenly. Point P lies on the ring's axis, a distance $x = \frac{R}{2}$ from its center, as shown. What is the size of the electric field at P?
+
+A. $0$
+B. $0.36\,\frac{kQ}{R^2}$ ✓
+C. $0.72\,\frac{kQ}{R^2}$
+D. $0.80\,\frac{kQ}{R^2}$
+E. $4\,\frac{kQ}{R^2}$
+
+**Hint:** How far is each bit of the ring from P? Which part of each bit's field survives?
+
+**The big idea:** On a ring's axis, the sideways parts of the bits cancel and the parts along the axis add.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Kids stand in a circle and all push a ball held above the middle. Their sideways pushes cancel. The upward parts add, so the ball goes straight up.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Only the sideways parts cancel. The parts along the axis all point the same way.** The sideways parts of opposite bits cancel, but their parts along the axis all point away from the ring and add. The field is zero only at the ring's center, where there is no along-the-axis part. *Mistake: Thinking symmetry cancels everything.*
+  <details><summary>Explain more</summary>
+
+  At the center, every bit pushes straight in from the side and they all cancel. Off-center, they all lean the same way along the axis.
+
+  </details>
+- **B. Each bit is the same distance away; only its part along the axis survives.** Right. Every bit is $\sqrt{x^2 + R^2}$ away, and only the part along the axis adds, a fraction $\frac{x}{\sqrt{x^2 + R^2}}$. So $E = \frac{kQx}{(x^2 + R^2)^{3/2}}$, which at $x = \frac{R}{2}$ is about $0.36\frac{kQ}{R^2}$.
+  <details><summary>Explain more</summary>
+
+  The sideways parts cancel around the ring: for every bit there is one directly opposite. That is why only the axis part appears.
+
+  </details>
+- **C. This keeps the sideways fraction of each field, the part that cancels.** This multiplies by $\frac{R}{\sqrt{x^2 + R^2}}$, the sideways part. The part along the axis is $\frac{x}{\sqrt{x^2 + R^2}}$, giving $E = \frac{kQx}{(x^2 + R^2)^{3/2}}$. *Mistake: Using the wrong angle between forces.*
+  <details><summary>Explain more</summary>
+
+  Check with a limit: at the center, x = 0, the field must be zero. This answer gives kQ/R² there, so it picked the wrong part.
+
+  </details>
+- **D. The bits' fields point in different directions; only their parts along the axis add.** This adds the sizes, $\frac{kQ}{x^2 + R^2}$, as if every bit pushed straight along the axis. Each bit's field is tilted, so only the fraction $\frac{x}{\sqrt{x^2 + R^2}}$ of it adds. *Mistake: Adding forces as plain numbers.*
+  <details><summary>Explain more</summary>
+
+  Adding sizes gives the right answer only when every arrow points the same way. Here they fan out like the ribs of an umbrella.
+
+  </details>
+- **E. The ring's charge is not at its center; each bit is farther away than that.** This treats the ring as a point charge at its center, a distance $x$ from P. The charge is on the ring, $\sqrt{x^2 + R^2}$ away, and its field is tilted. *Mistake: Ignoring different distances.*
+  <details><summary>Explain more</summary>
+
+  Very far away (x much bigger than R), the ring does look like a point charge. At these distances it doesn't yet.
+
+  </details>
+
+**Step by step**
+
+1. **Every bit is the same distance from P.** Each bit is $\sqrt{x^2 + R^2}$ away, so each makes a field of size $\frac{k\,dq}{x^2 + R^2}$.
+   *Figure (`ring`):* The distance from a bit of the ring to P.
+2. **Sideways parts cancel around the ring.** Opposite bits' sideways parts cancel. Only the part along the axis adds, a fraction $\frac{x}{\sqrt{x^2 + R^2}}$ of each.
+   *Figure (`ring`):* Two opposite bits of the ring and their fields at P; the sideways parts cancel.
+3. **Add up all the bits.** $E = \frac{kQx}{(x^2 + R^2)^{3/2}}$. At $x = \frac{R}{2}$: $E \approx 0.36\frac{kQ}{R^2}$.
+
+**Common mistakes**
+
+> **Add fields as arrows.** Only the parts along the axis survive.
+>
+> **The charge is on the ring.** Each bit is farther than the center is.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+
+**Going deeper**
+
+Why the integral is easy: every bit has the same distance and the same angle, so the sum is just $Q$ times one bit's contribution. **Limiting cases:** at the center ($x = 0$) the field is zero; far away it becomes $\frac{kQ}{x^2}$. **Units check:** $\frac{kQ}{R^2}$ is in N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin ring of radius $R$ carries total charge $+Q$ spread evenly. Point P lies on the ring's axis, a distance $x = \frac{R}{2}$ from its center, as shown. What is the size of the electric field at P?
+
+A. $0$
+B. $0.36\,\frac{kQ}{R^2}$ ✓
+C. $0.72\,\frac{kQ}{R^2}$
+D. $0.80\,\frac{kQ}{R^2}$
+E. $4\,\frac{kQ}{R^2}$
+
+
+**Remix B**
+
+A thin ring of radius $R$ carries total charge $+Q$ spread evenly. Point P lies on the ring's axis, a distance $x = \frac{R}{2}$ from its center, as shown. What is the size of the electric field at P?
+
+A. $0$
+B. $0.36\,\frac{kQ}{R^2}$ ✓
+C. $0.72\,\frac{kQ}{R^2}$
+D. $0.80\,\frac{kQ}{R^2}$
+E. $4\,\frac{kQ}{R^2}$
+
+
+</details>
+
+---
+
+## em-l3-rod: Setting up the integral for a charged rod
+
+Unit 8 · difficulty 2 · format: which integral · 2 different remixes in 40 tries
+
+**Figure** (`rod-point`): A rod of length L with charge Q spread evenly, and point P on its line a distance a beyond its right end.
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of the rod of width $dx$ is a distance $x$ from P. Which integral gives the field at P?
+
+A. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$ ✓
+B. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$
+C. $E = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+D. $E = \int_{a}^{a+L} \frac{kQ\,dx}{x^2}$
+
+**Hint:** How much charge does a piece of width dx hold? How far is it from P?
+
+**The big idea:** Cut the rod into tiny pieces, write each piece's field with its own distance, then add them with the right limits.
+
+<details><summary>Explain it like I'm 10</summary>
+
+To find how heavy a long loaf is, weigh one thin slice and add up all the slices. A rod's field works the same way. Each slice adds a little field.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each piece carries charge per length times its width, at its own distance from P.** Right. A piece of width $dx$ at distance $x$ from P holds $dq = \frac{Q}{L}dx$ and adds $\frac{k\,dq}{x^2}$. The rod runs from $x = a$ (nearest) to $x = a + L$ (farthest).
+  <details><summary>Explain more</summary>
+
+  Every piece pushes along the same line, away from the rod, so the sizes simply add. No components are needed here.
+
+  </details>
+- **B. Each piece's field falls off with the square of its distance.** This uses $\frac{1}{x}$, which is the rule for potential. A piece's field is $\frac{k\,dq}{x^2}$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Units check: $\frac{k\,dq}{x}$ comes out in volts, not N/C. Potential uses 1/x; field and force use 1/x².
+
+  </details>
+- **C. The distance is measured from P, so it runs from a to a plus L.** These limits measure from the end of the rod, not from P. With $x$ as the distance to P, the nearest piece is at $x = a$ and the farthest at $x = a + L$. Starting at $x = 0$ would also make the integral blow up. *Mistake: Setting up the integral from the wrong place.*
+  <details><summary>Explain more</summary>
+
+  Decide what x means first, then read off the smallest and largest values it takes on the rod.
+
+  </details>
+- **D. Each small piece holds only a sliver of the charge: charge per length times its width.** This gives each piece the whole charge $Q$. A piece of width $dx$ holds $\frac{Q}{L}dx$, the charge per length times the width. *Mistake: Mixing up total charge and charge per length.*
+  <details><summary>Explain more</summary>
+
+  Check by adding all the pieces' charges: $\int_a^{a+L} \frac{Q}{L}dx = Q$, as it should be.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge on one piece.** The charge per length is $\lambda = \frac{Q}{L}$, so a piece of width $dx$ holds $dq = \frac{Q}{L}dx$.
+   *Figure (`rod-point`):* One small piece dx of the rod, a distance x from P.
+2. **Write that piece's field and the limits.** It adds $dE = \frac{k\,dq}{x^2}$, pointing away from the rod. Distances from P run from $a$ to $a + L$.
+   *Figure (`rod-point`):* A rod of length L with charge Q spread evenly, and point P on its line a distance a beyond its right end.
+3. **Add up the pieces.** $E = \frac{kQ}{L}\int_a^{a+L}\frac{dx}{x^2} = \frac{kQ}{L}\left(\frac{1}{a} - \frac{1}{a+L}\right) = \frac{kQ}{a(a+L)}$.
+
+**Common mistakes**
+
+> **Measure from P.** The limits are the nearest and farthest distances from P.
+>
+> **Field uses 1/x².** 1/x gives potential.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+- **Charge per length.** *Simply:* Spread a spoonful of sugar along a string. A long string gets a thin coat, and a short string gets a thick one. Charge spreads out the same way. *In physics:* Linear charge density $\lambda = Q/L$, in C/m. For an arc of radius $R$ and angle $\theta$ (in radians), $L = R\theta$, so $\lambda = Q/(R\theta)$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why no components here: P is on the rod's line, so every piece pushes along that same line. Off the line, you would split each piece's field into parts first. **Limiting case:** for $a \gg L$, $E \to \frac{kQ}{a^2}$. **Units check:** $\frac{kQ}{a(a+L)}$ is in N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of the rod of width $dx$ is a distance $x$ from P. Which integral gives the field at P?
+
+A. $E = \int_{a}^{a+L} \frac{kQ\,dx}{x^2}$
+B. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$
+C. $E = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+D. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$ ✓
+
+
+**Remix B**
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of the rod of width $dx$ is a distance $x$ from P. Which integral gives the field at P?
+
+A. $E = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+B. $E = \int_{a}^{a+L} \frac{kQ\,dx}{x^2}$
+C. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$
+D. $E = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$ ✓
+
+
+</details>
+
+---
+
+## em-l4-flux-tilt: Flux through a tilted surface
+
+Unit 8 · difficulty 1 · format: number · 21 different remixes in 40 tries
+
+**Figure** (`flux-surface`): A flat surface of area A seen edge-on, tilted 30° from a uniform field E, with its normal n drawn.
+
+A flat surface of area $A = 0.5\ \text{m}^2$ sits in a uniform field $E = 300\ \text{N/C}$. The surface is tilted at $30°$ to the field, as shown; $n$ is its normal. What is the electric flux through it?
+
+A. $75\ \text{N·m}^2/\text{C}$ ✓
+B. $130\ \text{N·m}^2/\text{C}$
+C. $150\ \text{N·m}^2/\text{C}$
+D. $600\ \text{N·m}^2/\text{C}$
+
+**Hint:** What angle does the normal, the arrow sticking straight out of the surface, make with the field?
+
+**The big idea:** Flux is field times area times the cosine of the angle between the field and the surface's normal.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Hold a hoop in steady rain. Facing up, the most rain passes through. Tilted on its side, almost none does. Flux works the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Use the angle between the field and the surface's normal.** Right. The surface is $30°$ from the field, so its normal is $60°$ from the field. $\Phi = EA\cos 60° = (300)(0.5)(0.500) = 75$.
+  <details><summary>Explain more</summary>
+
+  A surface lying along the field lets no field through; a surface facing the field square-on lets all of it through. The normal's angle captures that.
+
+  </details>
+- **B. The angle in the flux formula is measured from the normal, not from the surface.** This uses $\cos 30°$, the angle between the field and the surface itself. Flux uses the angle with the normal, $60°$: $\Phi = EA\cos 60° = 75$. *Mistake: Using the angle with the surface, not with its normal.*
+  <details><summary>Explain more</summary>
+
+  Quick check: if the surface lay flat along the field (0° to the surface), no field would cross it. cos 0° = 1 would wrongly give the maximum.
+
+  </details>
+- **C. The surface is tilted, so less field crosses it than if it faced the field.** This ignores the tilt. $EA = 150$ is the flux only when the surface faces the field square-on. Tilted, it catches $\cos 60°$ of that: $75$. *Mistake: Using the angle with the surface, not with its normal.*
+  <details><summary>Explain more</summary>
+
+  Think of holding a hoop in the rain: tilt it and fewer drops pass through.
+
+  </details>
+- **D. Flux is field times area, not field divided by area.** This divides the field by the area. Flux grows with area: a bigger surface catches more field. $\Phi = EA\cos\theta = 75$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Units check: N/C divided by m² is N/(C·m²), not the N·m²/C that flux must have.
+
+  </details>
+
+**Step by step**
+
+1. **Find the angle with the normal.** The normal is perpendicular to the surface, so it is $90° - 30° = 60°$ from the field.
+   *Figure (`flux-surface`):* A flat surface of area A seen edge-on, tilted 30° from a uniform field E, with its normal n drawn.
+2. **Multiply field, area and the cosine.** $\Phi = EA\cos\theta = (300)(0.5)\cos 60° = 75\ \text{N·m}^2/\text{C}$.
+   *Figure (`flux-surface`):* For comparison: a surface facing the field square-on catches the most flux.
+3. **Check the size makes sense.** The answer is less than $EA = 150$, as it must be for a tilted surface.
+
+**Common mistakes**
+
+> **Measure the angle from the normal.** Flux = EA cos θ.
+>
+> **Flux grows with area.** Multiply, don't divide.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+
+**Going deeper**
+
+Why the normal: flux counts only the part of the field that crosses the surface, which is the part along the normal. **Limiting cases:** surface along the field, flux 0; surface facing it, flux $EA$. **Units check:** N/C × m² = N·m²/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A flat surface of area $A = 0.2\ \text{m}^2$ sits in a uniform field $E = 200\ \text{N/C}$. The surface is tilted at $60°$ to the field, as shown; $n$ is its normal. What is the electric flux through it?
+
+A. $20\ \text{N·m}^2/\text{C}$
+B. $34.6\ \text{N·m}^2/\text{C}$ ✓
+C. $40\ \text{N·m}^2/\text{C}$
+D. $1000\ \text{N·m}^2/\text{C}$
+
+
+**Remix B**
+
+A flat surface of area $A = 0.2\ \text{m}^2$ sits in a uniform field $E = 200\ \text{N/C}$. The surface is tilted at $60°$ to the field, as shown; $n$ is its normal. What is the electric flux through it?
+
+A. $20\ \text{N·m}^2/\text{C}$
+B. $34.6\ \text{N·m}^2/\text{C}$ ✓
+C. $40\ \text{N·m}^2/\text{C}$
+D. $1000\ \text{N·m}^2/\text{C}$
+
+
+</details>
+
+---
+
+## em-l4-gauss-count: Flux through a closed surface
+
+Unit 8 · difficulty 2 · format: symbolic · 40 different remixes in 40 tries
+
+**Figure** (`gauss-surface`): A closed surface S. Inside: +2q, −q. Outside: +3q, +2q.
+
+Four small charges, $+2q$, $-q$, $+3q$, $+2q$, are placed near a closed surface S, as shown. What is the total electric flux out through S?
+
+A. $0$
+B. $\frac{q}{\varepsilon_0}$ ✓
+C. $3\frac{q}{\varepsilon_0}$
+D. $6\frac{q}{\varepsilon_0}$
+
+**Hint:** Which charges are inside S?
+
+**The big idea:** The flux through a closed surface depends only on the charge inside it, signs included.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Count the people leaving a building through all its doors. Only people who were inside can leave. Someone walking past outside doesn't count.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Flux through a closed surface is zero only if the charge inside adds to zero.** The flux is zero only when the charges inside add to zero. Here they add to $1q$, so lines start inside S and cross it. *Mistake: Thinking flux through a closed surface is always zero.*
+  <details><summary>Explain more</summary>
+
+  Every line that starts on a charge inside S must cross S on its way out. Those lines are the flux.
+
+  </details>
+- **B. Only the charge inside the closed surface sets the flux through it.** Right. Gauss's law: $\Phi = \frac{q_{in}}{\varepsilon_0}$. Inside: $+2q - q = q$.
+  <details><summary>Explain more</summary>
+
+  The shape and size of S don't matter, and neither do the positions of the charges inside. Only how much charge is inside.
+
+  </details>
+- **C. Negative charge inside pulls field lines in, which counts as negative flux.** This adds the sizes of the inside charges. Field lines end on negative charge, so negative charge inside makes inward, negative flux. With signs: $1q$. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  Flux outward is positive and inward is negative. Positive charge sends lines out; negative charge draws them in.
+
+  </details>
+- **D. Field lines from outside charges enter S and leave again, adding nothing.** This counts all four charges. Lines from a charge outside S go in one side and out the other, so their net flux is zero. Only the inside total, $1q$, counts. *Mistake: Counting charge outside the surface.*
+  <details><summary>Explain more</summary>
+
+  Outside charges do change the field at points on S, but every line they send in comes back out.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charges inside.** Inside S: $+2q$, $-q$. Outside: $+3q$, $+2q$.
+   *Figure (`gauss-surface`):* A closed surface S. Inside: +2q, −q. Outside: +3q, +2q.
+2. **Outside charges add nothing.** Every field line from an outside charge that enters S also leaves it, so the net flux from it is zero.
+   *Figure (`gauss-surface`):* A charge outside S: its lines pass in and out.
+3. **Apply Gauss's law.** $\Phi = \frac{q_{in}}{\varepsilon_0} = \frac{q}{\varepsilon_0}$.
+
+**Common mistakes**
+
+> **Only charge inside counts.** Outside lines go in and come back out.
+>
+> **Keep the signs.** Negative charge makes inward flux.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Field lines.** *Simply:* Field lines are a map of the push on a tiny plus charge. They show which way it would go. Where the lines bunch up, the push is strong. *In physics:* Field lines start on positive charge and end on negative charge. The field at a point is tangent to the line there, and its strength is proportional to how densely the lines are packed.
+
+**Going deeper**
+
+Why the shape doesn't matter: every line leaving the inside charges must cross S exactly once more outward than inward, whatever its shape. **Limiting case:** shrink S until nothing is inside and the flux is zero. **Units check:** C ÷ (C²/N·m²) = N·m²/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Four small charges, $+q$, $-4q$, $-2q$, $-q$, are placed near a closed surface S, as shown. What is the total electric flux out through S?
+
+A. $-6\frac{q}{\varepsilon_0}$
+B. $-3\frac{q}{\varepsilon_0}$ ✓
+C. $0$
+D. $5\frac{q}{\varepsilon_0}$
+
+
+**Remix B**
+
+Four small charges, $-q$, $-4q$, $-2q$, $+q$, are placed near a closed surface S, as shown. What is the total electric flux out through S?
+
+A. $-6\frac{q}{\varepsilon_0}$
+B. $-5\frac{q}{\varepsilon_0}$ ✓
+C. $0$
+D. $5\frac{q}{\varepsilon_0}$
+
+
+</details>
+
+---
+
+## em-l4-cube: Flux through one face of a cube
+
+Unit 8 · difficulty 3 · format: symbolic · 6 different remixes in 40 tries
+
+**Figure** (`cube`): A cube with a charge q at its center. Face F, one of the six faces, is shaded.
+
+A charge $+q$ sits at the center of an imaginary cube, as shown. What is the electric flux through face F?
+
+A. $0$
+B. $\frac{q}{8\varepsilon_0}$
+C. $\frac{q}{6\varepsilon_0}$ ✓
+D. $\frac{q}{\varepsilon_0}$
+
+**Hint:** How does the total flux split among the faces?
+
+**The big idea:** By symmetry, a charge at a cube's center sends equal flux through each of its six faces.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A sprinkler in the middle of a room wets all six walls equally. Each wall gets one sixth of the water. Move the sprinkler to a corner, and only the far walls get wet.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Field lines leave the charge through every face, including F.** The charge is inside the cube, so its field lines cross every face on the way out. Face F gets one sixth of the total. *Mistake: Thinking flux through a closed surface is always zero.*
+  <details><summary>Explain more</summary>
+
+  Zero flux through a whole closed surface needs zero charge inside. Here there is charge inside.
+
+  </details>
+- **B. A cube has six faces, not eight; eight is the number of corners.** This divides by 8, the number of a cube's corners. The flux leaves through faces, and a cube has six. *Mistake: Missing what cancels by symmetry.*
+  <details><summary>Explain more</summary>
+
+  Eight does appear in cube problems: a charge at a corner sits inside 8 cubes that meet there.
+
+  </details>
+- **C. The six faces are identical as seen from the center, so each gets one sixth.** Right. All the flux, $\frac{q}{\varepsilon_0}$, leaves through the cube's six identical faces, so each gets $\frac{1}{6}$ of it: $\frac{q}{6\varepsilon_0}$.
+  <details><summary>Explain more</summary>
+
+  Symmetry settles it: there is no reason for any face to get more than another.
+
+  </details>
+- **D. That is the flux through the whole cube; face F is only one of six.** $\frac{q}{\varepsilon_0}$ is the flux through the whole closed cube. Face F is one of six identical faces, so it gets one sixth. *Mistake: Giving one face all the flux.*
+  <details><summary>Explain more</summary>
+
+  Gauss's law gives the total through a closed surface. To get one piece, use symmetry to share it out.
+
+  </details>
+
+**Step by step**
+
+1. **Find the total flux.** Gauss's law: a charge $q$ sends out $\frac{q}{\varepsilon_0}$ in total.
+   *Figure (`cube`):* A cube with a charge q at its center. Face F, one of the six faces, is shaded.
+2. **Share it among six faces.** From the center, all six faces look the same, so each gets the same flux.
+   *Figure (`cube`):* The cube with the charge.
+3. **Find face F's share.** $\Phi_F = \frac{1}{6}\cdot\frac{q}{\varepsilon_0} = \frac{q}{6\varepsilon_0}$.
+
+**Common mistakes**
+
+> **Share the flux.** Gauss's law gives the total; symmetry gives each face's part.
+>
+> **Use the right symmetry.** Center: 6 faces. Corner: 8 cubes, 3 far faces.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Field lines.** *Simply:* Field lines are a map of the push on a tiny plus charge. They show which way it would go. Where the lines bunch up, the push is strong. *In physics:* Field lines start on positive charge and end on negative charge. The field at a point is tangent to the line there, and its strength is proportional to how densely the lines are packed.
+
+**Going deeper**
+
+Why symmetry is needed: the field on a cube's face is not constant, so adding up its flux directly is hard. Symmetry sidesteps it. **Check:** six faces of $\frac{1}{6}$ each add to the whole. **Units check:** $\frac{q}{\varepsilon_0}$ is in N·m²/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A charge $+q$ sits at the center of an imaginary cube, as shown. What is the electric flux through face F?
+
+A. $0$
+B. $\frac{q}{8\varepsilon_0}$
+C. $\frac{q}{6\varepsilon_0}$ ✓
+D. $\frac{q}{\varepsilon_0}$
+
+
+**Remix B**
+
+A charge $+q$ sits at the center of an imaginary cube, as shown. What is the electric flux through face F?
+
+A. $0$
+B. $\frac{q}{8\varepsilon_0}$
+C. $\frac{q}{6\varepsilon_0}$ ✓
+D. $\frac{q}{\varepsilon_0}$
+
+
+</details>
+
+---
+
+## em-l5-ball: Field inside and outside a charged ball
+
+Unit 8 · difficulty 2 · format: ratio · 4 different remixes in 40 tries
+
+**Figure** (`sphere-r`): A ball of radius R with charge spread evenly through it, and point P on a dashed sphere of radius R/2.
+
+An insulating ball of radius $R$ has charge spread evenly through its volume. The field at its surface is $E_0$. Point P is a distance $r = \frac{R}{2}$ from the center, as shown. What is the field at P?
+
+A. $0$
+B. $\frac{1}{4}E_0$
+C. $\frac{1}{2}E_0$ ✓
+D. $4E_0$
+
+**Hint:** Draw a Gaussian sphere through P. How much charge does it hold?
+
+**The big idea:** Inside a uniformly charged ball, the field grows in proportion to r. Outside, it falls off as one over r squared.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Dig a hole toward the middle of a planet, and gravity gets weaker. Less of the planet is below you. A charged ball works the same way on the inside.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field is zero inside a conductor, but this ball is an insulator with charge all through it.** This treats the ball like a metal conductor, where charge sits on the surface and the field inside is zero. Here the charge fills the ball, so some of it is inside radius $\frac{R}{2}$. *Mistake: Treating insulators like metals.*
+  <details><summary>Explain more</summary>
+
+  Read whether the charge is spread through the volume or sits on a surface. That decides the field inside.
+
+  </details>
+- **B. Enclosed charge grows as r cubed, and dividing by r squared leaves just r.** This squares the distance factor. Inside, $E = \frac{kQr}{R^3}$, which grows in proportion to $r$, so at $\frac{R}{2}$ it is $1/2E_0$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Charge inside grows as r³ and the surface area grows as r², so the field grows as r³ ÷ r² = r.
+
+  </details>
+- **C. Inside, the field grows in proportion to the distance from the center.** Right. A Gaussian sphere of radius $r$ holds $Q\frac{r^3}{R^3}$. Then $E \cdot 4\pi r^2 = \frac{Qr^3}{\varepsilon_0 R^3}$, so $E = \frac{kQr}{R^3}$. At $r = \frac{R}{2}$: $E = 1/2E_0$.
+  <details><summary>Explain more</summary>
+
+  The field is biggest at the surface. Inside, it grows in a straight line from zero at the center; outside, it falls off as one over r squared.
+
+  </details>
+- **D. Inside the ball, only the charge closer to the center counts.** This treats the whole ball as a point charge even at P. Inside, only the charge within radius $\frac{R}{2}$ pulls on P, a fraction $(1/2)^3$ of it. *Mistake: Treating the inside of a ball like a point charge.*
+  <details><summary>Explain more</summary>
+
+  Outside, the whole charge acts from the center. Inside, the shells beyond P push from all sides and cancel.
+
+  </details>
+
+**Step by step**
+
+1. **Draw a Gaussian sphere through P.** By symmetry, E is the same everywhere on a sphere of radius $r$ and points straight out, so $\Phi = E \cdot 4\pi r^2$.
+   *Figure (`sphere-r`):* A ball of radius R with charge spread evenly through it, and point P on a dashed sphere of radius R/2.
+2. **Find the charge inside it.** Inside radius $r$: $Q\frac{r^3}{R^3}$, a fraction $(1/2)^3$ of the total.
+   *Figure (`sphere-r`):* The Gaussian sphere through P and the charge it encloses.
+3. **Solve for the field.** $E = \frac{kQr}{R^3}$, so $\frac{E}{E_0} = \frac{r}{R} = 1/2$.
+
+**Common mistakes**
+
+> **Inside, count only the charge within r.** It grows as r³.
+>
+> **Insulators keep charge where it is put.** The inside field is not zero.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Insulator.** *Simply:* In plastic, glass or rubber, every electron is stuck to its own atom, like kids who must stay in their seats. *In physics:* An insulator has no free electrons. Its charges can shift a tiny bit inside each molecule, but they cannot travel through the material.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why shells outside P don't count: a uniform shell makes zero field anywhere inside it, so all the charge beyond P cancels out. **Limiting cases:** at the center E = 0; at the surface both rules give E₀. **Units check:** $\frac{kQr}{R^3}$ is in N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+An insulating ball of radius $R$ has charge spread evenly through its volume. The field at its surface is $E_0$. Point P is a distance $r = \frac{R}{3}$ from the center, as shown. What is the field at P?
+
+A. $0$
+B. $\frac{1}{9}E_0$
+C. $\frac{1}{3}E_0$ ✓
+D. $9E_0$
+
+
+**Remix B**
+
+An insulating ball of radius $R$ has charge spread evenly through its volume. The field at its surface is $E_0$. Point P is a distance $r = \frac{R}{3}$ from the center, as shown. What is the field at P?
+
+A. $0$
+B. $\frac{1}{9}E_0$
+C. $\frac{1}{3}E_0$ ✓
+D. $9E_0$
+
+
+</details>
+
+---
+
+## em-l5-sheets: Field of two parallel charged sheets
+
+Unit 8 · difficulty 2 · format: pair · 6 different remixes in 40 tries
+
+**Figure** (`sheets`): Two large parallel sheets, +σ on the left and −σ on the right, with regions I, II and III.
+
+Two very large, thin, parallel sheets carry charge densities $+σ$ (left) and $-σ$ (right), as shown. Region I is to the left of both, region II is between them, and region III is to the right of both. What is the size of the electric field in region II and in region III?
+
+A. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $0$ ✓
+B. Region II: $0$; region III: $\frac{\sigma}{\varepsilon_0}$
+C. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $\frac{\sigma}{\varepsilon_0}$
+D. Region II: $\frac{2\sigma}{\varepsilon_0}$; region III: $0$
+
+**Hint:** One sheet alone makes σ/(2ε₀) on each side, pointing away if positive.
+
+**The big idea:** Each large sheet makes a field of σ over two ε₀ on both sides. Add the two sheets' fields as arrows in each region.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two fans blow at you from two walls. Between the walls, if they face each other, their winds cancel. Outside, one fan blows alone, and the walls block the rest.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each sheet adds a field that doesn't fade with distance; add them as arrows in each region.** Right. Each sheet makes $\frac{|\sigma|}{2\varepsilon_0}$ on both sides, pointing away if positive. Between them, the two fields point the same way and add: $\frac{\sigma}{\varepsilon_0}$. To the right, they point opposite ways: $0$.
+  <details><summary>Explain more</summary>
+
+  A huge sheet's field doesn't weaken with distance, because moving away you see more of the sheet at a slant, which exactly makes up for it.
+
+  </details>
+- **B. Between opposite sheets the fields point the same way and add.** This swaps the regions. Between the sheets, a +σ sheet on the left and a −σ sheet on the right push the same way, so the field there is $\frac{\sigma}{\varepsilon_0}$. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Draw each sheet's arrows in each region first: away from a positive sheet, toward a negative one. Then add.
+
+  </details>
+- **C. The two sheets' fields point opposite ways in one of the regions.** This adds the two fields' sizes everywhere. In each region, check the directions: in one of them the fields oppose each other. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  Adding sizes is only right where both arrows point the same way.
+
+  </details>
+- **D. A thin charged sheet makes sigma over two epsilon-naught, not sigma over epsilon-naught.** This uses $\frac{\sigma}{\varepsilon_0}$ for each sheet, the field just outside a conductor's surface. A thin sheet sends its field out both sides, so each side gets $\frac{\sigma}{2\varepsilon_0}$. *Mistake: Using the conductor rule for a thin sheet.*
+  <details><summary>Explain more</summary>
+
+  A conductor's surface sends all its field out one side, since the field inside the metal is zero. A free sheet splits it between two sides.
+
+  </details>
+
+**Step by step**
+
+1. **One sheet's field.** Gauss's law with a short cylinder through a sheet gives $E = \frac{|\sigma|}{2\varepsilon_0}$ on each side, pointing away from a positive sheet and toward a negative one.
+   *Figure (`sheets`):* The two sheets and the three regions.
+2. **Add the arrows in each region.** Between: $\frac{\sigma}{\varepsilon_0}$. To the right: $0$. To the left: the same size as region III, $0$.
+   *Figure (`sheets`):* The net field in each region.
+3. **Check a simple case.** For $+\sigma$ and $-\sigma$, the field is $\frac{\sigma}{\varepsilon_0}$ between and zero outside, like an ideal capacitor.
+
+**Common mistakes**
+
+> **A thin sheet gives σ/(2ε₀) per side.** σ/ε₀ is for a conductor's surface.
+>
+> **Draw directions first.** Away from positive, toward negative, in every region.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Why the field doesn't fade: a huge sheet looks the same from any distance, so nothing in the setup can tell the field how far away it is. **Limiting case:** equal and opposite sheets are a capacitor: all the field is between them. **Units check:** $\frac{\sigma}{\varepsilon_0}$ is $\frac{\text{C/m}^2}{\text{C}^2/\text{N·m}^2} = \text{N/C}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two very large, thin, parallel sheets carry charge densities $+σ$ (left) and $-σ$ (right), as shown. Region I is to the left of both, region II is between them, and region III is to the right of both. What is the size of the electric field in region II and in region III?
+
+A. Region II: $\frac{2\sigma}{\varepsilon_0}$; region III: $0$
+B. Region II: $0$; region III: $\frac{\sigma}{\varepsilon_0}$
+C. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $\frac{\sigma}{\varepsilon_0}$
+D. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $0$ ✓
+
+
+**Remix B**
+
+Two very large, thin, parallel sheets carry charge densities $+σ$ (left) and $-σ$ (right), as shown. Region I is to the left of both, region II is between them, and region III is to the right of both. What is the size of the electric field in region II and in region III?
+
+A. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $\frac{\sigma}{\varepsilon_0}$
+B. Region II: $\frac{2\sigma}{\varepsilon_0}$; region III: $0$
+C. Region II: $0$; region III: $\frac{\sigma}{\varepsilon_0}$
+D. Region II: $\frac{\sigma}{\varepsilon_0}$; region III: $0$ ✓
+
+
+</details>
+
+---
+
+## em-l5-density: Field inside a ball with changing charge density
+
+Unit 8 · difficulty 3 · format: ratio · 5 different remixes in 40 tries
+
+**Figure** (`sphere-r`): A ball of radius R, and point P on a dashed sphere of radius R/2.
+
+An insulating ball of radius $R$ has charge density $\rho = \rho_0\frac{r}{R}$, where $r$ is the distance from the center. The field at its surface is $E_0$. Point P is a distance $\frac{R}{2}$ from the center, as shown. What is the field at P?
+
+A. $\frac{1}{16}\,E_0$
+B. $\frac{1}{4}\,E_0$ ✓
+C. $\frac{1}{2}\,E_0$
+D. $4\,E_0$
+
+**Hint:** Find the charge inside radius r by adding thin shells of thickness dr.
+
+**The big idea:** For a changing density, add up the charge inside with thin shells, then use Gauss's law: field equals enclosed charge over ε₀ times area.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Imagine a ball of snow packed tighter toward its outside. Dig toward the middle, and there is very little snow under you. Less charge inside means a weaker field.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. That is the ratio of the charges enclosed; the field also divides by the area.** This compares the enclosed charges, $\propto r^{4}$, and stops. Gauss's law gives $E = \frac{q_{in}}{4\pi\varepsilon_0 r^2}$, so divide by $r^2$: $E \propto r^{2}$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Flux is field times area. The same enclosed charge spread over a bigger sphere means a weaker field.
+
+  </details>
+- **B. Add up the charge inside r with thin shells, then divide by the sphere's area.** Right. $q_{in} = \int_0^r \rho_0\frac{r}{R}\,4\pi r'^2\,dr' \propto r^{4}$. Dividing by $4\pi r^2$: $E \propto r^{2}$. At $r = \frac{R}{2}$: $\frac{E}{E_0} = \left(\frac{1}{2}\right)^{2} = \frac{1}{4}$.
+  <details><summary>Explain more</summary>
+
+  Denser charge farther out means the inside holds relatively little, so the field near the center is weaker than for a uniform ball.
+
+  </details>
+- **C. The density changes with r, so the uniform-ball answer doesn't apply.** This uses the rule for a uniform ball, $E \propto r$. Here $\rho = \rho_0\frac{r}{R}$, so the charge inside grows as $r^{4}$, not $r^3$, and $E \propto r^{2}$. *Mistake: Assuming the charge is spread evenly.*
+  <details><summary>Explain more</summary>
+
+  Always find the enclosed charge from the density you are given. The uniform-ball shortcut is just one case of it.
+
+  </details>
+- **D. Inside the ball, only charge within r counts, so this point-charge rule doesn't apply.** This treats all of the ball's charge as a point at the center, giving $\frac{R^2}{r^2}$. Inside, only the charge within radius $r$ counts. *Mistake: Treating the inside of a ball like a point charge.*
+  <details><summary>Explain more</summary>
+
+  The point-charge rule works only outside the ball, where the Gaussian sphere holds all the charge.
+
+  </details>
+
+**Step by step**
+
+1. **Add up the charge inside r.** A thin shell holds $dq = \rho\,4\pi r'^2\,dr'$. With $\rho \propto r'^{1}$, $q_{in} \propto \int_0^r r'^{3}dr' \propto r^{4}$.
+   *Figure (`sphere-r`):* A ball of radius R, and point P on a dashed sphere of radius R/2.
+2. **Apply Gauss's law.** $E \cdot 4\pi r^2 = \frac{q_{in}}{\varepsilon_0}$, so $E \propto \frac{r^{4}}{r^2} = r^{2}$.
+   *Figure (`sphere-r`):* The Gaussian sphere through P.
+3. **Compare with the surface.** $\frac{E}{E_0} = \left(\frac{r}{R}\right)^{2} = \left(\frac{1}{2}\right)^{2} = \frac{1}{4}$.
+
+**Common mistakes**
+
+> **Use the density you are given.** The uniform-ball rule is only one case.
+>
+> **Divide by the area.** E = q_in / (4πε₀r²).
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Insulator.** *Simply:* In plastic, glass or rubber, every electron is stuck to its own atom, like kids who must stay in their seats. *In physics:* An insulator has no free electrons. Its charges can shift a tiny bit inside each molecule, but they cannot travel through the material.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+
+**Going deeper**
+
+Why shells: the density depends only on $r$, so every point of a thin shell has the same density, and its charge is density times its area times its thickness. **Limiting case:** at $r = R$ the ratio is 1. **Units check:** $\rho$ in C/m³ times a volume in m³ gives C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+An insulating ball of radius $R$ has charge density $\rho = \rho_0\frac{r}{R}$, where $r$ is the distance from the center. The field at its surface is $E_0$. Point P is a distance $\frac{R}{2}$ from the center, as shown. What is the field at P?
+
+A. $\frac{1}{16}\,E_0$
+B. $\frac{1}{4}\,E_0$ ✓
+C. $\frac{1}{2}\,E_0$
+D. $4\,E_0$
+
+
+**Remix B**
+
+An insulating ball of radius $R$ has charge density $\rho = \rho_0\frac{r}{R}$, where $r$ is the distance from the center. The field at its surface is $E_0$. Point P is a distance $\frac{R}{2}$ from the center, as shown. What is the field at P?
+
+A. $\frac{1}{16}\,E_0$
+B. $\frac{1}{4}\,E_0$ ✓
+C. $\frac{1}{2}\,E_0$
+D. $4\,E_0$
 
 
 </details>
