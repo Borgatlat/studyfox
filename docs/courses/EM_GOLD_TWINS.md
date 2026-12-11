@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 14 of 14 templates pass, gold and 40 remixes each.
+**Check results:** 25 of 25 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -323,6 +323,7 @@ Two matching charges are like two magnets turned to push each other away. Squeez
 - **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
 - **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
 - **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
 
 **Going deeper**
 
@@ -1603,6 +1604,1187 @@ B. The field is equally strong at all four
 C. Point A
 D. Point D
 E. Point B
+
+
+</details>
+
+---
+
+## em-u9-tetra-total: Total potential energy of four charges
+
+Unit 9 · difficulty 2 · format: symbolic · 6 different remixes in 40 tries
+
+**Figure** (`charges-shape`): A pyramid with four corners, every edge of length s. The charges are +2q, +q, +q, +q.
+
+Four small charged beads are held at the corners of a pyramid whose six edges all have length $s$, as shown. Their charges are $+2q$, $+q$, $+q$, $+q$. What is the total electric potential energy of the four beads?
+
+A. $3\,\frac{kq^2}{s}$
+B. $6\,\frac{kq^2}{s}$
+C. $9\,\frac{kq^2}{s}$ ✓
+D. $18\,\frac{kq^2}{s}$
+
+**Hint:** List every pair of beads. How many are there?
+
+**The big idea:** The total stored energy is the sum over every pair. Four charges make six pairs, each with its own sign.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Imagine four magnets tied together with springs between every two of them. Each spring stores some energy. To find the total, add up every spring. Four magnets need six springs.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Every corner touches every other corner, so four charges make six pairs.** This adds only some of the pairs, giving 3. Four charges make six pairs, because every corner of the pyramid is joined to every other corner. *Mistake: Missing some pairs.*
+  <details><summary>Explain more</summary>
+
+  Count pairs with N(N − 1)/2: each of the 4 charges pairs with 3 others, and that counts each pair twice, so 4 × 3 ÷ 2 = 6.
+
+  </details>
+- **B. Every corner touches every other corner, so four charges make six pairs.** This adds only some of the pairs, giving 6. Four charges make six pairs, because every corner of the pyramid is joined to every other corner. *Mistake: Missing some pairs.*
+  <details><summary>Explain more</summary>
+
+  Count pairs with N(N − 1)/2: each of the 4 charges pairs with 3 others, and that counts each pair twice, so 4 × 3 ÷ 2 = 6.
+
+  </details>
+- **C. Six pairs, each with its own sign, all at the same distance.** Right. Every pair is a distance $s$ apart, so $U = \frac{kq^2}{s}\sum m_i m_j$. The six products are (2) + (2) + (2) + (1) + (1) + (1) $= 9$.
+  <details><summary>Explain more</summary>
+
+  The pyramid makes this easy: all six edges are the same length, so every pair uses the same distance. Only the products of the charges differ.
+
+  </details>
+- **D. Every corner touches every other corner, so four charges make six pairs.** This counts every pair twice, once from each end. Each pair of charges stores its energy only once. *Mistake: Missing some pairs.*
+  <details><summary>Explain more</summary>
+
+  Count pairs with N(N − 1)/2: each of the 4 charges pairs with 3 others, and that counts each pair twice, so 4 × 3 ÷ 2 = 6.
+
+  </details>
+
+**Step by step**
+
+1. **Count the pairs.** Each bead pairs with the three others. That counts each pair twice, so there are $\frac{4 \times 3}{2} = 6$ pairs: the six edges of the pyramid.
+   *Figure (`charges-shape`):* The pyramid with all six edges drawn, one for each pair.
+2. **Each pair stores energy with its own sign.** A pair stores $U = \frac{kq_1q_2}{r}$. Here every $r = s$, so each pair gives $\frac{kq^2}{s}$ times the product of its two charge numbers.
+   *Figure (`energy-bars`):* A like pair stores positive energy; an unlike pair stores negative energy.
+3. **Add all six pairs.** The products are 2, 2, 2, 1, 1, 1. Their sum is $9$, so $U = 9\frac{kq^2}{s}$.
+
+**Common mistakes**
+
+> **Count every pair.** Four charges make six pairs.
+>
+> **Keep the signs.** Unlike pairs store negative energy.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+
+**Going deeper**
+
+Why add pairs: the total is the work needed to bring the beads in one at a time. The second bead feels one pair, the third two, the fourth three: $1 + 2 + 3 = 6$ pairs. **Limiting case:** with all four beads $+q$, $U = 6\frac{kq^2}{s}$. **Units check:** $\frac{\text{N·m}^2}{\text{C}^2}\cdot\frac{\text{C}^2}{\text{m}} = \text{J}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Four small charged beads are held at the corners of a pyramid whose six edges all have length $s$, as shown. Their charges are $+2q$, $+q$, $+q$, $+q$. What is the total electric potential energy of the four beads?
+
+A. $3\,\frac{kq^2}{s}$
+B. $6\,\frac{kq^2}{s}$
+C. $9\,\frac{kq^2}{s}$ ✓
+D. $18\,\frac{kq^2}{s}$
+
+
+**Remix B**
+
+Four small charged beads are held at the corners of a pyramid whose six edges all have length $s$, as shown. Their charges are $+2q$, $+q$, $+q$, $+q$. What is the total electric potential energy of the four beads?
+
+A. $3\,\frac{kq^2}{s}$
+B. $6\,\frac{kq^2}{s}$
+C. $9\,\frac{kq^2}{s}$ ✓
+D. $18\,\frac{kq^2}{s}$
+
+
+</details>
+
+---
+
+## em-u9-release: Energy of a charge released from a group
+
+Unit 9 · difficulty 3 · format: symbolic · 6 different remixes in 40 tries
+
+**Figure** (`charges-shape`): A pyramid with every edge s. The top bead, circled, has +2q; the three bottom beads have +q, +q, +q.
+
+Four small charged beads sit at the corners of a pyramid whose edges all have length $s$, as shown. The top bead has charge $+2q$; the three bottom beads have $+q$, $+q$, $+q$. The bottom beads are held fixed. The top bead is released from rest and flies far away. What is its kinetic energy when it is very far away?
+
+A. $2\,\frac{kq^2}{s}$
+B. $3\,\frac{kq^2}{s}$
+C. $6\,\frac{kq^2}{s}$ ✓
+D. $9\,\frac{kq^2}{s}$
+
+**Hint:** Which pairs change their distance as the top bead leaves?
+
+**The big idea:** Only the pairs that include the moving bead change. Their stored energy becomes its kinetic energy.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Four kids hold hands in a ring with stretched rubber bands between them. One kid lets go and runs off. Only the bands tied to that kid snap back. The other bands stay stretched.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The top bead is paired with all three bottom beads, not just one.** This uses just one pair. The top bead is paired with all three bottom beads, and all three pairs fall to zero energy as it flies away. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Every pair that includes the moving bead has its distance grow to infinity, so every one of them gives up all its energy.
+
+  </details>
+- **B. The bottom beads never move, so the pairs among them keep their energy.** This uses the three pairs among the bottom beads. Those beads never move, so their pairs keep their energy. The released bead takes the energy of its own three pairs. *Mistake: Giving one charge the energy of every pair.*
+  <details><summary>Explain more</summary>
+
+  Ask which distances change. Only the distances from the moving bead grow; the bottom triangle keeps its shape. So only the moving bead's pairs give up energy.
+
+  </details>
+- **C. Only the three pairs that include the top bead lose their energy as it leaves.** Right. As the top bead flies far away, its three pairs drop to zero energy. Their energy, $\frac{kq^2}{s}(2)(1 + 1 + 1) = 6\frac{kq^2}{s}$, becomes its kinetic energy.
+  <details><summary>Explain more</summary>
+
+  The bottom beads are held, so the pairs among them don't change. Energy conservation for the top bead alone: what its pairs lose, it gains as motion.
+
+  </details>
+- **D. The bottom beads never move, so the pairs among them keep their energy.** This uses the energy of all six pairs. The three pairs among the fixed bottom beads don't change, because those beads stay put. Only the top bead's three pairs turn into kinetic energy. *Mistake: Giving one charge the energy of every pair.*
+  <details><summary>Explain more</summary>
+
+  Ask which distances change. Only the distances from the moving bead grow; the bottom triangle keeps its shape. So only the moving bead's pairs give up energy.
+
+  </details>
+
+**Step by step**
+
+1. **Find which pairs change.** The bottom beads stay put, so the three pairs among them keep the same distance and the same energy. Only the three pairs that include the top bead change.
+   *Figure (`charges-shape`):* The circled top bead and its three edges to the bottom beads.
+2. **Find those pairs' starting energy.** Each is a distance $s$ apart, so they store $\frac{kq^2}{s}(2 \cdot 1 + 2 \cdot 1 + 2 \cdot 1) = 6\frac{kq^2}{s}$.
+   *Figure (`energy-bars`):* The stored energy of the top bead's three pairs.
+3. **That energy turns into motion.** Far away, those pairs store zero energy. By energy conservation, the bead's kinetic energy is $K = 6\frac{kq^2}{s}$.
+   *Figure (`energy-bars`):* The potential energy lost equals the kinetic energy gained.
+
+**Common mistakes**
+
+> **Only the moving bead's pairs count.** The fixed beads keep their energy.
+>
+> **Count all the moving bead's pairs.** It is paired with every fixed bead.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+
+**Going deeper**
+
+Why the fixed pairs drop out: energy is stored in distances, and the bottom triangle never changes size. **Limiting case:** if the bottom beads had no charge, the top bead would have no pairs and would not move. **Check:** $K$ must come out positive, since the bead starts at rest and speeds up, and $6 > 0$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Four small charged beads sit at the corners of a pyramid whose edges all have length $s$, as shown. The top bead has charge $+q$; the three bottom beads have $+q$, $+q$, $+q$. The bottom beads are held fixed. The top bead is released from rest and flies far away. What is its kinetic energy when it is very far away?
+
+A. $-3\,\frac{kq^2}{s}$
+B. $\,\frac{kq^2}{s}$
+C. $3\,\frac{kq^2}{s}$ ✓
+D. $6\,\frac{kq^2}{s}$
+
+
+**Remix B**
+
+Four small charged beads sit at the corners of a pyramid whose edges all have length $s$, as shown. The top bead has charge $+q$; the three bottom beads have $+q$, $+q$, $+q$. The bottom beads are held fixed. The top bead is released from rest and flies far away. What is its kinetic energy when it is very far away?
+
+A. $-3\,\frac{kq^2}{s}$
+B. $\,\frac{kq^2}{s}$
+C. $3\,\frac{kq^2}{s}$ ✓
+D. $6\,\frac{kq^2}{s}$
+
+
+</details>
+
+---
+
+## em-u9-same-volt: Particles pushed through the same voltage
+
+Unit 9 · difficulty 2 · format: comparison · 4 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel plates with a voltage between them; particles start at rest at one plate and are pushed across to the other.
+
+A proton (particle 1) and a lithium ion (particle 2) each start at rest and are pushed across the same voltage $\Delta V$ between two plates, as shown. Particle 2 has the same charge as the proton and 7 times its mass. How do the final kinetic energy $K_2$ and speed $v_2$ of particle 2 compare with the proton's $K_1$ and $v_1$?
+
+A. $K_2 = K_1$ and $v_2 \approx 0.38\,v_1$ ✓
+B. $K_2 = 7K_1$ and $v_2 = v_1$
+C. $K_2 = K_1$ and $v_2 \approx 0.14\,v_1$
+D. $K_2 = K_1$ and $v_2 \approx 2.65\,v_1$
+
+**Hint:** What does the field's work depend on: charge, mass, or both?
+
+**The big idea:** A voltage gives every particle energy equal to its charge times the voltage. Mass only decides how fast that energy makes it go.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two kids slide down the same slide. The slide gives them energy. Now imagine a push that gives everyone the same energy. A heavier kid gets the same energy, but moves slower.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Same charge through the same voltage means the same energy; the heavier one ends up slower.** Right. Each gains $K = q\Delta V$, so $K_2 = 1K_1$. Then $v = \sqrt{2K/m}$ gives $\frac{v_2}{v_1} = \sqrt{\frac{1}{7}} \approx 0.38$.
+  <details><summary>Explain more</summary>
+
+  Energy depends only on charge and voltage. Speed then depends on how much mass that energy has to move.
+
+  </details>
+- **B. The voltage gives energy by charge, not by mass. Equal speeds would need far more energy.** This assumes both reach the same speed, so the heavier particle carries more energy. But the field gives energy $q\Delta V$, which doesn't depend on mass, so $K_2 = 1K_1$. *Mistake: Thinking mass changes the energy gained.*
+  <details><summary>Explain more</summary>
+
+  A spring that launches balls gives the same energy to a light ball and a heavy one. The heavy ball simply ends up slower.
+
+  </details>
+- **C. Speed grows with the square root of energy over mass.** This divides the energies by the masses but forgets the square root. From $K = \frac{1}{2}mv^2$, $v = \sqrt{2K/m}$, so the speed ratio is $\sqrt{1/7}$, not $\frac{1}{7}$. *Mistake: Forgetting the square root.*
+  <details><summary>Explain more</summary>
+
+  Speeds go as square roots of energy. Four times the energy for the same mass doubles the speed; it does not quadruple it.
+
+  </details>
+- **D. The heavier particle must end up slower, so its speed ratio is below 1.** This flips the speed ratio. The second particle has 7 times as much mass for each unit of energy, so it must be slower: $\frac{v_2}{v_1} = \sqrt{1/7}$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Sanity check before choosing: with more mass per unit of energy, a particle must move more slowly.
+
+  </details>
+
+**Step by step**
+
+1. **The field gives energy by charge.** The work done by the field is $W = q\Delta V$, so each particle gains $K = q\Delta V$. Particle 2 has the same charge, so $K_2 = K_1$.
+   *Figure (`bar-compare`):* Kinetic energy bars: particle 2 has the same energy of the proton.
+2. **Turn energy into speed.** From $K = \frac{1}{2}mv^2$, $v = \sqrt{\frac{2K}{m}}$. So $\frac{v_2}{v_1} = \sqrt{\frac{K_2}{K_1}\cdot\frac{m_1}{m_2}} = \sqrt{\frac{1}{7}} \approx 0.38$.
+   *Figure (`bar-compare`):* Speed bars: particle 2 moves about 0.38 times as fast as the proton.
+3. **Check the answer makes sense.** Particle 2 has 7 times as much mass for each unit of energy, so it must be slower than the proton. A speed ratio of 0.38 agrees.
+
+**Common mistakes**
+
+> **Mass doesn't change the energy gained.** It only changes the final speed.
+>
+> **Speed goes as a square root.** $v = \sqrt{2K/m}$.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Why mass drops out of the energy: work is force times distance, and the electric force $qE$ doesn't depend on mass. A heavier particle feels the same push over the same distance, so it gains the same energy, just more slowly. **Limiting case:** a particle with no charge gains nothing. **Units check:** $q\Delta V$ is C·V = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A proton (particle 1) and a lithium ion (particle 2) each start at rest and are pushed across the same voltage $\Delta V$ between two plates, as shown. Particle 2 has the same charge as the proton and 7 times its mass. How do the final kinetic energy $K_2$ and speed $v_2$ of particle 2 compare with the proton's $K_1$ and $v_1$?
+
+A. $K_2 = K_1$ and $v_2 \approx 2.65\,v_1$
+B. $K_2 = 7K_1$ and $v_2 = v_1$
+C. $K_2 = K_1$ and $v_2 \approx 0.14\,v_1$
+D. $K_2 = K_1$ and $v_2 \approx 0.38\,v_1$ ✓
+
+
+**Remix B**
+
+A proton (particle 1) and a lithium ion (particle 2) each start at rest and are pushed across the same voltage $\Delta V$ between two plates, as shown. Particle 2 has the same charge as the proton and 7 times its mass. How do the final kinetic energy $K_2$ and speed $v_2$ of particle 2 compare with the proton's $K_1$ and $v_1$?
+
+A. $K_2 = K_1$ and $v_2 \approx 0.14\,v_1$
+B. $K_2 = K_1$ and $v_2 \approx 2.65\,v_1$
+C. $K_2 = 7K_1$ and $v_2 = v_1$
+D. $K_2 = K_1$ and $v_2 \approx 0.38\,v_1$ ✓
+
+
+</details>
+
+---
+
+## em-u9-sign-du: Sign of the change in potential energy
+
+Unit 9 · difficulty 2 · format: claim and reason · 34 different remixes in 40 tries
+
+**Figure** (`equipotentials`): Two places, at 20 V and 70 V.
+
+A small bead with charge $-3\ \mu\text{C}$ is moved from a place where the potential is $20\ \text{V}$ to a place where the potential is $70\ \text{V}$. Which statement about the bead's electric potential energy is correct?
+
+A. It decreases, because $\Delta U = q\Delta V$ and $q$ and $\Delta V$ have opposite signs. ✓
+B. It increases, because the bead moves to higher potential.
+C. It stays the same, because only the potential changes, not the bead's energy.
+D. It decreases, because the bead speeds up as it moves.
+
+**Hint:** Write ΔU = qΔV and put in both signs.
+
+**The big idea:** The change in potential energy is the charge times the change in potential. A negative charge flips the sign.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Potential is like the height of a hill. A ball loses energy rolling down it. A negative charge acts like a helium balloon instead. It loses energy going up.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The change in energy is the charge times the change in potential, signs included.** Right. $\Delta V = 70 - (20) = 50$ V and $q = -3\ \mu\text{C}$, so $\Delta U = q\Delta V = (-3\ \mu\text{C})(50\ \text{V}) = -150\ \mu\text{J}$. The energy decreases.
+  <details><summary>Explain more</summary>
+
+  A negative charge loses energy going to higher potential. Here it goes to higher potential, so it loses energy.
+
+  </details>
+- **B. Higher potential means more energy only for positive charges.** This treats potential energy as rising and falling with potential for every charge. That's true only for a positive charge. With $q = -3\ \mu\text{C}$, $\Delta U = q\Delta V = -150\ \mu\text{J}$. *Mistake: Ignoring the sign of the charge.*
+  <details><summary>Explain more</summary>
+
+  A negative charge is like a ball that rolls uphill on its own: it loses energy moving toward higher potential.
+
+  </details>
+- **C. A change in potential always changes a charged bead's energy.** Potential belongs to a place; potential energy belongs to the bead at that place: $U = qV$. When the bead moves between places with different potentials, its energy changes by $q\Delta V = -150\ \mu\text{J}$. *Mistake: Mixing up potential and potential energy.*
+  <details><summary>Explain more</summary>
+
+  Potential is energy per unit of charge. Multiply it by the bead's charge to get the bead's energy at each place.
+
+  </details>
+- **D. The claim may be right, but speed is not the reason, and the bead need not speed up.** The question gives no information about speed; the bead might be moved slowly by hand. Potential energy changes because of where the bead is, through $\Delta U = q\Delta V$. *Mistake: Mixing up who does the work.*
+  <details><summary>Explain more</summary>
+
+  Only if the electric force acts alone does the bead speed up when its potential energy drops. Its potential energy depends on position either way.
+
+  </details>
+
+**Step by step**
+
+1. **Find the change in potential.** $\Delta V = V_{end} - V_{start} = 70 - (20) = 50\ \text{V}$. The bead moves to higher potential.
+   *Figure (`equipotentials`):* The bead moving from the 20 V place to the 70 V place.
+2. **Multiply by the charge, sign included.** $\Delta U = q\Delta V = (-3\ \mu\text{C})(50\ \text{V}) = -150\ \mu\text{J}$.
+   *Figure (`energy-bars`):* The change in potential energy is negative.
+3. **Read the sign.** $\Delta U$ is negative, so the bead's potential energy decreases.
+
+**Common mistakes**
+
+> **Include the charge's sign.** A negative charge loses energy going to higher potential.
+>
+> **Potential is not potential energy.** $U = qV$.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why the sign flips: potential is defined as the energy a positive test charge would have. A negative charge has the opposite energy at every place, so all its changes are reversed too. **Limiting case:** if $q = 0$, $\Delta U = 0$ whatever the potentials. **Units check:** $\mu\text{C} \cdot \text{V} = \mu\text{J}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small bead with charge $5\ \mu\text{C}$ is moved from a place where the potential is $-40\ \text{V}$ to a place where the potential is $-30\ \text{V}$. Which statement about the bead's electric potential energy is correct?
+
+A. It increases, because the bead speeds up as it moves.
+B. It increases, because $\Delta U = q\Delta V$ and $q$ and $\Delta V$ have the same signs. ✓
+C. It decreases, because the bead moves to higher potential.
+D. It stays the same, because only the potential changes, not the bead's energy.
+
+
+**Remix B**
+
+A small bead with charge $2\ \mu\text{C}$ is moved from a place where the potential is $-40\ \text{V}$ to a place where the potential is $-30\ \text{V}$. Which statement about the bead's electric potential energy is correct?
+
+A. It increases, because the bead speeds up as it moves.
+B. It stays the same, because only the potential changes, not the bead's energy.
+C. It increases, because $\Delta U = q\Delta V$ and $q$ and $\Delta V$ have the same signs. ✓
+D. It decreases, because the bead moves to higher potential.
+
+
+</details>
+
+---
+
+## em-u9-uniform-k: Kinetic energy gained in a uniform field
+
+Unit 9 · difficulty 1 · format: number · 14 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel plates, positive on the left and negative on the right, with a uniform field pointing from left to right.
+
+Two large parallel plates make a uniform electric field of $30\ \text{kN/C}$ between them, as shown. A proton starts at rest next to the positive plate and moves $4\ \text{cm}$ along the field. What is its kinetic energy then? (The proton's charge is $1.6 \times 10^{-19}\ \text{C}$.)
+
+A. $1.92 \times 10^{-19}\ \text{J}$
+B. $1.92 \times 10^{-16}\ \text{J}$ ✓
+C. $1.92 \times 10^{-14}\ \text{J}$
+D. $1200\ \text{J}$
+
+**Hint:** Work = force × distance, and the force is qE.
+
+**The big idea:** In a uniform field, the field does work charge times field times distance, and all of it becomes kinetic energy.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A steady wind pushes a sailboat. The longer the stretch of water, the more energy the boat picks up. A stronger wind gives more energy too. The field pushes a proton the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field was left in kilonewtons per coulomb. Multiply by 1000 first.** This uses $E = 30$ instead of $3 \times 10^{4}$ N/C. The "k" in kN/C means 1000, so the field is $30 \times 1000$ N/C. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  Prefixes are easy to drop. Rewrite every quantity in plain SI units, with no prefixes, before putting numbers in.
+
+  </details>
+- **B. Charge times field times distance, with the distance in meters.** Right. The field does work $W = qEd = (1.6 \times 10^{-19})(3 \times 10^{4})(0.04) = 1.92 \times 10^{-16}$ J, which all becomes kinetic energy.
+  <details><summary>Explain more</summary>
+
+  That is 1200 eV: the proton crosses 1200 volts, and each volt gives one electron charge one electronvolt.
+
+  </details>
+- **C. The distance was left in centimeters. Convert it to meters first.** This uses $d = 4$ instead of $0.04$ m. The field is in N/C, which pairs with meters, so the distance must be in meters. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  Units check: N/C × m × C = N·m = J. With centimeters you would get N·cm, which is 100 times too big in joules.
+
+  </details>
+- **D. This is the energy in electronvolts. A joule is far bigger.** This multiplies field by distance, $Ed = 1200$ V, and calls it joules. That is the energy in electronvolts. Multiply by the proton's charge, $1.6 \times 10^{-19}$ C, to get joules. *Mistake: Mixing up electronvolts and joules.*
+  <details><summary>Explain more</summary>
+
+  A single proton with 1200 J would be moving faster than light. Tiny particles have tiny energies in joules.
+
+  </details>
+
+**Step by step**
+
+1. **Find the force on the proton.** Convert: $30\ \text{kN/C} = 3 \times 10^{4}\ \text{N/C}$. Then $F = qE = (1.6 \times 10^{-19}\ \text{C})(3 \times 10^{4}\ \text{N/C}) = 4.8 \times 10^{-15}\ \text{N}$, pointing along the field.
+   *Figure (`plates`):* The uniform field between the plates pushing the proton toward the negative plate.
+2. **Find the work over the distance.** Convert: $4\ \text{cm} = 0.04\ \text{m}$. Then $W = Fd = (4.8 \times 10^{-15})(0.04) = 1.92 \times 10^{-16}\ \text{J}$.
+   *Figure (`energy-bars`):* The work done by the field becomes kinetic energy.
+3. **All the work becomes kinetic energy.** The proton starts at rest, so $K = W = 1.92 \times 10^{-16}\ \text{J}$.
+
+**Common mistakes**
+
+> **Use plain SI units.** Meters, not centimeters; N/C, not kN/C.
+>
+> **Electronvolts are not joules.** One electronvolt is $1.6 \times 10^{-19}$ J.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why it's so simple: in a uniform field the force is the same everywhere, so work is just force times distance. **Limiting case:** with $d = 0$ the proton gains nothing. **Units check:** $\text{C} \cdot \frac{\text{N}}{\text{C}} \cdot \text{m} = \text{N·m} = \text{J}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two large parallel plates make a uniform electric field of $20\ \text{kN/C}$ between them, as shown. A proton starts at rest next to the positive plate and moves $2\ \text{cm}$ along the field. What is its kinetic energy then? (The proton's charge is $1.6 \times 10^{-19}\ \text{C}$.)
+
+A. $6.4 \times 10^{-20}\ \text{J}$
+B. $6.4 \times 10^{-19}\ \text{J}$
+C. $6.4 \times 10^{-17}\ \text{J}$ ✓
+D. $6.4 \times 10^{-15}\ \text{J}$
+
+
+**Remix B**
+
+Two large parallel plates make a uniform electric field of $20\ \text{kN/C}$ between them, as shown. A proton starts at rest next to the positive plate and moves $2\ \text{cm}$ along the field. What is its kinetic energy then? (The proton's charge is $1.6 \times 10^{-19}\ \text{C}$.)
+
+A. $6.4 \times 10^{-19}\ \text{J}$
+B. $6.4 \times 10^{-17}\ \text{J}$ ✓
+C. $6.4 \times 10^{-15}\ \text{J}$
+D. $400\ \text{J}$
+
+
+</details>
+
+---
+
+## em-u9-flipped: Potential energy when every sign is flipped
+
+Unit 9 · difficulty 3 · format: claim and reason · 10 different remixes in 40 tries
+
+**Figure** (`charges-shape`): Two equilateral triangles with sides s. System 1 has +2q, −q, −q; system 2 has −2q, +q, +q.
+
+Two systems of three small charged beads each sit at the corners of equilateral triangles with sides $s$, as shown. System 1 has charges $+2q$, $-q$, $-q$. System 2 has the same charges with every sign flipped: $-2q$, $+q$, $+q$. How do the systems' total electric potential energies, $U_1$ and $U_2$, compare?
+
+A. $U_1 = U_2$, because each pair's energy depends on the product of its two charges, and flipping both signs leaves every product the same. ✓
+B. $U_2 = -U_1$, because every charge in system 2 has the opposite sign.
+C. $U_2 > U_1$, because system 2 has more positive charge.
+D. Both are zero, because the positive and negative charges cancel.
+
+**Hint:** Write the energy of each pair. What happens to a product when both of its numbers change sign?
+
+**The big idea:** Each pair stores energy based on the product of its two charges. Flipping every sign leaves every product, and the total, unchanged.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two friends who agree get along the same way, whether both say yes or both say no. What matters is whether they match. Charges work the same way in pairs.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each pair uses a product of two charges, and two sign flips cancel.** Right. Each pair stores $\frac{kq_1q_2}{s}$. Flipping both charges in a pair multiplies the product by $(-1)(-1) = 1$. Both systems give $-3\frac{kq^2}{s}$.
+  <details><summary>Explain more</summary>
+
+  Energy depends on whether each pair is alike or unlike, not on which sign is which. Flipping everything keeps every like pair alike and every unlike pair unlike.
+
+  </details>
+- **B. Each pair's energy uses two charges, so two sign flips cancel.** Flipping one charge would flip a pair's energy, but here both charges in every pair flip. The products are -2, 1, -2 in system 1 and -2, 1, -2 in system 2: the same. *Mistake: Thinking that flipping every sign flips the energy.*
+  <details><summary>Explain more</summary>
+
+  Like pairs store positive energy whether both are positive or both negative. Unlike pairs store negative energy whichever one is positive.
+
+  </details>
+- **C. The amount of positive charge doesn't set the energy; the pairs do.** Potential energy comes from pairs: $\frac{kq_1q_2}{s}$ for each. System 2's extra positive charge doesn't matter, since every pair's product is the same in both systems. *Mistake: Thinking that flipping every sign flips the energy.*
+  <details><summary>Explain more</summary>
+
+  Two negative charges push apart just as hard as two positive ones, so they store the same energy.
+
+  </details>
+- **D. Pair energies don't cancel just because signs differ; add each pair.** Each system's energy is the sum of its three pairs: $(-2) + (1) + (-2) = -3$, in units of $\frac{kq^2}{s}$. That is not zero. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Even the net charge of each system is not zero here. And a system with zero net charge can still store energy, like a positive and a negative bead close together.
+
+  </details>
+
+**Step by step**
+
+1. **Write the energy of each pair.** Three beads make three pairs. Each pair stores $\frac{kq_1q_2}{s}$, so the total is $\frac{kq^2}{s}$ times the sum of the three products of charge numbers.
+   *Figure (`charges-shape`):* Both triangles, each with three pairs along its sides.
+2. **Find the products in each system.** System 1: -2, 1, -2. System 2: -2, 1, -2. Every product is the same, because $(-a)(-b) = ab$.
+   *Figure (`energy-bars`):* Like pairs store positive energy and unlike pairs store negative energy, whichever signs they have.
+3. **Add them up.** Both totals are $-3\frac{kq^2}{s}$, so $U_1 = U_2$.
+
+**Common mistakes**
+
+> **Flip both, product stays.** A pair's energy uses the product of its two charges.
+>
+> **Add pair by pair.** Mixed signs don't make the total zero.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why only likeness matters: the force between two charges depends on $q_1q_2$, so does the work to assemble them. **Limiting case:** a system with every bead the same sign always has positive energy, whichever sign it is. **Units check:** $\frac{kq^2}{s}$ is in joules.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two systems of three small charged beads each sit at the corners of equilateral triangles with sides $s$, as shown. System 1 has charges $-q$, $-q$, $+q$. System 2 has the same charges with every sign flipped: $+q$, $+q$, $-q$. How do the systems' total electric potential energies, $U_1$ and $U_2$, compare?
+
+A. $U_1 = U_2$, because each pair's energy depends on the product of its two charges, and flipping both signs leaves every product the same. ✓
+B. $U_2 = -U_1$, because every charge in system 2 has the opposite sign.
+C. $U_2 > U_1$, because system 2 has more positive charge.
+D. Both are zero, because the positive and negative charges cancel.
+
+
+**Remix B**
+
+Two systems of three small charged beads each sit at the corners of equilateral triangles with sides $s$, as shown. System 1 has charges $-q$, $-q$, $+q$. System 2 has the same charges with every sign flipped: $+q$, $+q$, $-q$. How do the systems' total electric potential energies, $U_1$ and $U_2$, compare?
+
+A. $U_2 = -U_1$, because every charge in system 2 has the opposite sign.
+B. Both are zero, because the positive and negative charges cancel.
+C. $U_1 = U_2$, because each pair's energy depends on the product of its two charges, and flipping both signs leaves every product the same. ✓
+D. $U_2 > U_1$, because system 2 has more positive charge.
+
+
+</details>
+
+---
+
+## em-u9-speed: Speed from energy conservation near a charge
+
+Unit 9 · difficulty 2 · format: symbolic · 8 different remixes in 40 tries
+
+**Figure** (`charges-shape`): A fixed charge +Q and a small bead −q. The bead moves from 3r to r away from the fixed charge.
+
+A small bead of mass $m$ and charge $-q$ is released from rest a distance $3r$ from a fixed charge $+Q$, as shown. It is pulled in. Ignoring gravity, how fast is it moving when it is a distance $r$ from the fixed charge?
+
+A. $v = \sqrt{\frac{4kQq}{3m r}}$ ✓
+B. $v = \sqrt{\frac{2kQq}{3m r}}$
+C. $v = \sqrt{\frac{2kQq}{m r}}$
+D. $v = \sqrt{\frac{4kQq}{3m r^2}}$
+
+**Hint:** Write the pair's stored energy at both distances.
+
+**The big idea:** The stored energy lost between the two distances becomes kinetic energy. Then solve one-half m v squared for the speed.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A sled at the top of a hill speeds up as it slides down. It trades height for speed. A charged bead trades stored energy for speed the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The energy lost between the two distances becomes kinetic energy; then solve for speed.** Right. Energy conservation: $\frac{1}{2}mv^2 = kQq\left(\frac{1}{r} - \frac{1}{3r}\right) = \frac{2kQq}{3r}$. So $v^2 = \frac{4kQq}{3mr}$.
+  <details><summary>Explain more</summary>
+
+  The $\frac{2}{3}$ comes from the energy difference between the two distances. The bead never gets all of $\frac{kQq}{r}$, because it does not start infinitely far away.
+
+  </details>
+- **B. Kinetic energy has a one-half in front, which puts a 2 in the speed.** This sets $mv^2$ equal to the energy change and drops the $\frac{1}{2}$. With $K = \frac{1}{2}mv^2$, the speed is $v = \sqrt{2K/m}$, which doubles the number under the root. *Mistake: Dropping the ½ in kinetic energy.*
+  <details><summary>Explain more</summary>
+
+  The ½ in kinetic energy is easy to lose. Writing $K = \frac{1}{2}mv^2$ as the first line of every energy problem keeps it in.
+
+  </details>
+- **C. The bead starts at a finite distance, so it gets only part of the energy.** This uses all of $\frac{kQq}{r}$, as if the bead started infinitely far away. It starts at $3r$, where the pair still stores $\frac{kQq}{3r}$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Energy conservation compares two specific places. Write the stored energy at both, and use the difference.
+
+  </details>
+- **D. Potential energy goes as one over the distance, not the distance squared.** This uses $\frac{1}{r^2}$, which belongs to force and field. The stored energy of a pair is $U = \frac{kQq}{r}$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Units catch it: $\frac{kQq}{mr^2}$ has units of 1/s², so its square root is not a speed.
+
+  </details>
+
+**Step by step**
+
+1. **Write the stored energy at both distances.** A pair stores $U = \frac{kQq}{d}$ in size. At $r$: $\frac{kQq}{r}$. At $3r$: $\frac{kQq}{3r}$. The bead moves the way that releases energy.
+   *Figure (`falloff-graph`):* Stored energy falls off as one over the distance.
+2. **The energy released becomes kinetic energy.** Released energy: $\frac{kQq}{r} - \frac{kQq}{3r} = \frac{2kQq}{3r}$. Energy conservation: $\frac{1}{2}mv^2 = \frac{2kQq}{3r}$.
+   *Figure (`energy-bars`):* The potential energy lost equals the kinetic energy gained.
+3. **Solve for the speed.** $v = \sqrt{\frac{2}{m}\cdot\frac{2kQq}{3r}} = \sqrt{\frac{4kQq}{3mr}}$.
+
+**Common mistakes**
+
+> **Keep the ½.** $K = \frac{1}{2}mv^2$, so $v = \sqrt{2K/m}$.
+>
+> **Use both distances.** Only the difference in stored energy turns into motion.
+>
+> **Energy goes as 1/r.** Force and field go as 1/r².
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+
+**Going deeper**
+
+Why use energy, not force: the force changes as the bead moves, so constant-acceleration equations don't work. Energy only needs the start and end. **Limiting case:** as the far distance goes to infinity, the answer becomes $\sqrt{\frac{2kQq}{mr}}$. **Units check:** $\frac{kQq}{mr}$ is $\frac{\text{J}}{\text{kg}} = \frac{\text{m}^2}{\text{s}^2}$, so its root is a speed.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small bead of mass $m$ and charge $+q$ is released from rest a distance $r$ from a fixed charge $+Q$, as shown. It is pushed away. Ignoring gravity, how fast is it moving when it is a distance $2r$ from the fixed charge?
+
+A. $v = \sqrt{\frac{kQq}{m r}}$ ✓
+B. $v = \sqrt{\frac{kQq}{2m r}}$
+C. $v = \sqrt{\frac{2kQq}{m r}}$
+D. $v = \sqrt{\frac{kQq}{m r^2}}$
+
+
+**Remix B**
+
+A small bead of mass $m$ and charge $+q$ is released from rest a distance $r$ from a fixed charge $+Q$, as shown. It is pushed away. Ignoring gravity, how fast is it moving when it is a distance $2r$ from the fixed charge?
+
+A. $v = \sqrt{\frac{kQq}{2m r}}$
+B. $v = \sqrt{\frac{kQq}{m r^2}}$
+C. $v = \sqrt{\frac{kQq}{m r}}$ ✓
+D. $v = \sqrt{\frac{2kQq}{m r}}$
+
+
+</details>
+
+---
+
+## em-u9-path-graph: Potential along a path past two equal charges
+
+Unit 9 · difficulty 3 · format: pick a graph · 35 different remixes in 40 tries
+
+**Figure** (`graph-grid`): Two equal positive charges. A path runs from S to T along the line between them. Below, four small graphs of potential along the path, labeled graph 1 to graph 4.
+
+Two equal positive charges are fixed in place, as shown. A path runs from point S to point T along the line between them, passing the midpoint M. The four graphs show possible plots of the electric potential V along the path from S to T. Which one is correct: graph 1, graph 2, graph 3, or graph 4?
+
+A. Graph 3 ✓
+B. Graph 1
+C. Graph 4
+D. Graph 2
+
+**Hint:** Does potential have a direction? Can two like charges' potentials cancel?
+
+**The big idea:** Potential from two like charges adds as plain numbers. It never cancels, and its graph is a mirror image about the middle.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two campfires warm you at once. Standing between them, you feel heat from both, and they add up. They never cancel each other out. Potential from two like charges works the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Two positive charges add their potentials, so V never reaches zero and is smallest in size at M.** Right. Potential adds as plain numbers: $V = \frac{kq}{r_1} + \frac{kq}{r_2}$. Both terms are positive everywhere, so V never crosses zero. Along this path it dips to a low point at M but stays positive.
+  <details><summary>Explain more</summary>
+
+  Near either charge one term blows up, so V is biggest in size at the ends. At M both distances are as large as they get on this path, so V is smallest in size there, but not zero.
+
+  </details>
+- **B. That graph crosses zero at M and changes sign. That is how the field behaves, not the potential.** This graph matches the field along the path, which is zero at M and points opposite ways on each side. Potential is a plain number with no direction, so the two charges' potentials add, never cancel. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  At M the two fields cancel because they point opposite ways. The two potentials add because potential has no direction.
+
+  </details>
+- **C. The two charges have the same sign, so their potentials add at M instead of cancelling.** This graph has V = 0 at M. That would need the charges' potentials to cancel, which happens only between opposite charges. Here both are positive, so at M, $V = \frac{2kq}{d}$, not zero. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Zero potential at a midpoint is a feature of a positive and a negative charge of equal size. With like charges, the potential at the midpoint is double one charge's.
+
+  </details>
+- **D. That graph follows only one charge. The other charge adds its own potential everywhere.** This graph changes steadily from one end to the other, as if only one charge were there. The second charge adds a matching contribution, which makes the graph symmetric about M. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  The setup is a mirror image across M, so the potential graph must be a mirror image too. A graph that is lopsided must be missing a charge.
+
+  </details>
+
+**Step by step**
+
+1. **Potential adds as plain numbers.** Each charge adds $\frac{kq}{r}$, with its sign. Both charges are positive, so both terms are positive everywhere, and V can never be zero.
+   *Figure (`graph-grid`):* Four small graphs of potential against position along the path, labeled graph 1 to graph 4.
+2. **Use the mirror symmetry about M.** The setup looks the same reflected across M, so the graph must be a mirror image about M. That rules out any lopsided graph.
+   *Figure (`path-charges`):* Two equal positive charges. A path runs from S to T along the line between them.
+3. **Find where V is biggest in size.** Near either charge, one distance is tiny, so V is huge in size at both ends. At M both distances are large, so V is smallest in size there.
+
+**Common mistakes**
+
+> **Potential isn't the field.** Fields can cancel at M; like-charge potentials never do.
+>
+> **Only opposite charges give zero at the midpoint.** Like charges double it.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+
+**Going deeper**
+
+Why fields cancel but potentials don't: field is an arrow, and the two arrows at M point opposite ways. Potential is a number, so it only adds. **Limiting case:** far along the path, V fades toward zero. **Check:** the field at each point is minus the slope of the correct graph, and its slope is zero at M, matching the zero field there.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two equal negative charges are fixed in place, as shown. A path runs from point S to point T along the line through their midpoint M, at right angles to the line joining them. The four graphs show possible plots of the electric potential V along the path from S to T. Which one is correct: graph 1, graph 2, graph 3, or graph 4?
+
+A. Graph 4
+B. Graph 3 ✓
+C. Graph 1
+D. Graph 2
+
+
+**Remix B**
+
+Two equal positive charges are fixed in place, as shown. A path runs from point S to point T along the line between them, passing the midpoint M. The four graphs show possible plots of the electric potential V along the path from S to T. Which one is correct: graph 1, graph 2, graph 3, or graph 4?
+
+A. Graph 1
+B. Graph 4
+C. Graph 2
+D. Graph 3 ✓
+
+
+</details>
+
+---
+
+## em-u9-dipole-points: Potential at points equally far from opposite charges
+
+Unit 9 · difficulty 2 · format: comparison · 17 different remixes in 40 tries
+
+**Figure** (`field-lines`): A positive charge and an equal negative charge, with field lines between them. Points A and B lie on the line halfway between them, A closer to the charges.
+
+A charge $+Q$ and a charge $-Q$ are fixed in place, as shown with their field lines. Point A and point B both lie on the line halfway between the charges, so each is equally far from $+Q$ and $-Q$. Which statement about the electric potential and the electric field at point A and point B is correct? (Take the potential far away to be zero.)
+
+A. The potential is zero at both points, but the electric field is not zero at either. ✓
+B. The potential is not zero at either point, because there is an electric field at both.
+C. The potential is zero at both points, so the electric field is zero at both too.
+D. The potential is greater at A than at B, because A is closer to the charges.
+
+**Hint:** Potential is a plain number; field is an arrow. Add each separately.
+
+**The big idea:** Halfway between equal and opposite charges, their potentials cancel, but their fields point the same way and add.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A person who gives you five dollars and another who takes five leave you with nothing extra. But if both push you the same way, you still move. Potential cancels; field does not.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each point is equally far from both charges, so their potentials cancel. Their fields, though, point the same way.** Right. At each point $V = \frac{kQ}{r} + \frac{k(-Q)}{r} = 0$, because the distances are equal. But both fields point toward the negative charge's side, so they add to a field that is not zero.
+  <details><summary>Explain more</summary>
+
+  Potential is a number, so equal and opposite contributions cancel. Field is an arrow, and here both arrows lean toward the negative charge, so their sideways parts add.
+
+  </details>
+- **B. A field tells you how potential changes, not what its value is.** This assumes a nonzero field means a nonzero potential. The field is the slope of potential, not its value. On the middle line, $V = \frac{kQ}{r} - \frac{kQ}{r} = 0$ even though the field is not zero. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Think of a hillside right at sea level: it can be at zero height and still slope steeply. Zero potential with a strong field is the same idea.
+
+  </details>
+- **C. Zero potential doesn't mean zero field. The field depends on how potential changes nearby.** Zero potential doesn't mean zero field. Move slightly toward the positive charge and V rises; move toward the negative one and V falls. That change means there is a field. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  The field points from the positive charge's side toward the negative charge's side, straight across the middle line, at every point on it.
+
+  </details>
+- **D. Being closer makes the field at A stronger, but the potential is still zero.** Point A is closer, so the field there is stronger. But at every point on the middle line the two potentials cancel exactly, whatever the distance. So both are zero. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Closer to the charges, each charge's potential is bigger, but the two still cancel. Only the field, which is an arrow, gets stronger.
+
+  </details>
+
+**Step by step**
+
+1. **Add the potentials as numbers.** Each point is a distance $r$ from both charges, so $V = \frac{kQ}{r} + \frac{k(-Q)}{r} = 0$. This holds at every point on the middle line.
+   *Figure (`charges-shape`):* Point A equally far from +Q and −Q.
+2. **Add the fields as arrows.** The positive charge's field points away from it, and the negative charge's field points toward it. On the middle line both lean the same way, toward the negative charge's side, so they add.
+   *Figure (`field-lines`):* A positive charge and an equal negative charge, with field lines between them. Points A and B lie on the line halfway between them, A closer to the charges.
+3. **Compare the two results.** So at both points the potential is zero and the field is not. A zero potential says nothing about whether the field is zero.
+
+**Common mistakes**
+
+> **Zero potential is not zero field.** Field is the slope of potential, not its value.
+>
+> **Opposite charges cancel potential, not field.** Their fields add on the middle line.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Field lines.** *Simply:* Field lines are a map of the push on a tiny plus charge. They show which way it would go. Where the lines bunch up, the push is strong. *In physics:* Field lines start on positive charge and end on negative charge. The field at a point is tangent to the line there, and its strength is proportional to how densely the lines are packed.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Equipotential lines.** *Simply:* An equipotential line is like a line on a hiking map that joins places at the same height. Walking along it, you never go up or down. *In physics:* An equipotential line or surface joins points with the same potential. No work is done moving a charge along it, and the field always crosses it at a right angle, pointing toward lower potential.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+
+**Going deeper**
+
+Why the field is not zero: moving off the middle line toward $+Q$, V rises; toward $-Q$, it falls. That slope is the field, pointing toward lower potential. **Limiting case:** very far up the middle line, both V and the field fade to zero. **Check:** the middle line is an equipotential, and the field crosses it at a right angle, as field lines always cross equipotentials.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A charge $+Q$ and a charge $-Q$ are fixed in place, as shown with their field lines. Point A and point B both lie on the line halfway between the charges, so each is equally far from $+Q$ and $-Q$. Which statement about the electric potential and the electric field at point A and point B is correct? (Take the potential far away to be zero.)
+
+A. The potential is greater at A than at B, because A is closer to the charges.
+B. The potential is zero at both points, but the electric field is not zero at either. ✓
+C. The potential is not zero at either point, because there is an electric field at both.
+D. The potential is zero at both points, so the electric field is zero at both too.
+
+
+**Remix B**
+
+A charge $+Q$ and a charge $-Q$ are fixed in place, as shown with their field lines. Point A and point B both lie on the line halfway between the charges, so each is equally far from $+Q$ and $-Q$. Which statement about the electric potential and the electric field at point A and point B is correct? (Take the potential far away to be zero.)
+
+A. The potential is greater at B than at A, because B is closer to the charges.
+B. The potential is zero at both points, so the electric field is zero at both too.
+C. The potential is zero at both points, but the electric field is not zero at either. ✓
+D. The potential is not zero at either point, because there is an electric field at both.
+
+
+</details>
+
+---
+
+## em-u9-equi-move: Which way a released charge moves
+
+Unit 9 · difficulty 2 · format: claim and reason · 4 different remixes in 40 tries
+
+**Figure** (`equipotentials`): Four vertical dashed equipotential lines at 10, 20, 30, 40 V from left to right, with field arrows pointing left. An electron sits between the 20 V and 30 V lines.
+
+The dashed lines are equipotential lines at 10 V, 20 V, 30 V, 40 V, from left to right, and the arrows labeled $E$ show the electric field, as shown. An electron is released from rest between the 20 V and 30 V lines. Which way does it start to move, and why?
+
+A. To the right, toward higher potential, because a negative charge is pushed against the field. ✓
+B. To the left, toward lower potential, because charges move along the field.
+C. Up or down the page, along the dashed line it starts on, because no work is needed to move along it.
+D. It stays where it is, because the potential is the same everywhere along its line.
+
+**Hint:** Which way does the field point? Is the particle positive or negative?
+
+**The big idea:** Positive charges move toward lower potential, along the field. Negative charges move toward higher potential, against the field.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A ball let go on a hill rolls downhill. A helium balloon let go floats up. Positive charges act like the ball. Negative charges act like the balloon.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Negative charges are pushed opposite to the field, which means toward higher potential.** Right. The field points from high to low potential, here to the left. The force on the electron is $qE$, and its negative charge makes the force point opposite to E: to the right.
+  <details><summary>Explain more</summary>
+
+  An electron loses potential energy moving to higher potential, since $\Delta U = q\Delta V$ with $q < 0$. Like a ball rolling downhill, it moves the way that lowers its energy.
+
+  </details>
+- **B. The field shows the push on a positive charge. An electron is pushed the opposite way.** The field arrows show the push on a positive charge. The electron is negative, so the force $qE$ points opposite to E: to the right, not the left. *Mistake: Thinking every charge moves along the field.*
+  <details><summary>Explain more</summary>
+
+  Write F = qE with the sign of q. A negative q flips the force arrow relative to the field arrow.
+
+  </details>
+- **C. The force crosses equipotential lines at right angles, so it can't push the charge along one.** Moving along an equipotential line takes no work, but that doesn't make the charge move that way. The force is perpendicular to the lines, so a charge released from rest moves straight across them. *Mistake: Thinking a charge rides along an equipotential line.*
+  <details><summary>Explain more</summary>
+
+  Equipotential lines are like the lines on a hiking map. A ball released on a hillside rolls straight downhill, across those lines, not along them.
+
+  </details>
+- **D. What matters is how potential changes from line to line, and it does change here.** Potential is constant along the line, but it changes from one line to the next. That change is the field, $E = \frac{10\ \text{V}}{\text{spacing}}$, pointing left, so there is a force on the electron. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  A charge stays put only where the field is zero, which means the potential is the same in every direction around it, not just along one line.
+
+  </details>
+
+**Step by step**
+
+1. **The field points toward lower potential.** The potentials rise from left to right, so the field points to the left, from high potential to low.
+   *Figure (`equipotentials`):* The field arrows point left, toward lower potential.
+2. **Use the sign of the charge.** The force is $F = qE$. The electron is negative, so the force points opposite to the field: to the right.
+   *Figure (`equipotentials`):* The electron pushed to the right.
+3. **Check with energy.** Moving right, the electron goes to higher potential, so $\Delta U = q\Delta V$ is negative: it loses potential energy, as anything released from rest must.
+
+**Common mistakes**
+
+> **Only positive charges move along the field.** Negative charges go the other way.
+>
+> **Charges cross equipotential lines.** The force is perpendicular to them.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Equipotential lines.** *Simply:* An equipotential line is like a line on a hiking map that joins places at the same height. Walking along it, you never go up or down. *In physics:* An equipotential line or surface joins points with the same potential. No work is done moving a charge along it, and the field always crosses it at a right angle, pointing toward lower potential.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+
+**Going deeper**
+
+Why the force crosses the lines: moving along a line takes no work, so the force has no part along it. **Limiting case:** with all four lines at the same potential, there would be no field and no force. **Units check:** the field here is about $\frac{10\ \text{V}}{\text{spacing}}$, in V/m, which equals N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+The dashed lines are equipotential lines at 10 V, 20 V, 30 V, 40 V, from left to right, and the arrows labeled $E$ show the electric field, as shown. An electron is released from rest between the 20 V and 30 V lines. Which way does it start to move, and why?
+
+A. To the right, toward higher potential, because a negative charge is pushed against the field. ✓
+B. To the left, toward lower potential, because charges move along the field.
+C. Up or down the page, along the dashed line it starts on, because no work is needed to move along it.
+D. It stays where it is, because the potential is the same everywhere along its line.
+
+
+**Remix B**
+
+The dashed lines are equipotential lines at 10 V, 20 V, 30 V, 40 V, from left to right, and the arrows labeled $E$ show the electric field, as shown. An electron is released from rest between the 20 V and 30 V lines. Which way does it start to move, and why?
+
+A. To the left, toward lower potential, because charges move along the field.
+B. It stays where it is, because the potential is the same everywhere along its line.
+C. To the right, toward higher potential, because a negative charge is pushed against the field. ✓
+D. Up or down the page, along the dashed line it starts on, because no work is needed to move along it.
+
+
+</details>
+
+---
+
+## em-u9-vx-slope: Ranking field strength from a V–x graph
+
+Unit 9 · difficulty 2 · format: ranking · 8 different remixes in 40 tries
+
+**Figure** (`graph`): A graph of potential V against position x made of straight pieces, with point A, point B and point C marked on three of the pieces.
+
+The graph shows the electric potential V along the x-axis, as shown. Point A, point B and point C are marked on three straight pieces of the graph. Which ranks the strength of the electric field at the three points, from greatest to least?
+
+A. $E_A > E_B > E_C$ ✓
+B. $E_B > E_A > E_C$
+C. $E_A > E_C > E_B$
+D. $E_C > E_B > E_A$
+
+**Hint:** Is the field set by the height of the graph or by its steepness?
+
+**The big idea:** The field strength is how steep the V–x graph is, whether it rises or falls, not how high it sits.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Think of the graph as a hill. A ball rolls hardest where the hill is steepest, not where it is highest. Field strength works the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Field strength is the steepness of the graph, whichever way it slopes.** Right. $|E| = \left|\frac{\Delta V}{\Delta x}\right|$, the size of the slope. The slopes' sizes, in volts per unit of x, are A: 6, B: 1, C: 0.
+  <details><summary>Explain more</summary>
+
+  Height doesn't matter and neither does whether the line rises or falls. A rising line and a falling line of the same steepness have fields of the same strength, pointing opposite ways.
+
+  </details>
+- **B. This ranks by how high the graph is, not by how steep.** This orders the points by their potential: A: 4, B: 6.5, C: 0. The field depends on how fast V changes, the slope, not on V itself. *Mistake: Reading the field from the height of the graph.*
+  <details><summary>Explain more</summary>
+
+  A flat line high up has zero field. A steep line near zero has a strong field. Always look at steepness.
+
+  </details>
+- **C. A falling line is just as strong as a rising one of the same steepness.** This ranks by the signed slopes, A: 6, B: -1, C: 0, treating downhill pieces as weak. Strength uses the size of the slope; the sign only sets the field's direction. *Mistake: Ranking by signed slope instead of size.*
+  <details><summary>Explain more</summary>
+
+  The field is $E_x = -\frac{dV}{dx}$. The minus sign and the slope's sign together tell you the direction. The strength is the size.
+
+  </details>
+- **D. This ranks the gentlest slope as the strongest field, which is backwards.** This orders the points from gentlest to steepest. A steeper slope means the potential changes faster, which means a stronger field. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Picture equipotential lines: where the graph is steep, lines for equal steps of V are packed close together, and packed lines mean a strong field.
+
+  </details>
+
+**Step by step**
+
+1. **Field strength is the size of the slope.** The field along x is $E_x = -\frac{\Delta V}{\Delta x}$. Its strength is the size of the slope, ignoring whether the line rises or falls.
+   *Figure (`graph`):* A graph of potential V against position x made of straight pieces, with point A, point B and point C marked on three of the pieces.
+2. **Read each piece's slope.** Each piece spans one unit of x. The changes in V are A: 6, B: -1, C: 0, so the sizes of the slopes are A: 6, B: 1, C: 0.
+   *Figure (`graph`):* The same graph, showing how much V changes along each marked piece.
+3. **Rank by steepness.** From steepest to gentlest: $E_A > E_B > E_C$.
+
+**Common mistakes**
+
+> **Read steepness, not height.** A high flat line has zero field.
+>
+> **Use the size of the slope.** Falling lines can be strong fields too.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Equipotential lines.** *Simply:* An equipotential line is like a line on a hiking map that joins places at the same height. Walking along it, you never go up or down. *In physics:* An equipotential line or surface joins points with the same potential. No work is done moving a charge along it, and the field always crosses it at a right angle, pointing toward lower potential.
+
+**Going deeper**
+
+Why the slope: the field tells you how much potential energy a charge gains or loses per meter, which is how fast V changes with x. **Limiting case:** on a flat piece the field is zero. **Units check:** a slope in V/m is the same as N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+The graph shows the electric potential V along the x-axis, as shown. Point A, point B and point C are marked on three straight pieces of the graph. Which ranks the strength of the electric field at the three points, from greatest to least?
+
+A. $E_C > E_A > E_B$
+B. $E_A > E_C > E_B$
+C. $E_B > E_C > E_A$ ✓
+D. $E_A > E_B > E_C$
+
+
+**Remix B**
+
+The graph shows the electric potential V along the x-axis, as shown. Point A, point B and point C are marked on three straight pieces of the graph. Which ranks the strength of the electric field at the three points, from greatest to least?
+
+A. $E_C > E_A > E_B$
+B. $E_A > E_C > E_B$
+C. $E_B > E_C > E_A$ ✓
+D. $E_A > E_B > E_C$
 
 
 </details>

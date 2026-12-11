@@ -6,3 +6,11 @@
 - New figure kinds: `hang-charge`, `bead-pairs`. Also new: triangle and square corners for `charges-shape`, arc direction/pieces/net and side-by-side arcs, and marked points on `field-lines`. Line counts are now 8 per unit of charge, so they stay proportional.
 - 7 new mistakes (each with a picture) and 4 new key ideas: symmetry, field lines, charge per length, equilibrium.
 - All 14 templates pass `node tools/qcheck/run.mjs` (gold + 40 remixes each). Lessons are not wired up yet; they come with the Unit 8 lessons.
+
+## E&M Unit 9 question twins
+
+- `js/content/em/unit9-energy.js` (7 templates) and `unit9-potential.js` (4): twins of private references r16, r17, r18, r19, r22, r26, r27, r28, r29, r31 and r32. With the two Unit 9 gold questions, every Unit 9 reference now has a twin.
+- New figure kinds: `graph-grid` (a row of graphs to pick from, optionally under a path picture), `equipotentials`, `path-charges`. `charges-shape` gains a pyramid (`tetra`) and side-by-side `panels`.
+- 15 new mistakes (each with a picture) and 4 key ideas: equipotential lines, kinetic energy, slope, conservation of energy.
+- The proton-energy and two-arc questions vary which wrong answers appear, so the right answer doesn't always sit in the same position.
+- All 25 E&M templates pass `node tools/qcheck/run.mjs` (gold + 40 remixes each).

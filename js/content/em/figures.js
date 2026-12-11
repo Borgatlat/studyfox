@@ -172,18 +172,21 @@ function dipoles(p) {
 }
 // Corners of a triangle or square. charges: labels in corner order (null = empty corner); target: index to ring;
 // arrows: [{ at: corner index, deg (0 = right, 90 = up), label, cls }]; side: label for the side length.
-const SHAPES = { triangle: [[160, 50], [88, 172], [232, 172]], square: [[115, 52], [215, 52], [215, 152], [115, 152]] };
+const SHAPES = { triangle: [[160, 50], [88, 172], [232, 172]], square: [[115, 52], [215, 52], [215, 152], [115, 152]], tetra: [[160, 30], [84, 128], [158, 160], [238, 122]] };
 function cornerShape(p) {
   const pts = SHAPES[p.shape], n = pts.length;
   const cx = pts.reduce((a, q) => a + q[0], 0) / n, cy = pts.reduce((a, q) => a + q[1], 0) / n;
-  let s = pts.map((q, i) => dash(q[0], q[1], pts[(i + 1) % n][0], pts[(i + 1) % n][1])).join('');
+  // A pyramid (tetra) joins every pair of corners: front edges solid, the back edge (corners 1 and 3) dashed.
+  let s = p.shape === 'tetra'
+    ? [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3]].map(([a, b]) => line(pts[a][0], pts[a][1], pts[b][0], pts[b][1], 1.4, ' opacity=".6"')).join('') + dash(pts[1][0], pts[1][1], pts[3][0], pts[3][1])
+    : pts.map((q, i) => dash(q[0], q[1], pts[(i + 1) % n][0], pts[(i + 1) % n][1])).join('');
   if (p.diagonal) s += dash(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
   if (p.side) { const [a, b] = [pts[n - 1], pts[0]]; s += label((a[0] + b[0]) / 2 - 12, (a[1] + b[1]) / 2 + 4, p.side, { italic: true, anchor: 'end' }); }
   (p.charges || []).forEach((q, i) => {
     if (q == null) return;
     const [x, y] = pts[i], ux = x - cx, uy = y - cy, m = Math.hypot(ux, uy) || 1;
     if (i === p.target) s += `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-    s += charge(x, y, q, 13) + label(x + (ux / m) * 30, y + (uy / m) * 26 + 4, q, { size: 12, weight: 600 });
+    s += charge(x, y, q, 13) + label(x + (ux / m) * 30, y + (uy / m) * 26 + 4, q, { size: p.labelSize || 12, weight: 600 });
   });
   for (const a of p.arrows || []) {
     const [x, y] = pts[a.at], t = (a.deg * Math.PI) / 180, L = a.len || 40;
@@ -193,6 +196,8 @@ function cornerShape(p) {
   return s;
 }
 function chargesShape(p) {
+  // Two shapes side by side: panels [{ shape, charges, caption }].
+  if (p.panels) return p.panels.map((q, i) => `<g transform="translate(${i * 160 - 19},6) scale(.62)">${cornerShape({ ...q, side: q.side ?? p.side, labelSize: 19 })}</g>${caption(i * 160 + 80, 160, q.caption || '')}`).join('') + line(160, 20, 160, 170, 1, ' opacity=".25"');
   if (SHAPES[p.shape]) return cornerShape(p);
   if (p.shape === 'line') {
     const [a, b] = p.charges || ['+q', '+q'];
@@ -370,11 +375,48 @@ function electroscope(p) {
     ${line(160, 110, 160 - 22 * spread, 150, 2.5)}${line(160, 110, 160 + 22 * spread, 150, 2.5)}${p.leaves ? label(160 - 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) + label(160 + 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) : ''}`;
 }
 
+// A row of small graphs to choose from: graphs [{ points: [[x, y]...], label }]; y: the axis name.
+function graphGrid(p) {
+  // path: also draw a path-charges picture, shrunk, above the graphs.
+  const gs = p.graphs || [], n = gs.length, w = W / n, T = p.path ? 112 : 34, B = p.path ? 178 : 166;
+  const head = p.path ? `<g transform="translate(80,-8) scale(.5)">${pathCharges(p.path)}</g>` : '';
+  return head + gs.map((g, i) => {
+    const x0 = i * w + 14, x1 = (i + 1) * w - 8, top = T, bot = B, mid = (top + bot) / 2;
+    const xs = g.points.map((q) => q[0]), lo = Math.min(...xs), hi = Math.max(...xs), ymax = Math.max(1e-9, ...g.points.map((q) => Math.abs(q[1])));
+    const X = (x) => x0 + ((x - lo) / (hi - lo || 1)) * (x1 - x0), Y = (y) => mid - (y / ymax) * (mid - top - 6);
+    return `${line(x0, top, x0, bot, 1.2)}${line(x0, mid, x1, mid, 1.2, ' opacity=".6"')}${label(x0 + 4, top - 4, p.y || 'V', { anchor: 'start', size: 11, italic: true, symbol: true })}<path d="${g.points.map((q, k) => `${k ? 'L' : 'M'}${r1(X(q[0]))},${r1(Y(q[1]))}`).join(' ')}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2"/>${caption((x0 + x1) / 2, p.path ? 194 : 188, g.label)}`;
+  }).join('');
+}
+// Equipotential lines (vertical) with their values left to right, field arrows, and an optional particle and motion arrow.
+// values: [V...]; unit: 'V'; particle: { at: index between lines (may be fractional), label }; move: 'left' | 'right'.
+function equipotentials(p) {
+  const vs = p.values || [10, 20, 30, 40], n = vs.length, xs = vs.map((_, i) => 50 + (i * 220) / (n - 1));
+  let s = xs.map((x, i) => dash(x, 30, x, 170) + label(x, 22, `${vs[i]} ${p.unit || 'V'}`, { size: 12, weight: 600 })).join('');
+  const toRight = vs[n - 1] < vs[0]; // the field points toward lower potential
+  if (p.field !== false) [60, 140].forEach((y) => { s += toRight ? arrow(40, y, 280, y, 'qf-mut', 1.4) : arrow(280, y, 40, y, 'qf-mut', 1.4); });
+  if (p.field !== false) s += label(toRight ? 288 : 32, 64, 'E', { italic: true, size: 12, anchor: toRight ? 'start' : 'end' });
+  if (p.particle) {
+    const x = 50 + (p.particle.at * 220) / (n - 1);
+    s += charge(x, 100, p.particle.sign || '−', 11) + label(x, 128, p.particle.label, { size: 12, weight: 700 });
+    if (p.move) s += p.move === 'right' ? arrow(x + 14, 100, x + 56, 100, 'qf-net', 3) : arrow(x - 14, 100, x - 56, 100, 'qf-net', 3);
+  }
+  return s;
+}
+// Two equal charges with a path: along: 'between' (S to T along the line joining them) or 'bisector' (S to T up the middle).
+function pathCharges(p) {
+  const q = p.q || '+', a = 90, b = 230, y = 110;
+  let s = charge(a, y, q, 13) + charge(b, y, q, 13) + label(a, y + 30, p.labels?.[0] || '', { size: 12, weight: 600 }) + label(b, y + 30, p.labels?.[1] || '', { size: 12, weight: 600 });
+  if (p.along === 'bisector') s += arrow(160, 186, 160, 26, 'qf-acc', 2) + label(170, 186, 'S', { anchor: 'start', weight: 700 }) + label(170, 30, 'T', { anchor: 'start', weight: 700 }) + `<circle cx="160" cy="${y}" r="3" fill="currentColor"/>` + label(168, y - 6, 'M', { anchor: 'start', size: 12, weight: 700 });
+  else s += arrow(a + 20, y, b - 20, y, 'qf-acc', 2) + label(a + 22, y - 12, 'S', { weight: 700 }) + label(b - 22, y - 12, 'T', { weight: 700 }) + `<circle cx="160" cy="${y}" r="3" fill="currentColor"/>` + label(160, y - 12, 'M', { size: 12, weight: 700 });
+  if (p.gap) s += dim(a, 170, b, 170, p.gap);
+  return s;
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
-  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs,
+  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 
