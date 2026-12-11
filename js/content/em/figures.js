@@ -28,7 +28,7 @@ const line = (x1, y1, x2, y2, w = 2, extra = '') => `<line x1="${r1(x1)}" y1="${
 const sign = (q) => (/^\s*[−-]/.test(String(q)) ? -1 : /^\s*\+/.test(String(q)) ? 1 : 0);
 function charge(x, y, q, r = 15) {
   const s = sign(q), cls = s > 0 ? 'qf-pos' : s < 0 ? 'qf-neg' : 'qf-mut';
-  return `<g class="${cls}"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="currentColor" opacity=".9"/></g>${label(x, y + 5, s > 0 ? '+' : s < 0 ? '−' : '', { size: 16, cls: 'qf-on', weight: 700 })}`;
+  return `<g class="${cls}"><circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="currentColor" opacity=".9"/></g>${label(x, y + 5, s > 0 ? '+' : s < 0 ? '−' : String(q).trim() === '?' ? '?' : '', { size: 16, cls: 'qf-on', weight: 700 })}`;
 }
 /** Dimension line between two points with a label in the middle. */
 function dim(x1, y1, x2, y2, t) {
@@ -170,7 +170,30 @@ function dipoles(p) {
     return s + caption(x, 160, c);
   }).join('');
 }
+// Corners of a triangle or square. charges: labels in corner order (null = empty corner); target: index to ring;
+// arrows: [{ at: corner index, deg (0 = right, 90 = up), label, cls }]; side: label for the side length.
+const SHAPES = { triangle: [[160, 50], [88, 172], [232, 172]], square: [[115, 52], [215, 52], [215, 152], [115, 152]] };
+function cornerShape(p) {
+  const pts = SHAPES[p.shape], n = pts.length;
+  const cx = pts.reduce((a, q) => a + q[0], 0) / n, cy = pts.reduce((a, q) => a + q[1], 0) / n;
+  let s = pts.map((q, i) => dash(q[0], q[1], pts[(i + 1) % n][0], pts[(i + 1) % n][1])).join('');
+  if (p.diagonal) s += dash(pts[0][0], pts[0][1], pts[2][0], pts[2][1]);
+  if (p.side) { const [a, b] = [pts[n - 1], pts[0]]; s += label((a[0] + b[0]) / 2 - 12, (a[1] + b[1]) / 2 + 4, p.side, { italic: true, anchor: 'end' }); }
+  (p.charges || []).forEach((q, i) => {
+    if (q == null) return;
+    const [x, y] = pts[i], ux = x - cx, uy = y - cy, m = Math.hypot(ux, uy) || 1;
+    if (i === p.target) s += `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    s += charge(x, y, q, 13) + label(x + (ux / m) * 30, y + (uy / m) * 26 + 4, q, { size: 12, weight: 600 });
+  });
+  for (const a of p.arrows || []) {
+    const [x, y] = pts[a.at], t = (a.deg * Math.PI) / 180, L = a.len || 40;
+    s += arrow(x + 14 * Math.cos(t), y - 14 * Math.sin(t), x + L * Math.cos(t), y - L * Math.sin(t), a.cls || 'qf-acc', 2.5);
+    if (a.label) s += label(x + (L + 14) * Math.cos(t), y - (L + 10) * Math.sin(t) + 4, a.label, { size: 12 });
+  }
+  return s;
+}
 function chargesShape(p) {
+  if (SHAPES[p.shape]) return cornerShape(p);
   if (p.shape === 'line') {
     const [a, b] = p.charges || ['+q', '+q'];
     return `${charge(90, 100, a)}${charge(230, 100, b)}${label(90, 70, a, { weight: 600 })}${label(230, 70, b, { weight: 600 })}${dim(90, 140, 230, 140, p.gap || 'd')}`;
@@ -178,7 +201,7 @@ function chargesShape(p) {
   // a point between two charges, the second twice (or more) as far
   const [a, b] = p.charges || ['+q', '+q'];
   const [d1, d2] = p.dist || ['r₁', 'r₂'];
-  const P = 120, A = 60, B = 280;
+  const A = 60, B = 280, P = p.at != null ? A + (B - A) * p.at : 120; // at: where the point sits, as a fraction of the way from the first charge
   let s = `<circle cx="${P}" cy="100" r="4" fill="currentColor"/>${label(P, 88, p.point || 'X', { weight: 700 })}${charge(A, 100, a)}${charge(B, 100, b)}`;
   s += p.labels ? `${label(A, 66, p.labels[0])}${label(B, 66, p.labels[1])}` : `${label(A, 70, a, { weight: 600 })}${label(B, 70, b, { weight: 600 })}`;
   return s + dim(A, 140, P, 140, d1) + dim(P, 140, B, 140, d2);
@@ -214,12 +237,14 @@ function barCompare(p) {
   const groups = p.before ? [['before', p.before], ['after', p.after]] : p.stack ? [[p.label || '', p.stack]] : [['before', [1, 1.5]], ['after', [2, 4.5]]];
   const max = Math.max(...groups.map(([, a]) => a.reduce((x, y) => x + y, 0)));
   const sc = 130 / max, xs = panelSplit(groups.length), base = 165;
+  const names = p.names || ['before', 'after'];
+  if (p.before) groups.forEach((g, i) => { g[0] = names[i]; });
   return `${line(30, base, 290, base, 1.5)}` + groups.map(([g, parts], i) => {
     let y = base, s = '';
     parts.forEach((v, k) => { const h = v * sc; y -= h; s += `<rect x="${xs[i] - 28}" y="${r1(y)}" width="56" height="${r1(h)}" class="${k ? 'qf-acc2' : 'qf-acc'}" fill="currentColor" opacity=".9"/>${h > 16 ? label(xs[i], y + h / 2 + 4, `${+v.toFixed(2)}`, { size: 11, cls: 'qf-on' }) : ''}`; });
     const tot = parts.reduce((a, b) => a + b, 0);
     return s + label(xs[i], y - 7, `${+tot.toFixed(2)}${p.unit ? ' ' + p.unit : ''}`, { size: 12, weight: 600 }) + caption(xs[i], base + 18, g);
-  }).join('') + (groups.length > 1 || p.stack ? `${label(300, 30, 'bead 1', { anchor: 'end', size: 11, cls: 'qf-acc' })}${label(300, 45, 'bead 2', { anchor: 'end', size: 11, cls: 'qf-acc2' })}` : '');
+  }).join('') + (p.legend !== false && (groups.length > 1 || p.stack) ? `${label(300, 30, 'bead 1', { anchor: 'end', size: 11, cls: 'qf-acc' })}${label(300, 45, 'bead 2', { anchor: 'end', size: 11, cls: 'qf-acc2' })}` : '');
 }
 function platesOne(x, p, w = W) {
   const L = x - 40, R = x + 40, top = 40, bot = 150;
@@ -255,25 +280,82 @@ function pendulumField(p) {
   return s + label(50, 186, p.label || 'E', { italic: true, weight: 600 });
 }
 // Later units (not used by the gold twins yet): field lines of two charges, an arc of charge, a graph, an electroscope.
+/** Field strength (arbitrary units) at (x, y) from charges [{ x, y, q }] in figure pixels. */
+export const fieldAt = (qs, x, y) => { let ex = 0, ey = 0; for (const o of qs) { const dx = x - o.x, dy = y - o.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) || 1; ex += (o.q * dx) / r3; ey += (o.q * dy) / r3; } return Math.hypot(ex, ey); };
+/** The points of field line k (of 8|q| lines, evenly spaced) leaving positive charge c, as the figure draws it. */
+export function fieldLine(qs, c, k) {
+  const n = 8 * Math.abs(c.q), pts = [];
+  let x = c.x + 16 * Math.cos((2 * k * Math.PI) / n), y = c.y + 16 * Math.sin((2 * k * Math.PI) / n);
+  for (let i = 0; i < 300; i++) {
+    pts.push([x, y]);
+    let ex = 0, ey = 0;
+    for (const o of qs) { const dx = x - o.x, dy = y - o.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) || 1; ex += (o.q * dx) / r3; ey += (o.q * dy) / r3; }
+    const m = Math.hypot(ex, ey) || 1; x += (3 * ex) / m; y += (3 * ey) / m;
+    if (x < 0 || x > W || y < 0 || y > H || qs.some((o) => o.q < 0 && Math.hypot(x - o.x, y - o.y) < 14)) break;
+  }
+  return pts;
+}
+// charges: [{ x, y, q }] in figure pixels (q sets the number of lines); points: [{ x, y, label }] to mark.
 function fieldLines(p) {
   const qs = (p.charges || [{ x: 110, y: 100, q: 1 }, { x: 210, y: 100, q: -1 }]);
   let s = '';
-  for (const c of qs.filter((c) => c.q > 0)) for (let k = 0; k < 12; k++) {
-    let x = c.x + 16 * Math.cos((k * Math.PI) / 6), y = c.y + 16 * Math.sin((k * Math.PI) / 6), d = `M${r1(x)},${r1(y)}`;
-    for (let i = 0; i < 300; i++) {
-      let ex = 0, ey = 0;
-      for (const o of qs) { const dx = x - o.x, dy = y - o.y, r3 = Math.pow(dx * dx + dy * dy, 1.5) || 1; ex += (o.q * dx) / r3; ey += (o.q * dy) / r3; }
-      const m = Math.hypot(ex, ey) || 1; x += (3 * ex) / m; y += (3 * ey) / m;
-      if (x < 0 || x > W || y < 0 || y > H || qs.some((o) => o.q < 0 && Math.hypot(x - o.x, y - o.y) < 14)) break;
-      d += ` L${r1(x)},${r1(y)}`;
-    }
-    s += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>`;
+  for (const c of qs.filter((c) => c.q > 0)) for (let k = 0; k < 8 * c.q; k++) {
+    const pts = fieldLine(qs, c, k);
+    s += `<path d="${pts.map(([x, y], i) => `${i ? 'L' : 'M'}${r1(x)},${r1(y)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>`;
   }
-  return s + qs.map((c) => charge(c.x, c.y, c.q > 0 ? '+' : '−', 13)).join('');
+  s += qs.map((c) => charge(c.x, c.y, c.q > 0 ? '+' : '−', 13)).join('');
+  for (const pt of p.points || []) s += `<circle cx="${r1(pt.x)}" cy="${r1(pt.y)}" r="4" class="qf-acc" fill="currentColor"/>${label(pt.x + 8, pt.y - 7, pt.label, { anchor: 'start', size: 13, weight: 700 })}`;
+  return s;
+}
+// An arc of charge around center point P. degrees: how much of the circle; mid: direction of the arc's middle (90 = up);
+// sign '+' or '−'; pieces: show two matching bits and their fields at P; net: direction (deg) of the field at P;
+// axes: dashed x and y lines; R: a radius label. Several arcs: { arcs: [{ degrees, mid, sign, label, at: [cx, cy] }] }.
+function arcOne(p, cx, cy, R) {
+  const deg = p.degrees || 180, mid = p.mid ?? 90, rad = (d) => (d * Math.PI) / 180, P = (d, r = R) => [cx + r * Math.cos(rad(d)), cy - r * Math.sin(rad(d))];
+  const [x0, y0] = P(mid - deg / 2), [x1, y1] = P(mid + deg / 2), neg = /−|-/.test(p.sign || '+');
+  let s = '';
+  if (p.axes) s += dash(cx - R - 20, cy, cx + R + 20, cy) + dash(cx, cy - R - 16, cx, cy + R + 16);
+  s += `<path d="M${r1(x0)},${r1(y0)} A${R},${R} 0 ${deg > 180 ? 1 : 0} 0 ${r1(x1)},${r1(y1)}" fill="none" class="${neg ? 'qf-neg' : 'qf-pos'}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>${label(cx + 8, cy + 16, p.point || 'P', { anchor: 'start', weight: 700 })}`;
+  if (p.label) { const [lx, ly] = P(mid, R + 18); s += label(lx, ly + 4, p.label, { italic: true }); }
+  if (p.R) { const [rx, ry] = P(mid + deg / 2 + (deg < 300 ? 0 : -20)); s += dash(cx, cy, rx, ry) + label((cx + rx) / 2 + 6, (cy + ry) / 2 - 4, p.R, { italic: true, anchor: 'start' }); }
+  if (p.pieces) for (const d of [mid - deg / 2 + deg * 0.2, mid + deg / 2 - deg * 0.2]) {
+    const [bx, by] = P(d); s += `<circle cx="${r1(bx)}" cy="${r1(by)}" r="5" class="qf-acc" fill="currentColor"/>`;
+    const away = d + (neg ? 0 : 180); s += arrow(cx, cy, cx + 42 * Math.cos(rad(away)), cy - 42 * Math.sin(rad(away)), 'qf-acc', 2);
+  }
+  if (p.net != null) s += arrow(cx, cy, cx + 60 * Math.cos(rad(p.net)), cy - 60 * Math.sin(rad(p.net)), 'qf-net', 3) + label(cx + 72 * Math.cos(rad(p.net)), cy - 70 * Math.sin(rad(p.net)) + 4, 'E', { italic: true, weight: 700 });
+  return s;
 }
 function arc(p) {
-  const deg = p.degrees || 180, R = 80, cx = 160, cy = 130, a0 = (-90 - deg / 2) * (Math.PI / 180), a1 = (-90 + deg / 2) * (Math.PI / 180);
-  return `<path d="M${r1(cx + R * Math.cos(a0))},${r1(cy + R * Math.sin(a0))} A${R},${R} 0 ${deg > 180 ? 1 : 0} 1 ${r1(cx + R * Math.cos(a1))},${r1(cy + R * Math.sin(a1))}" fill="none" class="qf-pos" stroke="currentColor" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>${label(cx + 10, cy + 16, p.point || 'P', { anchor: 'start', weight: 700 })}${label(cx, cy - R - 12, p.label || '+λ', { italic: true })}`;
+  if (p.arcs) return p.arcs.map((a, i) => arcOne(a, a.at?.[0] ?? (i ? 235 : 85), a.at?.[1] ?? 110, 58)).join('');
+  return arcOne(p, 160, 105, 70);
+}
+// A small charged ball hanging on a thread, with a fixed charge directly below. forces: { T, mg, FE: 'up' | 'down' }.
+function hangCharge(p) {
+  const bx = 160, by = 82, fy = 166;
+  let s = `${line(110, 18, 210, 18, 5)}${line(bx, 18, bx, by - 13, 1.6)}${charge(bx, by, p.top || '+q', 13)}${label(bx + 22, by - 8, p.top || '+q', { anchor: 'start', size: 12, weight: 600 })}`;
+  s += `${line(bx, fy + 13, bx, 192, 4)}${line(bx - 30, 194, bx + 30, 194, 2)}${charge(bx, fy, p.bottom || '+Q', 13)}${label(bx + 22, fy + 4, p.bottom || '+Q', { anchor: 'start', size: 12, weight: 600 })}`;
+  s += `${line(bx - 60, by, bx - 60, fy, 1.2, ' opacity=".7"')}${line(bx - 65, by, bx - 55, by, 1.2)}${line(bx - 65, fy, bx - 55, fy, 1.2)}${label(bx - 68, (by + fy) / 2 + 4, p.gap || 'd', { anchor: 'end', italic: true })}`;
+  const f = p.forces;
+  if (f) {
+    if (f.T) s += arrow(bx + 4, by - 14, bx + 4, by - 52, 'qf-acc', 2.5) + label(bx + 12, by - 42, 'T', { anchor: 'start', italic: true });
+    if (f.mg) s += arrow(bx - 4, by + 14, bx - 4, by + 52, 'qf-acc2', 2.5) + label(bx - 12, by + 50, 'mg', { anchor: 'end', italic: true });
+    if (f.FE) s += f.FE === 'up' ? arrow(bx + 30, by + 10, bx + 30, by - 30, 'qf-acc3', 2.5) + label(bx + 38, by - 22, 'F_E', { anchor: 'start' }) : arrow(bx + 30, by - 4, bx + 30, by + 36, 'qf-acc3', 2.5) + label(bx + 38, by + 34, 'F_E', { anchor: 'start' });
+  }
+  return s;
+}
+// Panels of two beads that attract or repel: pairs [{ a, as, b, bs, act: 'attract' | 'repel', caption? }]. as/bs are signs ('+', '−', '?').
+function beadPairs(p) {
+  const pairs = p.pairs || [{ a: 'K', as: '−', b: 'L', bs: '?', act: 'attract' }], xs = panelSplit(pairs.length), y = 92;
+  return pairs.map((q, i) => {
+    const x = xs[i], d = 24, pull = q.act === 'attract';
+    // A single bead (no b) or a pair with act 'none' just shows the beads.
+    if (q.b == null) return charge(x, y, q.as, 13) + label(x, y - 22, q.a, { weight: 700 }) + (q.caption ? caption(x, 160, q.caption) : '');
+    if (q.act === 'none') return charge(x - d, y, q.as, 13) + charge(x + d, y, q.bs, 13) + label(x - d, y - 22, q.a, { weight: 700 }) + label(x + d, y - 22, q.b, { weight: 700 }) + (q.caption ? caption(x, 160, q.caption) : '');
+    let s = charge(x - d, y, q.as, 13) + charge(x + d, y, q.bs, 13) + label(x - d, y - 22, q.a, { weight: 700 }) + label(x + d, y - 22, q.b, { weight: 700 });
+    s += pull ? arrow(x - d - 22, y + 30, x - d + 4, y + 30, 'qf-acc', 2) + arrow(x + d + 22, y + 30, x + d - 4, y + 30, 'qf-acc', 2) : arrow(x - d + 4, y + 30, x - d - 22, y + 30, 'qf-acc', 2) + arrow(x + d - 4, y + 30, x + d + 22, y + 30, 'qf-acc', 2);
+    return s + caption(x, 160, q.caption || `${q.a} and ${q.b} ${pull ? 'attract' : 'repel'}`);
+  }).join('') + (pairs.length > 1 ? pairs.slice(1).map((_, i) => line(((i + 1) * W) / pairs.length, 30, ((i + 1) * W) / pairs.length, 175, 1, ' opacity=".25"')).join('') : '');
 }
 function graph(p) {
   const pts = p.points || [[0, 2], [1, 2], [2, -1], [3, 1], [4, -2]];
@@ -292,7 +374,7 @@ const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
-  'field-lines': fieldLines, arc, graph, electroscope,
+  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 

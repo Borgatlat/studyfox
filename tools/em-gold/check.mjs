@@ -11,7 +11,8 @@
 // Physics terms like "electric potential" can't be avoided, so single shared words alone are not copying.
 // The same checks run from tools/qcheck/run.mjs on any file of templates; this script also writes the review doc.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { GOLD, TEMPLATES, remix } from '../../js/content/em/templates.js';
+import { remix } from '../../js/content/em/templates.js';
+import { GOLD, TEMPLATES } from '../../js/content/em/all.js';
 import { MISTAKES } from '../../js/content/em/mistakes.js';
 import { CONCEPTS } from '../../js/content/em/concepts.js';
 import { problems, copying, pct } from '../qcheck/checks.mjs';
@@ -35,7 +36,7 @@ for (const t of TEMPLATES) {
   const remixFails = [], seen = new Set(), answers = new Set();
   for (let s = 1; s <= N_REMIX; s++) {
     const q = remix(t, s);
-    seen.add(q.stem); answers.add(q.answer);
+    seen.add(q.stem + JSON.stringify(q.figure || null)); answers.add(q.answer);
     const p = problems(q, t);
     if (p.length) remixFails.push(`seed ${s}: ${p.join('; ')}`);
   }

@@ -400,7 +400,7 @@ const dielectric = {
 
 export const TEMPLATES = [pendulum, grounding, signs, coulomb, potential, dielectric];
 
-const finish = (t, p, id) => ({ id, template: t.id, ref: t.ref, unit: t.unit, concept: t.concept, difficulty: t.difficulty, format: t.format, params: p, ...t.make(p) });
+export const finish = (t, p, id) => ({ id, template: t.id, ref: t.ref, unit: t.unit, concept: t.concept, difficulty: t.difficulty, format: t.format, params: p, ...t.make(p) });
 
 /** The hand-reviewed gold version of each template. */
 export const GOLD = TEMPLATES.map((t) => finish(t, t.gold, t.id));
@@ -412,3 +412,6 @@ export function remix(t, seed) {
   for (let tries = 0; tries < 50 && !p; tries++) { const c = t.params(r); if (!t.valid || t.valid(c)) p = c; }
   return shuffleChoices(finish(t, p || t.gold, `${t.id}-r${seed}`), r);
 }
+
+// Helpers shared with the unit files (unit8.js, ...).
+export { K, pick, gcd, fr, fx, sig2, oneDecimal, cap, ordered };

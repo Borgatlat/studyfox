@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 6 of 6 templates pass, gold and 40 remixes each.
+**Check results:** 14 of 14 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -710,6 +710,899 @@ A. $\frac{1}{2}$
 B. $2$ ✓
 C. $3$
 D. $4$
+
+
+</details>
+
+---
+
+## em-u8-zero-point: Where the field from two charges is zero
+
+Unit 8 · difficulty 2 · format: claim about charges · 6 different remixes in 40 tries
+
+**Figure** (`charges-shape`): Bead A on the left and bead B on the right, 6 cm apart, with point Z between them, 2 cm from A and 4 cm from B.
+
+Two small beads, A and B, are fixed $6\ \text{cm}$ apart, as shown. Neither charge is zero. At point Z, between them, $2\ \text{cm}$ from A and $4\ \text{cm}$ from B, the net electric field is zero. What must be true about the charges $q_A$ and $q_B$?
+
+A. The charges have the same sign, and $|q_A| = \frac{1}{4}\,|q_B|$. ✓
+B. The charges have the same sign, and $|q_A| = \frac{1}{2}\,|q_B|$.
+C. The charges have the same sign, and $|q_A| = 4\,|q_B|$.
+D. The charges have opposite signs, and $|q_A| = \frac{1}{4}\,|q_B|$.
+
+**Hint:** Which way does each bead's field point at Z? Then set the two sizes equal.
+
+**The big idea:** The field can vanish between two charges only if they have the same sign, and the nearer one carries less charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two friends push a box from opposite sides. If the box does not move, the pushes are equal. A push fades fast as you move away. So the friend standing closer needs less strength.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Same signs make the two fields point opposite ways between them, and the nearer bead must be weaker.** Right. Between two like charges the fields point opposite ways, so they can cancel. Equal sizes need $\frac{|q_A|}{2^2} = \frac{|q_B|}{4^2}$, so $|q_A| = \frac{1}{4}\,|q_B|$.
+  <details><summary>Explain more</summary>
+
+  Bead A is closer to Z, so its charge must be smaller to make a field of equal size. Here $|q_A| = \frac{1}{4}\,|q_B|$, which is smaller than $|q_B|$, as expected.
+
+  </details>
+- **B. The field fades with the distance squared, so the distances must be squared too.** This uses the distances without squaring them: $\frac{2}{4}$. A point charge's field is $E = \frac{k|q|}{r^2}$, so the charges compare as $\frac{2^2}{4^2} = \frac{1}{4}$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Field and force go as one over the distance squared. Twice as far means a quarter of the field. Using plain distances would be right only for potential, which goes as one over the distance.
+
+  </details>
+- **C. This puts the bigger charge on the closer bead. The closer bead needs the smaller charge.** This flips the fraction. Z is 2 cm from A and 4 cm from B, so $|q_A| = \frac{2^2}{4^2}|q_B| = \frac{1}{4}\,|q_B|$, not $4\,|q_B|$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Sanity check: a bead closer to Z makes a stronger field for the same charge. To balance, the closer bead must carry less charge. Bead A is closer, so its charge must be the smaller one in $|q_A|$ versus $|q_B|$.
+
+  </details>
+- **D. Between opposite charges, both fields point the same way, toward the negative bead, so they add.** Opposite charges can't give zero field between them. A positive bead's field points away from it and a negative bead's field points toward it. Between them, both point toward the negative bead. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  For opposite charges, a zero-field point can exist only outside the pair, on the side of the smaller charge. Between them, the two fields always add.
+
+  </details>
+
+**Step by step**
+
+1. **Each bead makes its own field at Z.** A point charge makes a field of size $E = \frac{k|q|}{r^2}$. The net field at Z is zero only if the two fields are equal in size and point in opposite directions.
+   *Figure (`force-arrows`):* At point Z, the field from A points one way and the field from B points the other way, with equal lengths.
+2. **Only like charges give opposite fields between them.** A positive bead's field points away from it, and a negative bead's field points toward it. With opposite signs, both fields at Z point toward the negative bead and add. So the signs must match.
+   *Figure (`field-lines`):* Field lines from a positive bead to a negative bead. Between them, every line runs the same way, so the field there is never zero.
+3. **Set the two field sizes equal.** $\frac{k|q_A|}{(2)^2} = \frac{k|q_B|}{(4)^2}$. Cancel $k$ and multiply both sides by $2^2$: $|q_A| = \frac{4}{16}|q_B| = \frac{1}{4}\,|q_B|$.
+   *Figure (`charges-shape`):* Bead A on the left and bead B on the right, 6 cm apart, with point Z between them, 2 cm from A and 4 cm from B.
+4. **Check that the nearer bead is weaker.** Z is closer to bead A, so bead A needs less charge to make the same field. The result agrees: $|q_A| = \frac{1}{4}\,|q_B|$.
+
+**Common mistakes**
+
+> **Square the distances.** A field fades as one over the distance squared, so the charges compare as the squares of the distances.
+>
+> **Opposite charges don't cancel between them.** Their fields point the same way there, toward the negative bead.
+>
+> **The nearer bead gets the smaller charge.** Check your answer against that before choosing.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why a zero point must be between like charges: just outside the pair, the nearer bead's field wins, so there is no balance close by. Between them, the fields point opposite ways, and somewhere they match. **Limiting case:** if Z were exactly halfway, the charges would be equal. **Units check:** $\frac{(2\ \text{cm})^2}{(4\ \text{cm})^2}$ has no units, as a comparison of two charges must.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two small beads, A and B, are fixed $6\ \text{cm}$ apart, as shown. Neither charge is zero. At point Z, between them, $2\ \text{cm}$ from A and $4\ \text{cm}$ from B, the net electric field is zero. What must be true about the charges $q_A$ and $q_B$?
+
+A. The charges have opposite signs, and $|q_A| = \frac{1}{4}\,|q_B|$.
+B. The charges have the same sign, and $|q_A| = \frac{1}{2}\,|q_B|$.
+C. The charges have the same sign, and $|q_A| = 4\,|q_B|$.
+D. The charges have the same sign, and $|q_A| = \frac{1}{4}\,|q_B|$. ✓
+
+
+**Remix B**
+
+Two small beads, A and B, are fixed $6\ \text{cm}$ apart, as shown. Neither charge is zero. At point Z, between them, $2\ \text{cm}$ from A and $4\ \text{cm}$ from B, the net electric field is zero. What must be true about the charges $q_A$ and $q_B$?
+
+A. The charges have the same sign, and $|q_A| = 4\,|q_B|$.
+B. The charges have opposite signs, and $|q_A| = \frac{1}{4}\,|q_B|$.
+C. The charges have the same sign, and $|q_A| = \frac{1}{2}\,|q_B|$.
+D. The charges have the same sign, and $|q_A| = \frac{1}{4}\,|q_B|$. ✓
+
+
+</details>
+
+---
+
+## em-u8-triangle: Net force on a corner of an equilateral triangle
+
+Unit 8 · difficulty 2 · format: symbolic · 12 different remixes in 40 tries
+
+**Figure** (`charges-shape`): An equilateral triangle with sides s. The top corner holds +Q, the bottom left holds +2q, and the bottom right holds −2q.
+
+Three small charged beads sit at the corners of an equilateral triangle with sides $s$, as shown. The top bead has charge $+Q$; the bottom left bead has $+2q$ and the bottom right bead has $-2q$. What is the size of the net electric force on the top bead?
+
+A. $0$
+B. $2\,\frac{kqQ}{s^2}$ ✓
+C. $2\sqrt{2}\,\frac{kqQ}{s^2}$
+D. $2\sqrt{3}\,\frac{kqQ}{s^2}$
+E. $4\,\frac{kqQ}{s^2}$
+
+**Hint:** Find the direction of each force first. What angle do they make with each other?
+
+**The big idea:** Each bottom bead pushes or pulls along its own side of the triangle. Add the two forces as arrows, using the angle between them.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two dogs on leashes pull you in different directions. You do not get the full pull of both dogs. Some of their pulling cancels out. Only the part they share adds up.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The pushes don't point opposite ways, so they can't cancel completely.** This assumes the $+$ and $-$ beads cancel. Forces cancel only when they point in exactly opposite directions. These are $120°$ apart, so a force of size $F$ is left. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Opposite signs change the direction of a force, not whether it exists. Always find each direction from the geometry, then add.
+
+  </details>
+- **B. One bead pushes and the other pulls. Their upright parts cancel and their sideways parts add.** Right. Each force has size $F = \frac{k(2q)Q}{s^2}$. One points along a side away from its bead, the other along the other side toward its bead, so they are $120°$ apart. Their vertical parts cancel: $2F\cos 60° = F$.
+  <details><summary>Explain more</summary>
+
+  Two equal forces $120°$ apart always add to the same size as each one. Picture three equal forces $120°$ apart: they would cancel completely, so two of them must equal the third.
+
+  </details>
+- **C. The sides of this triangle meet at 60°, not at a right angle.** This treats the two forces as perpendicular: $\sqrt{F^2 + F^2} = \sqrt{2}F$. The forces lie along the sides, which meet at $60°$, so the angle between the forces is $120°$. *Mistake: Using the wrong angle between forces.*
+  <details><summary>Explain more</summary>
+
+  The right-triangle rule only works for forces at $90°$. For other angles, split each force into horizontal and vertical parts, add the parts, then combine them.
+
+  </details>
+- **D. One bottom bead is positive and one is negative, so one pushes and the other pulls.** This treats both bottom beads as pushing the top bead away. The negative bead pulls the top bead toward it instead, which changes the angle between the forces from $60°$ to $120°$. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Draw each arrow before doing any math. Like charges push apart, along the line joining them. Unlike charges pull together. The direction of each arrow sets the angle you add them with.
+
+  </details>
+- **E. The two pushes point along different sides, so their sizes can't simply be added.** This adds the two forces as plain numbers: $F + F = 2F$. That only works when both point the same way. These point along two different sides of the triangle. *Mistake: Adding forces as plain numbers.*
+  <details><summary>Explain more</summary>
+
+  Adding sizes gives the biggest possible total. Forces at an angle partly miss each other. Here they are $120°$ apart, so the total is less than $2F$.
+
+  </details>
+
+**Step by step**
+
+1. **Both bottom beads push or pull equally hard.** Each bottom bead is a distance $s$ from the top bead and has charge of size $2q$. Coulomb's law gives each force the same size: $F = \frac{k(2q)Q}{s^2}$.
+   *Figure (`charges-shape`):* The triangle with all three beads; both bottom beads are the same distance s from the top bead.
+2. **Find which way each force points.** The left bead is positive, so it pushes the top bead away along the left side. The right bead is negative, so it pulls the top bead toward it along the right side.
+   *Figure (`charges-shape`):* Two arrows at the top bead, one along each side of the triangle, showing the force from each bottom bead.
+3. **Add the two forces as arrows.** The arrows are $120°$ apart. Their vertical parts cancel and their horizontal parts add: $F_{net} = 2F\cos 60° = F = 2\frac{kqQ}{s^2}$, pointing to the right.
+   *Figure (`charges-shape`):* The two forces and their sum, which points to the right from the top bead.
+
+**Common mistakes**
+
+> **Read the angle from the shape.** Sides of an equilateral triangle meet at 60°. The right-triangle rule needs a right angle.
+>
+> **Forces add as arrows.** Two forces of size F add to anything from 0 to 2F, depending on the angle between them.
+>
+> **Check each sign before drawing.** A negative bead pulls the positive top bead toward it.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+
+**Going deeper**
+
+Why splitting into parts works: any force can be replaced by a horizontal push plus a vertical push. Parts along the same line simply add, with signs. **Limiting case:** if one bottom bead had no charge, the net force would just be $F$ from the other bead. **Units check:** $\frac{\text{N·m}^2}{\text{C}^2}\cdot\frac{\text{C}^2}{\text{m}^2} = \text{N}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Three small charged beads sit at the corners of an equilateral triangle with sides $s$, as shown. The top bead has charge $+Q$; the bottom left bead has $-q$ and the bottom right bead has $-q$. What is the size of the net electric force on the top bead?
+
+A. $\,\frac{kqQ}{s^2}$
+B. $\sqrt{2}\,\frac{kqQ}{s^2}$
+C. $\sqrt{3}\,\frac{kqQ}{s^2}$ ✓
+D. $2\,\frac{kqQ}{s^2}$
+
+
+**Remix B**
+
+Three small charged beads sit at the corners of an equilateral triangle with sides $s$, as shown. The top bead has charge $+Q$; the bottom left bead has $+q$ and the bottom right bead has $+q$. What is the size of the net electric force on the top bead?
+
+A. $\,\frac{kqQ}{s^2}$
+B. $\sqrt{2}\,\frac{kqQ}{s^2}$
+C. $\sqrt{3}\,\frac{kqQ}{s^2}$ ✓
+D. $2\,\frac{kqQ}{s^2}$
+
+
+</details>
+
+---
+
+## em-u8-attract-proof: What a push or a pull proves about charge
+
+Unit 8 · difficulty 2 · format: which observation · 2 different remixes in 40 tries
+
+**Figure** (`bead-pairs`): Three small beads: K is positive, M is negative, and L has an unknown charge, which might be zero.
+
+Bead K is known to be positive and bead M is known to be negative, as shown. Bead L has an unknown charge: it might be positive, negative, or neutral. You bring L close to one of the other beads at a time. Which single observation proves that L is negative?
+
+A. Bead L pushes away from bead M. ✓
+B. Bead L is pulled toward bead K.
+C. Bead L pushes away from bead K.
+D. Bead L is pulled toward bead M.
+
+**Hint:** Can a neutral bead be pulled? Can it be pushed away?
+
+**The big idea:** Only a push apart proves that something is charged and which sign it has. A pull can also happen to a neutral object.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A magnet pulls on a plain steel paper clip, even though the clip is not a magnet. Charged things work the same way. They pull on uncharged things too. But only matching charges push each other away.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. A push apart happens only between matching charges, and M is negative.** Right. Only like charges repel. A neutral bead is never pushed away, so bead L must carry charge with the same sign as bead M: negative.
+  <details><summary>Explain more</summary>
+
+  A push apart is the only test that proves both that an object is charged and which sign it has. That is why scientists check for repulsion, not attraction, when they test an unknown charge.
+
+  </details>
+- **B. A charged bead also pulls on a neutral bead, so a pull alone proves nothing.** This would happen if L were negative, but also if L were neutral. Bead K polarizes a neutral bead and pulls on it. A pull can't tell those two cases apart. *Mistake: Thinking a pull proves a charge.*
+  <details><summary>Explain more</summary>
+
+  In a neutral bead near K, the charges shift a tiny bit: the side facing K gets slightly negative. That near side is pulled more strongly than the far side is pushed, so the neutral bead moves toward K.
+
+  </details>
+- **C. This proves L matches K, so L would be positive, not negative.** Like charges repel. If L pushes away from bead K, which is positive, then L is positive too. That proves the opposite of what we want. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Say the rule out loud before using it: like charges repel, unlike charges attract. Then apply it to each bead's known sign.
+
+  </details>
+- **D. A negative bead would push away from M, not be pulled toward it.** If L were negative, it would push away from bead M, which is also negative. A pull toward M means L is positive or neutral. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  A pull rules out one sign but leaves two possibilities: the opposite sign, or no charge at all. That is why a pull is weak evidence.
+
+  </details>
+
+**Step by step**
+
+1. **A push apart proves matching charges.** Like charges repel and unlike charges attract. A neutral bead is never pushed away by a charged one, so a push apart proves both beads are charged with the same sign.
+   *Figure (`bead-pairs`):* Bead L pushing away from bead M, both negative.
+2. **A pull can fool you.** A charged bead polarizes a neutral one: its charges shift slightly, leaving the near side opposite in sign. The near side is pulled harder than the far side is pushed, so the neutral bead is pulled in.
+   *Figure (`bead-pairs`):* Bead L pulled toward bead K; L could be negative or neutral.
+3. **Pick the push from the negative bead.** To prove L is negative, L must push away from a bead known to be negative. That is bead M.
+   *Figure (`bead-pairs`):* L repels M, which proves L is negative.
+
+**Common mistakes**
+
+> **A pull doesn't prove a charge.** Charged objects pull on neutral ones too, by polarizing them.
+>
+> **Like charges repel; unlike charges attract.** Apply the rule to the bead whose sign you know.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Polarize.** *Simply:* Each atom's electrons lean a little toward one side, like people on a bus leaning when it turns. Nobody leaves their seat. *In physics:* A nearby charge shifts the electrons in each molecule slightly, making tiny plus-and-minus pairs. The object's total charge stays zero.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+
+**Going deeper**
+
+Why the pull on a neutral bead never cancels: the shifted charges are slightly closer on the near side, and electric forces grow quickly as distance shrinks. So the near-side pull always wins. **Limiting case:** a bead far away from all others feels almost nothing either way, so tests must be done up close. **Check:** each observation either rules out one option (a pull) or pins down the sign (a push).
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Bead K is known to be positive and bead M is known to be negative, as shown. Bead L has an unknown charge: it might be positive, negative, or neutral. You bring L close to one of the other beads at a time. Which single observation proves that L is positive?
+
+A. Bead L is pulled toward bead K.
+B. Bead L is pulled toward bead M.
+C. Bead L pushes away from bead M.
+D. Bead L pushes away from bead K. ✓
+
+
+**Remix B**
+
+Bead K is known to be positive and bead M is known to be negative, as shown. Bead L has an unknown charge: it might be positive, negative, or neutral. You bring L close to one of the other beads at a time. Which single observation proves that L is positive?
+
+A. Bead L pushes away from bead M.
+B. Bead L is pulled toward bead K.
+C. Bead L is pulled toward bead M.
+D. Bead L pushes away from bead K. ✓
+
+
+</details>
+
+---
+
+## em-u8-square: Direction of the net force on a corner of a square
+
+Unit 8 · difficulty 2 · format: direction · 15 different remixes in 40 tries
+
+**Figure** (`charges-shape`): A square with sides a and a bead at each corner: +q, +q, +q, −2q, starting at the top left and going clockwise. The top right bead is circled.
+
+Four small charged beads sit at the corners of a square with sides $a$, as shown. The top right bead has charge $+q$. The two beads next to it each have $+q$, and the bead across the diagonal has $-2q$. Which way does the net electric force on the top right bead point?
+
+A. Up and to the right, along the diagonal ✓
+B. Down and to the left, along the diagonal
+C. To the right, along an edge
+D. Straight up, along an edge
+E. There is no net force
+
+**Hint:** Add the two neighbors first. Then compare that with the far bead, remembering its distance.
+
+**The big idea:** The two neighbors add to a push along the diagonal. The far corner bead pushes the other way, but its distance weakens it.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two friends tug you from two sides at once. Together they pull you at a slant between them. A third friend tugs from far away. Being farther, the third friend's tug is weaker.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The two neighbors add to a push along the diagonal that beats the far bead, which is farther away.** Right. The neighbors give $\sqrt{2}F \approx 1.41F$ along the diagonal, outward. The far bead gives $F$ the other way. The net is about $0.41F$, pointing up and to the right.
+  <details><summary>Explain more</summary>
+
+  The far bead has twice the charge, but it is $\sqrt{2}$ times farther away. Squaring that distance doubles it, which exactly undoes the doubled charge. So the far bead pushes no harder than one neighbor.
+
+  </details>
+- **B. The far bead is √2 times farther away than the neighbors, which cuts its force in half.** This treats the far bead as if it were a distance $a$ away, giving it a force of $2F$, which beats the neighbors' $1.41F$. It is really $\sqrt{2}\,a$ away, so its force is $\frac{2F}{2} = F$. *Mistake: Ignoring different distances.*
+  <details><summary>Explain more</summary>
+
+  In a square, the diagonal is $\sqrt{2}$ times a side. In Coulomb's law that distance gets squared, giving a factor of 2. Always measure each distance from the shape before using it.
+
+  </details>
+- **C. That is the force from just one neighbor. The other neighbor and the far bead push too.** This is the force from one neighbor only. The other neighbor pushes along the other edge, and the two together point along the diagonal. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Every other charge in the picture acts on the target bead. List them all, find each arrow, then add the arrows.
+
+  </details>
+- **D. That is the force from just one neighbor. The two neighbors together point along the diagonal.** This is the force from one neighbor only. Adding the matching force from the other neighbor turns the total toward the diagonal. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Two equal forces at a right angle add to a force along the line between them, $\sqrt{2}$ times as big as each one.
+
+  </details>
+- **E. The pushes along the diagonal are not equal, so they don't cancel.** This assumes the far bead cancels the neighbors because its sign is opposite. Along the diagonal, the neighbors give $1.41F$ and the far bead gives $F$, so $0.41F$ is left. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Opposite signs only flip directions. Whether forces cancel depends on their sizes too. Compare the sizes along one line before deciding.
+
+  </details>
+
+**Step by step**
+
+1. **Each neighbor pushes or pulls along an edge.** Each neighbor is a distance $a$ away, so each force has size $F = \frac{kq^2}{a^2}$. The charges match, so each neighbor pushes along its edge.
+   *Figure (`charges-shape`):* Two arrows at the circled bead, one along each edge.
+2. **The two neighbor forces add along the diagonal.** The two forces are equal and perpendicular, so they add to $\sqrt{2}F \approx 1.41F$, pointing along the diagonal away from the center.
+   *Figure (`charges-shape`):* The two edge forces and their sum along the diagonal.
+3. **The far bead is √2 times farther away.** The diagonal is $\sqrt{2}\,a$ long. The far bead's force is $\frac{k(2q)q}{(\sqrt{2}a)^2} = \frac{2kq^2}{2a^2} = F$. It pulls along the diagonal, pointing down and to the left.
+   *Figure (`charges-shape`):* The far bead's force along the diagonal, opposite to the neighbors' sum.
+4. **Compare the two pushes along the diagonal.** Along the diagonal: $1.41F$ one way and $F$ the other. The net force is $0.41F$, pointing up and to the right.
+
+**Common mistakes**
+
+> **Measure each distance.** The far corner is √2 times farther than the neighbors, which halves its force.
+>
+> **Count every bead.** Both neighbors act together, and so does the far bead.
+>
+> **Compare sizes, not just signs.** Opposite pushes cancel only when they are equal.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+
+**Going deeper**
+
+Why the diagonal: the setup is symmetric about the diagonal through the circled bead, so the net force must lie along it. That is a quick way to rule out the edge choices before doing any math. **Limiting case:** with the far bead removed, the net force would be $\sqrt{2}F$ along the diagonal. **Units check:** every force here is a multiple of $\frac{kq^2}{a^2}$, which is in newtons.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Four small charged beads sit at the corners of a square with sides $a$, as shown. The top left bead has charge $-q$. The two beads next to it each have $+q$, and the bead across the diagonal has $-2q$. Which way does the net electric force on the top left bead point?
+
+A. There is no net force
+B. Down and to the right, along the diagonal ✓
+C. Up and to the left, along the diagonal
+D. Straight down, along an edge
+E. To the right, along an edge
+
+
+**Remix B**
+
+Four small charged beads sit at the corners of a square with sides $a$, as shown. The top left bead has charge $-q$. The two beads next to it each have $+q$, and the bead across the diagonal has $-2q$. Which way does the net electric force on the top left bead point?
+
+A. Straight down, along an edge
+B. To the right, along an edge
+C. Down and to the right, along the diagonal ✓
+D. There is no net force
+E. Up and to the left, along the diagonal
+
+
+</details>
+
+---
+
+## em-u8-hanging: Thread tension with a charge below
+
+Unit 8 · difficulty 2 · format: symbolic · 4 different remixes in 40 tries
+
+**Figure** (`hang-charge`): A small ball with charge +q hangs on a thread from the ceiling. A fixed bead with charge −Q sits directly below it, a distance d away.
+
+A small ball of mass $m$ and charge $+q$ hangs at rest on a light thread. A fixed bead with charge $-Q$ sits directly below it, a distance $d$ away, as shown. What is the tension $T$ in the thread?
+
+A. $T = mg + \frac{k|qQ|}{d^2}$ ✓
+B. $T = mg - \frac{k|qQ|}{d^2}$
+C. $T = mg$
+D. $T = mg + \frac{k|qQ|}{d}$
+
+**Hint:** Does the bead below push the ball up or pull it down?
+
+**The big idea:** The thread holds whatever is left after the electric push or pull. Find which way that push or pull points, then balance up against down.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Hang a toy from a string. Someone below tugs the toy down, so the string pulls harder. If they push it up instead, the string gets an easier job.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The fixed bead pulls the ball down, so the thread must hold the weight plus that pull.** Right. The ball is at rest, so the forces balance. The electric force has size $\frac{k|qQ|}{d^2}$ and points down (unlike charges attract). So $T = mg + \frac{k|qQ|}{d^2}$.
+  <details><summary>Explain more</summary>
+
+  The thread has to hold up the ball and resist the pull below. That is like hanging a weight under the ball: the thread feels both.
+
+  </details>
+- **B. Opposite charges pull together, so the electric force points down, not up.** This has the electric force pointing the wrong way. The ball is +q and the fixed bead is −Q: unlike charges attract, so the force on the ball points down. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Draw the electric force arrow on the ball before writing any equation. Then each force up goes on one side of the balance, and each force down on the other.
+
+  </details>
+- **C. The fixed bead below pushes or pulls on the ball, which changes the tension.** This leaves out the electric force. With only gravity, $T = mg$. But the charged bead below acts on the ball too, so the thread must balance it as well. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  List every force on the ball: the thread pulling up, gravity pulling down, and the electric force from the bead below. Leave none out.
+
+  </details>
+- **D. Coulomb's law divides by the distance squared, not the distance.** This divides by $d$ instead of $d^2$. Coulomb's law gives $F = \frac{k|qQ|}{d^2}$. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Units catch it: $\frac{\text{N·m}^2}{\text{C}^2}\cdot\frac{\text{C}^2}{\text{m}}$ gives N·m, which is energy, so it can't be added to the force $mg$.
+
+  </details>
+
+**Step by step**
+
+1. **List every force on the ball.** Three forces act on the ball: the tension $T$ pulling up, its weight $mg$ pulling down, and the electric force $F_E$ from the bead below.
+   *Figure (`hang-charge`):* The ball with three arrows: tension up, weight down, and the electric force.
+2. **Find the electric force and its direction.** Coulomb's law: $F_E = \frac{k|qQ|}{d^2}$. The charges are opposite, so they attract: the force on the ball points down.
+   *Figure (`hang-charge`):* The electric force on the ball, pointing down, toward the bead below.
+3. **Balance the forces up and down.** Up equals down: $T = mg + \frac{k|qQ|}{d^2}$.
+   *Figure (`hang-charge`):* The balanced forces on the ball.
+4. **Check what happens with no charge below.** If $Q = 0$, the electric term disappears and $T = mg$, the tension for a plain hanging ball. The answer passes this check.
+
+**Common mistakes**
+
+> **Draw the electric force first.** Like charges push apart; unlike charges pull together.
+>
+> **Square the distance.** Coulomb's law has $d^2$ in the bottom.
+>
+> **List every force.** The bead below acts on the ball, even though it doesn't touch it.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Tension.** *Simply:* The pull of a string or rope. It always pulls along the string. *In physics:* Tension $T$ is the force a taut string exerts on what is tied to it, directed along the string.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Equilibrium (balanced forces).** *Simply:* When something stays still, every push on it is matched by an equal push the other way. That is how a tug-of-war can be stuck. *In physics:* An object at rest has zero net force: the forces up equal the forces down, and the forces left equal the forces right. Write that sum and solve for the unknown force.
+
+**Going deeper**
+
+Why balance works: the ball is at rest, so the net force is zero, and forces along one line simply add with signs. **Limiting case:** a stronger pull below simply loads the thread more. **Units check:** $\frac{k|qQ|}{d^2}$ is in newtons, like $mg$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small ball of mass $m$ and charge $+q$ hangs at rest on a light thread. A fixed bead with charge $+Q$ sits directly below it, a distance $d$ away, as shown. What is the tension $T$ in the thread?
+
+A. $T = mg - \frac{k|qQ|}{d^2}$ ✓
+B. $T = mg + \frac{k|qQ|}{d^2}$
+C. $T = mg$
+D. $T = mg - \frac{k|qQ|}{d}$
+
+
+**Remix B**
+
+A small ball of mass $m$ and charge $+q$ hangs at rest on a light thread. A fixed bead with charge $+Q$ sits directly below it, a distance $d$ away, as shown. What is the tension $T$ in the thread?
+
+A. $T = mg + \frac{k|qQ|}{d^2}$
+B. $T = mg - \frac{k|qQ|}{d}$
+C. $T = mg - \frac{k|qQ|}{d^2}$ ✓
+D. $T = mg$
+
+
+</details>
+
+---
+
+## em-u8-arc-direction: Field direction at the center of a charged arc
+
+Unit 8 · difficulty 2 · format: direction · 22 different remixes in 40 tries
+
+**Figure** (`arc`): A thin arc covering 90° of a circle, centered on point P, with its middle to the right of P. The arc has total charge −Q spread evenly.
+
+A thin plastic rod is bent into an arc of a circle centered on point P. The arc covers $90°$ and carries total charge $-Q$ spread evenly along it, as shown, with its middle to the right from P. Which way does the electric field at P point?
+
+A. To the right ✓
+B. To the left
+C. Straight up
+D. There is no field at P
+
+**Hint:** Pick a bit of the arc and its mirror bit. What happens to their sideways parts?
+
+**The big idea:** Pair each bit of the arc with its mirror bit. Their sideways parts cancel, so the field points along the line through the arc's middle.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two kids push you from the front left and the front right, equally hard. Their sideways pushes cancel. Both still push you backward, so backward is where you go.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Matching pieces cancel sideways. What is left points toward the middle of the arc.** Right. Pair each bit of the arc with its mirror bit. Their sideways parts cancel, and their parts along the arc's middle line add. A negative arc pulls toward itself, so the field at P points to the right.
+  <details><summary>Explain more</summary>
+
+  The mirror line runs from P through the middle of the arc. Every pair of mirror bits gives a field along that line, so the total must lie along it too. Then only the sign decides which way.
+
+  </details>
+- **B. A negative arc pulls a test charge in, so the field points toward the arc.** This has the right line but the wrong way along it. The field shows the push on a small positive test charge. A negative arc pulls it toward the arc. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Field from positive charge points away from it; field from negative charge points toward it. Decide that first, then use symmetry for the line.
+
+  </details>
+- **C. The arc is a mirror image across the line through its middle, so sideways parts cancel.** This points across the mirror line. For every bit of the arc that pushes up, its mirror bit pushes the opposite way just as hard. Those parts cancel. *Mistake: Missing what cancels by symmetry.*
+  <details><summary>Explain more</summary>
+
+  Whenever a shape has a mirror line through the point you care about, the field at that point must lie along the mirror line. Any part across it is cancelled by the mirror bit.
+
+  </details>
+- **D. Only the sideways parts cancel. Every bit of the arc pushes the same way along the mirror line.** This assumes symmetry cancels everything. A full ring would give zero at its center, but this arc covers only 90°. Along the mirror line, every bit adds in the same direction. *Mistake: Thinking symmetry cancels everything.*
+  <details><summary>Explain more</summary>
+
+  A full ring is symmetric in every direction, so its field at the center is zero. An arc is symmetric about only one line, so the field along that line survives.
+
+  </details>
+
+**Step by step**
+
+1. **Pair up mirror bits of the arc.** Pick a bit of the arc on one side of the middle, and its mirror bit on the other side. Both are the same distance from P and carry the same charge, so their fields at P have the same size.
+   *Figure (`arc`):* Two matching bits of the arc, one each side of its middle, with the field each makes at P.
+2. **Sideways parts cancel; the rest adds.** Each field points toward its bit. The parts across the mirror line are equal and opposite, so they cancel. The parts along the mirror line point the same way and add.
+   *Figure (`arc`):* The two fields at P: their sideways parts cancel and their parts along the mirror line add.
+3. **Every pair adds the same way.** Every pair of bits does the same thing, so the total field at P lies along the mirror line, pointing to the right.
+   *Figure (`arc`):* The net field at P, pointing to the right.
+
+**Common mistakes**
+
+> **Use the mirror line.** Mirror bits cancel each other's sideways parts.
+>
+> **Symmetry doesn't cancel everything.** Only a full ring gives zero at its center.
+>
+> **Positive pushes away, negative pulls in.** The field shows the push on a positive test charge.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+
+**Going deeper**
+
+Why the field is not zero: each pair's parts along the mirror line both point to the right, so nothing cancels them. **Limiting case:** as the arc grows into a full circle, pieces appear on the opposite side too, and at $360°$ the field at P drops to zero. **Units check:** the size works out to $\frac{2kQ\sin(\theta/2)}{R^2\theta}$, which is in N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin plastic rod is bent into an arc of a circle centered on point P. The arc covers $90°$ and carries total charge $-Q$ spread evenly along it, as shown, with its middle to the right from P. Which way does the electric field at P point?
+
+A. There is no field at P
+B. To the right ✓
+C. To the left
+D. Straight up
+
+
+**Remix B**
+
+A thin plastic rod is bent into an arc of a circle centered on point P. The arc covers $90°$ and carries total charge $-Q$ spread evenly along it, as shown, with its middle to the right from P. Which way does the electric field at P point?
+
+A. There is no field at P
+B. Straight up
+C. To the right ✓
+D. To the left
+
+
+</details>
+
+---
+
+## em-u8-two-arcs: Comparing the fields of two charged arcs
+
+Unit 8 · difficulty 3 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`arc`): Two thin arcs of the same radius, each with charge Q. The first covers 60° and is centered on P; the second covers 180° and is centered on S.
+
+Two thin plastic rods are bent into arcs of the same radius $R$, as shown. Each carries the same total charge $+Q$, spread evenly. The first arc covers $60°$ and is centered on point P. The second covers $180°$ and is centered on point S. What is the ratio $\frac{E_P}{E_S}$ of the electric field strengths at the two centers?
+
+A. $0.50$
+B. $0.67$
+C. $1.00$
+D. $1.50$ ✓
+
+**Hint:** Find the field at the center of an arc of angle θ with total charge Q. Remember that only the part along the mirror line survives.
+
+**The big idea:** Same charge on a shorter arc gives a stronger field at the center. The charge is packed tighter, and less of it cancels.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two teams of kids push a box. In one team, everyone stands close together behind the box. In the other, they spread out around it. The packed team pushes harder, because the spread team partly push against each other.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Both arcs hold the same total charge, so the longer arc has less charge on each bit.** This compares only $\sin(\theta/2)$, which is right when both arcs have the same charge per length. Here they share the same total charge, so the longer arc's charge per length is smaller, by a factor of $\frac{60}{180}$. *Mistake: Mixing up total charge and charge per length.*
+  <details><summary>Explain more</summary>
+
+  Charge per length is $\lambda = \frac{Q}{R\theta}$. Spreading the same $Q$ over a longer arc thins it out, which lowers that arc's field by the same factor.
+
+  </details>
+- **B. This is the second arc's field over the first. The question asks for P over S.** This is $\frac{E_S}{E_P}$, the fraction upside down. Check: the shorter arc concentrates its charge and wastes less to cancelling. Here the shorter arc is at P, so the answer should be above 1. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Before choosing, decide which field should be bigger. Then make sure your ratio is bigger or smaller than 1 to match.
+
+  </details>
+- **C. Same total charge doesn't mean same field. The bits' fields point in different directions.** This adds the fields of all the bits as plain numbers: every bit is a distance $R$ away, so the sizes total $\frac{kQ}{R^2}$ for both arcs. But the bits' fields point different ways and partly cancel. *Mistake: Adding forces as plain numbers.*
+  <details><summary>Explain more</summary>
+
+  The longer the arc, the more its fields point in different directions, and the more they cancel. A full ring with the same charge gives zero field at its center.
+
+  </details>
+- **D. The shorter arc packs its charge closer together, and less of its field cancels.** Right. An arc of angle $\theta$ gives $E = \frac{2kQ\sin(\theta/2)}{R^2\theta}$ at its center. So $\frac{E_P}{E_S} = \frac{\sin 30° / \tfrac{\pi}{3}}{\sin 90° / \pi} \approx 1.50$.
+  <details><summary>Explain more</summary>
+
+  Two effects help the shorter arc. Its charge per length is bigger, and its bits sit closer to the mirror line, so less of each bit's field cancels sideways.
+
+  </details>
+
+**Step by step**
+
+1. **Find each arc's charge per length.** An arc of angle $\theta$ (in radians) has length $R\theta$. Its charge per length is $\lambda = \frac{Q}{R\theta}$. The 60° arc is 3 times more densely charged than the 180° arc.
+   *Figure (`arc`):* The two arcs side by side: the same charge Q spread over a short arc and a long arc.
+2. **Only the part along the mirror line adds.** A bit of arc at angle $\phi$ from the mirror line adds $\frac{k\lambda R\,d\phi}{R^2}\cos\phi$ along that line. Adding from $-\theta/2$ to $\theta/2$ gives $E = \frac{2k\lambda\sin(\theta/2)}{R} = \frac{2kQ\sin(\theta/2)}{R^2\theta}$.
+   *Figure (`arc`):* Two mirror bits of an arc and their fields; the sideways parts cancel and the net field points away from the arc.
+3. **Divide the two fields.** $\frac{E_P}{E_S} = \frac{\sin 30°/(\tfrac{\pi}{3})}{\sin 90°/(\pi)} = \frac{0.500 \times 3.142}{1.000 \times 1.047} \approx 1.50$.
+
+**Common mistakes**
+
+> **Same total charge, different charge per length.** A longer arc spreads the same charge thinner.
+>
+> **Add the bits as arrows.** Bits of a long arc point their fields in very different directions.
+>
+> **Decide which is bigger first.** Then check that your ratio agrees.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Charge per length.** *Simply:* Spread a spoonful of sugar along a string. A long string gets a thin coat, and a short string gets a thick one. Charge spreads out the same way. *In physics:* Linear charge density $\lambda = Q/L$, in C/m. For an arc of radius $R$ and angle $\theta$ (in radians), $L = R\theta$, so $\lambda = Q/(R\theta)$.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why $\sin(\theta/2)/\theta$: the $1/\theta$ is the thinner charge, and the $\sin(\theta/2)$ is what survives the cancelling. **Limiting case:** as $\theta \to 0$ the arc shrinks to a point charge and $E \to \frac{kQ}{R^2}$; at $\theta = 360°$, $\sin 180° = 0$ and the field vanishes. **Units check:** $\frac{kQ}{R^2}$ is in N/C, and the ratio has no units.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two thin plastic rods are bent into arcs of the same radius $R$, as shown. Each carries the same total charge $+Q$, spread evenly. The first arc covers $180°$ and is centered on point P. The second covers $60°$ and is centered on point S. What is the ratio $\frac{E_P}{E_S}$ of the electric field strengths at the two centers?
+
+A. $0.67$ ✓
+B. $1.00$
+C. $1.50$
+D. $2.00$
+
+
+**Remix B**
+
+Two thin plastic rods are bent into arcs of the same radius $R$, as shown. Each carries the same total charge $+Q$, spread evenly. The first arc covers $180°$ and is centered on point P. The second covers $60°$ and is centered on point S. What is the ratio $\frac{E_P}{E_S}$ of the electric field strengths at the two centers?
+
+A. $0.67$ ✓
+B. $1.00$
+C. $1.50$
+D. $2.00$
+
+
+</details>
+
+---
+
+## em-u8-lines-strong: Reading field strength from field lines
+
+Unit 8 · difficulty 2 · format: which point · 35 different remixes in 40 tries
+
+**Figure** (`field-lines`): Field lines from two positive charges; the left one has more lines. Four points are marked: A, B, C and D.
+
+The picture shows field lines around two positive charges, with four points marked: point A, point B, point C, and point D. At which point is the electric field strongest?
+
+A. Point A ✓
+B. Point B
+C. Point C
+D. Point D
+E. The field is equally strong at all four
+
+**Hint:** Look at how close together the lines are near each point, not whether a line passes through it.
+
+**The big idea:** Field lines show strength by how close together they are. Where lines crowd, the field is strong; where they spread, it is weak.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Think of a map of hiking trails around a town. Near the town, trails are packed together. Far away, they spread out. Packed lines mean a strong field, just like busy trails mean you are near town.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The lines are packed most tightly there, right beside the bigger charge.** Right. Field strength shows as how close together the lines are. Point A sits right beside the bigger charge, where its lines are bunched tightly, so the field there is strongest.
+  <details><summary>Explain more</summary>
+
+  Even though no line passes exactly through it, the lines all around it are crowded. The field exists everywhere, not just on the drawn lines.
+
+  </details>
+- **B. Sitting on a drawn line doesn't matter. Out there the lines are spread far apart.** Point B sits exactly on a drawn line, but far from both charges, where the lines spread out. A drawn line is just one sample; the spacing of nearby lines sets the strength. *Mistake: Thinking the field exists only on the lines.*
+  <details><summary>Explain more</summary>
+
+  Drawing more lines would put a line through every point. The picture would still show the same strengths, because the spacing would still be widest far away.
+
+  </details>
+- **C. Between two positive charges, their fields point opposite ways and mostly cancel.** Point C is between the two charges, so it can feel like both fields add up there. But between two positive charges, one field points left and the other right, so they largely cancel. Few lines pass through. *Mistake: Adding forces as plain numbers.*
+  <details><summary>Explain more</summary>
+
+  Look at the picture: the lines from the two charges bend away from each other, leaving a nearly empty gap between them. Empty space in a field-line picture means a weak field.
+
+  </details>
+- **D. That point is far from both charges, where the lines are spread widest.** Point D is far from both charges, so the lines there are spread widely apart. A big distance from all the charges means a weak field. *Mistake: Ignoring different distances.*
+  <details><summary>Explain more</summary>
+
+  A point charge's field shrinks as one over the distance squared. Double the distance and the field drops to a quarter, which is why the lines thin out so fast.
+
+  </details>
+- **E. Field lines show strength too: the closer the lines, the stronger the field.** This treats the lines as showing only direction. They also show strength: where they crowd together the field is strong, and where they spread apart it is weak. *Mistake: Reading field lines as direction only.*
+  <details><summary>Explain more</summary>
+
+  The number of lines leaving a charge is set by its size. As they spread out over a bigger and bigger area, their spacing grows, just as the field weakens.
+
+  </details>
+
+**Step by step**
+
+1. **Line spacing shows field strength.** The number of lines leaving a charge is fixed. As they spread out, the space between them grows, just as the field gets weaker. So crowded lines mean a strong field.
+   *Figure (`field-lines`):* Lines from a single charge: packed close to it and spread out far away.
+2. **Compare the spacing at each point.** Near point A, beside the bigger charge, the lines are tightly packed. At points B and D, far from both charges, they are spread out. Between the charges, near point C, there are almost no lines.
+   *Figure (`field-lines`):* Field lines from two positive charges; the left one has more lines. Four points are marked: A, B, C and D.
+3. **The tightest spacing wins.** So the field is strongest at point A. Its size there is roughly $\frac{k(2q)}{r^2}$ with a small $r$, much bigger than anywhere else marked.
+
+**Common mistakes**
+
+> **Lines show strength too.** Crowded lines mean a strong field.
+>
+> **The field is everywhere.** Being on a drawn line doesn't make a point special.
+>
+> **Fields add as arrows.** Between two positive charges they point opposite ways.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Field lines.** *Simply:* Field lines are a map of the push on a tiny plus charge. They show which way it would go. Where the lines bunch up, the push is strong. *In physics:* Field lines start on positive charge and end on negative charge. The field at a point is tangent to the line there, and its strength is proportional to how densely the lines are packed.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why spacing works: the lines leaving a charge spread over a sphere whose area grows as $r^2$, so the number per area falls as $\frac{1}{r^2}$, exactly like Coulomb's law. **Limiting case:** at the point between the charges where the two fields exactly cancel, no lines pass at all. **Check:** the bigger charge has 16 lines and the smaller one has 8, in the same ratio as the charges, 2 to 1.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+The picture shows field lines around two positive charges, with four points marked: point A, point B, point C, and point D. At which point is the electric field strongest?
+
+A. The field is equally strong at all four
+B. Point A
+C. Point C ✓
+D. Point B
+E. Point D
+
+
+**Remix B**
+
+The picture shows field lines around two positive charges, with four points marked: point A, point B, point C, and point D. At which point is the electric field strongest?
+
+A. Point C ✓
+B. The field is equally strong at all four
+C. Point A
+D. Point D
+E. Point B
 
 
 </details>

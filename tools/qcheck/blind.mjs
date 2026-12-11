@@ -12,7 +12,7 @@ import { MISTAKES } from '../../js/content/em/mistakes.js';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
-const file = args.find((a, i) => !a.startsWith('--') && !['--remixes', '--out'].includes(args[i - 1])) || resolve(ROOT, 'js/content/em/templates.js');
+const file = args.find((a, i) => !a.startsWith('--') && !['--remixes', '--out'].includes(args[i - 1])) || resolve(ROOT, 'js/content/em/all.js');
 const N = +opt('--remixes', 0), dir = resolve(opt('--out', resolve(ROOT, 'tools/qcheck/out')));
 const { TEMPLATES } = await import(pathToFileURL(resolve(file)).href);
 const L = (i) => 'ABCDE'[i];

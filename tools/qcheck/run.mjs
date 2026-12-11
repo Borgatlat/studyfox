@@ -13,7 +13,7 @@ import { problems, copying, pct } from './checks.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
-const file = args.find((a, i) => !a.startsWith('--') && !['--remixes', '--ref', '--out'].includes(args[i - 1])) || resolve(ROOT, 'js/content/em/templates.js');
+const file = args.find((a, i) => !a.startsWith('--') && !['--remixes', '--ref', '--out'].includes(args[i - 1])) || resolve(ROOT, 'js/content/em/all.js');
 const N = +opt('--remixes', 40);
 const refPath = opt('--ref', resolve(ROOT, '../em-reference/reference.json'));
 const out = opt('--out', resolve(ROOT, 'tools/qcheck/report.md'));
@@ -44,7 +44,7 @@ const failed = rows.filter((x) => !x.r.ok);
 
 const md = [`# Question check report
 
-\`node tools/qcheck/run.mjs ${file === resolve(ROOT, 'js/content/em/templates.js') ? '' : args.join(' ')}\`. ${rows.length} templates, each checked as its gold version plus ${N} remixes.
+\`node tools/qcheck/run.mjs ${file === resolve(ROOT, 'js/content/em/all.js') ? '' : args.join(' ')}\`. ${rows.length} templates, each checked as its gold version plus ${N} remixes.
 ${refs ? 'Copying was checked against the private reference questions (only percentages are shown here).' : '**The private reference file was not found, so the copying check was skipped.**'}
 
 **${failed.length ? `${failed.length} of ${rows.length} failed.` : `All ${rows.length} pass.`}**

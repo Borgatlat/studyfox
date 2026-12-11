@@ -6,7 +6,7 @@ const mem = new Map();
 globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
 globalThis.window ??= globalThis;
 const { figure, FIGURE_KINDS } = await import('../js/content/em/figures.js');
-const { GOLD, TEMPLATES } = await import('../js/content/em/templates.js');
+const { GOLD, TEMPLATES } = await import('../js/content/em/all.js');
 const { MISTAKES } = await import('../js/content/em/mistakes.js');
 const { EM_LOCAL, EM_COURSE, remixOf, practiceFor, withLocal, toBank } = await import('../js/content/em/bank.js');
 const { noteMistake, noteRight, openMistakes, mergeMisconceptions } = await import('../js/misconceptions.js');
@@ -32,11 +32,13 @@ test('every figure used by a gold question, its steps and the mistakes renders',
   const specs = [...GOLD.flatMap((g) => [g.figure, ...g.steps.map((s) => s.figure)]), ...Object.values(MISTAKES).map((m) => m.figure)].filter(Boolean);
   for (const f of specs) { assert.ok(FIGURE_KINDS.includes(f.kind), f.kind); assert.ok(!/NaN|undefined/.test(figure(f)), f.kind); }
 });
-test('the six gold questions are in the E&M bank, and server copies with the same id win', () => {
-  assert.equal(EM_LOCAL.length, 6);
+test('every template gold question is in the E&M bank, and server copies with the same id win', () => {
+  assert.equal(EM_LOCAL.length, TEMPLATES.length);
+  assert.ok(EM_LOCAL.length >= 14);
+  assert.equal(new Set(EM_LOCAL.map((q) => q.id)).size, EM_LOCAL.length);
   const server = [{ ...EM_LOCAL[0], stem: 'server copy' }, { id: 99, unit: 'x', stem: 's', choices: ['a', 'b'], answer: 0 }];
   const all = withLocal(EM_COURSE, server);
-  assert.equal(all.length, 7);
+  assert.equal(all.length, EM_LOCAL.length + 1);
   assert.equal(all.filter((q) => q.id === EM_LOCAL[0].id).length, 1);
   assert.equal(all.find((q) => q.id === EM_LOCAL[0].id).stem, 'server copy');
   assert.equal(withLocal('ap-physics-1', server), server);

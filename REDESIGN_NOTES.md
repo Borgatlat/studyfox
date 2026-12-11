@@ -1,0 +1,8 @@
+
+## E&M Unit 8 question twins
+
+- `js/content/em/unit8-forces.js` and `unit8-fields.js`: 8 new templates, twins of private references r04, r05, r07, r08, r09, r12, r13 and r15. Each has a gold version and endless remixes.
+- `js/content/em/all.js` gathers every template. The bank (`bank.js`), `tools/qcheck/*` and `tools/em-gold/check.mjs` now read it, so new unit files only need adding there.
+- New figure kinds: `hang-charge`, `bead-pairs`. Also new: triangle and square corners for `charges-shape`, arc direction/pieces/net and side-by-side arcs, and marked points on `field-lines`. Line counts are now 8 per unit of charge, so they stay proportional.
+- 7 new mistakes (each with a picture) and 4 new key ideas: symmetry, field lines, charge per length, equilibrium.
+- All 14 templates pass `node tools/qcheck/run.mjs` (gold + 40 remixes each). Lessons are not wired up yet; they come with the Unit 8 lessons.

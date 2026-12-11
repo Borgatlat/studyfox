@@ -1,7 +1,8 @@
 // Turns E&M question templates (templates.js) into practice-bank questions, so the website, the app and the checker
 // share one source. DOM-free. A bank question keeps the usual fields (stem, choices, answer, choiceExpl, hint, steps)
 // so old views still work, and puts the richer parts in `extra` (the same shape as the ap_questions.extra column).
-import { GOLD, TEMPLATES, remix } from './templates.js';
+import { remix } from './templates.js';
+import { GOLD, TEMPLATES } from './all.js';
 
 export const EM_COURSE = 'ap-physics-c-em';
 export const EM_UNITS = { 8: "Electric charges, fields, and Gauss's law", 9: 'Electric potential', 10: 'Conductors, capacitors, and dielectrics' };
