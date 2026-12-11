@@ -133,16 +133,20 @@ function ratioBars(p) {
 
 // ---- charges, spheres, materials -----------------------------------------------------------------------------
 function sphereSetup(x, sp, p, w) {
-  const cy = 105, r = 28, rodSign = p.rod || '+';
+  // A sphere can override the picture's rod and ground wire: sp.rod (null = no rod), sp.ground; sp.text is written on the sphere.
+  const rodVal = 'rod' in sp ? sp.rod : p.rod, ground = 'ground' in sp ? sp.ground : p.ground;
+  const cy = 105, r = 28, rodSign = rodVal || '+';
   const metal = sp.fill !== 'hatched' && !/insul|I$/.test(sp.label || '') || sp.fill === 'solid';
   let s = `${line(x - w / 2 + 10, 175, x + w / 2 - 10, 175, 2)}${line(x, cy + r, x, 175, 4)}`;
-  if (p.rod !== null) s += `<rect x="${x - r - 52}" y="${cy - 8}" width="36" height="16" rx="3" class="${sign(rodSign) > 0 ? 'qf-pos' : 'qf-neg'}" fill="currentColor"/>${label(x - r - 34, cy + 5, sign(rodSign) > 0 ? '+ + +' : '− − −', { size: 11, cls: 'qf-on', weight: 700 })}`;
+  if (p.point) s += charge(x - r - 34, cy, p.point, 12) + label(x - r - 34, cy - 20, p.point, { size: 12, weight: 600 });
+  else if (rodVal !== null) s += `<rect x="${x - r - 52}" y="${cy - 8}" width="36" height="16" rx="3" class="${sign(rodSign) > 0 ? 'qf-pos' : 'qf-neg'}" fill="currentColor"/>${label(x - r - 34, cy + 5, sign(rodSign) > 0 ? '+ + +' : '− − −', { size: 11, cls: 'qf-on', weight: 700 })}`;
   s += metal ? `<circle cx="${x}" cy="${cy}" r="${r}" class="qf-metal" fill="currentColor" stroke="currentColor"/>` : `<circle cx="${x}" cy="${cy}" r="${r}" fill="url(#qfh${uid})" stroke="currentColor" stroke-width="1.5"/>`;
   // Charges show only when asked for, or in an explanation picture (electron arrows): a question picture must not give the answer away.
-  const ch = sp.charges || (p.rod && p.arrows ? (metal ? (sign(rodSign) > 0 ? 'minus near rod' : 'plus near rod') : 'dipoles') : '');
+  const ch = sp.charges || (rodVal && p.arrows ? (metal ? (sign(rodSign) > 0 ? 'minus near rod' : 'plus near rod') : 'dipoles') : '');
   if (/near rod/.test(ch)) { const m = /minus/.test(ch) ? '−' : '+'; [-0.6, 0, 0.6].forEach((t) => { s += label(x - r * 0.62 * Math.cos(t), cy + r * 0.62 * Math.sin(t) + 5, m, { size: 15, cls: m === '−' ? 'qf-neg' : 'qf-pos', weight: 700 }); }); }
   if (ch === 'dipoles') [[-12, -10], [8, -12], [-8, 10], [12, 8]].forEach(([dx, dy]) => { s += `<ellipse cx="${x + dx}" cy="${cy + dy}" rx="8" ry="4.5" fill="none" stroke="currentColor" stroke-width="1"/>${label(x + dx - 4, cy + dy + 3, '−', { size: 8, cls: 'qf-neg' })}${label(x + dx + 4, cy + dy + 3, '+', { size: 8, cls: 'qf-pos' })}`; });
-  if (p.ground) {
+  if (sp.text) s += label(x, cy + 5, sp.text, { size: 12, weight: 700, cls: 'qf-on' });
+  if (ground) {
     const gx = x + r + 26;
     s += `<path d="M${x + r * 0.7},${cy + r * 0.7} Q${gx},${cy + 30} ${gx},${170}" fill="none" stroke="currentColor" stroke-width="1.6"/>${line(gx - 10, 172, gx + 10, 172, 2)}${line(gx - 6, 176, gx + 6, 176, 2)}${line(gx - 2, 180, gx + 2, 180, 2)}`;
     if (p.arrows) { const up = /up/.test(p.arrows); s += arrow(gx + 10, up ? 160 : 128, gx + 10, up ? 128 : 160, 'qf-neg', 2) + label(gx + 16, 148, 'e⁻', { anchor: 'start', size: 12, cls: 'qf-neg' }); }
@@ -260,7 +264,7 @@ function platesOne(x, p, w = W) {
   const rows = weak ? [70, 120] : [58, 82, 106, 130];
   rows.forEach((y) => { s += arrow(L + 4, y, R - 4, y, 'qf-acc', 1.6); });
   if (p.bound) [60, 95, 130].forEach((y) => { s += label(L + 16, y + 4, '−', { size: 10, cls: 'qf-neg' }) + label(R - 16, y + 4, '+', { size: 10, cls: 'qf-pos' }); });
-  if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, p.meter === true ? 'V' : String(p.meter).length > 3 ? 'V' : p.meter, { size: 12, weight: 700, symbol: true })}${String(p.meter).length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
+  if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, typeof p.meter !== 'string' || p.meter.length > 3 ? 'V' : p.meter, { size: 12, weight: 700, symbol: true })}${typeof p.meter === 'string' && p.meter.length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
   if (p.battery === true || p.battery === 'on') s += `<path d="M${L - 3},${top} V${top - 18} H${x - 6} M${x + 6},${top - 18} H${R + 3} V${top}" fill="none" stroke="currentColor" stroke-width="1.4"/>${line(x - 6, top - 28, x - 6, top - 8, 2)}${line(x + 6, top - 23, x + 6, top - 13, 3)}`;
   if (p.battery === 'removed') s += `<g opacity=".4">${line(x - 30, top - 18, x - 10, top - 18, 1.4)}${line(x + 10, top - 22, x + 30, top - 30, 1.4)}</g>${label(x, top - 33, "unhooked", { size: 11 })}`;
   if (p.labels) s += label(L - 20, bot - 10, p.labels[0], { anchor: 'end', size: 12 }) + label(R + 20, bot - 10, p.labels[1], { anchor: 'start', size: 12 });
@@ -371,7 +375,11 @@ function graph(p) {
 }
 function electroscope(p) {
   const spread = p.spread ?? 1;
-  return `<circle cx="160" cy="34" r="12" fill="none" stroke="currentColor" stroke-width="2"/>${line(160, 46, 160, 110, 3)}<circle cx="160" cy="130" r="58" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+  let extra = '';
+  if (p.rod) extra += `<rect x="112" y="2" width="96" height="14" rx="3" class="${sign(p.rod) > 0 ? 'qf-pos' : 'qf-neg'}" fill="currentColor"/>${label(160, 13, sign(p.rod) > 0 ? '+ + + +' : '− − − −', { size: 11, cls: 'qf-on', weight: 700 })}`;
+  if (p.finger) extra += `<path d="M172,34 H232 V100" fill="none" stroke="currentColor" stroke-width="1.6"/>${line(222, 102, 242, 102, 2)}${line(226, 106, 238, 106, 2)}${line(230, 110, 234, 110, 2)}${label(238, 30, 'finger', { anchor: 'start', size: 11 })}`;
+  if (p.caption) extra += caption(160, 196, p.caption);
+  return extra + `<circle cx="160" cy="34" r="12" fill="none" stroke="currentColor" stroke-width="2"/>${line(160, 46, 160, 110, 3)}<circle cx="160" cy="130" r="58" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
     ${line(160, 110, 160 - 22 * spread, 150, 2.5)}${line(160, 110, 160 + 22 * spread, 150, 2.5)}${p.leaves ? label(160 - 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) + label(160 + 30 * spread, 160, p.leaves, { size: 13, weight: 700 }) : ''}`;
 }
 

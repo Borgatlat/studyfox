@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 25 of 25 templates pass, gold and 40 remixes each.
+**Check results:** 32 of 32 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -2785,6 +2785,750 @@ A. $E_C > E_A > E_B$
 B. $E_A > E_C > E_B$
 C. $E_B > E_C > E_A$ ✓
 D. $E_A > E_B > E_C$
+
+
+</details>
+
+---
+
+## em-u10-electroscope: Charging an electroscope by induction
+
+Unit 10 · difficulty 2 · format: sign pair · 2 different remixes in 40 tries
+
+**Figure** (`electroscope`): A negative rod held above the metal knob of a neutral electroscope, with its two thin leaves spread apart.
+
+A negative rod is held near the knob of a neutral metal electroscope without touching it, as shown. Step 1: the leaves spread. Step 2: a finger touches the knob. Step 3: the finger is removed. Step 4: the rod is taken away. What is the charge on the leaves at step 1 and at step 4?
+
+A. Step 1: leaves negative; Step 4: leaves positive ✓
+B. Step 1: leaves negative; Step 4: leaves negative
+C. Step 1: leaves positive; Step 4: leaves positive
+D. Step 1: leaves negative; Step 4: leaves neutral
+
+**Hint:** Where do the electrons go when the rod comes near? Which way do they flow through the finger?
+
+**The big idea:** A nearby rod pushes electrons around inside the metal. Grounding with the rod near traps the opposite charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Imagine a crowd in a hallway pushed back by a bully. Open a side door, and some people leave. Close the door, and the bully goes. Now the hallway has fewer people than before.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Near the rod the leaves match it; after grounding, the electroscope keeps the opposite charge.** Right. The negative rod pushes electrons down into the leaves, so they become negative. The finger then lets electrons escape to the ground, so once the finger and rod are gone the electroscope is positive.
+  <details><summary>Explain more</summary>
+
+  The rod never touches the electroscope, so none of its own charge moves across. Every change comes from electrons shifting inside the metal or flowing through the finger.
+
+  </details>
+- **B. Grounding next to the rod leaves the opposite charge behind, not the rod's charge.** This gives the electroscope the rod's sign at the end, as if the rod's charge had moved onto it. The rod never touches the knob. While the finger touches, electrons flee to the ground, leaving a positive electroscope. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Induction always leaves the opposite sign: the nearby rod drives like charge away through the ground and holds unlike charge close.
+
+  </details>
+- **C. With the rod near and no ground, the far leaves get the same sign as the rod.** Step 4 is right, but step 1 is backward. A negative rod repels electrons away from the knob, down to the leaves, so the leaves are negative before grounding. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Inside the metal, the side nearest the rod gets the opposite sign, and the far side, the leaves, gets the same sign as the rod.
+
+  </details>
+- **D. The finger was removed before the rod, so charge was trapped on the electroscope.** This assumes touching the ground always leaves the electroscope neutral. Here the finger is removed while the rod is still near, so the extra (or missing) electrons cannot flow back. The electroscope stays charged. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  Order matters. Remove the rod first and the electrons flow back through the finger, leaving it neutral. Remove the finger first and the charge is locked in.
+
+  </details>
+
+**Step by step**
+
+1. **The rod pushes electrons around inside the metal.** The negative rod repels electrons down to the leaves. The leaves become negative and spread apart.
+   *Figure (`electroscope`):* The leaves have a negative charge and spread apart.
+2. **The finger connects the metal to the ground.** Through the finger, electrons escape to the ground, pushed by the rod. The leaves fall together.
+   *Figure (`electroscope`):* The finger touches the knob and the leaves fall together.
+3. **Remove the finger, then the rod.** With the finger gone, the charge can't flow back. Once the rod leaves, the positive charge spreads over the whole electroscope, and the leaves spread again.
+   *Figure (`electroscope`):* The leaves have a positive charge and spread apart.
+
+**Common mistakes**
+
+> **Induction gives the opposite sign.** The rod's own charge never moves across.
+>
+> **Grounding doesn't always make things neutral.** It depends on what is nearby when the ground is removed.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Charging by induction.** *Simply:* A charged rod can make a metal object charged without touching it, by pulling or pushing its electrons through a ground wire. *In physics:* A charged object near a grounded conductor draws charge of the opposite sign onto it. Cut the ground first, then remove the rod, and the charge stays.
+- **Ground (a wire to the Earth).** *Simply:* The Earth is like a giant bank of electrons. A wire to the ground lets electrons come from the bank or go back to it, as many as needed. *In physics:* The Earth is so large that adding or removing charge does not change its potential. A grounded conductor exchanges charge with it until both are at the same potential.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+
+**Going deeper**
+
+Why the leaves spread: both leaves carry the same sign, so they push each other apart. **Limiting case:** if the rod were taken away before the finger, electrons would flow back through the finger and the electroscope would end up neutral. **Check:** the total charge of the electroscope changes only in steps 2 and 3, when the finger provides a path.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A positive rod is held near the knob of a neutral metal electroscope without touching it, as shown. Step 1: the leaves spread. Step 2: a finger touches the knob. Step 3: the finger is removed. Step 4: the rod is taken away. What is the charge on the leaves at step 1 and at step 4?
+
+A. Step 1: leaves positive; Step 4: leaves neutral
+B. Step 1: leaves positive; Step 4: leaves positive
+C. Step 1: leaves negative; Step 4: leaves negative
+D. Step 1: leaves positive; Step 4: leaves negative ✓
+
+
+**Remix B**
+
+A positive rod is held near the knob of a neutral metal electroscope without touching it, as shown. Step 1: the leaves spread. Step 2: a finger touches the knob. Step 3: the finger is removed. Step 4: the rod is taken away. What is the charge on the leaves at step 1 and at step 4?
+
+A. Step 1: leaves negative; Step 4: leaves negative
+B. Step 1: leaves positive; Step 4: leaves neutral
+C. Step 1: leaves positive; Step 4: leaves positive
+D. Step 1: leaves positive; Step 4: leaves negative ✓
+
+
+</details>
+
+---
+
+## em-u10-share-rank: Charge after identical spheres touch in turn
+
+Unit 10 · difficulty 2 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`spheres-stands`): Three identical metal spheres on non-conducting stands: A has +12 nC, B has −4 nC, and C has +6 nC.
+
+Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
+
+A. $1 	ext{nC}$
+B. $3 	ext{nC}$
+C. $5 	ext{nC}$ ✓
+D. $10 	ext{nC}$
+
+**Hint:** Each touch: add the two charges, then split evenly. Use each sphere's charge at that moment.
+
+**The big idea:** When identical metal spheres touch, they split their combined charge equally. Track each touch in order.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two friends pour their money into one pile and split it evenly. If one friend owes money, that counts as negative. Each new split uses what they have right now.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. B's charge had already changed when it touched C; use its new charge.** This uses B's starting charge, −4 nC, when B touches C. But B already shared with A and now holds $4$ nC. So C ends with $rac{4 + (6)}{2} = 5$ nC. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Go through the touches in order, updating each sphere's charge as you go, like a running bank balance.
+
+  </details>
+- **B. Touching spheres share their total charge, not half of one sphere's charge.** This halves A's charge at each touch, as if B and C were neutral. B starts with −4 nC and C with +6 nC, so each touch must add both charges first, then split. *Mistake: Halving instead of sharing.*
+  <details><summary>Explain more</summary>
+
+  Halving works only when one sphere starts neutral. With charge on both, add first, then split.
+
+  </details>
+- **C. Each touch splits the two spheres' total evenly, using their charges at that moment.** Right. A and B share $12 + (-4) = 8$ nC, so B has $4$ nC. Then B and C share $4 + (6) = 10$ nC, so C ends with $5$ nC.
+  <details><summary>Explain more</summary>
+
+  Identical metal spheres end at the same potential when they touch, and identical spheres at the same potential hold equal charge. So each touch splits the total exactly in half.
+
+  </details>
+- **D. After adding the two charges, split the total between the two spheres.** This adds B's and C's charges but gives the whole total to C. The two identical spheres split it: each gets $rac{10}{2} = 5$ nC. *Mistake: Halving instead of sharing.*
+  <details><summary>Explain more</summary>
+
+  Check with the total: before the second touch, B and C hold $10$ nC together, and after it they must still hold that much together.
+
+  </details>
+
+**Step by step**
+
+1. **A and B share their total.** Total: $12 + (-4) = 8$ nC. Each gets $4$ nC.
+   *Figure (`spheres-stands`):* After the first touch: A and B each have +4 nC; C still has +6 nC.
+2. **B and C share their total.** B now has $4$ nC. Total with C: $4 + (6) = 10$ nC. Each gets $5$ nC.
+   *Figure (`spheres-stands`):* After the second touch: B and C each have +5 nC.
+3. **Check that charge was kept.** Before: $12 + (-4) + (6) = 14$ nC. After: $4 + 5 + 5 = 14$ nC. The total is unchanged.
+
+**Common mistakes**
+
+> **Add, then split.** Both spheres' charges go into the share.
+>
+> **Use the latest charge.** Update each sphere after every touch.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why the total is kept: charge can't be made or destroyed, only moved. **Limiting case:** if B and C started neutral, C would end with a quarter of A's charge, $3$ nC. **Units check:** every step adds and halves charges, so the answer stays in nC.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
+
+A. $1 	ext{nC}$
+B. $3 	ext{nC}$
+C. $5 	ext{nC}$ ✓
+D. $10 	ext{nC}$
+
+
+**Remix B**
+
+Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
+
+A. $1 	ext{nC}$
+B. $3 	ext{nC}$
+C. $5 	ext{nC}$ ✓
+D. $10 	ext{nC}$
+
+
+</details>
+
+---
+
+## em-u10-share-times: One sphere's charge over a series of touches
+
+Unit 10 · difficulty 2 · format: ranking · 7 different remixes in 40 tries
+
+**Figure** (`spheres-stands`): Three identical metal spheres on non-conducting stands: P has −12 nC, Q has +4 nC, and R has −16 nC.
+
+Three identical metal spheres start with charges P: −12 nC, Q: +4 nC, and R: −16 nC, as shown (in nC). At time 1, nothing has happened. Sphere P then touches Q and is separated from it; this is time 2. Then P touches R and is separated; this is time 3. Which ranks P's charges $Q_1$, $Q_2$ and $Q_3$ at the three times, from greatest to least?
+
+A. $Q_2 > Q_3 > Q_1$ ✓
+B. $Q_3 > Q_2 > Q_1$
+C. $Q_2 > Q_1 > Q_3$
+D. $Q_1 > Q_3 > Q_2$
+
+**Hint:** Average P's current charge with the other sphere at each touch.
+
+**The big idea:** Each touch averages P's current charge with the other sphere's. Keep a running record of P's charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Pour your juice into a friend's glass and split it evenly. Then do it again with another friend. Each time, you start with what you have now, not what you had at first.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each touch averages P's charge at that moment with the other sphere's.** Right. Time 1: $Q_1 = -12$ nC. P and Q share $-12 + (4)$, so $Q_2 = -4$ nC. P and R share $-4 + (-16)$, so $Q_3 = -10$ nC.
+  <details><summary>Explain more</summary>
+
+  Each touch is an average because identical spheres split their total evenly. Always average with the current charge, not the starting one.
+
+  </details>
+- **B. The other sphere's charge joins the share, so P doesn't just lose half.** This halves P's charge at each touch, as if Q and R were neutral. Q has +4 nC and R has −16 nC, so each touch averages: $Q_2 = \frac{-12 + (4)}{2} = -4$ nC. *Mistake: Halving instead of sharing.*
+  <details><summary>Explain more</summary>
+
+  Halving is a special case of averaging, when the other sphere has zero charge. Here neither does, or at least not both.
+
+  </details>
+- **C. By the time P touches R, its charge has already changed.** This uses P's starting charge, −12 nC, for the second touch. After touching Q, P holds $-4$ nC, so $Q_3 = \frac{-4 + (-16)}{2} = -10$ nC. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Keep a running record of P's charge after each event, and use the latest value for the next touch.
+
+  </details>
+- **D. Negative charges rank below positive ones, whatever their size.** This ranks by the size of the charge, ignoring its sign. A charge of −8 nC is less than +2 nC, because it sits lower on the number line. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  When a question asks for the greatest charge, signs count. When it asks for the greatest amount or size of charge, they don't. Read which one it asks.
+
+  </details>
+
+**Step by step**
+
+1. **Time 2: P touches Q.** P and Q share $-12 + (4) = -8$ nC, so $Q_2 = -4$ nC.
+   *Figure (`spheres-stands`):* After P touches Q: P and Q each hold −4 nC.
+2. **Time 3: P touches R.** P and R share $-4 + (-16) = -20$ nC, so $Q_3 = -10$ nC.
+   *Figure (`spheres-stands`):* After P touches R: P and R each hold −10 nC.
+3. **Rank the three values.** $Q_1 = -12$, $Q_2 = -4$, $Q_3 = -10$ nC, so $Q_2 > Q_3 > Q_1$.
+
+**Common mistakes**
+
+> **Average, don't halve.** Halving only works with a neutral partner.
+>
+> **Use P's latest charge.** Each touch starts from the result of the last one.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why averaging: two identical spheres in contact end at the same potential, which for identical spheres means equal charge. **Check:** after each touch, the pair's total is unchanged; for example $-4 + -4 = -12 + (4)$. **Limiting case:** touching P to many neutral spheres in turn halves its charge each time.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Three identical metal spheres start with charges P: −12 nC, Q: +4 nC, and R: −16 nC, as shown (in nC). At time 1, nothing has happened. Sphere P then touches Q and is separated from it; this is time 2. Then P touches R and is separated; this is time 3. Which ranks P's charges $Q_1$, $Q_2$ and $Q_3$ at the three times, from greatest to least?
+
+A. $Q_1 > Q_3 > Q_2$
+B. $Q_3 > Q_2 > Q_1$
+C. $Q_2 > Q_1 > Q_3$
+D. $Q_2 > Q_3 > Q_1$ ✓
+
+
+**Remix B**
+
+Three identical metal spheres start with charges P: −12 nC, Q: +4 nC, and R: −16 nC, as shown (in nC). At time 1, nothing has happened. Sphere P then touches Q and is separated from it; this is time 2. Then P touches R and is separated; this is time 3. Which ranks P's charges $Q_1$, $Q_2$ and $Q_3$ at the three times, from greatest to least?
+
+A. $Q_2 > Q_1 > Q_3$
+B. $Q_1 > Q_3 > Q_2$
+C. $Q_3 > Q_2 > Q_1$
+D. $Q_2 > Q_3 > Q_1$ ✓
+
+
+</details>
+
+---
+
+## em-u10-ground-order: When the ground wire is removed matters
+
+Unit 10 · difficulty 3 · format: final charges · 4 different remixes in 40 tries
+
+**Figure** (`spheres-stands`): Two identical neutral metal spheres, X and Y, on non-conducting stands. Each has a positive rod held near it and a wire to the ground.
+
+Two identical neutral metal spheres, X and Y, are each connected to the ground by a wire, and identical positive rods are held near each, as shown. For sphere X, the wire is removed first, then the rod. For sphere Y, the rod is removed first, then the wire. What is the final charge on each sphere?
+
+A. X: negative; Y: neutral ✓
+B. X: negative; Y: negative
+C. X: neutral; Y: neutral
+D. X: positive; Y: neutral
+
+**Hint:** At the moment each wire comes off, is the rod still nearby?
+
+**The big idea:** A ground wire lets charge flow until it is removed. Cut it while the rod is near and the charge is trapped.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A door lets people in and out of a room. While a crowd outside pushes, close the door and the room stays full. If the crowd leaves first, people walk back out before you close it.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. X lost its ground path while the rod held charge in place; Y still had its path when the rod left.** Right. With the rod near, electrons flow up each wire onto both spheres. X's wire is cut first, trapping that charge: X ends negative. For Y, the rod leaves while the wire is still on, so the electrons flow back and Y ends neutral.
+  <details><summary>Explain more</summary>
+
+  Grounding lets a sphere settle to whatever charge its surroundings want. With the rod gone and the wire still attached, the sphere wants zero charge, and gets it.
+
+  </details>
+- **B. Y was still grounded after the rod left, so its extra charge flowed away.** This treats both spheres as ending charged. But Y's wire was still attached when the rod was taken away. Nothing then held the induced charge, so it flowed back through the wire, leaving Y neutral. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  A wire to ground keeps working until it is removed. Ask what the sphere wants at the moment the wire comes off.
+
+  </details>
+- **C. X's wire was cut while the rod was near, so its charge was trapped.** This assumes grounding always leaves a sphere neutral. When X's wire was cut, the positive rod was still near, holding extra electrons on the sphere. That charge stayed after the rod left. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  Grounding makes a sphere neutral only if nothing charged is nearby when the wire is removed.
+
+  </details>
+- **D. Induction leaves the opposite charge of the rod, never the same charge.** This gives X the rod's own sign. The rod never touches X. A positive rod pulls electrons up the wire onto the sphere, so the trapped charge is negative. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Like charge is driven away through the ground and unlike charge is held close, so the sphere always ends opposite to the rod.
+
+  </details>
+
+**Step by step**
+
+1. **The rods move electrons through the wires.** A positive rod pulls electrons up from the ground onto each sphere, so both become negative while the rods are near.
+   *Figure (`spheres-stands`):* Electrons flow up the wires onto both spheres.
+2. **X: wire off, then rod off.** With the wire gone, the charge on X has no way out. When the rod leaves, X keeps its negative charge.
+   *Figure (`spheres-stands`):* Sphere X ends negative.
+3. **Y: rod off, then wire off.** With the rod gone but the wire still on, the extra charge flows back, so Y is neutral when the wire is finally removed.
+
+**Common mistakes**
+
+> **The wire works until it's removed.** What happens before that still counts.
+>
+> **Grounding doesn't always neutralize.** A nearby rod can hold charge in place.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Charging by induction.** *Simply:* A charged rod can make a metal object charged without touching it, by pulling or pushing its electrons through a ground wire. *In physics:* A charged object near a grounded conductor draws charge of the opposite sign onto it. Cut the ground first, then remove the rod, and the charge stays.
+- **Ground (a wire to the Earth).** *Simply:* The Earth is like a giant bank of electrons. A wire to the ground lets electrons come from the bank or go back to it, as many as needed. *In physics:* The Earth is so large that adding or removing charge does not change its potential. A grounded conductor exchanges charge with it until both are at the same potential.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+
+**Going deeper**
+
+Why order matters: a grounded sphere always settles to the charge its surroundings call for. With the rod near, that is a charge opposite to the rod; with it gone, zero. Cutting the wire freezes whatever it is at that moment. **Check:** only electrons move, so a sphere ends positive by losing them and negative by gaining them.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two identical neutral metal spheres, X and Y, are each connected to the ground by a wire, and identical positive rods are held near each, as shown. For sphere X, the wire is removed first, then the rod. For sphere Y, the rod is removed first, then the wire. What is the final charge on each sphere?
+
+A. X: negative; Y: neutral ✓
+B. X: negative; Y: negative
+C. X: neutral; Y: neutral
+D. X: positive; Y: neutral
+
+
+**Remix B**
+
+Two identical neutral metal spheres, X and Y, are each connected to the ground by a wire, and identical positive rods are held near each, as shown. For sphere X, the wire is removed first, then the rod. For sphere Y, the rod is removed first, then the wire. What is the final charge on each sphere?
+
+A. X: negative; Y: negative
+B. X: positive; Y: neutral
+C. X: negative; Y: neutral ✓
+D. X: neutral; Y: neutral
+
+
+</details>
+
+---
+
+## em-u10-grounded-near: Net charge of a grounded conductor near a charge
+
+Unit 10 · difficulty 2 · format: sign · 6 different remixes in 40 tries
+
+**Figure** (`spheres-stands`): A metal can on a non-conducting stand, connected by a wire to the ground, near a small fixed charge +Q.
+
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+
+A. It is negative. ✓
+B. It is neutral, because it is connected to the ground.
+C. It is positive, the same as the nearby charge.
+D. It is neutral overall, with negative charge on the near side and positive charge on the far side.
+
+**Hint:** Which way do electrons flow through the wire?
+
+**The big idea:** A grounded conductor near a charge gains charge of the opposite sign through the ground wire.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Picture a magnet near a bowl of iron filings. The magnet pulls filings toward it. If more filings can slide in from a pile, the bowl fills up. The ground is that pile for electrons.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The nearby charge pulls electrons up from the ground, leaving the metal can negative.** Right. The ground is a huge supply of electrons. The positive charge attracts electrons, which flow up the wire onto the metal can. So it has a net negative charge.
+  <details><summary>Explain more</summary>
+
+  The metal can settles where the potential matches the ground's. The nearby +Q would raise its potential, so charge of the opposite sign flows in to cancel that.
+
+  </details>
+- **B. A ground wire keeps the potential at zero, not the charge.** Grounding fixes the metal can's potential, not its charge. To keep its potential at zero next to +Q, it must hold some negative charge, which flows through the wire. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  Far from all other charges, zero potential does mean zero charge. Next to a charge, it doesn't.
+
+  </details>
+- **C. A nearby charge drives away like charge and holds unlike charge close.** This gives the metal can the nearby charge's sign. But +Q pulls electrons toward itself, up the wire, so the metal can ends negative. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Induction through a ground always gives the opposite sign. The charge never jumps across the gap.
+
+  </details>
+- **D. That is what happens without a ground wire. The wire lets charge leave or arrive.** This describes an isolated metal can: charges separate but the total stays zero. With the wire, the far-side positive charge is cancelled by electrons coming up from the ground, leaving a net negative charge. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  Without a path to the ground, an object can only polarize. With a path, it can gain or lose charge.
+
+  </details>
+
+**Step by step**
+
+1. **The nearby charge pushes or pulls electrons.** The positive charge attracts the metal's free electrons.
+   *Figure (`bead-pairs`):* The fixed charge +Q.
+2. **Electrons flow through the ground wire.** Electrons flow up from the ground onto the metal can.
+   *Figure (`spheres-stands`):* Electrons flow up the wire.
+3. **Read the net charge.** The metal can gained electrons, so its net charge is negative.
+
+**Common mistakes**
+
+> **Grounding fixes potential, not charge.** Near another charge, a grounded object is charged.
+>
+> **Induction gives the opposite sign.** Like charge is driven into the ground.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Ground (a wire to the Earth).** *Simply:* The Earth is like a giant bank of electrons. A wire to the ground lets electrons come from the bank or go back to it, as many as needed. *In physics:* The Earth is so large that adding or removing charge does not change its potential. A grounded conductor exchanges charge with it until both are at the same potential.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Charging by induction.** *Simply:* A charged rod can make a metal object charged without touching it, by pulling or pushing its electrons through a ground wire. *In physics:* A charged object near a grounded conductor draws charge of the opposite sign onto it. Cut the ground first, then remove the rod, and the charge stays.
+- **Polarize.** *Simply:* Each atom's electrons lean a little toward one side, like people on a bus leaning when it turns. Nobody leaves their seat. *In physics:* A nearby charge shifts the electrons in each molecule slightly, making tiny plus-and-minus pairs. The object's total charge stays zero.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why it is the opposite sign: the metal can must stay at the ground's potential, zero. +Q alone would make that potential positive, so charge of the other sign flows in to cancel it. **Limiting case:** move +Q far away and the metal can returns to neutral. **Check:** only electrons move, through the wire.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+
+A. It is negative. ✓
+B. It is neutral, because it is connected to the ground.
+C. It is positive, the same as the nearby charge.
+D. It is neutral overall, with negative charge on the near side and positive charge on the far side.
+
+
+**Remix B**
+
+A metal can on a non-conducting stand is connected to the ground by a wire. A small charge $+Q$ is fixed nearby, without touching it. What is the net charge on the metal can?
+
+A. It is neutral, because it is connected to the ground.
+B. It is neutral overall, with negative charge on the near side and positive charge on the far side.
+C. It is negative. ✓
+D. It is positive, the same as the nearby charge.
+
+
+</details>
+
+---
+
+## em-u10-plate-voltage: Voltage across a parallel-plate capacitor
+
+Unit 10 · difficulty 1 · format: symbolic · 6 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel metal plates, each of area 2A, a distance d apart, one with charge +Q and one with −Q.
+
+A capacitor is made of two parallel metal plates, each of area $2A$, a distance $d$ apart with air between them. The plates carry charges $+Q$ and $-Q$. What is the voltage between the plates?
+
+A. $\frac{1}{2}\frac{Qd}{\varepsilon_0 A}$ ✓
+B. $2\frac{\varepsilon_0 A Q}{d}$
+C. $2\frac{Qd}{\varepsilon_0 A}$
+D. $\frac{1}{2}\frac{Q}{\varepsilon_0 A}$
+
+**Hint:** Find the capacitance first, then use ΔV = Q/C.
+
+**The big idea:** Voltage across a capacitor is its charge divided by its capacitance. More area lowers it; a wider gap raises it.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Pour water into a wide tub and it stays shallow. Pour it into a narrow cup and it rises high. A capacitor with big plates is the wide tub. Its voltage stays low.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Voltage is charge divided by capacitance, and a wider gap means less capacitance.** Right. $C = \frac{\varepsilon_0 (2A)}{d}$, so $\Delta V = \frac{Q}{C} = \frac{Q(d)}{\varepsilon_0 (2A)} = \frac{1}{2}\frac{Qd}{\varepsilon_0 A}$.
+  <details><summary>Explain more</summary>
+
+  Another way: the field between the plates is $E = \frac{Q}{\varepsilon_0 (2A)}$, and the voltage is that field times the gap, d.
+
+  </details>
+- **B. This multiplies by the capacitance instead of dividing by it.** This uses $\Delta V = QC$. The definition is $C = \frac{Q}{\Delta V}$, so $\Delta V = \frac{Q}{C}$. Dividing by $C = \frac{\varepsilon_0 (2A)}{d}$ puts the gap on top. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Units catch it: $Q \cdot C$ is $\text{C}^2/\text{V}$, not volts.
+
+  </details>
+- **C. A bigger area lowers the voltage; a wider gap raises it. This has them flipped.** This has the right form but the scale factors flipped. A plate area of 2A and a gap of d make the voltage $\frac{1}{2}$ times $\frac{Qd}{\varepsilon_0 A}$, not $\frac{2}{1}$ times. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Sanity check: spreading the same charge over more area weakens the field, so the voltage drops. A wider gap means the field acts over more distance, so the voltage grows.
+
+  </details>
+- **D. That is the field between the plates. Multiply by the gap to get the voltage.** This is the field, $E = \frac{Q}{\varepsilon_0 (2A)}$, in N/C. The voltage is the field times the gap: $\Delta V = E \cdot d$. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Units: $\frac{Q}{\varepsilon_0 A}$ is in V/m. Multiplying by a distance in meters gives volts.
+
+  </details>
+
+**Step by step**
+
+1. **Find the capacitance.** For parallel plates, $C = \frac{\varepsilon_0 \cdot \text{area}}{\text{gap}} = \frac{\varepsilon_0 (2A)}{d}$.
+   *Figure (`plates`):* The two plates with their area and gap.
+2. **Divide the charge by the capacitance.** $\Delta V = \frac{Q}{C} = \frac{Q \cdot d}{\varepsilon_0 (2A)} = \frac{1}{2}\frac{Qd}{\varepsilon_0 A}$.
+   *Figure (`plates`):* A meter across the plates reads the voltage.
+3. **Check with the field.** The field is $E = \frac{Q}{\varepsilon_0 (2A)}$, and the voltage is $E$ times the gap d, which gives the same answer.
+
+**Common mistakes**
+
+> **Divide by C.** $\Delta V = Q/C$, and the gap goes on top.
+>
+> **Field times gap gives voltage.** $\frac{Q}{\varepsilon_0 A}$ alone is the field.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why area lowers the voltage: the same charge spread over a bigger area makes a weaker field. Why the gap raises it: the voltage is the field times the distance it acts over. **Limiting case:** as the gap shrinks to zero, the voltage goes to zero. **Units check:** $\frac{\text{C} \cdot \text{m}}{(\text{C}^2/\text{N·m}^2)\,\text{m}^2} = \frac{\text{N·m}}{\text{C}} = \text{V}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A capacitor is made of two parallel metal plates, each of area $2A$, a distance $d$ apart with air between them. The plates carry charges $+Q$ and $-Q$. What is the voltage between the plates?
+
+A. $\frac{1}{2}\frac{Q}{\varepsilon_0 A}$
+B. $2\frac{\varepsilon_0 A Q}{d}$
+C. $2\frac{Qd}{\varepsilon_0 A}$
+D. $\frac{1}{2}\frac{Qd}{\varepsilon_0 A}$ ✓
+
+
+**Remix B**
+
+A capacitor is made of two parallel metal plates, each of area $2A$, a distance $d$ apart with air between them. The plates carry charges $+Q$ and $-Q$. What is the voltage between the plates?
+
+A. $2\frac{Qd}{\varepsilon_0 A}$
+B. $\frac{1}{2}\frac{Q}{\varepsilon_0 A}$
+C. $2\frac{\varepsilon_0 A Q}{d}$
+D. $\frac{1}{2}\frac{Qd}{\varepsilon_0 A}$ ✓
+
+
+</details>
+
+---
+
+## em-u10-induction-reason: Why a sphere charged by induction has its sign
+
+Unit 10 · difficulty 2 · format: claim and reason · 2 different remixes in 40 tries
+
+**Figure** (`spheres-stands`): A positive rod held near a neutral metal sphere S on a non-conducting stand.
+
+A positive rod is held near a neutral metal sphere S on a non-conducting stand, as shown. A wire then connects the sphere to the ground. With the rod still near, the wire is removed, and then the rod is taken away. Which statement about the sphere's final charge is correct?
+
+A. It is negative, because electrons flowed from the ground onto the sphere while the rod was near. ✓
+B. It is negative, because positive charges flowed off the sphere into the ground.
+C. It is neutral, because it was connected to the ground.
+D. It is positive, because charge moved from the rod to the sphere.
+
+**Hint:** Which charges can move in a metal, and which way did they go through the wire?
+
+**The big idea:** With a rod near and a ground wire attached, electrons flow through the wire. Cut the wire first, and the sphere keeps the opposite charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Only the electrons in metal can move. A rod nearby pushes or pulls them through the wire. Close off the wire, and the sphere is stuck with extra or missing electrons.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Only electrons move in metal; the rod drove them along the wire.** Right. The positive rod pulled electrons up the wire onto the sphere. Removing the wire first trapped that change, so the sphere is negative.
+  <details><summary>Explain more</summary>
+
+  In a metal, the positive nuclei are locked in place. A metal turns negative by gaining electrons.
+
+  </details>
+- **B. The sign is right, but positive charges don't move in metals; electrons do.** The claim is right but the reason is wrong. Positive charge in a metal sits in nuclei fixed in place. The sphere became negative because electrons flowed from the ground onto the sphere. *Mistake: Thinking positive charge flows in metal.*
+  <details><summary>Explain more</summary>
+
+  A sentence about positive charge flowing is a shortcut that hides what really happens. On a test that asks for a reason, name the electrons.
+
+  </details>
+- **C. The wire was removed while the rod was still near, so charge was trapped.** This assumes grounding always leaves zero charge. The wire was removed while the positive rod still held electrons on the sphere, so the sphere stayed negative. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  A grounded sphere ends neutral only if the rod is gone before the wire is removed.
+
+  </details>
+- **D. The rod never touched the sphere, so none of its charge moved across.** The rod never touched the sphere, so no charge passed between them. The sphere's charge came through the ground wire, and it is negative, the opposite of the rod. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Charging by contact gives the same sign as the rod. Charging by induction, through a ground, gives the opposite sign.
+
+  </details>
+
+**Step by step**
+
+1. **The rod shifts the electrons.** The positive rod pulls electrons to the near side of the sphere.
+   *Figure (`spheres-stands`):* Charge separates inside the sphere.
+2. **Electrons flow through the ground wire.** With the wire attached, electrons flowed from the ground onto the sphere.
+   *Figure (`spheres-stands`):* Electrons flow up the wire onto the sphere.
+3. **Cut the wire, then remove the rod.** The sphere keeps its extra electrons, so it is negative.
+   *Figure (`spheres-stands`):* The sphere ends negative.
+
+**Common mistakes**
+
+> **Only electrons move in metals.** Positive nuclei stay put.
+>
+> **Order matters.** Removing the wire before the rod traps the charge.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Charging by induction.** *Simply:* A charged rod can make a metal object charged without touching it, by pulling or pushing its electrons through a ground wire. *In physics:* A charged object near a grounded conductor draws charge of the opposite sign onto it. Cut the ground first, then remove the rod, and the charge stays.
+- **Ground (a wire to the Earth).** *Simply:* The Earth is like a giant bank of electrons. A wire to the ground lets electrons come from the bank or go back to it, as many as needed. *In physics:* The Earth is so large that adding or removing charge does not change its potential. A grounded conductor exchanges charge with it until both are at the same potential.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Insulator.** *Simply:* In plastic, glass or rubber, every electron is stuck to its own atom, like kids who must stay in their seats. *In physics:* An insulator has no free electrons. Its charges can shift a tiny bit inside each molecule, but they cannot travel through the material.
+- **Polarize.** *Simply:* Each atom's electrons lean a little toward one side, like people on a bus leaning when it turns. Nobody leaves their seat. *In physics:* A nearby charge shifts the electrons in each molecule slightly, making tiny plus-and-minus pairs. The object's total charge stays zero.
+
+**Going deeper**
+
+Why the opposite sign: the rod drives like charge away and holds unlike charge close, and the ground supplies or absorbs electrons as needed. **Limiting case:** a sphere made of an insulator would only polarize; no electrons would flow through it to or from the wire. **Check:** the rod's own charge is unchanged at the end, since it never touched anything.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A positive rod is held near a neutral metal sphere S on a non-conducting stand, as shown. A wire then connects the sphere to the ground. With the rod still near, the wire is removed, and then the rod is taken away. Which statement about the sphere's final charge is correct?
+
+A. It is positive, because charge moved from the rod to the sphere.
+B. It is negative, because positive charges flowed off the sphere into the ground.
+C. It is neutral, because it was connected to the ground.
+D. It is negative, because electrons flowed from the ground onto the sphere while the rod was near. ✓
+
+
+**Remix B**
+
+A positive rod is held near a neutral metal sphere S on a non-conducting stand, as shown. A wire then connects the sphere to the ground. With the rod still near, the wire is removed, and then the rod is taken away. Which statement about the sphere's final charge is correct?
+
+A. It is neutral, because it was connected to the ground.
+B. It is positive, because charge moved from the rod to the sphere.
+C. It is negative, because positive charges flowed off the sphere into the ground.
+D. It is negative, because electrons flowed from the ground onto the sphere while the rod was near. ✓
 
 
 </details>

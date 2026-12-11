@@ -14,3 +14,10 @@
 - 15 new mistakes (each with a picture) and 4 key ideas: equipotential lines, kinetic energy, slope, conservation of energy.
 - The proton-energy and two-arc questions vary which wrong answers appear, so the right answer doesn't always sit in the same position.
 - All 25 E&M templates pass `node tools/qcheck/run.mjs` (gold + 40 remixes each).
+
+## E&M Unit 10 question twins
+
+- `js/content/em/unit10.js`: 7 templates, twins of private references r01, r02, r10, r11, r21, r24 and r25. With the gold twins of r03 and r23, every reference question in Units 8–10 now has a twin: 32 templates in all.
+- The r02 twin asks for a final charge instead of a ranking: after A touches B and then B touches C, B and C always tie, so every wrong method gave the same ranking. The skill and the "halving instead of sharing" trap are unchanged.
+- Figures: spheres can carry their own rod, ground wire and charge label; `point` draws a small fixed charge instead of a rod; the electroscope can show a rod, a grounding finger and a caption. Fixed: the plates meter printed "true" when `meter: true`.
+- New mistakes: `share-halve`, `positive-moves`.
