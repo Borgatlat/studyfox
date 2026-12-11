@@ -9,8 +9,10 @@ const r1 = (x) => Math.round(x * 10) / 10;
 let uid = 0;
 
 /** A label with simple subscripts: U_E, W_{ext}, F₁ (already Unicode) all work. */
+let drawn = null; // set by figureLabels() to collect every label drawn
 function label(x, y, s, o = {}) {
   const t = String(s ?? '');
+  if (drawn && t.trim() && !o.symbol) drawn.push(t.trim()); // o.symbol: a circuit symbol (the V in a meter), not a name
   const m = t.match(/^(.*?)_\{?([^}\s]+)\}?(.*)$/);
   const body = m ? `${esc(m[1])}<tspan baseline-shift="sub" font-size="${(o.size || 13) * 0.75}">${esc(m[2])}</tspan>${esc(m[3])}` : esc(t);
   return `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.size || 13}" text-anchor="${o.anchor || 'middle'}"${o.cls ? ` class="${o.cls}"` : ' fill="currentColor"'}${o.italic ? ' font-style="italic"' : ''}${o.weight ? ` font-weight="${o.weight}"` : ''}>${body}</text>`;
@@ -228,7 +230,7 @@ function platesOne(x, p, w = W) {
   const rows = weak ? [70, 120] : [58, 82, 106, 130];
   rows.forEach((y) => { s += arrow(L + 4, y, R - 4, y, 'qf-acc', 1.6); });
   if (p.bound) [60, 95, 130].forEach((y) => { s += label(L + 16, y + 4, '−', { size: 10, cls: 'qf-neg' }) + label(R - 16, y + 4, '+', { size: 10, cls: 'qf-pos' }); });
-  if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, p.meter === true ? 'V' : String(p.meter).length > 3 ? 'V' : p.meter, { size: 12, weight: 700 })}${String(p.meter).length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
+  if (p.meter) s += `<path d="M${L - 3},${bot} V${bot + 22} H${x - 14} M${x + 14},${bot + 22} H${R + 3} V${bot}" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="${x}" cy="${bot + 22}" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/>${label(x, bot + 27, p.meter === true ? 'V' : String(p.meter).length > 3 ? 'V' : p.meter, { size: 12, weight: 700, symbol: true })}${String(p.meter).length > 3 ? label(x, bot + 47, p.meter, { size: 12, weight: 600 }) : ""}`;
   if (p.battery === true || p.battery === 'on') s += `<path d="M${L - 3},${top} V${top - 18} H${x - 6} M${x + 6},${top - 18} H${R + 3} V${top}" fill="none" stroke="currentColor" stroke-width="1.4"/>${line(x - 6, top - 28, x - 6, top - 8, 2)}${line(x + 6, top - 23, x + 6, top - 13, 3)}`;
   if (p.battery === 'removed') s += `<g opacity=".4">${line(x - 30, top - 18, x - 10, top - 18, 1.4)}${line(x + 10, top - 22, x + 30, top - 30, 1.4)}</g>${label(x, top - 33, "unhooked", { size: 11 })}`;
   if (p.labels) s += label(L - 20, bot - 10, p.labels[0], { anchor: 'end', size: 12 }) + label(R + 20, bot - 10, p.labels[1], { anchor: 'start', size: 12 });
@@ -300,4 +302,10 @@ export function figure(spec) {
   if (!fn) return '';
   const alt = esc(spec.alt || '');
   return `<svg class="qf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><title>${alt}</title>${fn(spec.params || {})}</svg>`;
+}
+
+/** Every text label a figure draws, for checking that the question text uses the same names. */
+export function figureLabels(spec) {
+  drawn = [];
+  try { figure(spec); return drawn; } finally { drawn = null; }
 }

@@ -14,3 +14,6 @@ backups/*
 video/.venv/
 video/media/
 video/__pycache__/
+
+# Question checker work files (blind questions, grader answers, review results)
+tools/qcheck/out/

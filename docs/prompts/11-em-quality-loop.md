@@ -35,8 +35,9 @@ below before changing anything. Gold examples: docs/courses/EM_GOLD_TWINS.md.
 4. Two or three common mistakes, each with a picture. A figure on every step except at most one.
 5. "Explain more": the deeper reason, a limiting case, a units check.
 6. Define every symbol the first time. Recompute every number with a script.
-7. Each question is a remix template (make, params, solve), like js/content/em/templates.js, and passes
-   node tools/em-gold/check.mjs (or tools/qcheck/ once it exists) for the gold version and 40 remixes.
+7. Each question is a remix template (params, solve, traps, make), like js/content/em/templates.js, and passes
+   node tools/qcheck/run.mjs <file> for the gold version and 40 remixes, then the checklist grader
+   (docs/courses/EM_GRADER.md). Log every new kind of failure in docs/courses/EM_FAILURES.md.
 </explanation_standard>
 <escape_hatch>
 If you are not sure a physics fact, an answer, or the current AP course framework is right, do not guess. Mark it

@@ -9,11 +9,12 @@
 //   - at least 2 common mistakes, a figure, a hint and Explain more
 // Gold only: shared phrasing with its private reference under 15% (3-word runs) and shared words under 35%.
 // Physics terms like "electric potential" can't be avoided, so single shared words alone are not copying.
-// Prompt 11 grows this into tools/qcheck/.
+// The same checks run from tools/qcheck/run.mjs on any file of templates; this script also writes the review doc.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { GOLD, TEMPLATES, remix } from '../../js/content/em/templates.js';
 import { MISTAKES } from '../../js/content/em/mistakes.js';
 import { CONCEPTS } from '../../js/content/em/concepts.js';
+import { problems, copying, pct } from '../qcheck/checks.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const N_REMIX = +arg('--remixes', 40);
@@ -21,62 +22,8 @@ const refArg = process.argv[2] && !process.argv[2].startsWith('--') ? process.ar
 const refPath = refArg || new URL('../../../em-reference/reference.json', import.meta.url);
 const refs = existsSync(refPath) ? JSON.parse(readFileSync(refPath, 'utf8')).questions : null;
 
-const BANNED = /see (above|the previous|step)|as before|previous step|same as above|\bTODO\b|\.\.\./i;
-const toks = (s) => String(s).toLowerCase().replace(/\$[^$]*\$/g, ' ').replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(Boolean);
-const runs = (t) => new Set(t.slice(0, Math.max(0, t.length - 2)).map((_, i) => t.slice(i, i + 3).join(' ')));
-const share = (A, B, jac) => { let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, jac ? A.size + B.size - n : A.size); };
-const overlap = (a, b) => ({ phrase: share(runs(toks(a)), runs(toks(b))), words: share(new Set(toks(a).filter((w) => w.length > 3)), new Set(toks(b).filter((w) => w.length > 3)), true) });
-const pct = (o) => `phrases ${(o.phrase * 100).toFixed(0)}%, words ${(o.words * 100).toFixed(0)}%`;
-const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a)) : a === b);
-
-function problems(q, t) {
-  const out = [];
-  const truth = t.solve(q.params);
-  const hits = q.choices.map((c, i) => (same(c.val, truth) || c.text === truth ? i : -1)).filter((i) => i >= 0);
-  if (hits.length !== 1 || hits[0] !== q.answer) out.push(`solve() gives ${JSON.stringify(truth)}, matching choice(s) ${hits.map((i) => 'ABCDE'[i]).join(',') || 'none'}; marked ${'ABCDE'[q.answer]}`);
-  if (q.choices.length < 4 || q.choices.length > 5) out.push(`${q.choices.length} choices`);
-  if (new Set(q.choices.map((c) => c.text)).size !== q.choices.length) out.push('repeated choices');
-  const all = JSON.stringify(q);
-  if (/NaN|undefined|Infinity/.test(all)) out.push('NaN/undefined in text');
-  q.choices.forEach((c, i) => {
-    if (String(c.why || '').length < 60) out.push(`choice ${'ABCDE'[i]} has no real reason`);
-    if (String(c.more || '').length < 60) out.push(`choice ${'ABCDE'[i]} has no "explain more"`);
-    if (i !== q.answer && !MISTAKES[c.mistake]) out.push(`choice ${'ABCDE'[i]} names no known mistake (${c.mistake})`);
-    if (i === q.answer && c.mistake) out.push('the right choice has a mistake id');
-  });
-  if (q.steps.length < 3) out.push('fewer than 3 steps');
-  if (q.steps.filter((s) => !s.figure).length > 1) out.push('more than one step without a figure');
-  q.steps.forEach((s, i) => { if (s.figure && !s.figure.alt) out.push(`step ${i + 1} figure has no alt text`); });
-  [...q.steps.map((s) => s.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)].forEach((s) => { if (BANNED.test(s)) out.push(`leans on another part: "${String(s).match(BANNED)[0]}"`); });
-  if (q.mistakes.length < 2) out.push('fewer than 2 common mistakes');
-  q.mistakes.forEach((m) => { if (!MISTAKES[m.id]) out.push(`unknown mistake ${m.id}`); });
-  for (const f of ['figure', 'hint', 'more']) if (!q[f]) out.push(`missing ${f}`);
-  if (/shown/.test(q.stem) && !q.figure) out.push('says "shown" but has no figure');
-  out.push(...clarity(q));
-  return out;
-}
-
-// ---- Clarity: the explanations must make sense to a 10-year-old first, then to an AP student. ----
-const plainText = (x) => String(x || '').replace(/\$[^$]*\$/g, 'X').replace(/\*\*/g, '');
-const sentences = (x) => plainText(x).split(/(?<=[.!?])\s+/).map((y) => y.trim()).filter(Boolean);
-const words = (x) => x.split(/\s+/).filter(Boolean).length;
-export function clarity(q) {
-  const out = [];
-  if (!q.idea || /\$/.test(q.idea) || words(plainText(q.idea)) > 25) out.push('big idea missing, has math, or is over 25 words');
-  const kid = sentences(q.simple);
-  if (kid.length < 3 || /\$/.test(q.simple || '')) out.push('kid version missing, too short, or has math');
-  kid.forEach((x) => { if (words(x) > 22) out.push(`kid sentence over 22 words: "${x.slice(0, 50)}…"`); });
-  if (!Array.isArray(q.concepts) || q.concepts.length < 2) out.push('fewer than 2 key ideas');
-  (q.concepts || []).forEach((c) => { if (!CONCEPTS[c]) out.push(`unknown key idea ${c}`); });
-  q.steps.forEach((st, i) => { if (!st.title || /\$/.test(st.title) || words(st.title) > 10) out.push(`step ${i + 1} needs a plain title of 10 words or fewer`); });
-  q.choices.forEach((c, i) => { if (!c.short || /\$/.test(c.short) || words(c.short) > 22) out.push(`choice ${'ABCDE'[i]} needs a plain one-line reason (no math, 22 words or fewer)`); });
-  const prose = [...q.steps.map((st) => st.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)];
-  prose.flatMap(sentences).forEach((x) => { if (words(x) > 30) out.push(`long sentence (${words(x)} words): "${x.slice(0, 60)}…"`); });
-  // Every hard word used anywhere must have its key idea explained.
-  const everything = [q.stem, ...prose, ...q.choices.map((c) => c.text)].map(plainText).join(' ');
-  for (const [id, c] of Object.entries(CONCEPTS)) if (c.word.test(everything) && !(q.concepts || []).includes(id)) out.push(`uses "${everything.match(c.word)[0]}" without explaining it (add key idea ${id})`);
-  return out;
-}
+// The checks live in tools/qcheck/checks.mjs (shared with tools/qcheck/run.mjs). Copying is checked there too.
+export { clarity } from '../qcheck/checks.mjs';
 
 let fails = 0;
 const rows = [];
@@ -84,7 +31,7 @@ for (const t of TEMPLATES) {
   const g = GOLD.find((x) => x.id === t.id);
   const probs = problems(g, t);
   let ov = null;
-  if (refs) { const r = refs.find((x) => x.id === t.ref); if (r?.stem) { ov = overlap(g.stem, r.stem); if (ov.phrase >= 0.15 || ov.words >= 0.35) probs.push(`too close to ${t.ref} (${pct(ov)})`); } }
+  if (refs) { const c = copying(g, refs.find((x) => x.id === t.ref)?.stem); ov = c.ov; probs.push(...c.problems); }
   const remixFails = [], seen = new Set(), answers = new Set();
   for (let s = 1; s <= N_REMIX; s++) {
     const q = remix(t, s);

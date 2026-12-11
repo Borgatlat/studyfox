@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Question review · StudyFox</title>
+  <!-- Review tool for new E&M questions (Prompt 11, step 3). Open it from the dev server:
+       http://localhost:8081/tools/qcheck/review.html  (?seed=N picks a different 20). Marks are kept in this browser
+       and downloaded as a JSON file; put that file in tools/qcheck/out/ (git-ignored) and log new failure types in
+       docs/courses/EM_FAILURES.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .qr { max-width: 860px; margin: 0 auto; padding: 24px 16px 80px; }
+    .qr h1 { font-size: 28px; margin: 0 0 6px; }
+    .qr-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 0; background: var(--page, var(--bg)); border-bottom: 1px solid var(--line); }
+    .qr-bar .grow { flex: 1; }
+    .qr-card { margin: 22px 0; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .qr-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .qr-stem { font-size: 17px; line-height: 1.55; }
+    .qr-ch { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+    .qr-ch li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .qr-ch li.right { border-color: var(--good); background: var(--good-soft); }
+    .qr-ex > summary { cursor: pointer; font-weight: 650; margin: 8px 0; }
+    .qr-mark { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .qr-mark label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+    .qr-mark textarea { flex: 1 1 260px; min-height: 44px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+    .qr-card.pass { border-color: var(--good); } .qr-card.fail { border-color: var(--bad); }
+    .qr button { font: inherit; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line-strong, var(--line)); background: var(--surface); color: var(--ink); cursor: pointer; }
+    .qr button.primary { background: var(--green); color: var(--on-green, #fff); border-color: transparent; }
+  </style>
+</head>
+<body>
+  <main class="qr">
+    <h1>Question review</h1>
+    <p class="muted">20 questions: the six gold questions and 14 random remixes. Mark each one pass or fail, and say why if it
+      fails. Your marks stay in this browser until you download them.</p>
+    <div class="qr-bar"><span id="qrCount"></span><span class="grow"></span>
+      <button type="button" id="qrNew">New 20</button><button type="button" id="qrClear">Clear marks</button>
+      <button type="button" class="primary" id="qrSave">Download results (JSON)</button></div>
+    <div id="qrList"></div>
+  </main>
+  <script type="module">
+    import { TEMPLATES, rng, remix } from '../../js/content/em/templates.js';
+    import { toBank } from '../../js/content/em/bank.js';
+    import { stemFigureHTML, ideaHTML, choicesXHTML, stepsXHTML, mistakesHTML, moreHTML } from '../../js/qextra.js';
+
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const tex = (s) => s.replace(/\$([^$]+)\$/g, (m, x) => { try { return window.katex ? katex.renderToString(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { throwOnError: false }) : m; } catch { return m; } });
+    const rich = (s) => tex(esc(s)).replace(/\n(?![^<]*>)/g, '<br>');
+    const seed = +(new URLSearchParams(location.search).get('seed') || 1);
+    const KEY = `qcheck-review-${seed}`;
+    const marks = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+    // The six golds plus 14 remixes, chosen by the seed so the same link shows the same 20.
+    const r = rng(seed);
+    const qs = TEMPLATES.map((t) => toBank({ ...t.make(t.gold), id: t.id, template: t.id, unit: t.unit, concept: t.concept, difficulty: t.difficulty }));
+    for (let k = 0; k < 14; k++) { const t = TEMPLATES[Math.floor(r() * TEMPLATES.length)], s = 1 + Math.floor(r() * 9999); qs.push(toBank(remix(t, s), s)); }
+
+    const L = (i) => 'ABCDE'[i];
+    const card = (q, n) => {
+      const m = marks[q.id] || {};
+      return `<section class="qr-card ${m.verdict || ''}" data-id="${esc(q.id)}">
+        <div class="qr-meta">#${n + 1} · ${esc(q.id)} · ${esc(q.unit)} · ${esc(q.concept)}</div>
+        ${stemFigureHTML(q)}<div class="qr-stem">${rich(q.stem)}</div>
+        <ol class="qr-ch">${q.choices.map((c, i) => `<li class="${i === q.answer ? 'right' : ''}"><b>${L(i)}.</b> ${rich(c)}${i === q.answer ? ' ✓' : ''}</li>`).join('')}</ol>
+        <details class="qr-ex"><summary>Explanation</summary>${ideaHTML(q, rich)}${choicesXHTML(q, null, rich)}${stepsXHTML(q, rich) || ''}${mistakesHTML(q, rich)}${moreHTML(q, rich)}</details>
+        <div class="qr-mark" role="group" aria-label="Your mark for #${n + 1}">
+          <label><input type="radio" name="v${n}" value="pass" ${m.verdict === 'pass' ? 'checked' : ''}> Pass</label>
+          <label><input type="radio" name="v${n}" value="fail" ${m.verdict === 'fail' ? 'checked' : ''}> Fail</label>
+          <textarea placeholder="Why? (needed for a fail)" aria-label="Why, for #${n + 1}">${esc(m.why || '')}</textarea>
+        </div></section>`;
+    };
+    const count = () => {
+      const v = Object.values(marks), p = v.filter((m) => m.verdict === 'pass').length, f = v.filter((m) => m.verdict === 'fail').length;
+      document.querySelector('#qrCount').textContent = `${p + f} of ${qs.length} marked · ${p} pass · ${f} fail${p + f ? ` · ${Math.round((100 * p) / (p + f))}% pass` : ''}`;
+    };
+    const save = () => { localStorage.setItem(KEY, JSON.stringify(marks)); count(); };
+    const draw = () => { document.querySelector('#qrList').innerHTML = qs.map(card).join(''); count(); };
+    const list = document.querySelector('#qrList');
+    list.addEventListener('change', (e) => {
+      const c = e.target.closest('.qr-card'); if (!c || e.target.type !== 'radio') return;
+      const m = (marks[c.dataset.id] ||= {}); m.verdict = e.target.value; c.className = `qr-card ${m.verdict}`; save();
+    });
+    list.addEventListener('input', (e) => { const c = e.target.closest('.qr-card'); if (c && e.target.tagName === 'TEXTAREA') { (marks[c.dataset.id] ||= {}).why = e.target.value; save(); } });
+    document.querySelector('#qrNew').onclick = () => { location.search = `?seed=${seed + 1}`; };
+    document.querySelector('#qrClear').onclick = () => { if (confirm('Clear all marks on this page?')) { for (const k in marks) delete marks[k]; save(); draw(); } };
+    document.querySelector('#qrSave').onclick = () => {
+      const results = qs.map((q) => ({ id: q.id, template: q.extra.template, seed: q.extra.seed, verdict: marks[q.id]?.verdict || null, why: marks[q.id]?.why || '' }));
+      const missing = results.filter((x) => x.verdict === 'fail' && !x.why.trim()).length;
+      if (missing && !confirm(`${missing} fail${missing === 1 ? ' has' : 's have'} no reason. Download anyway?`)) return;
+      const blob = new Blob([JSON.stringify({ tool: 'qcheck-review', seed, date: new Date().toISOString(), results }, null, 2)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `qcheck-review-seed${seed}.json` });
+      a.click(); URL.revokeObjectURL(a.href);
+    };
+    // KaTeX loads deferred; draw once it's there.
+    if (window.katex) draw(); else addEventListener('load', draw);
+  </script>
+</body>
+</html>

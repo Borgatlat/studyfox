@@ -633,3 +633,38 @@ None yet.
   for `misconceptions`.
 - **Browser check:** 375 px in dark mode and desktop in light mode, with no new console errors. Because onboarding
   asks the user to agree to the Terms, the check mounted the views directly instead of clicking through it.
+
+## E&M question quality loop (Prompt 11, Dec 10)
+
+- **Automatic check:** `node tools/qcheck/run.mjs [templates file] [--remixes N] [--ref reference.json]`. It checks
+  each template's gold version and 40 remixes, writes `tools/qcheck/report.md`, and exits 1 on any failure. The
+  checks live in `tools/qcheck/checks.mjs`, and `tools/em-gold/check.mjs` (which writes `EM_GOLD_TWINS.md`) uses the
+  same ones. The checks:
+  - format;
+  - `solve()` matches only the marked answer;
+  - **every wrong choice equals what its mistake gives.** This is new: each template now has `traps(p)`, which
+    recomputes the trap values from the parameters;
+  - reasons and "Explain more" on every choice;
+  - no step leaning on another;
+  - **no text pointing at a choice by position** (new);
+  - the clarity rules;
+  - a stem that points at a figure has one;
+  - **every label the figure draws appears in the stem** (new; `figureLabels()` in the figure kit);
+  - copying: under 15% shared phrases and 35% shared words, and **not the reference's numbers** (new).
+- **Result:** the 6 gold questions and 240 remixes all pass. Seven deliberately broken questions
+  (`tools/qcheck/fixtures/broken.mjs`) are each caught for the right reason, which `tests/qcheck.test.js` checks in
+  `npm test`. A made-up reference proves the copying check catches copies.
+- **Checklist grader:** `docs/courses/EM_GRADER.md`.
+  - `node tools/qcheck/blind.mjs` writes the questions without answers, with the key in a separate file
+    (`tools/qcheck/out/`, git-ignored).
+  - A fresh session solves them cold, then answers 7 yes/no items. Any "no" sends the question back with a fix.
+  - **Not run yet:** it needs a session that didn't write the questions.
+- **Your review:** `http://localhost:8081/tools/qcheck/review.html` shows 20 questions (6 gold + 14 seeded remixes;
+  `?seed=N` for another 20) with figures and full explanations. You mark each pass or fail, with a reason. Marks are
+  kept in the browser and download as JSON. It is `noindex` and contains no reference material.
+- **Failure log:** `docs/courses/EM_FAILURES.md` lists every failure type so far, what catches it now, and pass rates
+  by stage.
+- The figure kit's meter "V" is marked as a symbol (`symbol: true`), so it doesn't count as a label.
+- Browser check of the review page: 375 px in dark mode and desktop in light mode, with no new console errors and no
+  sideways scroll. The only boxes past the right edge are KaTeX's deliberately clipped √ paths. The download button
+  was not clicked.

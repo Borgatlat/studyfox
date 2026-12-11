@@ -6,6 +6,7 @@
 //   params(r)  picks fresh parameters for a remix, from a random function r()
 //   valid(p)   optional: rejects parameters whose choices would collide
 //   solve(p)   recomputes the right answer independently of make(), so the checker can compare
+//   traps(p)   recomputes what each mistake gives: { mistakeId: [values] }; every wrong choice must be one of these
 //   gold       the parameters of the hand-reviewed version
 // The gold question is make(gold). A remix is make(params(rng(seed))), with word choices shuffled.
 // tools/em-gold/check.mjs checks the gold questions and many remixes of each.
@@ -43,6 +44,8 @@ const pendulum = {
   gold: { n: 4, weaker: true, pair: 0 },
   params: (r) => { const n = pick(r, [4, 6, 9]); return { n, weaker: r() < 0.6, pair: Math.floor(r() * PEND_PAIRS[n].length) }; },
   solve: () => 1, // qE/(mg) relative to Earth must be exactly 1
+  // What each mistake gives for qE/(mg) compared with Earth. G = new gravity ÷ Earth's.
+  traps: (p) => { const G = p.weaker ? 1 / p.n : p.n; return { 'ratio-direction': [1 / G ** 2], 'ignore-change': [1 / G] }; },
   make(p) {
     const G = p.weaker ? 1 / p.n : p.n; // new g ÷ Earth's g
     let [M, C] = PEND_PAIRS[p.n][p.pair];
@@ -102,6 +105,7 @@ const grounding = {
   gold: { rod: 1, metal: 'metal', ins: 'solid plastic' },
   params: (r) => ({ rod: r() < 0.5 ? 1 : -1, metal: pick(r, ['copper', 'aluminum', 'steel']), ins: pick(r, ['solid plastic', 'glass', 'hard rubber']) }),
   solve: (p) => `M${-p.rod}I0`,
+  traps: (p) => ({ 'ground-neutral': ['M0I0'], 'insulator-conducts': [`M${-p.rod}I${-p.rod}`], 'induction-sign': [`M${p.rod}I0`] }),
   make(p) {
     const s = (x) => (x > 0 ? '> 0' : x < 0 ? '< 0' : '= 0');
     const pos = p.rod > 0;
@@ -157,6 +161,8 @@ const signs = {
   gold: { a: 1, b: 3, who: 'ext' },
   params: (r) => { const s1 = r() < 0.5 ? 1 : -1, s2 = r() < 0.5 ? 1 : -1; return { a: s1 * pick(r, [1, 2]), b: s2 * pick(r, [2, 3, 4]), who: r() < 0.6 ? 'ext' : 'field' }; },
   solve: (p) => { const u = Math.sign(p.a * p.b); return `${u}${p.who === 'ext' ? u : -u}`; },
+  // Sign pairs "U W": swapping whose work it is flips W; getting U's sign wrong flips U; mixing up attract/repel flips both.
+  traps: (p) => { const u = Math.sign(p.a * p.b), w = p.who === 'ext' ? u : -u; return { 'work-who': [`${u}${-w}`], 'U-sign': [`${-u}${w}`], 'attract-repel': [`${-u}${-w}`] }; },
   make(p) {
     const q = (x) => `${x > 0 ? '+' : '-'}${Math.abs(x) === 1 ? '' : Math.abs(x)}Q`;
     const like = p.a * p.b > 0, U = like ? 1 : -1, W = p.who === 'ext' ? U : -U, ext = p.who === 'ext';
@@ -220,6 +226,10 @@ const coulomb = {
   params: (r) => ({ q0: pick(r, [2, 3, 4, 5]), q1: pick(r, [1, 2, 3, 4, 6]) * (r() < 0.5 ? 1 : -1), q2: pick(r, [1, 2, 3, 4, 6]) * (r() < 0.5 ? 1 : -1), r: pick(r, [0.2, 0.3, 0.4, 0.5]), trap: r() < 0.5 ? 'diff' : 'root' }),
   valid: (p) => { const v = coulombVals(p); return new Set([v.net, v.sum, v.big, v.noSquare, p.trap === 'root' ? v.noRoot : v.diff].map(sig2)).size === 5 && v.noRoot >= 0.001; },
   solve: (p) => `${sig2(Math.sqrt((K * p.q0 * p.q1 * 1e-12 / p.r ** 2) ** 2 + (K * p.q0 * p.q2 * 1e-12 / p.r ** 2) ** 2))} N`,
+  traps: (p) => {
+    const a = Math.abs(K * p.q0 * p.q1 * 1e-12) / (p.r * p.r), b = Math.abs(K * p.q0 * p.q2 * 1e-12) / (p.r * p.r);
+    return { 'scalar-add': [a + b], 'one-source': [a > b ? a : b], 'r-not-r2': [Math.sqrt(a * a + b * b) * p.r], 'skip-root': [a * a + b * b], 'opposite-cancel': [Math.abs(a - b)] };
+  },
   make(p) {
     const { F1, F2, net, sum, big, noSquare, diff, noRoot } = coulombVals(p);
     const qtex = (x) => `${x > 0 ? '+' : '-'}${Math.abs(x)}.0\\ \\mu\\text{C}`;
@@ -285,6 +295,8 @@ const potential = {
   params: (r) => ({ a: pick(r, [2, 3]), b: pick(r, [1, 2, 3, 4]), m1: pick(r, [2, 3, 4]), m2: pick(r, [2, 3, 4]) }),
   valid: (p) => { const v = [(p.a * p.m1 + p.b * p.m2) / (p.a + p.b), (p.m1 + p.m2) / 2, (p.m1 + p.m2 * p.b) / (1 + p.b), p.m1 + p.m2, p.m1 * p.m2]; return p.m1 !== p.m2 && new Set(v.map((x) => x.toFixed(6))).size === 5; },
   solve: (p) => `$${fr(p.m1 * p.a + p.m2 * p.b, p.a + p.b)}V$`,
+  // In units of the old potential V: averaging, adding or multiplying the factors; or treating both beads as equally far.
+  traps: (p) => ({ 'combine-factors': [(p.m1 + p.m2) / 2, p.m1 + p.m2, p.m1 * p.m2], 'same-distance': [(p.m1 + p.m2 * p.b) / (1 + p.b)] }),
   make(p) {
     const { a, b, m1, m2 } = p;
     const ch = (n) => `${n === 1 ? '' : n}q`;
@@ -343,6 +355,7 @@ const dielectric = {
   params: (r) => ({ V0: pick(r, [6, 9, 12, 15, 18, 24]), kappa: pick(r, [2, 3, 4, 5, 6]) }),
   valid: (p) => { const V = p.V0 / p.kappa; return Number.isInteger(V * 10) && new Set([p.kappa, 1 / p.kappa, p.V0 - V, p.kappa ** 2].map(String)).size === 4; },
   solve: (p) => `$${Math.round((p.V0 * 10) / ((p.V0 / p.kappa) * 10))}$`,
+  traps: (p) => ({ 'ratio-inverted': [1 / p.kappa], 'difference-not-ratio': [p.V0 - p.V0 / p.kappa], 'wrong-power': [p.kappa * p.kappa] }),
   make(p) {
     const V = p.V0 / p.kappa, Vs = oneDecimal(V);
     const vals = [
