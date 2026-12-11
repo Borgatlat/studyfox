@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 53 of 53 templates pass, gold and 40 remixes each.
+**Check results:** 63 of 63 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -2907,10 +2907,10 @@ Unit 10 · difficulty 2 · format: number · 6 different remixes in 40 tries
 
 Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
 
-A. $1 	ext{nC}$
-B. $3 	ext{nC}$
-C. $5 	ext{nC}$ ✓
-D. $10 	ext{nC}$
+A. $1\ \text{nC}$
+B. $3\ \text{nC}$
+C. $5\ \text{nC}$ ✓
+D. $10\ \text{nC}$
 
 **Hint:** Each touch: add the two charges, then split evenly. Use each sphere's charge at that moment.
 
@@ -2924,7 +2924,7 @@ Two friends pour their money into one pile and split it evenly. If one friend ow
 
 **Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
 
-- **A. B's charge had already changed when it touched C; use its new charge.** This uses B's starting charge, −4 nC, when B touches C. But B already shared with A and now holds $4$ nC. So C ends with $rac{4 + (6)}{2} = 5$ nC. *Mistake: Ignoring a change that already happened.*
+- **A. B's charge had already changed when it touched C; use its new charge.** This uses B's starting charge, −4 nC, when B touches C. But B already shared with A and now holds $4$ nC. So C ends with $\frac{4 + (6)}{2} = 5$ nC. *Mistake: Ignoring a change that already happened.*
   <details><summary>Explain more</summary>
 
   Go through the touches in order, updating each sphere's charge as you go, like a running bank balance.
@@ -2942,7 +2942,7 @@ Two friends pour their money into one pile and split it evenly. If one friend ow
   Identical metal spheres end at the same potential when they touch, and identical spheres at the same potential hold equal charge. So each touch splits the total exactly in half.
 
   </details>
-- **D. After adding the two charges, split the total between the two spheres.** This adds B's and C's charges but gives the whole total to C. The two identical spheres split it: each gets $rac{10}{2} = 5$ nC. *Mistake: Halving instead of sharing.*
+- **D. After adding the two charges, split the total between the two spheres.** This adds B's and C's charges but gives the whole total to C. The two identical spheres split it: each gets $\frac{10}{2} = 5$ nC. *Mistake: Halving instead of sharing.*
   <details><summary>Explain more</summary>
 
   Check with the total: before the second touch, B and C hold $10$ nC together, and after it they must still hold that much together.
@@ -2983,20 +2983,20 @@ Why the total is kept: charge can't be made or destroyed, only moved. **Limiting
 
 Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
 
-A. $1 	ext{nC}$
-B. $3 	ext{nC}$
-C. $5 	ext{nC}$ ✓
-D. $10 	ext{nC}$
+A. $1\ \text{nC}$
+B. $3\ \text{nC}$
+C. $5\ \text{nC}$ ✓
+D. $10\ \text{nC}$
 
 
 **Remix B**
 
 Three identical metal spheres on non-conducting stands start with charges A: +12 nC, B: −4 nC, and C: +6 nC, as shown (in nC). Sphere A touches sphere B and they are separated. Then sphere B touches sphere C and they are separated. What is the final charge on sphere C?
 
-A. $1 	ext{nC}$
-B. $3 	ext{nC}$
-C. $5 	ext{nC}$ ✓
-D. $10 	ext{nC}$
+A. $1\ \text{nC}$
+B. $3\ \text{nC}$
+C. $5\ \text{nC}$ ✓
+D. $10\ \text{nC}$
 
 
 </details>
@@ -4882,7 +4882,7 @@ Pumping air into a tire gets harder as the pressure builds. Charging a capacitor
 1. **Find the charge.** $Q = CV = (4\ \mu\text{F})(12\ \text{V}) = 48\ \mu\text{C}$.
    *Figure (`plates`):* A parallel-plate capacitor connected to a battery.
 2. **Find the energy.** $U = \frac{1}{2}QV = \frac{1}{2}(48\ \mu\text{C})(12\ \text{V}) = 288\ \mu\text{J}$.
-   *Figure (`energy-bars`):* Energy bars: the battery supplies energy and the capacitor stores it.
+   *Figure (`plates`):* Once charged, the capacitor keeps its stored energy even with the battery unhooked.
 3. **Check with the other form.** $U = \frac{1}{2}CV^2 = \frac{1}{2}(4)(12)^2 = 288\ \mu\text{J}$. The two agree.
 
 **Common mistakes**
@@ -4959,25 +4959,25 @@ A hose connected to the tap keeps its pressure. A sealed water balloon keeps its
 
 **Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
 
-- **A. With the battery unhooked, the charge is fixed; everything else follows from the smaller capacitance.** Right. The battery is unhooked, so the charge has nowhere to go and stays fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$.
+- **A. With the battery unhooked, the charge is fixed; everything else follows from the smaller capacitance.** Right. The battery is unhooked, so the charge has nowhere to go and stays fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2.
   <details><summary>Explain more</summary>
 
   The energy grows because you pull the plates apart against their attraction. Your pull supplies the extra energy.
 
   </details>
-- **B. This would be right with the battery in the other state.** This is the answer for the battery still connected. Here the charge is fixed, since it has nowhere to go. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Forgetting whether the battery is connected.*
+- **B. This would be right with the battery in the other state.** This is the answer for the battery still connected. Here the charge is fixed, since it has nowhere to go. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2. *Mistake: Forgetting whether the battery is connected.*
   <details><summary>Explain more</summary>
 
   First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
 
   </details>
-- **C. This change goes the wrong way for a wider gap.** This goes the wrong way. A wider gap lowers the capacitance; trace what that does with the right quantity held fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Flipping a ratio.*
+- **C. This change goes the wrong way for a wider gap.** This goes the wrong way. A wider gap lowers the capacitance; trace what that does with the right quantity held fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2. *Mistake: Flipping a ratio.*
   <details><summary>Explain more</summary>
 
   First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
 
   </details>
-- **D. Nothing in a parallel-plate capacitor goes as the gap squared.** Nothing here goes as the gap squared. Capacitance goes as one over the gap, and everything else follows from it to the first power. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Squaring when nothing is squared.*
+- **D. Nothing in a parallel-plate capacitor goes as the gap squared.** Nothing here goes as the gap squared. Capacitance goes as one over the gap, and everything else follows from it to the first power. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2. *Mistake: Squaring when nothing is squared.*
   <details><summary>Explain more</summary>
 
   First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
@@ -4990,7 +4990,7 @@ A hose connected to the tap keeps its pressure. A sealed water balloon keeps its
    *Figure (`plates`):* A charged parallel-plate capacitor with its battery unhooked.
 2. **Find the new capacitance.** $C = \frac{\varepsilon_0 A}{d}$, so making the gap 2 times as wide divides $C$ by 2.
    *Figure (`bar-compare`):* The capacitance before and after the plates are pulled apart.
-3. **Follow each quantity.** $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$.
+3. **Follow each quantity.** $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2.
 
 **Common mistakes**
 
@@ -5202,7 +5202,7 @@ A ball inside a hollow ball can hold charge. The closer the two surfaces, the mo
 1. **Find the field in the gap.** A Gaussian sphere between them holds only $+Q$, so $E = \frac{kQ}{r^2}$ there.
    *Figure (`shells`):* A metal sphere of radius a carrying +Q inside a concentric thin shell of radius b carrying −Q.
 2. **Add up the field to get the voltage.** $V = \int_a^b \frac{kQ}{r^2}dr = kQ\left(\frac{1}{a} - \frac{1}{b}\right) = \frac{kQ(b - a)}{ab}$.
-   *Figure (`falloff-graph`):* The field in the gap falls off as one over r squared.
+   *Figure (`falloff-graph`):* In the gap, the field E falls off as one over r squared and the potential V as one over r.
 3. **Divide the charge by the voltage.** $C = \frac{ab}{k(b - a)} = \frac{(0.04)(0.06)}{(8.99 \times 10^9)(0.02)} = 13.3\ \text{pF}$.
 
 **Common mistakes**
@@ -5779,6 +5779,1057 @@ A. $12\ \text{V}$ ✓
 B. $15\ \text{V}$
 C. $18\ \text{V}$
 D. $30\ \text{V}$
+
+
+</details>
+
+---
+
+## em-l1-count: Counting the electrons that moved
+
+Unit 8 · difficulty 1 · format: number and direction · 10 different remixes in 40 tries
+
+**Figure** (`bead-pairs`): Before rubbing the rod is neutral; after rubbing it is negative.
+
+A plastic rod is neutral before it is rubbed with a cloth. Just after, the rod has a charge of $-4.8$ nC, as shown. How many electrons did the rod gain or lose? (One electron has charge $-1.6 \times 10^{-19}$ C.)
+
+A. It gained $3 \times 10^{10}$ electrons. ✓
+B. It lost $3 \times 10^{10}$ electrons.
+C. It gained $3 \times 10^{13}$ electrons.
+D. It lost $3 \times 10^{13}$ electrons.
+
+**Hint:** Divide the size of the charge by 1.6 × 10⁻¹⁹ C. Then ask what losing a negative thing does.
+
+**The big idea:** Charge moves in whole electrons. Divide the total charge by the charge of one electron to count them.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Imagine paying a bill using only pennies. Divide the bill by one penny to count them. Charge is paid in electrons.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. A negative rod has extra electrons; divide its charge by the charge of one.** Right. $N = \frac{Q}{e} = \frac{4.8 \times 10^{-9}}{1.6 \times 10^{-19}} = 3 \times 10^{10}$. Electrons are negative, so a negative rod must have gained them.
+  <details><summary>Explain more</summary>
+
+  The cloth ends up with the opposite charge. Electrons only moved from one object to the other; none were made or destroyed.
+
+  </details>
+- **B. The number is right, but losing electrons would leave the rod positive.** The count is right, but the direction is backward. Each electron carries negative charge, so a rod that lost electrons would end up positive. *Mistake: Sending the electrons the wrong way.*
+  <details><summary>Explain more</summary>
+
+  Losing something negative leaves you more positive, the way dropping a debt leaves you richer.
+
+  </details>
+- **C. Nano means ten to the minus nine, not ten to the minus six.** The direction is right, but this reads 4.8 nC as 4.8 μC. A nanocoulomb is $10^{-9}$ C, so the count is 1000 times smaller: $3 \times 10^{10}$. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  Write the power of ten next to the number before dividing: milli is −3, micro is −6, nano is −9.
+
+  </details>
+- **D. Both the size and the direction are off here.** This reads nanocoulombs as microcoulombs, and it also sends the electrons the wrong way. The rod gained $3 \times 10^{10}$ electrons. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  Treat this as two questions: how many (divide by the charge of one electron), then which way (look at the sign).
+
+  </details>
+
+**Step by step**
+
+1. **Put the charge in coulombs.** $4.8\ \text{nC} = 4.8 \times 10^{-9}$ C.
+   *Figure (`bead-pairs`):* Before rubbing the rod is neutral; after rubbing it is negative.
+2. **Divide by the charge of one electron.** $N = \frac{4.8 \times 10^{-9}}{1.6 \times 10^{-19}} = 3 \times 10^{10}$ electrons.
+3. **Use the sign for the direction.** The rod is negative, so it has extra electrons: it gained them from the cloth.
+   *Figure (`bead-pairs`):* The rod and the cloth end up with opposite charges.
+
+**Common mistakes**
+
+> **Electrons are negative.** Gaining them makes an object negative.
+>
+> **Nano is 10⁻⁹.** Convert before you divide.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+
+**Going deeper**
+
+Why only electrons move: protons are locked inside the atoms of a solid, while outer electrons can rub off. **Check:** the count must be a whole number, because charge comes in steps of $e$. **Units check:** C ÷ C has no units, as a count should.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A plastic rod is neutral before it is rubbed with a cloth. Just after, the rod has a charge of $-1.6$ nC, as shown. How many electrons did the rod gain or lose? (One electron has charge $-1.6 \times 10^{-19}$ C.)
+
+A. It gained $1 \times 10^{10}$ electrons. ✓
+B. It lost $1 \times 10^{10}$ electrons.
+C. It gained $1 \times 10^{13}$ electrons.
+D. It lost $1 \times 10^{13}$ electrons.
+
+
+**Remix B**
+
+A plastic rod is neutral before it is rubbed with a cloth. Just after, the rod has a charge of $-1.6$ nC, as shown. How many electrons did the rod gain or lose? (One electron has charge $-1.6 \times 10^{-19}$ C.)
+
+A. It lost $1 \times 10^{10}$ electrons.
+B. It lost $1 \times 10^{13}$ electrons.
+C. It gained $1 \times 10^{10}$ electrons. ✓
+D. It gained $1 \times 10^{13}$ electrons.
+
+
+</details>
+
+---
+
+## em-l1-line: Net force from charges in a line
+
+Unit 8 · difficulty 2 · format: number and direction · 26 different remixes in 40 tries
+
+**Figure** (`line-charges`): Three small charges in a row, q_1, q_2 and q_3, each 0.30 m from the next.
+
+Three small charges sit in a row, each $0.30$ m from the next, as shown. They are $q_1 = -4\ \mu\text{C}$, $q_2 = +3\ \mu\text{C}$ and $q_3 = +2\ \mu\text{C}$. What is the net electric force on $q_3$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0.2$ N to the right
+B. $0.4$ N to the right ✓
+C. $0.6$ N to the right
+D. $0.8$ N to the right
+
+**Hint:** Find two forces on q₃. One charge is 0.30 m away, the other is 0.60 m away.
+
+**The big idea:** Find the force from each charge separately, with its own distance and direction. Then add the arrows.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two friends tug on your sleeves. One is close and strong, the other far and weak. If they pull opposite ways, the stronger one wins by the difference.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Twice the distance makes the force one fourth as big, not half.** This makes the force from $q_1$ half as strong because it is twice as far. Coulomb's law has $r^2$, so it is one fourth: 0.2 N. The net is 0.4 N to the right. *Mistake: Dropping the square in Coulomb's law.*
+  <details><summary>Explain more</summary>
+
+  Check with the numbers: 0.60² is 0.36, which is four times 0.30², which is 0.09.
+
+  </details>
+- **B. One charge pushes and the other pulls, so the two forces partly cancel.** Right. $q_2$ repels $q_3$ with 0.6 N to the right. $q_1$ attracts it with 0.2 N to the left. They point opposite ways, so the net force is 0.4 N to the right.
+  <details><summary>Explain more</summary>
+
+  The charge in the middle does not block the far one. Every charge acts as if the others were not there, and then the forces add.
+
+  </details>
+- **C. This counts only the nearest charge and leaves out the far one.** This is the force from $q_2$ alone. $q_1$ is twice as far away but still acts: 0.2 N to the left. The net is 0.4 N to the right. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  A charge in between does not shield the one behind it. Always count one force for every other charge.
+
+  </details>
+- **D. The other two charges have opposite signs, so their forces point opposite ways.** This adds the two sizes. $q_2$ repels $q_3$ with 0.6 N to the right. $q_1$ attracts it with 0.2 N to the left. Opposite directions mean you subtract: 0.4 N to the right. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  Draw one arrow for each force before doing any adding. The arrows show whether to add or subtract.
+
+  </details>
+
+**Step by step**
+
+1. **Force from the near charge.** $F_2 = \frac{k|q_2q_3|}{(0.30)^2} = 0.6$ N. Like charges repel, so it points right.
+   *Figure (`line-charges`):* Three small charges in a row, q_1, q_2 and q_3, each 0.30 m from the next.
+2. **Force from the far charge.** $F_1 = \frac{k|q_1q_3|}{(0.60)^2} = 0.2$ N. Unlike charges attract, so it points left.
+   *Figure (`line-charges`):* Three small charges in a row, q_1, q_2 and q_3, each 0.30 m from the next.
+3. **Add them with directions.** The forces point opposite ways, so subtract: 0.6 − 0.2 = 0.4 N to the right.
+
+**Common mistakes**
+
+> **Signs set the directions.** Draw each arrow before you add.
+>
+> **Square the distance.** Twice as far means one fourth the force.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+
+**Going deeper**
+
+Why you can add them one at a time: each pair of charges acts as if the others were not there (superposition). **Limiting case:** move $q_1$ very far away and only the force from $q_2$ is left. **Units check:** (N·m²/C²)(C²)/m² = N.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Three small charges sit in a row, each $0.30$ m from the next, as shown. They are $q_1 = -4\ \mu\text{C}$, $q_2 = +3\ \mu\text{C}$ and $q_3 = -2\ \mu\text{C}$. What is the net electric force on $q_3$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0.8$ N to the left
+B. $0.6$ N to the left
+C. $0.4$ N to the left ✓
+D. $0.2$ N to the left
+
+
+**Remix B**
+
+Three small charges sit in a row, each $0.30$ m from the next, as shown. They are $q_1 = -4\ \mu\text{C}$, $q_2 = +2\ \mu\text{C}$ and $q_3 = +4\ \mu\text{C}$. What is the net electric force on $q_3$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0$
+B. $0.4$ N to the right ✓
+C. $0.8$ N to the right
+D. $1.2$ N to the right
+
+
+</details>
+
+---
+
+## em-l1-orbit: Circular motion around a fixed charge
+
+Unit 8 · difficulty 2 · format: ratio · 6 different remixes in 40 tries
+
+**Figure** (`orbit`): A small negative bead moving at speed v in a circle of radius r around a fixed positive charge Q.
+
+A small negative bead moves at speed $v$ in a circle of radius $r$ around a fixed charge $+Q$, as shown. Only the electric force acts on it. The fixed charge is made 9 times as large, and the bead now circles at 4 times the radius. What is its new speed?
+
+A. $\frac{2}{3}v$
+B. $\frac{3}{4}v$
+C. $\frac{3}{2}v$ ✓
+D. $\frac{9}{4}v$
+
+**Hint:** Set kQq/r² equal to mv²/r and solve for v first.
+
+**The big idea:** For a circle around a fixed charge, the electric force is the inward force. Set them equal and solve for the speed.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Swing a ball on a string. A stronger pull lets it go faster in the same circle. Here the electric pull is the string.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is upside down: more charge means faster, and a bigger circle means slower.** This flips the ratio. The charge $Q$ is on top in $v^2 = \frac{kQq}{mr}$ and the radius is on the bottom, so the change is $\sqrt{\frac{9}{4}} = \frac{3}{2}$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check each change alone. A stronger pull needs a faster bead. Farther out the pull is weaker, so the bead goes slower.
+
+  </details>
+- **B. One power of the radius cancels, because the inward-force formula also has a radius.** This uses $v^2 \propto \frac{Q}{r^2}$. The other side, $\frac{mv^2}{r}$, also has an $r$, so one power cancels: $v^2 \propto \frac{Q}{r}$ and the change is $\frac{3}{2}$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Multiply both sides of the equation by r before comparing. The square on r goes away.
+
+  </details>
+- **C. The electric force supplies the inward pull, and the speed comes out as a square root.** Right. $\frac{kQq}{r^2} = \frac{mv^2}{r}$ gives $v = \sqrt{\frac{kQq}{mr}}$. With 9 times the charge and 4 times the radius, $v$ changes by $\sqrt{\frac{9}{4}} = \frac{3}{2}$.
+  <details><summary>Explain more</summary>
+
+  One power of r cancels between the two sides. That is why the speed depends on one over the square root of r.
+
+  </details>
+- **D. This is how the speed squared changes; take the square root for the speed.** $\frac{9}{4}$ is the change in $v^2$, since $v^2 = \frac{kQq}{mr}$. The speed itself changes by the square root: $\frac{3}{2}$. *Mistake: Forgetting the square root.*
+  <details><summary>Explain more</summary>
+
+  When the unknown is squared in the equation, the last step is always a square root. Circle it as a reminder.
+
+  </details>
+
+**Step by step**
+
+1. **Set the two forces equal.** The electric pull is the inward force: $\frac{kQq}{r^2} = \frac{mv^2}{r}$.
+   *Figure (`orbit`):* A small negative bead moving at speed v in a circle of radius r around a fixed positive charge Q.
+2. **Solve for the speed.** Multiply by $r$ and divide by $m$: $v = \sqrt{\frac{kQq}{mr}}$.
+3. **Put in the changes.** $\frac{v'}{v} = \sqrt{\frac{9}{4}} = \frac{3}{2}$.
+   *Figure (`bar-compare`):* Bars comparing the speed before and after.
+
+**Common mistakes**
+
+> **Take the square root.** The equation gives v².
+>
+> **One r cancels.** Both sides have r on the bottom.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+
+**Going deeper**
+
+Why the electric force does not speed the bead up: it points to the center, at a right angle to the motion, so it only turns the bead. **Limiting case:** at a huge radius the pull is tiny and the bead crawls. **Units check:** $\frac{kQq}{mr}$ is N·m/kg = m²/s².
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small negative bead moves at speed $v$ in a circle of radius $r$ around a fixed charge $+Q$, as shown. Only the electric force acts on it. The fixed charge is made 9 times as large, and the bead now circles at 4 times the radius. What is its new speed?
+
+A. $\frac{2}{3}v$
+B. $\frac{3}{4}v$
+C. $\frac{3}{2}v$ ✓
+D. $\frac{9}{4}v$
+
+
+**Remix B**
+
+A small negative bead moves at speed $v$ in a circle of radius $r$ around a fixed charge $+Q$, as shown. Only the electric force acts on it. The fixed charge is made 9 times as large, and the bead now circles at 4 times the radius. What is its new speed?
+
+A. $\frac{2}{3}v$
+B. $\frac{3}{4}v$
+C. $\frac{3}{2}v$ ✓
+D. $\frac{9}{4}v$
+
+
+</details>
+
+---
+
+## em-l1-split: How splitting a charge changes the force
+
+Unit 8 · difficulty 2 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`charges-shape`): Two beads a distance d apart at the start: charges +Q/4 and +3Q/4.
+
+A total charge $Q$ is shared between two small beads a distance $d$ apart. At first they carry $+Q/4$ and $+3Q/4$, as shown, and push each other with force $F$. Some charge is then moved so they carry $+Q/2$ and $+Q/2$, still a distance $d$ apart. What is the new force?
+
+A. $\frac{3}{4}F$
+B. $F$
+C. $\frac{4}{3}F$ ✓
+D. $2F$
+
+**Hint:** Only the product of the charges changes. Find it before and after.
+
+**The big idea:** The force depends on the product of the two charges. For a fixed total, an even split gives the strongest force.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You have ten feet of fence for two sides of a garden. Five and five encloses the most. One and nine encloses much less.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the old force over the new one; an even split gives a stronger force.** This divides before by after. The new product is $\frac{1}{4}Q^2$ and the old one is $\frac{3}{16}Q^2$, so the force becomes $\frac{4}{3}F$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Put the new value on top whenever the question asks for the new one in terms of the old one.
+
+  </details>
+- **B. The total is the same, but the force depends on the product, not the total.** The total charge is still $Q$, but Coulomb's law multiplies the two charges. The product goes from $\frac{3}{16}Q^2$ to $\frac{1}{4}Q^2$, so the force changes. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Try easy numbers: 1 and 9 add to 10 with product 9. But 5 and 5 also add to 10, with product 25.
+
+  </details>
+- **C. The force follows the product of the two charges, so multiply them before and after.** Right. The distance is unchanged, so the force follows the product. Before: $\frac{3}{16}Q^2$. After: $\frac{1}{4}Q^2$. The ratio is $\frac{4}{3}$.
+  <details><summary>Explain more</summary>
+
+  For a fixed total, the product is biggest when the two shares are equal. Any uneven split gives a weaker force.
+
+  </details>
+- **D. This follows only one bead's charge; the other bead's charge changed too.** This follows only the first bead, from $Q/4$ to $Q/2$. The other bead changed as well, from $3Q/4$ to $Q/2$. Multiply both changes to get $\frac{4}{3}F$. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Whatever one bead gains, the other loses. Update both charges before you use the formula.
+
+  </details>
+
+**Step by step**
+
+1. **Multiply the charges before.** The product of $Q/4$ and $3Q/4$ is $\frac{3}{16}Q^2$.
+   *Figure (`charges-shape`):* Two beads a distance d apart at the start: charges +Q/4 and +3Q/4.
+2. **Multiply the charges after.** The product of $Q/2$ and $Q/2$ is $\frac{1}{4}Q^2$.
+   *Figure (`charges-shape`):* Two beads a distance d apart at the end: charges +Q/2 and +Q/2.
+3. **Compare.** Same $k$ and same $d$, so $\frac{F'}{F}$ is the ratio of the products: $\frac{4}{3}$.
+
+**Common mistakes**
+
+> **Same total is not same force.** The force uses the product.
+>
+> **Both charges changed.** Update each one.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why an even split is strongest: with shares $q$ and $Q - q$, the product $q(Q - q)$ has derivative $Q - 2q$, which is zero at $q = \frac{Q}{2}$. **Limiting case:** put all the charge on one bead and the force is zero. **Units check:** a ratio of forces has no units.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A total charge $Q$ is shared between two small beads a distance $d$ apart. At first they carry $+Q/3$ and $+2Q/3$, as shown, and push each other with force $F$. Some charge is then moved so they carry $+Q/2$ and $+Q/2$, still a distance $d$ apart. What is the new force?
+
+A. $\frac{8}{9}F$
+B. $F$
+C. $\frac{9}{8}F$ ✓
+D. $\frac{3}{2}F$
+
+
+**Remix B**
+
+A total charge $Q$ is shared between two small beads a distance $d$ apart. At first they carry $+Q/3$ and $+2Q/3$, as shown, and push each other with force $F$. Some charge is then moved so they carry $+Q/2$ and $+Q/2$, still a distance $d$ apart. What is the new force?
+
+A. $\frac{8}{9}F$
+B. $F$
+C. $\frac{9}{8}F$ ✓
+D. $\frac{3}{2}F$
+
+
+</details>
+
+---
+
+## em-l1-float: A charged bead floating above another
+
+Unit 8 · difficulty 2 · format: number · 10 different remixes in 40 tries
+
+**Figure** (`float`): Two positive beads in a vertical tube. The upper bead floats a height h above the fixed lower bead.
+
+A bead with charge $q_1 = +0.2\ \mu\text{C}$ is fixed at the bottom of a smooth vertical tube. A second bead, with charge $q_2 = +0.5\ \mu\text{C}$ and mass $1$ g, floats at rest a height $h$ above it, as shown. What is $h$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$, $g = 10\ \text{m/s}^2$)
+
+A. $0.949$ cm
+B. $9$ cm
+C. $19$ cm
+D. $30$ cm ✓
+
+**Hint:** At rest, the electric push up equals the weight mg. Change grams to kilograms.
+
+**The big idea:** A floating bead is in equilibrium: the electric push up equals its weight. Set them equal and solve for the height.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Hold two magnets so one hovers over the other. It settles where the push matches its weight. Charged beads can do the same.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The mass was used in grams; it must be in kilograms to give newtons.** This uses $m = 1$ kg instead of 1 g $= 1 \times 10^{-3}$ kg. That makes the weight 1000 times too big, so the height comes out too small. The right height is 30 cm. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  A newton is a kilogram meter per second squared. Grams never go into a force formula directly.
+
+  </details>
+- **B. This is the height squared; one more square root is needed.** $\frac{kq_1q_2}{mg} = 0.09$ is $h^2$, in square meters. Take the square root: $h = 0.3$ m, or 30 cm. *Mistake: Forgetting the square root.*
+  <details><summary>Explain more</summary>
+
+  Keep the units in each line. Square meters in your answer for a height means one step is left.
+
+  </details>
+- **C. This uses the lower bead's charge twice; the upper bead has its own charge.** This puts $q_1^2$ in Coulomb's law. The force uses both charges, $q_1q_2 = (0.2)(0.5)\ \mu\text{C}^2$, which gives 30 cm. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Coulomb's law always has one charge from each object. Label them before you put in numbers.
+
+  </details>
+- **D. The bead floats where the electric push up exactly matches its weight.** Right. $\frac{kq_1q_2}{h^2} = mg$, so $h = \sqrt{\frac{kq_1q_2}{mg}} = \sqrt{\frac{0.0009}{0.01}} = 0.3$ m, or 30 cm.
+  <details><summary>Explain more</summary>
+
+  The spot is stable. Push the bead down and the electric force grows and lifts it back; pull it up and its weight wins.
+
+  </details>
+
+**Step by step**
+
+1. **Make the forces match.** The bead is at rest, so $\frac{kq_1q_2}{h^2} = mg$.
+   *Figure (`float`):* The electric push points up and the weight points down, with equal sizes.
+2. **Solve for the height squared.** $h^2 = \frac{kq_1q_2}{mg} = \frac{0.0009\ \text{N·m}^2}{0.01\ \text{N}} = 0.09\ \text{m}^2$.
+   *Figure (`float`):* Two positive beads in a vertical tube. The upper bead floats a height h above the fixed lower bead.
+3. **Take the square root.** $h = \sqrt{0.09} = 0.3$ m, which is 30 cm.
+
+**Common mistakes**
+
+> **The equation gives h².** Take the square root.
+>
+> **Use kilograms.** Grams make the weight 1000 times too big.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Equilibrium (balanced forces).** *Simply:* When something stays still, every push on it is matched by an equal push the other way. That is how a tug-of-war can be stuck. *In physics:* An object at rest has zero net force: the forces up equal the forces down, and the forces left equal the forces right. Write that sum and solve for the unknown force.
+
+**Going deeper**
+
+Why the tube matters: it stops the upper bead from sliding off sideways. **Limiting case:** a lighter bead floats higher, and a bead with almost no mass would fly far up. **Units check:** (N·m²) ÷ N = m².
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A bead with charge $q_1 = +0.5\ \mu\text{C}$ is fixed at the bottom of a smooth vertical tube. A second bead, with charge $q_2 = +0.2\ \mu\text{C}$ and mass $1$ g, floats at rest a height $h$ above it, as shown. What is $h$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$, $g = 10\ \text{m/s}^2$)
+
+A. $0.949$ cm
+B. $9$ cm
+C. $30$ cm ✓
+D. $47.4$ cm
+
+
+**Remix B**
+
+A bead with charge $q_1 = +0.5\ \mu\text{C}$ is fixed at the bottom of a smooth vertical tube. A second bead, with charge $q_2 = +0.2\ \mu\text{C}$ and mass $1$ g, floats at rest a height $h$ above it, as shown. What is $h$? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$, $g = 10\ \text{m/s}^2$)
+
+A. $0.949$ cm
+B. $9$ cm
+C. $30$ cm ✓
+D. $47.4$ cm
+
+
+</details>
+
+---
+
+## em-l7-ring: Potential on the axis of a charged ring
+
+Unit 9 · difficulty 2 · format: symbolic · 4 different remixes in 40 tries
+
+**Figure** (`ring`): A charged ring of radius R seen edge-on, with point P on its axis a distance x from its center.
+
+A thin ring of radius $R$ carries charge $+Q$. Point P is on the ring's axis, a distance $x = \frac{3}{4}R$ from its center, as shown. What is the electric potential at P, taking it as zero far away?
+
+A. $0$
+B. $0.38\,\frac{kQ}{R}$
+C. $0.80\,\frac{kQ}{R}$ ✓
+D. $1.33\,\frac{kQ}{R}$
+
+**Hint:** How far is each bit of the ring from P? Does potential have a direction?
+
+**The big idea:** Every bit of a ring is equally far from a point on its axis, so the potential is simply total charge over that distance.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Stand above the middle of a campfire circle. Everyone in the circle is equally far from you. Adding up their voices is easy.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Opposite sides of the ring cancel sideways fields, but potentials of like charge only add.** Symmetry cancels the sideways parts of the field, not the potential. Every bit has positive charge, so every bit adds a positive amount to $V$. *Mistake: Thinking symmetry cancels everything.*
+  <details><summary>Explain more</summary>
+
+  A sum of positive numbers can never be zero. Zero potential near charges needs both signs of charge.
+
+  </details>
+- **B. This keeps only the part along the axis, which is a rule for the field.** This uses the ring's field formula, $\frac{kQx}{(x^2 + R^2)^{3/2}}$. Potential has no direction, so nothing is split into parts: $V = \frac{kQ}{\sqrt{x^2 + R^2}}$. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  The two are linked: the field along the axis is minus the derivative of V with respect to x. Try it as a check.
+
+  </details>
+- **C. Every bit is the same distance from the point, and potentials add as plain numbers.** Right. Every bit of the ring is $\sqrt{x^2 + R^2}$ from P, so $V = \frac{kQ}{\sqrt{x^2 + R^2}}$. At $x = \frac{3}{4}R$ that is $0.80\frac{kQ}{R}$.
+  <details><summary>Explain more</summary>
+
+  No directions are needed. Potential is a number, not an arrow, so there are no sideways parts to cancel.
+
+  </details>
+- **D. The charge sits on the ring, which is farther from the point than the center is.** This puts all the charge at the ring's center, a distance $x$ from P. Each bit is really $\sqrt{x^2 + R^2}$ away, which is farther, so the potential is lower. *Mistake: Ignoring different distances.*
+  <details><summary>Explain more</summary>
+
+  Far from the ring, x is much bigger than R, and the two distances become almost equal. Here they are not.
+
+  </details>
+
+**Step by step**
+
+1. **Find the distance to each bit.** By the right triangle, every bit of the ring is $\sqrt{x^2 + R^2}$ from P.
+   *Figure (`ring`):* A charged ring of radius R seen edge-on, with point P on its axis a distance x from its center.
+2. **Add up the bits.** All the distances are equal, so $V = \frac{k}{\sqrt{x^2 + R^2}}$ times the total charge: $V = \frac{kQ}{\sqrt{x^2 + R^2}}$.
+   *Figure (`ring`):* A charged ring of radius R seen edge-on, with point P on its axis a distance x from its center.
+3. **Put in the distance.** At $x = \frac{3}{4}R$: $V = 0.80\frac{kQ}{R}$.
+
+**Common mistakes**
+
+> **Potential has no direction.** Do not take parts along the axis.
+>
+> **The charge is on the ring.** Use the slanted distance.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Symmetry.** *Simply:* A shape is symmetric if its left side is a mirror copy of its right side. Matching pieces on each side do matching things. *In physics:* For each piece of charge, find its mirror piece. Their field parts across the mirror line cancel, and their parts along it add. This turns a hard sum into one direction.
+
+**Going deeper**
+
+Why this is easier than the field: potentials add as numbers. Then $E_x = -\frac{dV}{dx}$ gives the field for free. **Limiting cases:** at the center $V = \frac{kQ}{R}$; far away $V \to \frac{kQ}{x}$. **Units check:** (N·m²/C²)(C)/m = N·m/C = V.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin ring of radius $R$ carries charge $+Q$. Point P is on the ring's axis, a distance $x = \frac{3}{4}R$ from its center, as shown. What is the electric potential at P, taking it as zero far away?
+
+A. $0$
+B. $0.38\,\frac{kQ}{R}$
+C. $0.80\,\frac{kQ}{R}$ ✓
+D. $1.33\,\frac{kQ}{R}$
+
+
+**Remix B**
+
+A thin ring of radius $R$ carries charge $+Q$. Point P is on the ring's axis, a distance $x = \frac{3}{4}R$ from its center, as shown. What is the electric potential at P, taking it as zero far away?
+
+A. $0$
+B. $0.38\,\frac{kQ}{R}$
+C. $0.80\,\frac{kQ}{R}$ ✓
+D. $1.33\,\frac{kQ}{R}$
+
+
+</details>
+
+---
+
+## em-l7-rod: Potential near a charged rod
+
+Unit 9 · difficulty 3 · format: symbolic · 5 different remixes in 40 tries
+
+**Figure** (`rod-point`): A rod of length L and charge Q, with point P on its line a distance a beyond its right end.
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of width $dx$ is a distance $x$ from P. Which integral gives the electric potential at P? Take the potential as zero far away.
+
+A. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$ ✓
+B. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+C. $V = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x}$
+D. $V = \int_{a}^{a+L} \frac{kQ\,dx}{x}$
+
+**Hint:** A small charge dq at distance x adds k dq/x. How much charge is in a width dx?
+
+**The big idea:** Cut the rod into small pieces. Each one adds its charge over its distance, and the sum becomes a logarithm.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Many small lamps in a row light up one spot. Near lamps add more light than far ones. Add up every lamp to get the total.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Each piece adds its small charge over its own distance from the point.** Right. A piece of width $dx$ holds $dq = \frac{Q}{L}dx$ and adds $dV = \frac{k\,dq}{x}$. Distances from P run from $a$, the near end, to $a + L$, the far end.
+  <details><summary>Explain more</summary>
+
+  The pieces add as plain numbers, so this setup works for any point, even one off the line of the rod.
+
+  </details>
+- **B. The square on the distance belongs to the field, not the potential.** This integral gives the field at P. A small piece of charge adds $\frac{k\,dq}{x}$ to the potential, with the distance to the first power. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Units check: this one comes out in newtons per coulomb, but a potential must come out in volts.
+
+  </details>
+- **C. Distances are measured from the point, so they start at the gap, not at zero.** Here $x$ is the distance from P. The nearest piece is at $x = a$ and the farthest at $x = a + L$. Starting at 0 would put charge right at P and make the integral blow up. *Mistake: Setting up the integral from the wrong place.*
+  <details><summary>Explain more</summary>
+
+  Say out loud what x means. Then ask for its smallest and largest value along the rod.
+
+  </details>
+- **D. A thin piece holds only a sliver of the charge, not all of it.** This gives every piece the whole charge $Q$. A piece of width $dx$ holds only $\frac{Q}{L}dx$, the charge per length times the width. *Mistake: Mixing up total charge and charge per length.*
+  <details><summary>Explain more</summary>
+
+  Check: adding up all the pieces must give Q back. With Q in every piece, the total would be far too big.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge on one piece.** A piece of width $dx$ holds $dq = \frac{Q}{L}dx$.
+   *Figure (`rod-point`):* A rod of length L and charge Q, with point P on its line a distance a beyond its right end.
+2. **Write what it adds.** It adds $dV = \frac{k\,dq}{x}$, where $x$ is its distance from P, between $a$ and $a + L$.
+   *Figure (`rod-point`):* A rod of length L and charge Q, with point P on its line a distance a beyond its right end.
+3. **Add up the pieces.** $V = \frac{kQ}{L}\int_a^{a+L}\frac{dx}{x} = \frac{kQ}{L}\ln\frac{a + L}{a}$.
+
+**Common mistakes**
+
+> **Potential uses 1/x, field uses 1/x².** Check the units.
+>
+> **Measure from P.** The limits are a and a + L.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+- **Charge per length.** *Simply:* Spread a spoonful of sugar along a string. A long string gets a thin coat, and a short string gets a thick one. Charge spreads out the same way. *In physics:* Linear charge density $\lambda = Q/L$, in C/m. For an arc of radius $R$ and angle $\theta$ (in radians), $L = R\theta$, so $\lambda = Q/(R\theta)$.
+
+**Going deeper**
+
+Why a logarithm: the integral of $\frac{1}{x}$ is $\ln x$. **Limiting case:** when $a$ is much bigger than $L$, $\ln(1 + \frac{L}{a}) \approx \frac{L}{a}$, so $V \to \frac{kQ}{a}$, a point charge. **Units check:** $\frac{kQ}{L}$ is in volts and a logarithm has no units.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of width $dx$ is a distance $x$ from P. Which integral gives the electric potential at P? Take the potential as zero far away.
+
+A. $V = \int_{a}^{a+L} \frac{kQ\,dx}{x}$
+B. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+C. $V = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x}$
+D. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$ ✓
+
+
+**Remix B**
+
+A thin rod of length $L$ carries charge $Q$ spread evenly. Point P is on the rod's line, a distance $a$ beyond its right end, as shown. A small piece of width $dx$ is a distance $x$ from P. Which integral gives the electric potential at P? Take the potential as zero far away.
+
+A. $V = \int_{0}^{L} \frac{k\frac{Q}{L}\,dx}{x}$
+B. $V = \int_{a}^{a+L} \frac{kQ\,dx}{x}$
+C. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x^2}$
+D. $V = \int_{a}^{a+L} \frac{k\frac{Q}{L}\,dx}{x}$ ✓
+
+
+</details>
+
+---
+
+## em-l7-field-from-v: Finding the field from V(x)
+
+Unit 9 · difficulty 2 · format: number with sign · 23 different remixes in 40 tries
+
+**Figure** (`graph`): A graph of V against x, with point P marked at x = 2 m.
+
+Along the x axis, the electric potential is $V = 3x^2 - 4x$, with $V$ in volts and $x$ in meters, as shown. What is the x component of the electric field at point P, where $x = 2$ m?
+
+A. $-8$ V/m ✓
+B. $-2$ V/m
+C. $+4$ V/m
+D. $+8$ V/m
+
+**Hint:** E = −dV/dx. Take the derivative before you put in the number.
+
+**The big idea:** The field is minus the slope of the potential. Take the derivative first, then put in the position.
+
+<details><summary>Explain it like I'm 10</summary>
+
+On a hill, the steepness tells a ball how hard it is pulled. The height alone does not. Potential is the height and field is the steepness.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field is minus the slope of the potential at that point.** Right. $E_x = -\frac{dV}{dx} = -(6x - 4)$. At $x = 2$ m this is $-(12 - 4) = -8$ V/m.
+  <details><summary>Explain more</summary>
+
+  The potential rises to the right there, so the field points left, toward lower potential.
+
+  </details>
+- **B. Dividing the potential by the distance works only when the graph is a straight line.** This is $-\frac{V}{x}$, the average slope from the origin to P. The graph curves, so take the derivative at P: $E_x = -8$ V/m. *Mistake: Reading the field from the height of the graph.*
+  <details><summary>Explain more</summary>
+
+  Field equals voltage over distance only when the field is the same everywhere, as between flat plates.
+
+  </details>
+- **C. This is the potential itself at that point, not how fast it changes.** $V = 3(2)^2 - 4(2) = 4$ volts is the height of the graph at P. The field comes from its slope: $E_x = -8$ V/m. *Mistake: Reading the field from the height of the graph.*
+  <details><summary>Explain more</summary>
+
+  A point can have zero potential and a strong field, or a high potential and no field. Only the change matters.
+
+  </details>
+- **D. The size is right, but the field points toward lower potential, so a minus sign is needed.** This is $\frac{dV}{dx}$ without the minus sign. The field points toward lower potential, so $E_x = -\frac{dV}{dx} = -8$ V/m. *Mistake: Dropping the minus sign in E = −dV/dx.*
+  <details><summary>Explain more</summary>
+
+  Think of a ball on a hill: where the hill rises to the right, the ball rolls left.
+
+  </details>
+
+**Step by step**
+
+1. **Take the derivative.** $\frac{dV}{dx} = 6x - 4$.
+   *Figure (`graph`):* A graph of V against x, with point P marked at x = 2 m.
+2. **Put in the position.** At $x = 2$ m: $\frac{dV}{dx} = 12 - 4 = 8$ V/m.
+3. **Add the minus sign.** $E_x = -\frac{dV}{dx} = -8$ V/m, so the field points to the left.
+   *Figure (`equipotentials`):* The field points from high potential toward low potential.
+
+**Common mistakes**
+
+> **Keep the minus sign.** The field points toward lower potential.
+>
+> **Slope, not height.** Take the derivative before using the number.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Why the minus sign: a positive charge is pushed from high to low potential, the way a ball rolls downhill. **Limiting case:** at the bottom of the curve, $x = \frac{2}{3}$ m, the slope is zero and so is the field. **Units check:** V/m is the same as N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Along the x axis, the electric potential is $V = x^2 - 2x$, with $V$ in volts and $x$ in meters, as shown. What is the x component of the electric field at point P, where $x = 3$ m?
+
+A. $-4$ V/m ✓
+B. $-1$ V/m
+C. $+3$ V/m
+D. $+4$ V/m
+
+
+**Remix B**
+
+Along the x axis, the electric potential is $V = 3x^2 - 14x$, with $V$ in volts and $x$ in meters, as shown. What is the x component of the electric field at point P, where $x = 3$ m?
+
+A. $-15$ V/m
+B. $-4$ V/m ✓
+C. $+4$ V/m
+D. $+5$ V/m
+
+
+</details>
+
+---
+
+## em-l7-shell: Potential inside and outside a charged shell
+
+Unit 9 · difficulty 2 · format: ratio · 4 different remixes in 40 tries
+
+**Figure** (`sphere-r`): A thin charged shell of radius R, with point P a distance r from its center, inside the shell.
+
+A thin metal shell of radius $R$ carries charge $+Q$. Its surface is at potential $V_0$, with the potential zero far away. Point P is a distance $r = \frac{R}{2}$ from the center, as shown. What is the potential at P?
+
+A. $0$
+B. $\frac{1}{2}V_0$
+C. $V_0$ ✓
+D. $2V_0$
+
+**Hint:** What is the field inside the shell? What does that say about how V changes?
+
+**The big idea:** Inside a charged shell there is no field, so the potential stays at its surface value. Outside, it falls like a point charge's.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Picture a flat-topped hill. On top, the ground is level but high. Walk off the edge and the ground drops away.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field is zero inside, but zero field means constant potential, not zero potential.** Inside the shell the field is zero. That makes the potential constant, not zero. It keeps the value it has at the surface, $V_0$. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  The field is minus the slope of V. A zero slope only says the graph is flat, not how high it is.
+
+  </details>
+- **B. Nothing grows with distance from the center here; the inside of the shell is empty.** This makes the potential grow in step with $r$, the way the field grows inside a solid ball of charge. The shell is hollow, so $E = 0$ inside and $V$ stays at $V_0$. *Mistake: Assuming the charge is spread evenly.*
+  <details><summary>Explain more</summary>
+
+  The rule that grows with r is for the field of a ball filled with charge. It is never a rule for potential.
+
+  </details>
+- **C. With no field inside, the potential has no reason to change from its surface value.** Right. Inside the shell $E = 0$, so moving from the surface to P changes the potential by nothing. It stays at $V_0 = \frac{kQ}{R}$ everywhere inside.
+  <details><summary>Explain more</summary>
+
+  Constant is not the same as zero. A flat plateau high on a mountain is level, but it is not at sea level.
+
+  </details>
+- **D. The point-charge rule works only outside the shell.** This uses $\frac{kQ}{r}$ inside the shell, as if the charge were at the center. No charge is there. With $E = 0$ inside, the potential stays at $V_0$. *Mistake: Treating the inside of a ball like a point charge.*
+  <details><summary>Explain more</summary>
+
+  Check at the center: every bit of charge is exactly one radius away, so the potential there is kQ/R, the same as at the surface.
+
+  </details>
+
+**Step by step**
+
+1. **Find the surface value.** Outside and at the surface the shell acts like a point charge, so $V_0 = \frac{kQ}{R}$.
+   *Figure (`sphere-r`):* A thin charged shell of radius R, with point P a distance r from its center, inside the shell.
+2. **Look at the field at P.** A surface drawn inside the shell holds no charge, so $E = 0$ there.
+   *Figure (`graph`):* The potential is flat inside the shell and falls off as one over r outside.
+3. **Find the potential.** With no field, $V$ does not change between the surface and P: $V = V_0$.
+
+**Common mistakes**
+
+> **Zero field is not zero potential.** It means constant potential.
+>
+> **Use kQ/r only outside.** Inside, V is constant.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+
+**Going deeper**
+
+Why V joins smoothly at the surface: potential can never jump, because that would need an endless field. **Limiting case:** at the center $V = \frac{kQ}{R}$, since every bit of charge is exactly $R$ away. **Units check:** $\frac{kQ}{R}$ is in volts.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A thin metal shell of radius $R$ carries charge $+Q$. Its surface is at potential $V_0$, with the potential zero far away. Point P is a distance $r = \frac{R}{2}$ from the center, as shown. What is the potential at P?
+
+A. $0$
+B. $\frac{1}{2}V_0$
+C. $V_0$ ✓
+D. $2V_0$
+
+
+**Remix B**
+
+A thin metal shell of radius $R$ carries charge $+Q$. Its surface is at potential $V_0$, with the potential zero far away. Point P is a distance $r = \frac{R}{2}$ from the center, as shown. What is the potential at P?
+
+A. $0$
+B. $\frac{1}{2}V_0$
+C. $V_0$ ✓
+D. $2V_0$
+
+
+</details>
+
+---
+
+## em-l7-circles: Equipotential circles around a point charge
+
+Unit 9 · difficulty 1 · format: number · 24 different remixes in 40 tries
+
+**Figure** (`equi-circles`): A point charge +Q with a circular equipotential line labeled 60 V at radius 10 cm.
+
+A positive point charge $+Q$ has a circular equipotential line of $60$ V at a radius of $10$ cm, as shown. At what radius is the $20$ V line? Take the potential as zero far away.
+
+A. $3.33$ cm
+B. $17.3$ cm
+C. $30$ cm ✓
+D. $90$ cm
+
+**Hint:** V = kQ/r, so V times r is the same for every line.
+
+**The big idea:** Around a point charge, potential is proportional to one over distance. Halve the potential and the radius doubles.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Walk away from a campfire and it feels cooler. Every spot at the same distance feels the same. Those spots make a circle.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. A lower potential is farther from a positive charge, not closer.** This moves the wrong way. Around a positive charge the potential falls with distance, so the 20 V line must be outside the 60 V line, at 30 cm. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Decide inside or outside before calculating. Then you can throw out half the answers right away.
+
+  </details>
+- **B. The square root would come from a one over r squared rule, which is for the field.** This solves $V \propto \frac{1}{r^2}$. That is how the field falls off. Potential goes as $\frac{1}{r}$, so no root is needed: $r_2 = 30$ cm. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Test it: at this radius the potential would be higher or lower than asked, because V only changes with one power of r.
+
+  </details>
+- **C. Potential goes as one over distance, so potential times radius stays the same.** Right. $V = \frac{kQ}{r}$, so $Vr$ is the same on every line: $(60)(10) = (20)r_2$, and $r_2 = 30$ cm.
+  <details><summary>Explain more</summary>
+
+  Equal steps in voltage are not equally spaced. The lines crowd together near the charge, where the field is strong.
+
+  </details>
+- **D. Nothing is squared here; potential and radius trade off one for one.** This squares the change in voltage. Since $V = \frac{kQ}{r}$, changing the potential by one amount changes the radius by the same amount, once: $r_2 = 30$ cm. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Put the answer back into V = kQ/r as a check. The product of V and r should match the first line.
+
+  </details>
+
+**Step by step**
+
+1. **Write the rule for potential.** For a point charge, $V = \frac{kQ}{r}$, so $Vr = kQ$ on every line.
+   *Figure (`equi-circles`):* A point charge +Q with a circular equipotential line labeled 60 V at radius 10 cm.
+2. **Use it for both lines.** $(60\ \text{V})(10\ \text{cm}) = (20\ \text{V})\,r_2$, so $r_2 = \frac{600}{20} = 30$ cm.
+   *Figure (`equi-circles`):* The 60 V and 20 V lines drawn to scale around the charge.
+3. **Check the direction.** 20 V is lower than 60 V, so its line must be farther from the charge. It is.
+
+**Common mistakes**
+
+> **Potential uses 1/r.** Only the field uses 1/r².
+>
+> **Higher potential is closer** to a positive charge.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Equipotential lines.** *Simply:* An equipotential line is like a line on a hiking map that joins places at the same height. Walking along it, you never go up or down. *In physics:* An equipotential line or surface joins points with the same potential. No work is done moving a charge along it, and the field always crosses it at a right angle, pointing toward lower potential.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+
+**Going deeper**
+
+Why circles: every point at the same distance from the charge has the same potential. In space the circles are really spheres. **Limiting case:** the 0 V line is infinitely far away. **Units check:** V·cm ÷ V = cm.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A positive point charge $+Q$ has a circular equipotential line of $24$ V at a radius of $6$ cm, as shown. At what radius is the $48$ V line? Take the potential as zero far away.
+
+A. $1.5$ cm
+B. $3$ cm ✓
+C. $4.24$ cm
+D. $12$ cm
+
+
+**Remix B**
+
+A positive point charge $+Q$ has a circular equipotential line of $24$ V at a radius of $6$ cm, as shown. At what radius is the $6$ V line? Take the potential as zero far away.
+
+A. $1.5$ cm
+B. $12$ cm
+C. $24$ cm ✓
+D. $96$ cm
 
 
 </details>

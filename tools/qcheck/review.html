@@ -43,13 +43,14 @@
     <div id="qrList"></div>
   </main>
   <script type="module">
+    import { texDots } from '../../js/util.js';
     import { rng, remix } from '../../js/content/em/templates.js';
     import { TEMPLATES } from '../../js/content/em/all.js';
     import { toBank } from '../../js/content/em/bank.js';
     import { stemFigureHTML, ideaHTML, choicesXHTML, stepsXHTML, mistakesHTML, moreHTML } from '../../js/qextra.js';
 
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const tex = (s) => s.replace(/\$([^$]+)\$/g, (m, x) => { try { return window.katex ? katex.renderToString(x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { throwOnError: false }) : m; } catch { return m; } });
+    const tex = (s) => s.replace(/\$([^$]+)\$/g, (m, x) => { try { return window.katex ? katex.renderToString(texDots(x).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { throwOnError: false }) : m; } catch { return m; } });
     const rich = (s) => tex(esc(s)).replace(/\n(?![^<]*>)/g, '<br>');
     const seed = +(new URLSearchParams(location.search).get('seed') || 1);
     const KEY = `qcheck-review-${seed}`;

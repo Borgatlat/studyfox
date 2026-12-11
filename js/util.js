@@ -159,13 +159,16 @@ export function esc(s) {
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// KaTeX 0.16 cannot draw "·" inside \text{...} (as in \text{N·m}), so move the dot out into math.
+export const texDots = (src) => String(src).replace(/\\text\{([^{}]*·[^{}]*)\}/g, (m, t) => t.split('·').map((x) => (x ? `\\text{${x}}` : '')).join('{\\cdot}'));
+
 // Replace $...$ with KaTeX. Operates on HTML strings (money uses &#36; so it is untouched).
 export function tex(html) {
   if (html == null) return '';
   const k = window.katex;
   return String(html).replace(/\$([^$]+)\$/g, (m, src) => {
     if (!k) return `<span class="tex-fallback">${src}</span>`;
-    try { return k.renderToString(src, { throwOnError: false }); } catch { return src; }
+    try { return k.renderToString(texDots(src), { throwOnError: false }); } catch { return src; }
   });
 }
 

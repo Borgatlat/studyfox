@@ -78,7 +78,7 @@ const shareRank = {
   make(p) {
     const [a, b, c] = SPHERES[p.k], v = shareC([a, b, c]), ab = (a + b) / 2;
     const sp = (vals) => ({ kind: 'spheres-stands', params: { rod: null, spheres: ['A', 'B', 'C'].map((l, i) => ({ label: l, text: nc(vals[i]).replace(' nC', '') })) } });
-    const N = (x) => `$${x}\ \text{nC}$`;
+    const N = (x) => `$${x}\\ \\text{nC}$`;
     const vals = [
       { text: N(v.right), val: v.right, mistake: null, short: 'Each touch splits the two spheres\' total evenly, using their charges at that moment.',
         why: `Right. A and B share $${a} + (${b}) = ${a + b}$ nC, so B has $${ab}$ nC. Then B and C share $${ab} + (${c}) = ${ab + c}$ nC, so C ends with $${v.right}$ nC.`,
@@ -87,10 +87,10 @@ const shareRank = {
         why: `This halves A's charge at each touch, as if B and C were neutral. B starts with ${nc(b)} and C with ${nc(c)}, so each touch must add both charges first, then split.`,
         more: 'Halving works only when one sphere starts neutral. With charge on both, add first, then split.' },
       { text: N(v.stale), val: v.stale, mistake: 'ignore-change', short: 'B\'s charge had already changed when it touched C; use its new charge.',
-        why: `This uses B's starting charge, ${nc(b)}, when B touches C. But B already shared with A and now holds $${ab}$ nC. So C ends with $\frac{${ab} + (${c})}{2} = ${v.right}$ nC.`,
+        why: `This uses B's starting charge, ${nc(b)}, when B touches C. But B already shared with A and now holds $${ab}$ nC. So C ends with $\\frac{${ab} + (${c})}{2} = ${v.right}$ nC.`,
         more: 'Go through the touches in order, updating each sphere\'s charge as you go, like a running bank balance.' },
       { text: N(v.nosplit), val: v.nosplit, mistake: 'share-halve', short: 'After adding the two charges, split the total between the two spheres.',
-        why: `This adds B's and C's charges but gives the whole total to C. The two identical spheres split it: each gets $\frac{${ab + c}}{2} = ${v.right}$ nC.`,
+        why: `This adds B's and C's charges but gives the whole total to C. The two identical spheres split it: each gets $\\frac{${ab + c}}{2} = ${v.right}$ nC.`,
         more: 'Check with the total: before the second touch, B and C hold $' + (ab + c) + '$ nC together, and after it they must still hold that much together.' },
     ];
     return {

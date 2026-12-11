@@ -38,6 +38,8 @@ Not failures, but changes to the checker:
 | broken-figure-labels | the figure says A and B, the stem says M and I |
 | broken-unclear | math in the big idea, no kid version |
 | broken-position | a reason says "Only the first choice" |
+| broken-lone-dollar | a stray `$` turns the rest of a sentence into math |
+| broken-backslash | a LaTeX command typed with one backslash, so it becomes a control character |
 | (copying) | tested with a made-up reference: a copy, and a rewording that keeps the numbers |
 
 ## Pass rates

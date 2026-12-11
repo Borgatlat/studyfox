@@ -1,6 +1,6 @@
 // Draw a fox answer ({ lead, blocks, followups }) into a container. Blocks: text, hint, steps, sim (a StudyFox
 // simulation), graph (live Desmos you can drag), fbd (free-body diagram), practice (a question it checks).
-import { esc } from '../util.js';
+import { esc, texDots } from '../util.js';
 import { mountSim, SIMS } from '../ui/sims/index.js';
 import { loadDesmos } from '../ui/desmos.js';
 
@@ -8,7 +8,7 @@ import { loadDesmos } from '../ui/desmos.js';
 function math(src, display) {
   const k = window.katex;
   if (!k) return `<span class="tex-fallback">${esc(src)}</span>`;
-  try { return k.renderToString(src, { throwOnError: false, displayMode: display }); } catch { return esc(src); }
+  try { return k.renderToString(texDots(src), { throwOnError: false, displayMode: display }); } catch { return esc(src); }
 }
 function inline(s) {
   return String(s ?? '').split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g).map((part) => {

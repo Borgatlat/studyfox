@@ -436,6 +436,7 @@ function ring(p) {
   s += dash(cx, cy, cx, cy - 62) + label(cx - 22, cy - 30, p.R || 'R', { italic: true, anchor: 'end' });
   s += `<circle cx="${px}" cy="${cy}" r="4" fill="currentColor"/>` + label(px + (p.at === 'center' ? 12 : 0), cy - 12, 'P', { weight: 700, anchor: p.at === 'center' ? 'start' : 'middle' });
   if (p.at !== 'center') s += dim(cx, 182, px, 182, p.x || 'x');
+  if (p.slant) s += line(cx, cy - 62, px, cy, 2) + line(cx, cy + 62, px, cy, 2); // equal distances from two bits of the ring to P
   if (p.net) s += arrow(px, cy + 18, px + (p.net === 'left' ? -40 : 40), cy + 18, 'qf-net', 3);
   if (p.pieces) s += `<circle cx="${cx}" cy="${cy - 62}" r="5" class="qf-acc" fill="currentColor"/><circle cx="${cx}" cy="${cy + 62}" r="5" class="qf-acc" fill="currentColor"/>` + arrow(px, cy, px + 36, cy + 30, 'qf-acc', 2) + arrow(px, cy, px + 36, cy - 30, 'qf-acc', 2);
   return s;
@@ -487,7 +488,7 @@ function sheets(p) {
 // A charged ball of radius R with a dashed sphere of radius r (r in units of R) and point P on it.
 function sphereR(p) {
   const r = p.r ?? 0.5, sc = 76 / Math.max(1, r), R = sc, rr = sc * r, cx = 150, cy = 100;
-  let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="qf-pos" fill="currentColor" opacity="${p.hollow ? 0 : 0.28}" stroke="currentColor" stroke-width="2"/>`;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="qf-pos" fill="${p.hollow ? 'none' : 'currentColor'}" opacity="${p.hollow ? 1 : 0.28}" stroke="currentColor" stroke-width="${p.hollow ? 4 : 2}"/>`;
   s += `<circle cx="${cx}" cy="${cy}" r="${r1(rr)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>`;
   s += line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.35 - 8, cy + R * 0.35 + 14, 'R', { italic: true, anchor: 'end' });
   s += `<circle cx="${r1(cx + rr)}" cy="${cy}" r="4" fill="currentColor"/>` + line(cx, cy, cx + rr, cy, 1.2, ' opacity=".7"') + label(cx + rr / 2, cy - 8, 'r', { italic: true }) + label(cx + rr + 10, cy + 4, 'P', { weight: 700, anchor: 'start' });
@@ -526,11 +527,43 @@ function shells(p) {
   return s + label(cx, cy + 6, '+Q', { size: 12, weight: 700 }) + label(cx + b * 0.78 + 10, cy - b * 0.78, '−Q', { size: 12, weight: 700, anchor: 'start' });
 }
 
+// Charges in a row. charges: signs; labels; gaps: labels between neighbors; arrows: [{ at: index, dir: 'left' | 'right' }].
+function lineCharges(p) {
+  const qs = p.charges || ['+', '−', '+'], n = qs.length, xs = qs.map((_, i) => 60 + (i * 200) / (n - 1));
+  let s = xs.map((x, i) => charge(x, 90, qs[i], 13) + label(x, 64, p.labels?.[i] || '', { italic: true })).join('');
+  s += (p.gaps || []).map((g, i) => dim(xs[i], 150, xs[i + 1], 150, g)).join('');
+  for (const a of p.arrows || []) { const d = a.dir === 'left' ? -1 : 1; s += arrow(xs[a.at] + d * 16, 90, xs[a.at] + d * 52, 90, 'qf-net', 3); }
+  return s;
+}
+// A small negative bead circling a fixed positive charge Q at radius r with speed v.
+function orbit() {
+  const cx = 150, cy = 102, R = 72;
+  return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>${charge(cx, cy, '+', 14)}${label(cx, cy + 32, '+Q', { weight: 600 })}`
+    + line(cx + 14, cy, cx + R - 9, cy, 1.3) + label(cx + 42, cy - 8, 'r', { italic: true }) + charge(cx + R, cy, '−', 9) + arrow(cx + R, cy - 11, cx + R, cy - 56, 'qf-net', 2.5) + label(cx + R + 14, cy - 40, 'v', { italic: true });
+}
+// A bead floating a height h above a fixed bead in a vertical tube; arrows: the push up and the weight down.
+function floatBead(p) {
+  const x = 150, y1 = 170, y2 = 85;
+  let s = line(x - 18, 12, x - 18, 188, 1.5) + line(x + 18, 12, x + 18, 188, 1.5) + line(x - 18, 188, x + 18, 188, 3) + charge(x, y1, '+', 12) + charge(x, y2, '+', 12);
+  s += label(x + 28, y1 + 5, 'q_1', { italic: true, anchor: 'start' }) + label(x + 28, y2 + 5, 'q_2', { italic: true, anchor: 'start' });
+  s += line(x - 40, y1, x - 40, y2, 1.2) + line(x - 46, y1, x - 34, y1, 1.2) + line(x - 46, y2, x - 34, y2, 1.2) + label(x - 50, (y1 + y2) / 2 + 4, 'h', { italic: true, anchor: 'end' });
+  if (p.arrows) s += arrow(x, y2 - 14, x, y2 - 56, 'qf-acc', 3) + arrow(x, y2 + 14, x, y2 + 56, 'qf-net', 3) + label(x + 28, 40, 'push up', { size: 12, anchor: 'start' }) + label(x + 28, 130, 'weight', { size: 12, anchor: 'start' });
+  return s;
+}
+// Equipotential circles around +Q. rings: [{ r (pixels), v: label }]; radius: label for the first ring's radius.
+function equiCircles(p) {
+  const cx = 150, cy = 100, rings = p.rings || [{ r: 42, v: '20 V' }, { r: 84, v: '10 V' }];
+  let s = charge(cx, cy, '+', 8) + label(cx - 12, cy + 20, '+Q', { size: 11, weight: 600 });
+  for (const g of rings) s += `<circle cx="${cx}" cy="${cy}" r="${r1(g.r)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>` + label(cx + g.r * 0.71 + 5, cy + g.r * 0.71 + 8, g.v, { size: 12, weight: 600, anchor: 'start' });
+  if (p.radius) { const R = rings[0].r; s += line(cx + 8, cy, cx + R, cy, 1.3) + label(cx + R + 8, cy - 2, p.radius, { size: 12, anchor: 'start' }); }
+  return s;
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
-  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells,
+  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells, 'line-charges': lineCharges, orbit, float: floatBead, 'equi-circles': equiCircles,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 

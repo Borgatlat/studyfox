@@ -21,4 +21,8 @@ export const TEMPLATES = [
   broken('broken-unclear', by('em-gold-3'), /big idea missing, has math|kid version missing/, (q) => ({ ...q, idea: 'Use $W = \\Delta U$.', simple: '' })),
   // 7. A reason points at a choice by place, which is wrong as soon as the choices are shuffled.
   broken('broken-position', by('em-gold-2'), /points at a choice by position/, (q) => ({ ...q, choices: q.choices.map((c, i) => (i === q.answer ? { ...c, why: c.why + ' Only the first choice gets both spheres right.' } : c)) })),
+  // 8. A stray $ turns the rest of the sentence into math.
+  broken('broken-lone-dollar', by('em-gold-5'), /unpaired \$/, (q) => ({ ...q, steps: q.steps.map((s, i) => (i === 0 ? { ...s, text: s.text + ' It grows by 2$.' } : s)) })),
+  // 9. A LaTeX command typed with one backslash.
+  broken('broken-backslash', by('em-gold-5'), /single backslash/, (q) => ({ ...q, steps: q.steps.map((s, i) => (i === 0 ? { ...s, text: s.text + ' So $\frac{4}{2} = 2$.' } : s)) })),
 ];

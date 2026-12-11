@@ -21,6 +21,19 @@ export function format(q) {
   return out;
 }
 
+/** Math that cannot typeset: a lone $, or a LaTeX command written with one backslash ("\\frac" typed as "\frac" becomes a control character). */
+export function math(q) {
+  const out = [];
+  const walk = (o, at) => {
+    if (typeof o === 'string') {
+      if (/[\x00-\x09\x0b-\x1f]/.test(o)) out.push(`broken LaTeX (single backslash) in ${at}`);
+      if ((o.match(/\$/g) || []).length % 2) out.push(`unpaired $ in ${at}`);
+    } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (!['params', 'figure'].includes(k)) walk(v, at ? `${at}.${k}` : k);
+  };
+  walk(q, '');
+  return out;
+}
+
 /** solve() must match the marked choice and only it; every wrong choice must equal what its mistake gives (traps()). */
 export function key(q, t) {
   const out = [];
@@ -130,4 +143,4 @@ export function copying(q, refStem) {
 }
 
 /** Every check on one question. */
-export const problems = (q, t) => [...format(q), ...key(q, t), ...explanation(q), ...clarity(q), ...figures(q)];
+export const problems = (q, t) => [...format(q), ...math(q), ...key(q, t), ...explanation(q), ...clarity(q), ...figures(q)];

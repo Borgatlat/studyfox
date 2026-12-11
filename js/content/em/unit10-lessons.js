@@ -128,8 +128,8 @@ const pull = {
     const word = (v) => (Math.abs(v - 1) < 1e-9 ? 'It stays the same.' : Math.abs(v - n) < 1e-9 ? (n === 2 ? 'It doubles.' : 'It triples.') : Math.abs(v - 1 / n) < 1e-9 ? (n === 2 ? 'It halves.' : 'It drops to one third.') : `It becomes ${n * n} times as large.`);
     const fixed = on ? 'The battery stays connected, so the voltage stays fixed.' : 'The battery is unhooked, so the charge has nowhere to go and stays fixed.';
     const chain = on
-      ? `$V$ stays the same. $C = \\frac{\\varepsilon_0 A}{d}$ drops by ${n}, so $Q = CV$ drops by ${n}, $E = \\frac{V}{d}$ drops by ${n}, and $U = \\frac{1}{2}CV^2$ drops by ${n}$.`
-      : `$Q$ stays the same. $C$ drops by ${n}, so $V = \\frac{Q}{C}$ grows by ${n}$. $E = \\frac{\\sigma}{\\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \\frac{Q^2}{2C}$ grows by ${n}$.`;
+      ? `$V$ stays the same. $C = \\frac{\\varepsilon_0 A}{d}$ drops by ${n}, so $Q = CV$ drops by ${n}, $E = \\frac{V}{d}$ drops by ${n}, and $U = \\frac{1}{2}CV^2$ drops by ${n}.`
+      : `$Q$ stays the same. $C$ drops by ${n}, so $V = \\frac{Q}{C}$ grows by ${n}. $E = \\frac{\\sigma}{\\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \\frac{Q^2}{2C}$ grows by ${n}.`;
     const fig = { kind: 'plates', params: { battery: on ? 'on' : 'removed' }, alt: on ? 'A parallel-plate capacitor connected to a battery.' : 'A charged parallel-plate capacitor with its battery unhooked.' };
     const why = {
       'battery-state': `This is the answer for the battery ${on ? 'unhooked' : 'still connected'}. Here ${on ? 'the battery holds the voltage fixed' : 'the charge is fixed, since it has nowhere to go'}.`,

@@ -32,7 +32,6 @@
   - Lesson 5: inside and outside a charged ball, two charged sheets, a ball with changing charge density.
 - New figure kinds: ring, rod-point, flux-surface, gauss-surface, cube, sheets, sphere-r; the plates figure can show a particle.
 - New key ideas: flux, Gauss's law, charge density, integral, acceleration. New mistakes: wrong-mass, wrong-limits, outside-counts, whole-flux, inside-like-point, flux-angle, closed-zero, sheet-conductor, assume-uniform.
-- Still to write: more questions for lessons 1 and 7.
 
 ## E&M lesson 9–10 questions (capacitors, dielectrics)
 - `js/content/em/unit10-lessons.js` adds 10 original questions (not twins):
@@ -41,3 +40,13 @@
 - New figure kinds: cap-circuit (series, parallel, mixed; with or without a battery) and shells; the plates figure can show a half slab (`part: 'gap' | 'area'`).
 - New key idea: combining (series and parallel). New mistakes: no-half, energy-is-charge, one-plate, flat-plates, isolated-sphere, swap-rules, one-rule, equal-split, fills-all, bound-free.
 - Where choices are sorted by size, wrong answers vary between versions so the right answer is not always in the same place.
+
+## E&M lesson 1 and 7 questions, and math display fixes
+- `js/content/em/lessons-1-7.js` adds 10 original questions (not twins):
+  - Lesson 1: counting electrons, net force from charges in a line, speed of a charge circling another, splitting a fixed charge between two beads, a bead floating above another.
+  - Lesson 7: potential on a ring's axis, potential beyond a rod's end, field from V(x), potential inside and outside a shell, equipotential circles.
+- New figure kinds: line-charges, orbit, float, equi-circles. `ring` can draw the slanted distances (`slant`). A hollow `sphere-r` used to be invisible; fixed.
+- New mistakes: electron-direction, lost-minus, shell-everywhere.
+- Math fixes: KaTeX 0.16 cannot draw "·" inside `\text{}` (as in N·m²), so `texDots` in `js/util.js` moves it out, for the whole site. Also fixed broken fractions in em-u10-share-rank and stray `$` signs in em-l9-pull.
+- `tools/qcheck` now fails unpaired `$` and LaTeX typed with a single backslash.
+- Questions per lesson: 1: 11, 2: 5, 3: 4, 4: 3, 5: 3, 6: 9, 7: 9, 8: 7, 9: 6, 10: 6 (63 in all). The plan's goal is 8 to 12 new ones per lesson, so lessons 3, 4 and 5 are the thinnest.
