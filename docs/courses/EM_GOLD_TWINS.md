@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 43 of 43 templates pass, gold and 40 remixes each.
+**Check results:** 53 of 53 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -3698,7 +3698,7 @@ A flashlight looks dimmer the farther away you stand. Twice as far, and it looks
 1. **Write the field before and after.** Before: $E = \frac{kq}{r^2}$. After: $E' = \frac{k(2q)}{(3r)^2}$.
    *Figure (`falloff-graph`):* The field of a point charge falls off as one over the distance squared.
 2. **Divide to cancel what didn't change.** $\frac{E'}{E} = \frac{2}{3^2} = \frac{2}{9}$.
-   *Figure (`ratio-bars`):* Bars comparing the field before and after.
+   *Figure (`bar-compare`):* Bars comparing the field before and after.
 3. **Check each change on its own.** More charge (2×) raises the field; more distance (3×) lowers it by 9×. Together: $\frac{2}{9}E$.
 
 **Common mistakes**
@@ -4714,6 +4714,1071 @@ A. $\frac{1}{16}\,E_0$
 B. $\frac{1}{4}\,E_0$ ✓
 C. $\frac{1}{2}\,E_0$
 D. $4\,E_0$
+
+
+</details>
+
+---
+
+## em-l9-geometry: How plate area and gap set capacitance
+
+Unit 10 · difficulty 1 · format: ratio · 6 different remixes in 40 tries
+
+**Figure** (`plates`): A parallel-plate capacitor with plate area A and gap d.
+
+A parallel-plate capacitor has plates of area $A$ a gap $d$ apart, and its capacitance is $C$. The plate area is doubled and the gap is tripled. What is the new capacitance?
+
+A. $\frac{2}{9}C$
+B. $\frac{2}{3}C$ ✓
+C. $\frac{3}{2}C$
+D. $6C$
+
+**Hint:** Write C = ε₀A/d before and after, then divide.
+
+**The big idea:** A parallel-plate capacitance grows with the plate area and shrinks as the gap between the plates widens.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A capacitor is like a parking lot for charge. A bigger lot holds more cars. Spreading the two sides of the lot apart makes it hold less.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The gap appears to the first power in this formula, not squared.** This squares the gap change, as if the capacitance went as $\frac{1}{d^2}$. It goes as $\frac{1}{d}$, so the answer is $\frac{2}{3}C$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  One over d squared appears in Coulomb's law, not here. Between flat plates the field is the same everywhere, so the voltage is just field times gap.
+
+  </details>
+- **B. Capacitance grows with plate area and shrinks as the gap widens.** Right. $C = \frac{\varepsilon_0 A}{d}$. The area changes by 2 and the gap by 3, so the capacitance changes by $\frac{2}{3} = \frac{2}{3}$.
+  <details><summary>Explain more</summary>
+
+  Bigger plates hold more charge at the same voltage. A wider gap means the same charge needs more voltage. Both effects multiply together.
+
+  </details>
+- **C. This is upside down: more area must raise the capacitance, and a wider gap must lower it.** This divides the gap change by the area change. In $C = \frac{\varepsilon_0 A}{d}$, the area is on top and the gap on the bottom, so the answer is $\frac{2}{3}C$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check each change on its own: does a bigger area make your answer bigger? Does a bigger gap make it smaller?
+
+  </details>
+- **D. The gap is in the bottom of the formula, so its change divides instead of multiplying.** This multiplies both changes. The gap sits in the denominator of $C = \frac{\varepsilon_0 A}{d}$, so its change divides: $\frac{2}{3}C$. *Mistake: Combining scale factors instead of recomputing.*
+  <details><summary>Explain more</summary>
+
+  A wider gap always lowers the capacitance. If widening the gap raised your answer, a step went wrong.
+
+  </details>
+
+**Step by step**
+
+1. **Write the capacitance.** For flat plates close together, $C = \frac{\varepsilon_0 A}{d}$.
+   *Figure (`plates`):* A parallel-plate capacitor with plate area A and gap d.
+2. **Apply both changes.** $C' = \frac{\varepsilon_0 (2A)}{3d} = \frac{2}{3}C = \frac{2}{3}C$.
+   *Figure (`bar-compare`):* Bars comparing the capacitance before and after.
+3. **Check each change.** The area change alone multiplies $C$ by 2; the gap change alone divides it by 3.
+
+**Common mistakes**
+
+> **Area on top, gap on the bottom.** More area, more capacitance.
+>
+> **The gap is not squared.** C goes as 1/d.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+
+**Going deeper**
+
+Why area helps: charge spreads over the plates, so a bigger plate holds more charge at the same voltage. **Limiting case:** with the gap closing to zero, C grows without limit. **Units check:** $\frac{\varepsilon_0 A}{d}$ is in C²/(N·m) = F.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor has plates of area $A$ a gap $d$ apart, and its capacitance is $C$. The plate area is tripled and the gap is doubled. What is the new capacitance?
+
+A. $\frac{2}{3}C$
+B. $\frac{3}{4}C$
+C. $\frac{3}{2}C$ ✓
+D. $6C$
+
+
+**Remix B**
+
+A parallel-plate capacitor has plates of area $A$ a gap $d$ apart, and its capacitance is $C$. The plate area is tripled and the gap is doubled. What is the new capacitance?
+
+A. $\frac{2}{3}C$
+B. $\frac{3}{4}C$
+C. $\frac{3}{2}C$ ✓
+D. $6C$
+
+
+</details>
+
+---
+
+## em-l9-energy: Energy stored in a capacitor
+
+Unit 10 · difficulty 1 · format: number · 16 different remixes in 40 tries
+
+**Figure** (`plates`): A parallel-plate capacitor connected to a battery.
+
+A $4\ \mu\text{F}$ capacitor is connected to a $12\ \text{V}$ battery until it is fully charged. How much energy is stored in it?
+
+A. $24\ \mu\text{J}$
+B. $48\ \mu\text{J}$
+C. $288\ \mu\text{J}$ ✓
+D. $576\ \mu\text{J}$
+
+**Hint:** U = ½CV². Keep the microfarads and you get microjoules.
+
+**The big idea:** A charged capacitor stores energy equal to half its capacitance times the voltage squared.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Pumping air into a tire gets harder as the pressure builds. Charging a capacitor is the same. That is where the half comes from.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is half the charge; the voltage must be squared to give energy.** This is $\frac{1}{2}CV$, half the charge. Energy is $\frac{1}{2}QV = \frac{1}{2}CV^2$, so the voltage appears squared: $288\ \mu\text{J}$. *Mistake: Giving the charge instead of the energy.*
+  <details><summary>Explain more</summary>
+
+  Units check: this answer comes out in microcoulombs. An energy must come out in joules.
+
+  </details>
+- **B. Capacitance times voltage is the charge on the plates, not the energy.** $CV = 48\ \mu\text{C}$ is the charge on each plate. Energy needs another factor of voltage and a half: $U = \frac{1}{2}QV = 288\ \mu\text{J}$. *Mistake: Giving the charge instead of the energy.*
+  <details><summary>Explain more</summary>
+
+  Units check: microfarads times volts give microcoulombs. Only microfarads times volts squared give microjoules.
+
+  </details>
+- **C. Stored energy is half the capacitance times the voltage squared.** Right. $U = \frac{1}{2}CV^2 = \frac{1}{2}(4\ \mu\text{F})(12\ \text{V})^2 = 288\ \mu\text{J}$.
+  <details><summary>Explain more</summary>
+
+  The half appears because the voltage builds up from zero while charging. On average, each bit of charge was moved through half the final voltage.
+
+  </details>
+- **D. This leaves out the half that comes from the voltage building up from zero.** This uses $CV^2$. While charging, the voltage rises from 0 to 12 V, so the average is half of that: $U = \frac{1}{2}CV^2 = 288\ \mu\text{J}$. *Mistake: Forgetting the ½ in stored energy.*
+  <details><summary>Explain more</summary>
+
+  The same half shows up in kinetic energy and spring energy, for the same reason: the push grows steadily from zero.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge.** $Q = CV = (4\ \mu\text{F})(12\ \text{V}) = 48\ \mu\text{C}$.
+   *Figure (`plates`):* A parallel-plate capacitor connected to a battery.
+2. **Find the energy.** $U = \frac{1}{2}QV = \frac{1}{2}(48\ \mu\text{C})(12\ \text{V}) = 288\ \mu\text{J}$.
+   *Figure (`energy-bars`):* Energy bars: the battery supplies energy and the capacitor stores it.
+3. **Check with the other form.** $U = \frac{1}{2}CV^2 = \frac{1}{2}(4)(12)^2 = 288\ \mu\text{J}$. The two agree.
+
+**Common mistakes**
+
+> **Keep the half.** U = ½CV², not CV².
+>
+> **CV is charge, not energy.** Energy needs V twice.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+Why the half: the first bit of charge moves through almost no voltage, the last through all of it. **Three forms:** $U = \frac{1}{2}CV^2 = \frac{1}{2}QV = \frac{Q^2}{2C}$. **Units check:** F·V² = (C/V)·V² = C·V = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A $2\ \mu\text{F}$ capacitor is connected to a $1.5\ \text{V}$ battery until it is fully charged. How much energy is stored in it?
+
+A. $1.5\ \mu\text{J}$
+B. $2.25\ \mu\text{J}$ ✓
+C. $3\ \mu\text{J}$
+D. $4.5\ \mu\text{J}$
+
+
+**Remix B**
+
+A $2\ \mu\text{F}$ capacitor is connected to a $1.5\ \text{V}$ battery until it is fully charged. How much energy is stored in it?
+
+A. $1.5\ \mu\text{J}$
+B. $2.25\ \mu\text{J}$ ✓
+C. $3\ \mu\text{J}$
+D. $4.5\ \mu\text{J}$
+
+
+</details>
+
+---
+
+## em-l9-pull: Pulling capacitor plates apart
+
+Unit 10 · difficulty 2 · format: what happens · 14 different remixes in 40 tries
+
+**Figure** (`plates`): A charged parallel-plate capacitor with its battery unhooked.
+
+A parallel-plate capacitor is charged by a battery. The battery is then unhooked, and the plates are pulled apart until the gap is 2 times as wide. What happens to the voltage between the plates?
+
+A. It doubles. ✓
+B. It stays the same.
+C. It halves.
+D. It becomes 4 times as large.
+
+**Hint:** Is the battery still connected? That decides whether V or Q stays fixed.
+
+**The big idea:** First decide what stays fixed: the voltage if the battery is connected, the charge if it is not. Then follow the capacitance.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A hose connected to the tap keeps its pressure. A sealed water balloon keeps its water. Which one you have changes what happens when you squeeze.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. With the battery unhooked, the charge is fixed; everything else follows from the smaller capacitance.** Right. The battery is unhooked, so the charge has nowhere to go and stays fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$.
+  <details><summary>Explain more</summary>
+
+  The energy grows because you pull the plates apart against their attraction. Your pull supplies the extra energy.
+
+  </details>
+- **B. This would be right with the battery in the other state.** This is the answer for the battery still connected. Here the charge is fixed, since it has nowhere to go. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Forgetting whether the battery is connected.*
+  <details><summary>Explain more</summary>
+
+  First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
+
+  </details>
+- **C. This change goes the wrong way for a wider gap.** This goes the wrong way. A wider gap lowers the capacitance; trace what that does with the right quantity held fixed. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
+
+  </details>
+- **D. Nothing in a parallel-plate capacitor goes as the gap squared.** Nothing here goes as the gap squared. Capacitance goes as one over the gap, and everything else follows from it to the first power. $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  First ask what the battery holds fixed: voltage if connected, charge if not. Then write each quantity in terms of the fixed one and C.
+
+  </details>
+
+**Step by step**
+
+1. **Decide what stays fixed.** The battery is unhooked, so the charge has nowhere to go and stays fixed.
+   *Figure (`plates`):* A charged parallel-plate capacitor with its battery unhooked.
+2. **Find the new capacitance.** $C = \frac{\varepsilon_0 A}{d}$, so making the gap 2 times as wide divides $C$ by 2.
+   *Figure (`bar-compare`):* The capacitance before and after the plates are pulled apart.
+3. **Follow each quantity.** $Q$ stays the same. $C$ drops by 2, so $V = \frac{Q}{C}$ grows by 2$. $E = \frac{\sigma}{\varepsilon_0}$ depends only on the charge, so it stays the same. $U = \frac{Q^2}{2C}$ grows by 2$.
+
+**Common mistakes**
+
+> **Check the battery.** Connected: V fixed. Unhooked: Q fixed.
+>
+> **Nothing here is squared.** C goes as one over the gap.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+
+**Going deeper**
+
+Why the field stays put when unhooked: between the plates $E = \frac{\sigma}{\varepsilon_0}$, and $\sigma = \frac{Q}{A}$ hasn't changed. **Limiting case:** a gap change of 1 changes nothing. **Units check:** $\frac{V}{d}$ and $\frac{\sigma}{\varepsilon_0}$ are both in N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor is charged by a battery. With the battery still connected, the plates are pulled apart until the gap is 2 times as wide. What happens to the energy stored in the capacitor?
+
+A. It becomes 4 times as large.
+B. It halves. ✓
+C. It doubles.
+D. It stays the same.
+
+
+**Remix B**
+
+A parallel-plate capacitor is charged by a battery. With the battery still connected, the plates are pulled apart until the gap is 2 times as wide. What happens to the electric field between the plates?
+
+A. It becomes 4 times as large.
+B. It doubles.
+C. It halves. ✓
+D. It stays the same.
+
+
+</details>
+
+---
+
+## em-l9-plate-field: Field between charged plates
+
+Unit 10 · difficulty 2 · format: number · 12 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel plates, positive on the left and negative on the right, with the field between them.
+
+Two large parallel plates, each of area $100\ \text{cm}^2$, carry charges $+4$ nC and $-4$ nC. They are close together compared with their size. What is the size of the electric field between them? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/\text{N·m}^2$)
+
+A. $0.00452\ \text{kN/C}$
+B. $22.6\ \text{kN/C}$
+C. $45.2\ \text{kN/C}$ ✓
+D. $90.4\ \text{kN/C}$
+
+**Hint:** Find the charge per area in C/m², then divide by ε₀.
+
+**The big idea:** Between two oppositely charged plates, the field is the charge per area divided by epsilon-naught, the same everywhere in the gap.
+
+<details><summary>Explain it like I'm 10</summary>
+
+One plate pushes, the other pulls, in the same direction. Between them the two efforts add up. Outside they cancel out.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The area was used in square centimeters; it must be in square meters.** This uses $A = 100$ m². In square meters the area is $100 \times 10^{-4}\ \text{m}^2$, which makes the field $10^4$ times larger: $45.2$ kN/C. *Mistake: Skipping a unit conversion.*
+  <details><summary>Explain more</summary>
+
+  One square centimeter is 10⁻⁴ m², because each centimeter is 10⁻² m and area has two lengths.
+
+  </details>
+- **B. That is the field of just one plate; the other plate doubles it between them.** This uses $\frac{\sigma}{2\varepsilon_0}$, the field of one plate alone. Between the plates both fields point from + to −, so they add: $E = \frac{\sigma}{\varepsilon_0} = 45.2$ kN/C. *Mistake: Using one plate's field.*
+  <details><summary>Explain more</summary>
+
+  Draw each plate's arrows in the gap: away from the positive plate and toward the negative one. They point the same way.
+
+  </details>
+- **C. Both plates add their fields between them, giving the charge density over epsilon-naught.** Right. $\sigma = \frac{Q}{A} = \frac{4 \times 10^{-9}}{100 \times 10^{-4}} = 4e-7\ \text{C/m}^2$, and $E = \frac{\sigma}{\varepsilon_0} = 45.2\ \text{kN/C}$.
+  <details><summary>Explain more</summary>
+
+  Each plate alone makes σ/(2ε₀) on both sides. Between the plates the two fields point the same way and add; outside they cancel.
+
+  </details>
+- **D. This gives each plate the full sigma over epsilon-naught and then adds them.** This gives each plate $\frac{\sigma}{\varepsilon_0}$ and adds them. Each plate's charge sits on its inner face, and together they make $\frac{\sigma}{\varepsilon_0}$ in all: $45.2$ kN/C. *Mistake: Using the conductor rule for a thin sheet.*
+  <details><summary>Explain more</summary>
+
+  A Gaussian box with one face inside a plate's metal and one in the gap gives σ/ε₀ directly. That already counts both plates.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge per area.** $\sigma = \frac{Q}{A} = \frac{4 \times 10^{-9}\ \text{C}}{100 \times 10^{-4}\ \text{m}^2} = 4e-7\ \text{C/m}^2$.
+   *Figure (`plates`):* Two parallel plates, positive on the left and negative on the right, with the field between them.
+2. **Add the two plates' fields.** Each plate makes $\frac{\sigma}{2\varepsilon_0}$. Between them both point from + to −, so they add to $\frac{\sigma}{\varepsilon_0}$.
+   *Figure (`sheets`):* The two plates' fields add between them and cancel outside.
+3. **Divide by epsilon-naught.** $E = \frac{4e-7}{8.85 \times 10^{-12}} = 45200\ \text{N/C} = 45.2\ \text{kN/C}$.
+
+**Common mistakes**
+
+> **Both plates count.** Between them the fields add to σ/ε₀.
+>
+> **Convert cm² to m².** Multiply by 10⁻⁴.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+
+**Going deeper**
+
+Why the field is uniform: each plate is so large that it looks the same from anywhere in the gap. **Limiting case:** outside the plates the two fields cancel, so E = 0. **Units check:** $\frac{\text{C/m}^2}{\text{C}^2/(\text{N·m}^2)} = \text{N/C}$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two large parallel plates, each of area $50\ \text{cm}^2$, carry charges $+2$ nC and $-2$ nC. They are close together compared with their size. What is the size of the electric field between them? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/\text{N·m}^2$)
+
+A. $22.6\ \text{kN/C}$
+B. $45.2\ \text{kN/C}$ ✓
+C. $90.4\ \text{kN/C}$
+D. $45200\ \text{kN/C}$
+
+
+**Remix B**
+
+Two large parallel plates, each of area $50\ \text{cm}^2$, carry charges $+2$ nC and $-2$ nC. They are close together compared with their size. What is the size of the electric field between them? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/\text{N·m}^2$)
+
+A. $22.6\ \text{kN/C}$
+B. $45.2\ \text{kN/C}$ ✓
+C. $90.4\ \text{kN/C}$
+D. $45200\ \text{kN/C}$
+
+
+</details>
+
+---
+
+## em-l9-spherical: Capacitance of a spherical capacitor
+
+Unit 10 · difficulty 3 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`shells`): A metal sphere of radius a carrying +Q inside a concentric thin shell of radius b carrying −Q.
+
+A capacitor is made of a metal sphere of radius $a = 4$ cm inside a thin concentric metal shell of radius $b = 6$ cm. The sphere carries $+Q$ and the shell $-Q$, as shown. What is its capacitance? ($k = 8.99 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $4.45\ \text{pF}$
+B. $6.67\ \text{pF}$
+C. $8.9\ \text{pF}$
+D. $13.3\ \text{pF}$ ✓
+
+**Hint:** Find V between sphere and shell from the field kQ/r², then C = Q/V.
+
+**The big idea:** For curved plates, find the voltage by adding up the field across the gap. Then the capacitance is the charge over that voltage.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A ball inside a hollow ball can hold charge. The closer the two surfaces, the more it holds. Far apart, it acts like the small ball alone.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This treats the inner sphere as if the outer shell were not there.** This is $\frac{a}{k}$, the inner sphere alone. The shell's $-Q$ lowers the voltage between them, which raises the capacitance to $\frac{ab}{k(b - a)} = 13.3$ pF. *Mistake: Ignoring the outer shell.*
+  <details><summary>Explain more</summary>
+
+  Bringing an opposite charge close lowers the voltage for the same charge. Lower voltage for the same charge means more capacitance.
+
+  </details>
+- **B. A sphere alone has capacitance r over k, but the inner sphere and shell work as a pair.** This is $\frac{b}{k}$, the capacitance of the outer shell on its own. The capacitor's voltage is the difference between sphere and shell: $V = kQ\left(\frac{1}{a} - \frac{1}{b}\right)$. *Mistake: Ignoring the outer shell.*
+  <details><summary>Explain more</summary>
+
+  An isolated sphere is the limit where the outer shell moves out to infinity, b → ∞. Then ab/(b − a) → a.
+
+  </details>
+- **C. The flat-plate rule only works when the gap is tiny compared with the radius.** This uses $\frac{\varepsilon_0 A}{d}$ with $A = 4\pi a^2$ and $d = b - a$. The field is not uniform between curved plates, so find $V$ by adding up the field: $C = \frac{ab}{k(b - a)}$. *Mistake: Treating curved plates as flat.*
+  <details><summary>Explain more</summary>
+
+  When b is barely bigger than a, ab is almost a², and the two answers agree. Here the gap is too wide for that.
+
+  </details>
+- **D. Add up the field from the sphere to the shell to get the voltage, then divide the charge by it.** Right. Between them $E = \frac{kQ}{r^2}$, so $V = kQ\left(\frac{1}{a} - \frac{1}{b}\right) = \frac{kQ(b - a)}{ab}$. Then $C = \frac{Q}{V} = \frac{ab}{k(b - a)} = 13.3$ pF.
+  <details><summary>Explain more</summary>
+
+  Only the inner sphere's charge makes a field in the gap; the shell's charge makes none inside it. That is why the field is just kQ/r².
+
+  </details>
+
+**Step by step**
+
+1. **Find the field in the gap.** A Gaussian sphere between them holds only $+Q$, so $E = \frac{kQ}{r^2}$ there.
+   *Figure (`shells`):* A metal sphere of radius a carrying +Q inside a concentric thin shell of radius b carrying −Q.
+2. **Add up the field to get the voltage.** $V = \int_a^b \frac{kQ}{r^2}dr = kQ\left(\frac{1}{a} - \frac{1}{b}\right) = \frac{kQ(b - a)}{ab}$.
+   *Figure (`falloff-graph`):* The field in the gap falls off as one over r squared.
+3. **Divide the charge by the voltage.** $C = \frac{ab}{k(b - a)} = \frac{(0.04)(0.06)}{(8.99 \times 10^9)(0.02)} = 13.3\ \text{pF}$.
+
+**Common mistakes**
+
+> **Curved plates need the integral.** ε₀A/d is for flat plates.
+>
+> **Use the voltage between the two.** Not one sphere alone.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+
+**Going deeper**
+
+Why it depends only on shape: doubling Q doubles every field and the voltage, so Q/V stays fixed. **Limiting cases:** b → ∞ gives the lone sphere, a/k; b close to a gives the flat-plate rule. **Units check:** m ÷ (N·m²/C²) = C²/(N·m) = F.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A capacitor is made of a metal sphere of radius $a = 2$ cm inside a thin concentric metal shell of radius $b = 3$ cm. The sphere carries $+Q$ and the shell $-Q$, as shown. What is its capacitance? ($k = 8.99 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $2.22\ \text{pF}$
+B. $3.34\ \text{pF}$
+C. $4.45\ \text{pF}$
+D. $6.67\ \text{pF}$ ✓
+
+
+**Remix B**
+
+A capacitor is made of a metal sphere of radius $a = 2$ cm inside a thin concentric metal shell of radius $b = 3$ cm. The sphere carries $+Q$ and the shell $-Q$, as shown. What is its capacitance? ($k = 8.99 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $2.22\ \text{pF}$
+B. $3.34\ \text{pF}$
+C. $4.45\ \text{pF}$
+D. $6.67\ \text{pF}$ ✓
+
+
+</details>
+
+---
+
+## em-l10-mixed: Equivalent capacitance of a mixed circuit
+
+Unit 10 · difficulty 2 · format: number · 29 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): A battery connected to C_1, which is in series with C_2 and C_3 in parallel.
+
+Three capacitors are connected to a battery, as shown. $C_1 = 6\ \mu\text{F}$ is in series with $C_2 = 2\ \mu\text{F}$ and $C_3 = 4\ \mu\text{F}$, which are in parallel with each other. What is the equivalent capacitance?
+
+A. $2.67\ \mu\text{F}$
+B. $3\ \mu\text{F}$ ✓
+C. $7.33\ \mu\text{F}$
+D. $12\ \mu\text{F}$
+
+**Hint:** Which two share both ends? Combine those first.
+
+**The big idea:** Capacitors side by side add; capacitors in a row combine as reciprocals. Simplify the innermost group first.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two buckets side by side hold more together. Buckets stacked in a chain act like a smaller bucket. Combine the side-by-side ones first.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This pairs the wrong two: the first capacitor does not share both ends with the second.** This adds $C_1 + C_2$ and puts $C_3$ in series with them. In the circuit, $C_2$ and $C_3$ are the pair that connect to the same two points, so they add first: 6 μF. Then the series step gives $3\ \mu\text{F}$. *Mistake: Using one rule for a whole mixed circuit.*
+  <details><summary>Explain more</summary>
+
+  Combine the innermost group first. Redraw the circuit with that group as one capacitor, and repeat.
+
+  </details>
+- **B. Add the parallel pair first, then combine that with the first capacitor in series.** Right. Parallel: $C_2 + C_3 = 6\ \mu\text{F}$. Series with $C_1$: $\frac{1}{C} = \frac{1}{6} + \frac{1}{6}$, so $C = \frac{6 \cdot 6}{6 + 6} = 3\ \mu\text{F}$.
+  <details><summary>Explain more</summary>
+
+  The series answer is always smaller than either part. Here it is below both C₁ and the pair, a quick check.
+
+  </details>
+- **C. This uses the resistor rules: capacitors add in parallel and combine as reciprocals in series.** This combines the pair as reciprocals and then adds $C_1$. For capacitors it is the other way round: the parallel pair adds to 6 μF, and the series step uses reciprocals: $3\ \mu\text{F}$. *Mistake: Mixing up the series and parallel rules.*
+  <details><summary>Explain more</summary>
+
+  Parallel plates side by side act like one plate with a bigger area, so their capacitances add. That is the opposite of resistors.
+
+  </details>
+- **D. Only the pair is in parallel; the first capacitor is in series with them.** This adds all three as if they were all in parallel. $C_1$ carries the same charge as the pair, so it is in series with them: $3\ \mu\text{F}$. *Mistake: Using one rule for a whole mixed circuit.*
+  <details><summary>Explain more</summary>
+
+  Capacitors are in parallel only if both of their ends connect to the same two points. Trace each end with your finger.
+
+  </details>
+
+**Step by step**
+
+1. **Combine the parallel pair.** $C_2$ and $C_3$ share both ends, so they add: $C_{23} = 2 + 4 = 6\ \mu\text{F}$.
+   *Figure (`cap-circuit`):* A battery connected to C_1, which is in series with C_2 and C_3 in parallel.
+2. **Combine in series.** $\frac{1}{C} = \frac{1}{6} + \frac{1}{6}$, so $C = \frac{6 \cdot 6}{6 + 6} = 3\ \mu\text{F}$.
+   *Figure (`cap-circuit`):* The circuit redrawn: C_1 in series with the combined pair C_23.
+3. **Check the size.** A series result is smaller than each part: $3 < 6$ and $3 < 6$.
+
+**Common mistakes**
+
+> **Capacitors are the opposite of resistors.** Parallel adds.
+>
+> **Find each group.** Combine the inner group first.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why parallel adds: both capacitors get the battery's voltage, so their charges add, and $C = \frac{Q}{V}$. Series pieces carry the same charge, so their voltages add instead. **Units check:** μF + μF = μF.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Three capacitors are connected to a battery, as shown. $C_1 = 2\ \mu\text{F}$ is in series with $C_2 = 1\ \mu\text{F}$ and $C_3 = 6\ \mu\text{F}$, which are in parallel with each other. What is the equivalent capacitance?
+
+A. $1.56\ \mu\text{F}$ ✓
+B. $2\ \mu\text{F}$
+C. $2.86\ \mu\text{F}$
+D. $9\ \mu\text{F}$
+
+
+**Remix B**
+
+Three capacitors are connected to a battery, as shown. $C_1 = 2\ \mu\text{F}$ is in series with $C_2 = 1\ \mu\text{F}$ and $C_3 = 4\ \mu\text{F}$, which are in parallel with each other. What is the equivalent capacitance?
+
+A. $1.43\ \mu\text{F}$ ✓
+B. $1.71\ \mu\text{F}$
+C. $2.8\ \mu\text{F}$
+D. $7\ \mu\text{F}$
+
+
+</details>
+
+---
+
+## em-l10-series-voltage: Voltage across capacitors in series
+
+Unit 10 · difficulty 2 · format: number · 22 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): A battery of voltage V connected to C_1 and C_2 in series.
+
+Capacitors $C_1 = 2\ \mu\text{F}$ and $C_2 = 4\ \mu\text{F}$ are connected in series to a battery of voltage $V = 12$ V, as shown. What is the voltage across $C_1$?
+
+A. $4\ \text{V}$
+B. $6\ \text{V}$
+C. $8\ \text{V}$ ✓
+D. $12\ \text{V}$
+
+**Hint:** Series capacitors carry the same charge. Find it from the equivalent capacitance.
+
+**The big idea:** Capacitors in series carry the same charge, so the voltage splits with the smaller capacitor taking more.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two water tanks fill through one pipe, so they get the same amount. The narrow tank fills higher. The smaller capacitor gets the higher voltage.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the voltage across the other capacitor; the smaller one gets the bigger share.** This splits the voltage in proportion to the capacitances. With equal charges, $V = \frac{Q}{C}$, so the split goes the other way: $V_1 = 8$ V. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  A small capacitor needs a big voltage to hold the same charge as a big one. That is why it takes more of the voltage.
+
+  </details>
+- **B. The voltage splits evenly only when the two capacitors are equal.** This splits the battery's voltage in half. Equal halves need equal capacitances; here the charges are equal, so $V_1 = \frac{Q}{C_1} = 8$ V. *Mistake: Splitting the voltage equally.*
+  <details><summary>Explain more</summary>
+
+  Ask what the two have in common. In series it is the charge, not the voltage.
+
+  </details>
+- **C. Both carry the same charge, so the smaller capacitor takes the larger share of the voltage.** Right. $C = \frac{2 \cdot 4}{2 + 4} = 1.33\ \mu\text{F}$, so $Q = CV = 16\ \mu\text{C}$. Then $V_1 = \frac{Q}{C_1} = \frac{16}{2} = 8$ V.
+  <details><summary>Explain more</summary>
+
+  Check: $V_2 = \frac{16}{4} = 4$ V, and the two add to the battery's 12 V.
+
+  </details>
+- **D. Only capacitors in parallel each get the full battery voltage.** This gives $C_1$ the whole battery voltage, as if it were in parallel. In series, the two voltages add to 12 V, so each gets part: $V_1 = 8$ V. *Mistake: Mixing up the series and parallel rules.*
+  <details><summary>Explain more</summary>
+
+  Walk around the loop: the battery's rise must equal the sum of the drops across the capacitors.
+
+  </details>
+
+**Step by step**
+
+1. **Find the equivalent capacitance.** $\frac{1}{C} = \frac{1}{2} + \frac{1}{4}$, so $C = 1.33\ \mu\text{F}$.
+   *Figure (`cap-circuit`):* A battery of voltage V connected to C_1 and C_2 in series.
+2. **Find the shared charge.** $Q = CV = (1.33)(12) = 16\ \mu\text{C}$ on each capacitor.
+   *Figure (`bar-compare`):* Both capacitors in series carry the same charge.
+3. **Find the voltage across the first.** $V_1 = \frac{Q}{C_1} = \frac{16}{2} = 8$ V.
+
+**Common mistakes**
+
+> **Series means equal charge.** The voltages split as one over C.
+>
+> **Smaller capacitor, bigger voltage.** V = Q/C.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why the charge is shared: the plates between the two capacitors start neutral and stay connected only to each other, so they get $+Q$ and $-Q$. **Shortcut:** $V_1 = V\frac{C_2}{C_1 + C_2}$. **Units check:** μC ÷ μF = V.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Capacitors $C_1 = 3\ \mu\text{F}$ and $C_2 = 2\ \mu\text{F}$ are connected in series to a battery of voltage $V = 18$ V, as shown. What is the voltage across $C_1$?
+
+A. $7.2\ \text{V}$ ✓
+B. $9\ \text{V}$
+C. $10.8\ \text{V}$
+D. $18\ \text{V}$
+
+
+**Remix B**
+
+Capacitors $C_1 = 4\ \mu\text{F}$ and $C_2 = 6\ \mu\text{F}$ are connected in series to a battery of voltage $V = 24$ V, as shown. What is the voltage across $C_1$?
+
+A. $9.6\ \text{V}$
+B. $12\ \text{V}$
+C. $14.4\ \text{V}$ ✓
+D. $24\ \text{V}$
+
+
+</details>
+
+---
+
+## em-l10-partial-slab: A dielectric slab that fills part of a capacitor
+
+Unit 10 · difficulty 3 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`plates`): A capacitor with a slab of constant κ filling the whole gap over the bottom half of the plates.
+
+A parallel-plate capacitor has capacitance $C_0$ with air between its plates. A slab with dielectric constant $\kappa = 3$ is slid in. It fills the whole gap but covers only half the plate area, as shown. What is the new capacitance?
+
+A. $\frac{1}{3}C_0$
+B. $\frac{3}{2}C_0$
+C. $2C_0$ ✓
+D. $3C_0$
+
+**Hint:** Treat the slab part and the air part as two capacitors. Are they side by side or one after the other?
+
+**The big idea:** Split a partly filled capacitor into an air part and a slab part, then combine them in series or in parallel.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Half a window glazed with thick glass still lets some cold in. A half-filled capacitor gets only part of the slab's boost. Split it into two parts.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. A dielectric always raises capacitance; it never lowers it.** This divides by $\kappa$. A slab weakens the field for the same charge, which lowers the voltage and raises $C = \frac{Q}{V}$. Each half alone: air $\frac{1}{2}C_0$, slab $\frac{\kappa}{2}C_0$. In parallel they add: $C = \frac{1 + \kappa}{2}C_0 = 2C_0$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Dividing by κ is right for the voltage when the charge is fixed, not for the capacitance.
+
+  </details>
+- **B. These halves share the same two plates side by side, so they are in parallel, not series.** This uses the wrong combining rule. The slab half and the air half sit side by side, each with half the area and the full gap. They are in parallel. Each half alone: air $\frac{1}{2}C_0$, slab $\frac{\kappa}{2}C_0$. In parallel they add: $C = \frac{1 + \kappa}{2}C_0 = 2C_0$. *Mistake: Mixing up the series and parallel rules.*
+  <details><summary>Explain more</summary>
+
+  Ask whether charge passes from one piece to the other (series) or the two pieces sit side by side on the same plates (parallel).
+
+  </details>
+- **C. Side by side, the two halves act like capacitors in parallel, so they add.** Right. The slab half and the air half sit side by side, each with half the area and the full gap. They are in parallel. Each half alone: air $\frac{1}{2}C_0$, slab $\frac{\kappa}{2}C_0$. In parallel they add: $C = \frac{1 + \kappa}{2}C_0 = 2C_0$.
+  <details><summary>Explain more</summary>
+
+  The answer is between C₀ (no slab) and κC₀ (a full slab), as it must be. Partly filling it gives part of the gain.
+
+  </details>
+- **D. Kappa times the capacitance is only for a slab that fills the whole space.** This multiplies by $\kappa = 3$, as if the slab filled everything. It fills only half, so split the capacitor in two: Each half alone: air $\frac{1}{2}C_0$, slab $\frac{\kappa}{2}C_0$. In parallel they add: $C = \frac{1 + \kappa}{2}C_0 = 2C_0$. *Mistake: Treating a partial slab as filling the gap.*
+  <details><summary>Explain more</summary>
+
+  A partial slab always gives less than κC₀. Some of the field still sits in air.
+
+  </details>
+
+**Step by step**
+
+1. **Split it into two capacitors.** The slab half and the air half sit side by side, each with half the area and the full gap. They are in parallel.
+   *Figure (`plates`):* A capacitor with a slab of constant κ filling the whole gap over the bottom half of the plates.
+2. **Find each part and combine.** Each half alone: air $\frac{1}{2}C_0$, slab $\frac{\kappa}{2}C_0$. In parallel they add: $C = \frac{1 + \kappa}{2}C_0 = 2C_0$.
+   *Figure (`cap-circuit`):* The air part and the slab part in parallel.
+3. **Check the range.** The answer, $2C_0$, is between $C_0$ and $\kappa C_0 = 3C_0$.
+
+**Common mistakes**
+
+> **κC₀ is only for a full slab.** Split it into parts.
+>
+> **Side by side: parallel. One after the other: series.**
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Dielectric (filler slab).** *Simply:* A sheet of plastic slid between the plates. Its atoms lean (polarize) and weaken the push between the plates, so the plates can hold more charge for the same voltage. *In physics:* A dielectric with constant $\kappa \ge 1$ multiplies the capacitance: $C = \kappa C_0$. With the battery disconnected, $Q$ is fixed, so $V$ drops by $\kappa$.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Why splitting works: the boundary between slab and air lies along the field (parallel) or across it (series), so each part behaves like its own capacitor. **Limiting case:** κ = 1 gives back C₀. **Units check:** the answer is a multiple of C₀.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor has capacitance $C_0$ with air between its plates. A slab with dielectric constant $\kappa = 2$ is slid in. It fills the whole gap but covers only half the plate area, as shown. What is the new capacitance?
+
+A. $\frac{1}{2}C_0$
+B. $\frac{4}{3}C_0$
+C. $\frac{3}{2}C_0$ ✓
+D. $2C_0$
+
+
+**Remix B**
+
+A parallel-plate capacitor has capacitance $C_0$ with air between its plates. A slab with dielectric constant $\kappa = 2$ is slid in. It fills the whole gap but covers only half the plate area, as shown. What is the new capacitance?
+
+A. $\frac{1}{2}C_0$
+B. $\frac{4}{3}C_0$
+C. $\frac{3}{2}C_0$ ✓
+D. $2C_0$
+
+
+</details>
+
+---
+
+## em-l10-bound: Bound charge on a dielectric
+
+Unit 10 · difficulty 3 · format: symbolic · 8 different remixes in 40 tries
+
+**Figure** (`plates`): A capacitor filled with a dielectric slab; thin layers of opposite bound charge sit on the slab's faces next to each plate.
+
+A parallel-plate capacitor's plates carry charge densities $+\sigma$ and $-\sigma$, and the battery has been removed. A slab with dielectric constant $\kappa = 4$ fills the gap. Its molecules line up, leaving bound charge on its two faces, as shown. What is the size of the bound charge density on each face?
+
+A. $\frac{1}{4}\sigma$
+B. $\frac{3}{4}\sigma$ ✓
+C. $\sigma$
+D. $3\sigma$
+
+**Hint:** The slab divides the field by κ. What net charge density would give that field?
+
+**The big idea:** A dielectric polarizes, putting bound charge on its faces that cancels part of the plates' charge and weakens the field.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Put a crowd between two magnets and everyone turns a little. The turned crowd partly blocks the magnets. A dielectric weakens the field the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. That is what is left after the bound charge cancels part of the plates' charge.** $\frac{\sigma}{4}$ is the net charge density the field sees. The bound charge is the part that was cancelled: $\sigma - \frac{\sigma}{4} = \frac{3}{4}\sigma$. *Mistake: Mixing up bound charge and what is left over.*
+  <details><summary>Explain more</summary>
+
+  Write net = plate charge − bound charge, then solve for the bound charge.
+
+  </details>
+- **B. The bound charge cancels just enough of the plates' charge to cut the field by kappa.** Right. The field drops from $\frac{\sigma}{\varepsilon_0}$ to $\frac{\sigma}{\kappa\varepsilon_0}$, so the net charge the field sees is $\frac{\sigma}{\kappa}$. The bound charge makes up the rest: $\sigma - \frac{\sigma}{4} = \frac{3}{4}\sigma$.
+  <details><summary>Explain more</summary>
+
+  The bound charge is always less than the plates' own charge, so the field is weakened but never reversed.
+
+  </details>
+- **C. If the bound charge matched the plates exactly, the field in the slab would be zero.** Equal bound charge would cancel the field entirely, as in a metal. A dielectric only weakens the field by $\kappa = 4$, so the bound charge is $\frac{3}{4}\sigma$. *Mistake: Thinking symmetry cancels everything.*
+  <details><summary>Explain more</summary>
+
+  A metal is like a dielectric with κ → ∞: then the bound charge does approach σ.
+
+  </details>
+- **D. Bound charge bigger than the plates' charge would flip the field inside the slab.** This is larger than $\sigma$. Then the net charge would change sign and the field in the slab would point backward. The bound charge is $\sigma\left(1 - \frac{1}{4}\right) = \frac{3}{4}\sigma$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check against the limits: κ = 1 (no slab) must give no bound charge, and large κ must approach σ.
+
+  </details>
+
+**Step by step**
+
+1. **Find the field without the slab.** With only the plates, $E_0 = \frac{\sigma}{\varepsilon_0}$.
+   *Figure (`plates`):* The capacitor without the slab.
+2. **Find the field with the slab.** The slab divides it by $\kappa$: $E = \frac{\sigma}{4\varepsilon_0}$. So the net charge density the field sees is $\frac{\sigma}{4}$.
+   *Figure (`plates`):* A capacitor filled with a dielectric slab; thin layers of opposite bound charge sit on the slab's faces next to each plate.
+3. **Find the bound charge.** Net = plates − bound: $\frac{\sigma}{4} = \sigma - \sigma_b$, so $\sigma_b = \frac{3}{4}\sigma$.
+
+**Common mistakes**
+
+> **σ/κ is what is left.** The bound charge is the part cancelled.
+>
+> **A dielectric only weakens the field.** Only a metal cancels it.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Dielectric (filler slab).** *Simply:* A sheet of plastic slid between the plates. Its atoms lean (polarize) and weaken the push between the plates, so the plates can hold more charge for the same voltage. *In physics:* A dielectric with constant $\kappa \ge 1$ multiplies the capacitance: $C = \kappa C_0$. With the battery disconnected, $Q$ is fixed, so $V$ drops by $\kappa$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+- **Polarize.** *Simply:* Each atom's electrons lean a little toward one side, like people on a bus leaning when it turns. Nobody leaves their seat. *In physics:* A nearby charge shifts the electrons in each molecule slightly, making tiny plus-and-minus pairs. The object's total charge stays zero.
+
+**Going deeper**
+
+Why the faces: inside the slab, the lined-up molecules' ends cancel each other. Only the layers at the two faces are left uncancelled. **Limiting cases:** κ = 1 gives zero; large κ approaches σ. **Units check:** a charge density, C/m².
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor's plates carry charge densities $+\sigma$ and $-\sigma$, and the battery has been removed. A slab with dielectric constant $\kappa = 3$ fills the gap. Its molecules line up, leaving bound charge on its two faces, as shown. What is the size of the bound charge density on each face?
+
+A. $\frac{1}{3}\sigma$
+B. $\frac{2}{3}\sigma$ ✓
+C. $\sigma$
+D. $2\sigma$
+
+
+**Remix B**
+
+A parallel-plate capacitor's plates carry charge densities $+\sigma$ and $-\sigma$, and the battery has been removed. A slab with dielectric constant $\kappa = 3$ fills the gap. Its molecules line up, leaving bound charge on its two faces, as shown. What is the size of the bound charge density on each face?
+
+A. $\frac{1}{3}\sigma$
+B. $\frac{2}{3}\sigma$ ✓
+C. $\sigma$
+D. $2\sigma$
+
+
+</details>
+
+---
+
+## em-l10-reconnect: Sharing charge between two capacitors
+
+Unit 10 · difficulty 2 · format: number · 22 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): Two capacitors, C_1 and C_2, connected to each other with no battery.
+
+Capacitor $C_1 = 4\ \mu\text{F}$ is charged to $12$ V and disconnected from its battery. It is then connected across an uncharged capacitor $C_2 = 2\ \mu\text{F}$, as shown. What is the final voltage across them?
+
+A. $4\ \text{V}$
+B. $6\ \text{V}$
+C. $8\ \text{V}$ ✓
+D. $12\ \text{V}$
+
+**Hint:** The total charge stays the same. In the end, both share one voltage.
+
+**The big idea:** When a charged capacitor is joined to an uncharged one, the charge is conserved and both end at one shared voltage.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Connect a full water tank to an empty one with a pipe. Water flows until both levels match. The total water stays the same.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This puts the second capacitance on top; the charge started on the first.** This uses $\frac{C_2V_0}{C_1 + C_2}$. The charge to share came from $C_1$, so $V = \frac{C_1V_0}{C_1 + C_2} = 8$ V. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check a limit: if C₂ were tiny, almost no charge would leave C₁, and the voltage should stay near the starting value.
+
+  </details>
+- **B. Halving the voltage only happens when the two capacitors are equal.** This halves the voltage. The charge spreads in proportion to capacitance, not equally: $V = \frac{C_1V_0}{C_1 + C_2} = 8$ V. *Mistake: Splitting the voltage equally.*
+  <details><summary>Explain more</summary>
+
+  Bigger capacitors take a bigger share of the charge at the same voltage, since Q = CV.
+
+  </details>
+- **C. The charge is conserved and spreads until both capacitors have the same voltage.** Right. $Q = C_1V_0 = (4)(12) = 48\ \mu\text{C}$ is conserved. Connected, they share one voltage and act like 4 + 2 = 6 μF, so $V = \frac{48}{6} = 8$ V.
+  <details><summary>Explain more</summary>
+
+  Some energy is lost as heat in the wires while charge flows, even though the charge itself is conserved.
+
+  </details>
+- **D. Charge flows onto the uncharged capacitor, so the voltage must drop.** This keeps the starting voltage. Once connected, charge flows onto $C_2$, so less is left on $C_1$ and its voltage drops to $8$ V. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  The voltage stays at its starting value only if a battery holds it there. Here the battery was disconnected.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge to share.** $Q = C_1V_0 = (4\ \mu\text{F})(12\ \text{V}) = 48\ \mu\text{C}$.
+   *Figure (`plates`):* C_1 charged, with its battery unhooked.
+2. **Share it at one voltage.** Joined, they are in parallel: $C = 4 + 2 = 6\ \mu\text{F}$, holding the same 48 μC.
+   *Figure (`cap-circuit`):* Two capacitors, C_1 and C_2, connected to each other with no battery.
+3. **Find the voltage.** $V = \frac{Q}{C} = \frac{48}{6} = 8$ V.
+
+**Common mistakes**
+
+> **Shares go by capacitance.** Equal only for equal capacitors.
+>
+> **No battery holds the voltage.** It drops as charge spreads.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+
+**Going deeper**
+
+Why energy is lost: before, $U = \frac{Q^2}{2C_1}$; after, $\frac{Q^2}{2(C_1 + C_2)}$, which is smaller. The difference heats the wires. **Limiting case:** $C_2 \to 0$ leaves 12 V. **Units check:** μC ÷ μF = V.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Capacitor $C_1 = 3\ \mu\text{F}$ is charged to $24$ V and disconnected from its battery. It is then connected across an uncharged capacitor $C_2 = 2\ \mu\text{F}$, as shown. What is the final voltage across them?
+
+A. $9.6\ \text{V}$
+B. $12\ \text{V}$
+C. $14.4\ \text{V}$ ✓
+D. $24\ \text{V}$
+
+
+**Remix B**
+
+Capacitor $C_1 = 4\ \mu\text{F}$ is charged to $30$ V and disconnected from its battery. It is then connected across an uncharged capacitor $C_2 = 6\ \mu\text{F}$, as shown. What is the final voltage across them?
+
+A. $12\ \text{V}$ ✓
+B. $15\ \text{V}$
+C. $18\ \text{V}$
+D. $30\ \text{V}$
 
 
 </details>

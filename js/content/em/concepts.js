@@ -98,4 +98,7 @@ export const CONCEPTS = {
   acceleration: { term: 'Acceleration from a force', word: /accelerat/i,
     kid: 'Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass.',
     real: 'Newton\'s second law: $a = \\frac{F}{m}$. In a field, $F = qE$, so $a = \\frac{qE}{m}$.' },
+  combining: { term: 'Capacitors in series and parallel', word: /in series|in parallel|equivalent capacitance/i,
+    kid: 'Side by side, two buckets hold more water together. One after another, they act like one smaller bucket.',
+    real: 'Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$. This is the opposite of resistors.' },
 };

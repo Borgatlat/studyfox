@@ -260,6 +260,10 @@ function platesOne(x, p, w = W) {
   let s = `<rect x="${L - 6}" y="${top}" width="6" height="${bot - top}" class="qf-pos" fill="currentColor"/><rect x="${R}" y="${top}" width="6" height="${bot - top}" class="qf-neg" fill="currentColor"/>`;
   s += label(L - 14, top + 14, '+', { cls: 'qf-pos', weight: 700 }) + label(R + 16, top + 14, '−', { cls: 'qf-neg', weight: 700 });
   if (p.slab) s += `<rect x="${L + 6}" y="${top + 6}" width="${R - L - 12}" height="${bot - top - 12}" rx="3" class="qf-slab" fill="currentColor" opacity=".35"/>`;
+  if (p.part) {
+    const mid = (top + bot) / 2, sx = p.part === 'gap' ? [L + 2, x] : [L + 2, R - 2], sy = p.part === 'gap' ? [top + 2, bot - 2] : [mid, bot - 2];
+    s += `<rect x="${sx[0]}" y="${sy[0]}" width="${sx[1] - sx[0]}" height="${sy[1] - sy[0]}" rx="2" class="qf-slab" fill="currentColor" opacity=".4"/>` + label((sx[0] + sx[1]) / 2, (sy[0] + sy[1]) / 2 + 5, 'κ', { size: 14, weight: 700 });
+  }
   const weak = p.slab && p.field !== 'strong';
   const rows = weak ? [70, 120] : [58, 82, 106, 130];
   rows.forEach((y) => { s += arrow(L + 4, y, R - 4, y, 'qf-acc', 1.6); });
@@ -490,11 +494,43 @@ function sphereR(p) {
   return s;
 }
 
+// A circuit of capacitors. layout: 'series' | 'parallel' | 'mixed' (C_1 in series with C_2 ∥ C_3); labels per capacitor;
+// battery: false for no battery; V: battery label.
+function capCircuit(p) {
+  const L = 40, R = 270, T = 40, B = 160, Y = 100, labs = p.labels || ['C_1', 'C_2'], bat = p.battery !== false;
+  const run = (a, b, gaps, draw) => { let s = '', at = a; for (const [c, h] of [...gaps].sort((u, v) => u[0] - v[0])) { s += draw(at, c - h); at = c + h; } return s + draw(at, b); };
+  const wH = (y, gaps) => run(L, R, gaps, (a, b) => line(a, y, b, y, 1.8));
+  const wV = (x, gaps) => run(T, B, gaps, (a, b) => line(x, a, x, b, 1.8));
+  const capV = (x, lab) => line(x - 4, T - 13, x - 4, T + 13, 3) + line(x + 4, T - 13, x + 4, T + 13, 3) + label(x, T - 20, lab, { italic: true });
+  const capH = (x, lab) => line(x - 13, Y - 4, x + 13, Y - 4, 3) + line(x - 13, Y + 4, x + 13, Y + 4, 3) + label(x + 20, Y + 5, lab, { italic: true, anchor: 'start' });
+  let s = '';
+  if (bat) s += line(L - 14, Y - 4, L + 14, Y - 4, 2) + line(L - 7, Y + 4, L + 7, Y + 4, 4) + (p.V ? label(L - 20, Y + 5, p.V, { italic: true, anchor: 'end' }) : '');
+  s += wV(L, bat ? [[Y, 4]] : p.layout === 'parallel' ? [[Y, 4]] : []);
+  if (p.layout === 'series') {
+    const xs = labs.map((_, i) => L + ((R - L) * (i + 1)) / (labs.length + 1));
+    s += wH(T, xs.map((x) => [x, 4])) + wH(B, []) + wV(R, []) + xs.map((x, i) => capV(x, labs[i])).join('');
+  } else if (p.layout === 'mixed') {
+    s += wH(T, [[120, 4]]) + wH(B, []) + capV(120, labs[0]) + [195, R].map((x, i) => wV(x, [[Y, 4]]) + capH(x, labs[i + 1])).join('');
+  } else {
+    const xs = bat ? labs.map((_, i) => L + ((R - L) * (i + 1)) / labs.length) : [L, R];
+    s += wH(T, []) + wH(B, []) + xs.map((x, i) => (x === L ? '' : wV(x, [[Y, 4]])) + capH(x, labs[i])).join('');
+  }
+  return s;
+}
+// A metal sphere of radius a inside a concentric thin shell of radius b.
+function shells(p) {
+  const cx = 150, cy = 100, a = 34, b = 80, t = (-35 * Math.PI) / 180, u = (215 * Math.PI) / 180;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${b}" fill="none" class="qf-neg" stroke="currentColor" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${a}" class="qf-pos" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="2"/>`;
+  s += line(cx, cy, cx + a * Math.cos(t), cy + a * Math.sin(t), 1.4) + label(cx + 0.5 * a * Math.cos(t) + 4, cy + 0.5 * a * Math.sin(t) - 6, p.a || 'a', { italic: true });
+  s += line(cx, cy, cx + b * Math.cos(u), cy + b * Math.sin(u), 1.4) + label(cx + 0.6 * b * Math.cos(u) - 4, cy + 0.6 * b * Math.sin(u) - 6, p.b || 'b', { italic: true });
+  return s + label(cx, cy + 6, '+Q', { size: 12, weight: 700 }) + label(cx + b * 0.78 + 10, cy - b * 0.78, '−Q', { size: 12, weight: 700, anchor: 'start' });
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
-  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR,
+  'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 

@@ -32,4 +32,12 @@
   - Lesson 5: inside and outside a charged ball, two charged sheets, a ball with changing charge density.
 - New figure kinds: ring, rod-point, flux-surface, gauss-surface, cube, sheets, sphere-r; the plates figure can show a particle.
 - New key ideas: flux, Gauss's law, charge density, integral, acceleration. New mistakes: wrong-mass, wrong-limits, outside-counts, whole-flux, inside-like-point, flux-angle, closed-zero, sheet-conductor, assume-uniform.
-- Still to write: more questions for lessons 1, 7, 9 and 10 (capacitors, stored energy, series/parallel, dielectrics).
+- Still to write: more questions for lessons 1 and 7.
+
+## E&M lesson 9–10 questions (capacitors, dielectrics)
+- `js/content/em/unit10-lessons.js` adds 10 original questions (not twins):
+  - Lesson 9: plate area and gap, stored energy, pulling plates apart (battery connected or unhooked), field between charged plates, spherical capacitor.
+  - Lesson 10: a mixed series/parallel circuit, voltage split in series, a slab filling half the gap or half the area, bound charge or field in a slab, sharing charge between two capacitors.
+- New figure kinds: cap-circuit (series, parallel, mixed; with or without a battery) and shells; the plates figure can show a half slab (`part: 'gap' | 'area'`).
+- New key idea: combining (series and parallel). New mistakes: no-half, energy-is-charge, one-plate, flat-plates, isolated-sphere, swap-rules, one-rule, equal-split, fills-all, bound-free.
+- Where choices are sorted by size, wrong answers vary between versions so the right answer is not always in the same place.
