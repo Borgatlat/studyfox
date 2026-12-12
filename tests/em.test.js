@@ -150,10 +150,21 @@ test('toBank keeps remix seeds and every template has gold', () => {
 });
 
 const { readFileSync } = await import('node:fs');
-const { lessonsSql, questionsSql } = await import('../tools/gen-em-sql.mjs');
-test('the Supabase files for Units 8-10 match the lessons and questions here', () => {
-  const read = (n) => readFileSync(new URL(`../supabase/em_units_8_10_${n}.sql`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  assert.ok(read('lessons') === lessonsSql && read('questions') === questionsSql, 'run: node tools/gen-em-sql.mjs');
+const { lessonsSql } = await import('../tools/gen-em-sql.mjs');
+test('the Supabase file for Units 8-10 matches the lessons here', () => {
+  const sql = readFileSync(new URL('../supabase/em_units_8_10_lessons.sql', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(sql === lessonsSql, 'run: node tools/gen-em-sql.mjs');
+});
+const { applyContent } = await import('../js/content/live.js');
+const { getCourse } = await import('../js/content/courses.js');
+test('blocks_v2 wins over blocks and the quick check; a lesson without it is unchanged', () => {
+  const check = { q: 'q', choices: ['a', 'b'], answer: 0, why: '' }, one = [{ type: 'text', html: '1' }], two = [{ type: 'text', html: '2' }];
+  const row = (id, x) => ({ course_id: 'c', id, sort: 0, title: id, mins: 1, body: '', check, ...x });
+  applyContent({ courses: [{ id: 'c', sort: 0, title: 'C' }], lessons: [row('new', { blocks: one, blocks_v2: two }), row('old', { blocks: one }), row('short', { blocks_v2: null })] });
+  const [a, b, c] = getCourse('c').lessons;
+  assert.deepEqual(a.blocks, two); assert.equal(a.check, undefined);
+  assert.deepEqual(b.blocks, one); assert.deepEqual(b.check, check);
+  assert.equal(c.blocks, undefined); assert.deepEqual(c.check, check);
 });
 
 if (fails.length) { console.log(`\n${fails.length} failed.`); process.exit(1); }

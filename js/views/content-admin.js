@@ -122,6 +122,7 @@ async function lessonEditor(host, courseId, lessonId) {
   const isNew = !lessonId;
   const l = isNew ? { id: '', title: '', mins: 5, body: '', check: null, practice: null, desmos: null, blocks: null, hidden: false } : (await c.from('lessons').select('*').eq('course_id', courseId).eq('id', lessonId).single()).data;
   if (!l) { host.innerHTML = '<p class="muted">Lesson not found.</p>'; return; }
+  const v2 = Array.isArray(l.blocks_v2) && l.blocks_v2.length > 0; // saved back where it came from (see js/content/live.js)
   const k = l.check || { q: '', choices: ['', '', '', ''], answer: 0, why: '' };
   host.innerHTML = `<a class="small" href="#/admin/content?course=${courseId}">${icon('left')} Back to course</a>
     <div class="card stack">
@@ -155,7 +156,7 @@ async function lessonEditor(host, courseId, lessonId) {
     <div class="row gap wrap"><button class="btn primary lg" id="save">${isNew ? 'Create lesson' : 'Save lesson'}</button>${isNew ? '' : '<button class="btn ghost danger-text" id="del">Delete lesson</button>'}</div>`;
   const preview = () => { $('#preview', host).innerHTML = tex(val(host, '#body')); };
   preview();
-  const blocksEd = mountBlockEditor($('#blocksEd', host), l);
+  const blocksEd = mountBlockEditor($('#blocksEd', host), v2 ? { ...l, blocks: l.blocks_v2 } : l);
   $('#body', host).addEventListener('input', preview);
   $('#title', host).addEventListener('input', (e) => { if (isNew) $('#lid', host).value = slug(e.target.value); });
   $('#save', host).onclick = async () => {
@@ -168,7 +169,7 @@ async function lessonEditor(host, courseId, lessonId) {
     const row = {
       course_id: courseId, id: slug(val(host, '#lid')), title: val(host, '#title').trim(), mins: +val(host, '#mins') || 5, body: val(host, '#body'),
       check, practice: pr.length >= 2 ? { test: pr[0].toUpperCase(), section: pr[1], ...(pr.length > 2 ? { skills: pr.slice(2) } : {}) } : null,
-      desmos: desmos.length ? desmos : null, hidden: $('#hidden', host).checked, blocks: blocksEd.get(),
+      desmos: desmos.length ? desmos : null, hidden: $('#hidden', host).checked, [v2 ? 'blocks_v2' : 'blocks']: blocksEd.get(),
     };
     if (!row.title || !row.id) return toast('Add a title.', 'bad');
     const probs = blocksEd.problems();

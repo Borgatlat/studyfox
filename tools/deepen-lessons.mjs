@@ -59,11 +59,13 @@ async function draft(lesson, course) {
   throw new Error('Claude API kept failing; try again later.');
 }
 
+// Lessons with blocks_v2 are already interactive (the column exists once supabase/em_units_8_10_lessons.sql has run).
+const v2 = await rest('lessons?select=blocks_v2&limit=1').then(() => '&blocks_v2=is.null', () => '');
 const courses = await rest(`courses?select=id,title${COURSE ? `&id=eq.${encodeURIComponent(COURSE)}` : ''}&order=sort`);
 let done = 0;
 for (const course of courses) {
   if (done >= LIMIT) break;
-  const lessons = await rest(`lessons?select=course_id,id,title,body,check&course_id=eq.${course.id}&blocks=is.null&hidden=eq.false&order=sort`);
+  const lessons = await rest(`lessons?select=course_id,id,title,body,check&course_id=eq.${course.id}&blocks=is.null${v2}&hidden=eq.false&order=sort`);
   for (const l of lessons) {
     if (done >= LIMIT) break;
     process.stdout.write(`${course.id}/${l.id} ... `);

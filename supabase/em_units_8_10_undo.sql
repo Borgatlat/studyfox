@@ -1,8 +1,8 @@
--- Undo for em_units_8_10_lessons.sql and em_units_8_10_questions.sql. Only run this to go back.
--- It restores the six short E&M lessons as they were on the live site on 2026-12-12, then deletes the 8 added lessons and
--- the added practice questions. The older questions, other courses and student progress are not touched.
+-- Undo for em_units_8_10_lessons.sql. Only run this to go back.
+-- It restores the six short E&M lessons as they were on the live site on 2026-12-12 and deletes the 8 added lessons.
+-- Questions, other courses and student progress are not touched. The empty blocks_v2 column stays; it does no harm.
 begin;
-update public.lessons l set sort = x.sort, title = x.title, mins = x.mins, body = x.body, "check" = x."check", blocks = null
+update public.lessons l set sort = x.sort, title = x.title, mins = x.mins, body = x.body, "check" = x."check", blocks_v2 = null
 from jsonb_to_recordset('[
 {"id": "gauss", "sort": 0, "title": "Electric charges, fields, and Gauss''s law", "mins": 9, "body": "\n<p>The exam: 40 multiple-choice questions (80 min, 50%) and 4 free-response questions (100 min, 50%).</p>\n<ul>\n  <li><b>Continuous charge:</b> $\\vec{E} = \\int \\frac{k\\,dq}{r^2}\\hat{r}$. Use linear ($\\lambda$), surface ($\\sigma$), or volume ($\\rho$) charge density.</li>\n  <li><b>Gauss''s law:</b> $\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$. Pick a symmetric Gaussian surface (sphere, cylinder, pillbox).</li>\n  <li><b>Results:</b> outside a sphere of charge, $E = \\frac{kQ}{r^2}$. A long line of charge: $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$. An infinite sheet: $E = \\frac{\\sigma}{2\\varepsilon_0}$.</li>\n  <li>Inside a uniformly charged solid sphere, E grows linearly with r.</li>\n</ul>", "check": {"q": "What is the electric field inside a charged hollow conducting sphere?", "why": "A Gaussian surface inside encloses no charge, so by symmetry E = 0.", "answer": 1, "choices": ["$\\frac{kQ}{r^2}$", "Zero", "Infinite", "$\\frac{kQ}{R^2}$"]}},
 {"id": "potential", "sort": 1, "title": "Electric potential", "mins": 8, "body": "\n<ul>\n  <li>$\\Delta V = -\\int \\vec{E} \\cdot d\\vec{r}$ and $E_x = -\\frac{dV}{dx}$.</li>\n  <li>For a point charge: $V = \\frac{kq}{r}$ (zero at infinity). Potential is a scalar, so add contributions without vectors.</li>\n  <li>Continuous distributions: $V = \\int \\frac{k\\,dq}{r}$.</li>\n  <li>Work by the field: $W = -q\\Delta V$; potential energy of two charges $U = \\frac{kq_1q_2}{r}$.</li>\n</ul>\n<div class=\"worked\"><b>Example</b><p>If $V(x) = 3x^2$ volts, then $E_x = -\\frac{dV}{dx} = -6x$ V/m.</p></div>", "check": {"q": "If $V(x) = 5x^3$, what is $E_x$?", "why": "$E_x = -\\frac{dV}{dx} = -15x^2$.", "answer": 1, "choices": ["$15x^2$", "$-15x^2$", "$-5x^3$", "$\\frac{5}{4}x^4$"]}},
@@ -14,10 +14,4 @@ from jsonb_to_recordset('[
 where l.course_id = 'ap-physics-c-em' and l.id = x.id;
 
 delete from public.lessons where course_id = 'ap-physics-c-em' and id in ('coulomb', 'point-fields', 'continuous-charge', 'gauss-symmetry', 'potential-shapes', 'conductors-equilibrium', 'charging', 'dielectrics');
-
-do $$ begin -- the extra column only exists if the questions file was run
-  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'ap_questions' and column_name = 'extra') then
-    execute $q$delete from public.ap_questions where course_id = 'ap-physics-c-em' and extra->>'template' like 'em-%'$q$;
-  end if;
-end $$;
 commit;

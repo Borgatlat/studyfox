@@ -759,19 +759,21 @@ None yet.
 - **Browser check:** all eight load at 375 px (light) and 1280 px (dark), with no sideways scroll. Two were checked mid-video.
   Not checked: full screen, a real phone, the logged-in route. **Not live yet**, like the lessons.
 
-## Supabase files for E&M Units 8-10 (Dec 12)
+## Supabase file for E&M Units 8-10 (Dec 12)
 
-Nothing has been run on the live database. `tools/gen-em-sql.mjs` writes the first two files; a test fails if they're out of date.
+Nothing has been run on the live database. The iOS app is already out, and installed versions read the same database, so the file
+is built to be safe for them.
 
-1. **Deploy the new site first.** The current live code can't show the new lesson blocks or question diagrams.
-2. In the Supabase SQL editor (StudyFox project), run `supabase/em_units_8_10_lessons.sql`: 14 lessons, 11 interactive.
-3. Run `supabase/em_units_8_10_questions.sql`: 103 new questions, 265 in all. It adds the `extra` column, so `question_extra.sql`
-   isn't needed separately.
-4. Run `npm run seo` and deploy again, so the new lessons get their own search pages.
+1. Deploy the new site.
+2. In the Supabase SQL editor (StudyFox project), run `supabase/em_units_8_10_lessons.sql`. It ends with 14 lessons, 11 interactive.
+3. Run `npm run seo` and deploy again, so the new lessons get their own search pages.
 
-- **To go back:** `supabase/em_units_8_10_undo.sql` restores the six lessons as they were live on Dec 12 and removes what was added.
-- **Tested** on a local Postgres with a copy of the live E&M rows: run twice, loaded through the site's own code, then undone.
-- **Duplicates fixed:** the site also has these questions built in. `withLocal` now matches the Supabase copy by
-  `extra.template` and keeps the built-in id, so each shows once and progress carries over.
-- **iOS app:** versions already installed read the same database. They can't show the new lesson blocks and weren't tested with
-  them. The next build leaves out questions that need a diagram. Not type-checked.
+- **New column `lessons.blocks_v2`:** holds the full lessons. The new site and the next app build use it first; installed apps
+  ignore it and show the short text. The old quick checks stay for them. In Admin, these lessons save back to `blocks_v2`.
+- **Use `blocks_v2` for any lesson** with a simulation, a diagram, one of our own videos, or steps with pictures. In `blocks`,
+  those could break installed apps.
+- **The 103 questions aren't in the database.** Every one has a diagram, which the app can't draw. The website has them built in,
+  and its question counts now include them. Put them in Supabase only once an app that draws diagrams has replaced the old one.
+- **To go back:** `supabase/em_units_8_10_undo.sql` restores the six lessons as they were live on Dec 12.
+- **Tested** on a local Postgres with a copy of the live E&M rows: run twice, read by the new site's code and by the code on `main`
+  (which the installed app is assumed to match), then undone. Not tested on a phone.

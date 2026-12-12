@@ -26,7 +26,7 @@ const client = () => (cloudEnabled ? db() : null);
 // Mock mode (localhost) uses a small sample bank; the real bank lives in StudyFox's Supabase.
 export const apCounts = () => (DATA_MODE === 'mock' ? Promise.resolve(mockApCounts()) : bankCounts(client())).then((c) => {
   const out = { ...c }, em = { ...(out[EM_COURSE] || {}) };
-  if (!Object.keys(em).length) for (const q of withLocal(EM_COURSE, [])) em[q.unit] = (em[q.unit] || 0) + 1;
+  for (const q of withLocal(EM_COURSE, [])) em[q.unit] = (em[q.unit] || 0) + 1;
   out[EM_COURSE] = em;
   return out;
 });

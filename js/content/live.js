@@ -17,11 +17,14 @@ export const live = { version: '', questions: [], hidden: new Set(), loaded: fal
 const listeners = new Set();
 export const onContent = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 
+// blocks_v2 holds lessons that use block types the first iOS app can't show. It wins over blocks; that app ignores it and
+// shows the short body and quick check, which an interactive lesson doesn't need.
+const blocksOf = (r) => [r.blocks_v2, r.blocks].find((b) => Array.isArray(b) && b.length);
 const lessonFrom = (r) => ({
   id: r.id, title: r.title, mins: r.mins, body: r.body,
-  ...(r.check ? { check: r.check } : {}), ...(r.practice ? { practice: r.practice } : {}),
+  ...(r.check && !r.blocks_v2?.length ? { check: r.check } : {}), ...(r.practice ? { practice: r.practice } : {}),
   ...(r.desmos ? { desmos: r.desmos } : {}), ...(r.desmos_bounds ? { desmosBounds: r.desmos_bounds } : {}),
-  ...(Array.isArray(r.blocks) && r.blocks.length ? { blocks: r.blocks } : {}),
+  ...(blocksOf(r) ? { blocks: blocksOf(r) } : {}),
 });
 
 /** Replace the in-memory content with a downloaded copy. Arrays are updated in place so every importer sees it. */
