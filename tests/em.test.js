@@ -42,6 +42,9 @@ test('every template gold question is in the E&M bank, and server copies with th
   assert.equal(all.filter((q) => q.id === EM_LOCAL[0].id).length, 1);
   assert.equal(all.find((q) => q.id === EM_LOCAL[0].id).stem, 'server copy');
   assert.equal(withLocal('ap-physics-1', server), server);
+  // Once the questions are in Supabase they have number ids: no duplicates, and the built-in ids stay.
+  const pushed = withLocal(EM_COURSE, EM_LOCAL.map((q, i) => ({ ...q, id: 5000 + i })));
+  assert.deepEqual(pushed.map((q) => q.id), EM_LOCAL.map((q) => q.id));
 });
 test('a bank question lines up its extra parts with its choices and steps', () => {
   for (const q of EM_LOCAL) {
@@ -144,6 +147,13 @@ test('toBank keeps remix seeds and every template has gold', () => {
   assert.equal(TEMPLATES.length, GOLD.length);
   assert.equal(toBank(GOLD[0], 7).extra.seed, 7);
   assert.equal(toBank(GOLD[0]).extra.seed, null);
+});
+
+const { readFileSync } = await import('node:fs');
+const { lessonsSql, questionsSql } = await import('../tools/gen-em-sql.mjs');
+test('the Supabase files for Units 8-10 match the lessons and questions here', () => {
+  const read = (n) => readFileSync(new URL(`../supabase/em_units_8_10_${n}.sql`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(read('lessons') === lessonsSql && read('questions') === questionsSql, 'run: node tools/gen-em-sql.mjs');
 });
 
 if (fails.length) { console.log(`\n${fails.length} failed.`); process.exit(1); }

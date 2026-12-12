@@ -4,9 +4,10 @@ import { contentClient } from './cloud';
 import { apCounts as counts, apQuestions as questions, esc } from './shared';
 import type { Q } from './types';
 
-export type APRow = { id: number; unit: string; concept: string; difficulty: 1 | 2 | 3; stem: string; choices: string[]; answer: number; expl: string };
+export type APRow = { id: number; unit: string; concept: string; difficulty: 1 | 2 | 3; stem: string; choices: string[]; answer: number; expl: string; steps?: string[] | null; extra?: { figure?: unknown } | null };
 export const loadAPCounts = (): Promise<Record<string, Record<string, number>>> => counts(contentClient());
-export const loadAP = (cid: string): Promise<APRow[]> => questions(contentClient(), cid);
+// The app can't draw question diagrams yet, so questions that need one are left out.
+export const loadAP = (cid: string): Promise<APRow[]> => questions(contentClient(), cid).then((qs: APRow[]) => qs.filter((q) => !q.extra?.figure));
 
 // AP fields are plain text with $...$ math and \$ for a literal dollar sign; Rich expects HTML.
 const html = (s: string) => esc(s).replace(/\\\$/g, '&#36;').replace(/\n/g, '<br>');
@@ -14,7 +15,7 @@ const html = (s: string) => esc(s).replace(/\\\$/g, '&#36;').replace(/\n/g, '<br
 /** An AP row as a Q for QuestionView. The original row rides along so results can be recorded. */
 export const apQ = (r: APRow): Q & { ap: APRow } => ({
   id: 'ap' + r.id, uid: 'ap' + r.id, key: 'ap', test: 'SAT', section: 'ap', domain: r.unit, skill: r.concept || r.unit, difficulty: r.difficulty,
-  type: 'mc', passage: '', figure: '', stem: html(r.stem), choices: r.choices.map(html), answer: r.answer, expl: html(r.expl), ap: r,
+  type: 'mc', passage: '', figure: '', stem: html(r.stem), choices: r.choices.map(html), answer: r.answer, expl: html(r.expl || (r.steps || []).join('\n').replace(/\*\*/g, '')), ap: r,
 });
 
 export type APSession = { cid: string; title: string; rows: APRow[] };

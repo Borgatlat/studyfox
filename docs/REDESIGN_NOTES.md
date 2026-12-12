@@ -758,3 +758,20 @@ None yet.
 - **iOS app:** `LessonPlayer.tsx` has code to play them from studyfox.org. It hasn't been run or type-checked.
 - **Browser check:** all eight load at 375 px (light) and 1280 px (dark), with no sideways scroll. Two were checked mid-video.
   Not checked: full screen, a real phone, the logged-in route. **Not live yet**, like the lessons.
+
+## Supabase files for E&M Units 8-10 (Dec 12)
+
+Nothing has been run on the live database. `tools/gen-em-sql.mjs` writes the first two files; a test fails if they're out of date.
+
+1. **Deploy the new site first.** The current live code can't show the new lesson blocks or question diagrams.
+2. In the Supabase SQL editor (StudyFox project), run `supabase/em_units_8_10_lessons.sql`: 14 lessons, 11 interactive.
+3. Run `supabase/em_units_8_10_questions.sql`: 103 new questions, 265 in all. It adds the `extra` column, so `question_extra.sql`
+   isn't needed separately.
+4. Run `npm run seo` and deploy again, so the new lessons get their own search pages.
+
+- **To go back:** `supabase/em_units_8_10_undo.sql` restores the six lessons as they were live on Dec 12 and removes what was added.
+- **Tested** on a local Postgres with a copy of the live E&M rows: run twice, loaded through the site's own code, then undone.
+- **Duplicates fixed:** the site also has these questions built in. `withLocal` now matches the Supabase copy by
+  `extra.template` and keeps the built-in id, so each shows once and progress carries over.
+- **iOS app:** versions already installed read the same database. They can't show the new lesson blocks and weren't tested with
+  them. The next build leaves out questions that need a diagram. Not type-checked.

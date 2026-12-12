@@ -46,9 +46,12 @@ export function practiceFor(mistakeId, n = 5, seed = Date.now() % 100000) {
   return ts.length ? Array.from({ length: n }, (_, i) => toBank(remix(ts[i % ts.length], seed + i), seed + i)) : [];
 }
 
-/** Add the built-in questions to a course's pool (an E&M server copy with the same id replaces the built-in one). */
+/** Add the built-in questions to a course's pool. A server copy of one (same id, or same extra.template once
+ * supabase/em_units_8_10_questions.sql has run) replaces it but keeps the built-in id, so progress carries over. */
 export function withLocal(cid, qs) {
   if (cid !== EM_COURSE) return qs;
+  const ids = new Map(EM_LOCAL.map((q) => [q.extra.template, q.id]));
+  qs = qs.map((q) => (q.extra?.seed == null && ids.has(q.extra?.template) ? { ...q, id: ids.get(q.extra.template) } : q));
   const have = new Set(qs.map((q) => String(q.id)));
   return [...EM_LOCAL.filter((q) => !have.has(String(q.id))).map((q) => ({ ...q })), ...qs];
 }
