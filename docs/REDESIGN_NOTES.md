@@ -809,7 +809,7 @@ is built to be safe for them.
 
 - **Free response is off.** It will start with Mechanics, from questions the owner provides (rewritten as new, original ones). No lesson or
   practice page shows any. The E&M ones and the page that draws them are kept behind `FRQ_ON` in `js/content/em/frq.js`.
-- **`npm start`** (`tools/local.mjs`) runs the site and the AI tutor at http://localhost:8081. The OpenAI key goes in `key.txt`,
+- **`npm start`** (`tools/local.mjs`) runs the site and the AI tutor at http://localhost:8081. The OpenAI key goes in `.env` (or `key.txt`, used in the copy for friends),
   which Git ignores. Only this computer can open the site, other websites can't call the tutor, and `key.txt` can't be opened as a page.
   The daily limits work, but start over when the server restarts. Mock exams still show the sample: they need a real sign-in.
 - **`npm run pack`** makes `../StudyFox-for-friends.zip` with an empty `key.txt`. It stops if it finds a key in any file.

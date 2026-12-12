@@ -1,7 +1,7 @@
 // Run StudyFox on this computer, with the AI tutor:  node tools/local.mjs [port]   (default 8081)
-// The OpenAI key is read from the file key.txt next to index.html (OPENAI_API_KEY=...). It stays in this program: it is never
-// sent to the browser, printed or served as a file. key.txt is read again when it changes, so there's no need to restart.
-// Git ignores key.txt, and tools/pack.mjs leaves it out of the copy for friends.
+// The OpenAI key is read from the file .env (or key.txt) next to index.html (OPENAI_API_KEY=...). It stays in this program: it is never
+// sent to the browser, printed or served as a file. They are read again when they change, so there's no need to restart.
+// Git ignores both files, and tools/pack.mjs leaves them out of the copy for friends.
 // Only this computer can open the site. Without a key everything works, and the tutor shows its sample answer.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -27,22 +27,22 @@ export function fileFor(path, root = ROOT) {
 }
 
 const KEYS = ['OPENAI_API_KEY', 'OPENAI_MODEL', 'FOX_DAILY_LIMIT', 'FOX_IP_LIMIT', 'FOX_GLOBAL_LIMIT'];
-/** key.txt as { NAME: value }. A key pasted on its own line, without the name, works too. */
+/** .env or key.txt as { NAME: value }. A key pasted on its own line, without the name, works too. */
 export function readKeyFile(text) {
   const env = parseEnv(text.replace(/^\uFEFF/, ''));
   if (!env.OPENAI_API_KEY?.trim()) env.OPENAI_API_KEY = text.match(/^\s*(sk-\S+)\s*$/m)?.[1] || '';
   return env;
 }
-let seen = 0;
+let seen = '';
 function loadKey() {
-  const file = join(ROOT, 'key.txt');
-  try {
-    const t = statSync(file).mtimeMs;
-    if (t === seen) return;
-    seen = t;
-    const env = readKeyFile(readFileSync(file, 'utf8'));
-    for (const k of KEYS) { const v = (env[k] || '').trim(); if (v) process.env[k] = v; else delete process.env[k]; }
-  } catch { /* no key.txt: the tutor shows its sample answer */ }
+  // .env is the usual place; key.txt is the easy-to-find one in the copy for friends. .env wins if both have a key.
+  const files = ['.env', 'key.txt'].map((f) => join(ROOT, f));
+  const now = files.map((f) => { try { return statSync(f).mtimeMs; } catch { return 0; } }).join();
+  if (now === seen) return;
+  seen = now;
+  const envs = files.map((f) => { try { return readKeyFile(readFileSync(f, 'utf8')); } catch { return {}; } });
+  const env = envs.find((e) => e.OPENAI_API_KEY?.trim()) || {};
+  for (const k of KEYS) { const v = (env[k] || '').trim(); if (v) process.env[k] = v; else delete process.env[k]; }
 }
 
 // Counts questions in memory, in the shape netlify/lib/limits.mjs expects from Netlify Blobs.
@@ -65,9 +65,9 @@ export function memoryStore() {
 
 // What went wrong at OpenAI, in words the person who added the key can act on.
 const WHY = {
-  401: 'OpenAI didn’t accept the key. Check that the whole key is in key.txt.',
+  401: 'OpenAI didn’t accept the key. Check that the whole key is in your .env file (or key.txt).',
   403: 'OpenAI said this key isn’t allowed to do that. Check the key’s permissions in your OpenAI account.',
-  404: 'This OpenAI account can’t use the tutor’s AI model. Put a model you can use in key.txt, as OPENAI_MODEL=...',
+  404: 'This OpenAI account can’t use the tutor’s AI model. Put a model you can use in .env (or key.txt), as OPENAI_MODEL=...',
   429: 'OpenAI says the account is out of credit or is asking too fast. Check your billing in OpenAI.',
 };
 
@@ -121,5 +121,5 @@ export function serve(port) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = +process.argv[2] || 8081;
   serve(port).on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy. StudyFox may already be open: http://localhost:${port}` : e.message); process.exit(1); })
-    .listen(port, '127.0.0.1', () => { loadKey(); console.log(`StudyFox is running: http://localhost:${port}\nAI tutor: ${process.env.OPENAI_API_KEY ? 'key found in key.txt' : 'no key yet (paste one into key.txt)'}\nClose this window to stop.`); });
+    .listen(port, '127.0.0.1', () => { loadKey(); console.log(`StudyFox is running: http://localhost:${port}\nAI tutor: ${process.env.OPENAI_API_KEY ? 'key found' : 'no key yet (paste one into .env or key.txt)'}\nClose this window to stop.`); });
 }

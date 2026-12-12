@@ -58,7 +58,7 @@ export function deleteChat(id) { localStorage.setItem(CHATS, JSON.stringify(chat
 // ---------- Local demo (localhost only) ----------
 function demoAnswer(q) {
   const t = q.toLowerCase();
-  const note = { type: 'text', md: '_Sample answer: there’s no OpenAI key on this computer yet. Paste one into key.txt, save, and ask again for a real answer._' };
+  const note = { type: 'text', md: '_Sample answer: there’s no OpenAI key on this computer yet. Paste one into .env (or key.txt), save, and ask again for a real answer._' };
   if (/hint/.test(t)) return { lead: 'Here’s a small push.', blocks: [{ type: 'hint', md: 'Which force makes the box speed up along the ramp? Write it in terms of $g$ and $\\theta$ before you plug in numbers.' }, note], followups: ['Another hint', 'Check my answer'], left: DAILY };
   if (/parallel|axis|torque|rotat|roll/.test(t)) {
     return {
