@@ -89,7 +89,7 @@ export function mountLessonPlayer(host, opts) {
       ${hintHTML(b, s)}${s.done && s.ok ? verdict(s) : ''}
       ${s.done && !s.ok ? missHTML(b, x, last, notes[last].why, 0) : ''}
       ${s.done ? `<div class="lx-right">${s.ok ? '' : `<div class="lx-h">${sfIcon('correct', 24)} <b>How to get it right</b></div><p class="lx-you ok"><span>The answer is ${L(b.answer)}</span> ${tex(right.text)}</p>`}
-        ${right.short || notes[b.answer].why ? `<p>${md(rich(right.short || notes[b.answer].why))}</p>` : ''}</div>` : ''}
+        ${right.short || (notes[b.answer].why && notes[b.answer].why !== b.why) ? `<p>${md(rich(right.short || notes[b.answer].why))}</p>` : ''}</div>` : ''}
       ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
       ${s.done && x.extra ? `${fold('Solve it step by step', stepsXHTML(x, rich), !s.ok)}${s.ok && s.tries === 1 ? '' : ideaHTML(x, rich)}` : ''}
       ${parent ? (s.done ? `<div class="lx-more"><span><b>${s.ok ? 'Nice work.' : 'Give it another go.'}</b> You can do as many as you like.</span><button type="button" class="btn ghost sm" data-act="similar">Another one</button></div>` : '') : similarHTML(b, s)}
