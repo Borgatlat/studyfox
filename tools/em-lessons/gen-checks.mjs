@@ -14,6 +14,8 @@ const PICKS = {
   'em-l3-total-charge': 7, 'em-u8-arc-direction': 3, 'em-l3-ring': 7, 'em-l3-gap': 3, // 3 (twin: arc-direction)
   'em-l4-flux-tilt': 3, 'em-l4-gauss-count': 3, 'em-l4-cube': 3, 'em-l4-changing-field': 3, // 4
   'em-l5-which': 3, 'em-l5-line': 3, 'em-l5-ball': 3, 'em-l5-sheets': 7, 'em-l5-density': 7, // 5
+  'em-u9-sign-du': 3, 'em-u9-same-volt': 7, 'em-u9-vx-slope': 3, 'em-u9-speed': 3, 'em-u9-tetra-total': 3, // 6 (all twins)
+  'em-u9-dipole-points': 3, 'em-l7-ring': 7, 'em-l7-shell': 7, 'em-u9-equi-move': 7, 'em-l7-field-from-v': 3, // 7 (twins: dipole-points, equi-move)
 };
 
 /** A template question as a lesson mcq block (js/content/blocks.js). */

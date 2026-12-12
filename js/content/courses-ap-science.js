@@ -5,6 +5,8 @@ import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
 import { EM_FLUX_GAUSS } from './lessons/em-flux-gauss.js';
 import { EM_GAUSS_SYMMETRY } from './lessons/em-gauss-symmetry.js';
+import { EM_POTENTIAL_ENERGY } from './lessons/em-potential-energy.js';
+import { EM_POTENTIAL_SHAPES } from './lessons/em-potential-shapes.js';
 import { EM_CONDUCTORS } from './lessons/em-conductors.js';
 
 export const AP_SCIENCE_COURSES = [
@@ -808,20 +810,9 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
       EM_CONTINUOUS_CHARGE,
       EM_FLUX_GAUSS,
       EM_GAUSS_SYMMETRY,
-      {
-        id: 'potential',
-        title: 'Electric potential',
-        mins: 8,
-        body: `
-<ul>
-  <li>$\\Delta V = -\\int \\vec{E} \\cdot d\\vec{r}$ and $E_x = -\\frac{dV}{dx}$.</li>
-  <li>For a point charge: $V = \\frac{kq}{r}$ (zero at infinity). Potential is a scalar, so add contributions without vectors.</li>
-  <li>Continuous distributions: $V = \\int \\frac{k\\,dq}{r}$.</li>
-  <li>Work by the field: $W = -q\\Delta V$; potential energy of two charges $U = \\frac{kq_1q_2}{r}$.</li>
-</ul>
-${worked('Example', '<p>If $V(x) = 3x^2$ volts, then $E_x = -\\frac{dV}{dx} = -6x$ V/m.</p>')}`,
-        check: { q: 'If $V(x) = 5x^3$, what is $E_x$?', choices: ['$15x^2$', '$-15x^2$', '$-5x^3$', '$\\frac{5}{4}x^4$'], answer: 1, why: '$E_x = -\\frac{dV}{dx} = -15x^2$.' },
-      },
+      // Unit 9: lessons 6-7 (`potential` keeps the old short lesson's id)
+      EM_POTENTIAL_ENERGY,
+      EM_POTENTIAL_SHAPES,
       EM_CONDUCTORS, // the sample interactive lesson (docs/courses/AP_PHYSICS_C_EM.md)
       {
         id: 'conductors',

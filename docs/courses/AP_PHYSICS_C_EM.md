@@ -1,6 +1,6 @@
 # AP Physics C: E&M course plan
 
-Status: **Unit 8 (lessons 1-5) is written and waiting for the owner's review.** Lesson 8 was built first, as the sample
+Status: **Units 8 and 9 (lessons 1-7) are written and waiting for the owner's review.** Lesson 8 was built first, as the sample
 (`js/content/lessons/em-conductors.js`). 103 practice questions cover lessons 1-10. The lessons are at
 `#/learn/ap-physics-c-em/<id>`, with ids `coulomb`, `point-fields`, `continuous-charge`, `gauss` (the old short lesson's id)
 and `gauss-symmetry`.
@@ -89,6 +89,6 @@ Supabase access, so the order is: write the lessons here, the owner reviews them
 
 ## Not done
 
-- Lessons 6, 7, 9 and 10 (Units 9 and 10), and Units 11-13 (lessons and questions).
+- Lessons 9 and 10 (Unit 10), and Units 11-13 (lessons and questions).
 - A teacher's review of the physics.
 - Pushing anything to Supabase.

@@ -10,13 +10,13 @@ const { validateBlock, stepParts, isQuestion, gradeInput } = await import('../js
 const { figure, figurePlain, FIGURE_KINDS } = await import('../js/content/em/figures.js');
 const { checksSource } = await import('../tools/em-lessons/gen-checks.mjs');
 
-const IDS = ['coulomb', 'point-fields', 'continuous-charge', 'gauss', 'gauss-symmetry'];
+const IDS = ['coulomb', 'point-fields', 'continuous-charge', 'gauss', 'gauss-symmetry', 'potential', 'potential-shapes'];
 const course = getCourse('ap-physics-c-em');
 const lessons = IDS.map((id) => course.lessons.find((l) => l.id === id));
 const figuresOf = (b) => [b.figure, ...(b.steps || []).map((s) => s?.figure)].filter(Boolean);
 
-test('unit 8 lessons come first, in order, and old lesson ids still exist', () => {
-  assert.deepEqual(course.lessons.slice(0, 5).map((l) => l.id), IDS);
+test('unit 8 and 9 lessons come first, in order, and old lesson ids still exist', () => {
+  assert.deepEqual(course.lessons.slice(0, IDS.length).map((l) => l.id), IDS);
   for (const id of ['gauss', 'potential', 'conductors-equilibrium', 'conductors', 'circuits', 'magnetic', 'induction']) assert.ok(course.lessons.some((l) => l.id === id), id);
 });
 test('generated checks match the question bank (run node tools/em-lessons/gen-checks.mjs)', () => {
@@ -116,4 +116,30 @@ test('lesson 5 numbers', () => {
   accepts('gauss-symmetry', 17.7e-9 / (2 * e0)); slip('gauss-symmetry', 17.7e-9 / e0);
   // ρ = c/r: add up shells and check the field is c/(2ε₀) at two radii.
   for (const r of [0.2, 0.9]) { let q = 0; const n = 5000; for (let i = 0; i < n; i++) { const s = ((i + 0.5) * r) / n; q += (1 / s) * 4 * PI * s * s * (r / n); } assert.ok(Math.abs(q / (4 * PI * r * r * e0) - 1 / (2 * e0)) < 1e-3 / e0); }
+});
+test('lesson 6 numbers', () => {
+  const e = 1.6e-19, K = e * 200;
+  printed('potential', '= 3.2\\times10^{-17}$ J', 3.2e-17, K); printed('potential', '= 8.4\\times10^6$ m/s', 8.4e6, Math.sqrt((2 * K) / 9.11e-31));
+  printed('potential', 'about 3% of the speed of light', 3, (Math.sqrt((2 * K) / 9.11e-31) / 3e8) * 100, 0.1);
+  accepts('potential', 300 / 0.02); slip('potential', 300 / 2); slip('potential', 300 * 0.02);
+  let dV = 0; const n = 1000; for (let i = 0; i < n; i++) dV -= 200 * (((i + 0.5) * 0.3) / n) * (0.3 / n);
+  printed('potential', '= -9.0$ V', -9, dV);
+  // Pushed away: step the motion forward in time instead of using energy.
+  let x = 0.1, v = 0; const dt = 1e-6, m = 0.01; while (x < 0.3) { v += ((k * 10e-12) / x ** 2 / m) * dt; x += v * dt; }
+  printed('potential', '= 11$ m/s', 11, v); printed('potential', '= 0.90$ J', 0.9, (k * 10e-12) / 0.1); printed('potential', '= 0.30$ J', 0.3, (k * 10e-12) / 0.3);
+  printed('potential', '= -0.63$ J', -0.63, (k * (2 - 3 - 6) * 1e-12) / 0.1);
+});
+test('lesson 7 numbers', () => {
+  const V = (q, r) => (k * q * 1e-9) / r;
+  printed('potential-shapes', '= +180$ V', 180, V(6, 0.3)); printed('potential-shapes', '= -45$ V', -45, V(-2, 0.4)); printed('potential-shapes', '= 135$ V', 135, V(6, 0.3) + V(-2, 0.4));
+  accepts('potential-shapes', V(5, 0.1) + V(-3, 0.3)); slip('potential-shapes', V(5, 0.1) + V(3, 0.3));
+  assert.ok(gradeInput(typed('potential-shapes'), String(Math.round(V(5, 0.01) - V(3, 0.09)))).why, 'squared distances');
+  let rod = 0; const n = 5000; for (let i = 0; i < n; i++) rod += V(2 / n, 0.1 + ((i + 0.5) * 0.2) / n);
+  printed('potential-shapes', '\\ln 3 = 99$ V', 99, rod); printed('potential-shapes', 'would be $180$ V', 180, V(2, 0.1)); printed('potential-shapes', 'would be $60$ V', 60, V(2, 0.3));
+  // Ball: potential at the center from thin shells (each gives k dq / s there), in units of kQ/R.
+  let c = 0; for (let i = 0; i < n; i++) { const s = (i + 0.5) / n; c += (3 * s * s) / n / s; }
+  assert.ok(Math.abs(c - 1.5) < 1e-6);
+  printed('potential-shapes', '\\frac{10}{0.020} = 500$ V/m', 500, 10 / 0.02);
+  // Ring: the field printed in the tip is minus the slope of the printed potential.
+  const ring = (x) => 1 / Math.sqrt(x * x + 1), h = 1e-5; assert.ok(Math.abs(-(ring(0.7 + h) - ring(0.7 - h)) / (2 * h) - 0.7 / (0.49 + 1) ** 1.5) < 1e-8);
 });

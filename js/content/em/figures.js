@@ -566,11 +566,12 @@ function floatBead(p) {
   if (p.arrows) s += arrow(x, y2 - 14, x, y2 - 56, 'qf-acc', 3) + arrow(x, y2 + 14, x, y2 + 56, 'qf-net', 3) + label(x + 28, 40, 'push up', { size: 12, anchor: 'start' }) + label(x + 28, 130, 'weight', { size: 12, anchor: 'start' });
   return s;
 }
-// Equipotential circles around +Q. rings: [{ r (pixels), v: label }]; radius: label for the first ring's radius.
+// Equipotential circles around +Q. rings: [{ r (pixels), v: label, up: label at the upper right, to keep close rings' labels apart }];
+// radius: label for the first ring's radius.
 function equiCircles(p) {
   const cx = 150, cy = 100, rings = p.rings || [{ r: 42, v: '20 V' }, { r: 84, v: '10 V' }];
   let s = charge(cx, cy, '+', 8) + label(cx - 12, cy + 20, '+Q', { size: 11, weight: 600 });
-  for (const g of rings) s += `<circle cx="${cx}" cy="${cy}" r="${r1(g.r)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>` + label(cx + g.r * 0.71 + 5, cy + g.r * 0.71 + 8, g.v, { size: 12, weight: 600, anchor: 'start' });
+  for (const g of rings) s += `<circle cx="${cx}" cy="${cy}" r="${r1(g.r)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>` + label(cx + g.r * 0.71 + 5, g.up ? cy - g.r * 0.71 - 1 : cy + g.r * 0.71 + 8, g.v, { size: 12, weight: 600, anchor: 'start' });
   if (p.radius) { const R = rings[0].r; s += line(cx + 8, cy, cx + R, cy, 1.3) + label(cx + R + 8, cy - 2, p.radius, { size: 12, anchor: 'start' }); }
   return s;
 }

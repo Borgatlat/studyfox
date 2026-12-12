@@ -695,3 +695,19 @@ None yet.
 - **Not live yet:** the live site reads courses from Supabase, so these show only where the built-in copy is used. The
   static pages in `courses/ap-physics-c-em/` weren't regenerated (`npm run seo`); do that when the lessons go live.
 - **[CHECK] for a teacher:** the exam format line in lesson 1 (40 questions in 80 minutes, 4 free response in 100 minutes).
+
+## E&M Unit 9 lessons (Prompt 13, Dec 12)
+
+- **Two interactive lessons** in `js/content/lessons/`: `em-potential-energy` (lesson 6) and `em-potential-shapes` (lesson 7).
+  Same format as Unit 8: opener, plain-words idea, worked examples with pictures, right vs. wrong, checks, recap.
+- **Ids:** lesson 6 replaces the old short lesson under the same id, `potential`, so finished marks stay. Lesson 7 is new:
+  `potential-shapes`.
+- **Checks:** 10 more remixes of bank questions in `em-checks.js`. All five in lesson 6 are twins, and two in lesson 7.
+- **Style fix for every interactive lesson:** callouts, worked examples and "Show me" boxes shared a class name with their
+  wrapper, so padding doubled and worked examples had a light frame in dark mode. Fixed in `css/classes.css`.
+- **Figure kit:** `equi-circles` rings take `up: true` to put a label at the upper right.
+- **Tests:** `tests/em-lessons.test.js` now covers lessons 1-7. The "pushed away" speed is checked by stepping the motion
+  through time, and the rod and ball potentials by adding up pieces.
+- **Browser check:** both played start to finish at 375 px (light) and 1280 px (dark): no console errors, no sideways
+  scroll. The logged-in route and the iOS app weren't opened.
+- **Not live yet**, for the same reasons as Unit 8.
