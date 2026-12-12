@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.930
+Draw an imaginary bubble around a positive charge. Count the field lines that go out: 12.
+
+2
+00:00:06.930 --> 00:00:14.500
+Make the bubble bigger. The field is weaker out there, but the bubble has more area. Still 12 lines.
+
+3
+00:00:14.500 --> 00:00:20.270
+Change its shape. Every line still has to get out somewhere. Still 12.
+
+4
+00:00:20.270 --> 00:00:28.270
+Now move the charge outside. Every line that goes into the bubble also comes out, so the net count is zero.
+
+5
+00:00:28.270 --> 00:00:35.370
+The field at the bubble isn't zero. Lines pass right through it. Only the net count is zero.
+
+6
+00:00:35.370 --> 00:00:43.600
+Put a positive and an equal negative charge inside. Lines that get out bend around and come back in. Net: zero.
+
+7
+00:00:43.600 --> 00:00:50.930
+This is Gauss's law. The net flux out of a closed surface depends only on the net charge inside.
+
+8
+00:00:50.930 --> 00:00:56.830
+So twice the charge inside gives twice the flux: 24 lines instead of 12.

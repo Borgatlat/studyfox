@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.930
+Dibuja una burbuja imaginaria alrededor de una carga positiva. Cuenta las líneas de campo que salen: 12.
+
+2
+00:00:06.930 --> 00:00:14.500
+Agranda la burbuja. Allí el campo es más débil, pero la burbuja tiene más área. Siguen siendo 12 líneas.
+
+3
+00:00:14.500 --> 00:00:20.270
+Cambia su forma. Cada línea tiene que salir por algún lado. Siguen siendo 12.
+
+4
+00:00:20.270 --> 00:00:28.270
+Ahora saca la carga. Cada línea que entra en la burbuja también sale, así que la cuenta neta es cero.
+
+5
+00:00:28.270 --> 00:00:35.370
+El campo en la burbuja no es cero. Las líneas la atraviesan. Solo la cuenta neta es cero.
+
+6
+00:00:35.370 --> 00:00:43.600
+Pon dentro una carga positiva y otra negativa igual. Las líneas que salen dan la vuelta y vuelven a entrar. Neto: cero.
+
+7
+00:00:43.600 --> 00:00:50.930
+Esta es la ley de Gauss. El flujo neto que sale de una superficie cerrada depende solo de la carga neta que hay dentro.
+
+8
+00:00:50.930 --> 00:00:56.830
+Así que el doble de carga dentro da el doble de flujo: 24 líneas en vez de 12.

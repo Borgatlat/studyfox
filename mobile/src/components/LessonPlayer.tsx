@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { Text, TextInput } from './AppText';
 import { WebView } from 'react-native-webview';
-import { blocksFor, choiceNotes, figurePlain, gradeInput, gradeMatch, gradeMulti, gradeOrder, isQuestion, screens as splitScreens, setting, stepParts, store, youtubeId } from '../lib/shared';
+import { blocksFor, choiceNotes, figurePlain, gradeInput, gradeMatch, gradeMulti, gradeOrder, isQuestion, screens as splitScreens, setting, SITE_URL, stepParts, store, videoSrc, youtubeId } from '../lib/shared';
 import { type, useColors } from '../lib/theme';
 import { Rich, RichText } from './Rich';
 import { Bar, Button, buzz, Icon, menu, tap } from './ui';
@@ -249,6 +249,19 @@ export default function LessonPlayer({ lesson, lessonKey, onFinish, onScreen, fo
         </View>
       ) : null;
       case 'video': {
+        const own = videoSrc(b); // our own videos live on the website, with a subtitle file per language
+        if (own) {
+          const want = (store.data().settings.lang || 'en').slice(0, 2), lang = ['en', 'es', 'zh', 'vi', 'ko', 'ar', 'hi'].includes(want) ? want : 'en';
+          const html = `<meta name="viewport" content="width=device-width"><body style="margin:0;background:#f5f5f7"><video controls playsinline muted preload="metadata" style="width:100%;height:100vh" poster="/${own}.jpg" src="/${own}.mp4"><track kind="subtitles" srclang="${lang}" src="/${own}.${lang}.vtt" default></video>`;
+          return (
+            <View style={{ gap: 6 }}>
+              <View style={{ width: '100%', aspectRatio: 16 / 9, borderRadius: 12, overflow: 'hidden' }}>
+                <WebView source={{ html, baseUrl: SITE_URL }} originWhitelist={['*']} allowsInlineMediaPlayback allowsFullscreenVideo scrollEnabled={false} style={{ flex: 1 }} />
+              </View>
+              {b.caption ? <RichText html={b.caption} size={14} color={c.label2} /> : null}
+            </View>
+          );
+        }
         const id = youtubeId(b.url);
         return id ? (
           <View style={{ gap: 6 }}>

@@ -54,6 +54,7 @@ export const EM_CONTINUOUS_CHARGE = {
     { type: 'break', title: 'Symmetry: arcs' },
     { type: 'text', html: R`<p>Now bend the rod into an arc of radius $R$, and look at the field at its center. Every piece is the <b>same distance</b> $R$ away. Only the directions differ.</p><p>Pair up matching pieces on the two sides of the arc. Their sideways parts cancel, and their parts along the middle line add.</p>` },
     fig('arc', { degrees: 180, mid: 90, sign: '+', pieces: true, net: 270, label: '+Q' }, 'A positive half circle above point P. Two matching pieces make fields at P whose sideways parts cancel, leaving a net field pointing down', 'A positive half circle above its center P. The fields of the two marked pieces mirror each other, so the total points straight down, away from the arc.'),
+    { type: 'video', src: 'assets/em/arcfield', caption: 'Watch: why the sideways parts cancel' },
     CHECK['em-u8-arc-direction'],
     { type: 'steps', title: 'Worked example: the center of a half circle', steps: [
       step(R`A half circle of radius $R = 5.0$ cm has $+3.0$ nC spread evenly. How big is the field at its center?`, 'arc', { degrees: 180, mid: 90, sign: '+', label: '+3.0 nC' }, 'A positive half circle above its center P'),

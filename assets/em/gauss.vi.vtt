@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.930
+Vẽ một bong bóng tưởng tượng quanh một điện tích dương. Đếm số đường sức đi ra: 12.
+
+2
+00:00:06.930 --> 00:00:14.500
+Làm bong bóng to hơn. Ở đó điện trường yếu hơn, nhưng bong bóng có diện tích lớn hơn. Vẫn là 12 đường.
+
+3
+00:00:14.500 --> 00:00:20.270
+Đổi hình dạng của nó. Mỗi đường vẫn phải đi ra ở đâu đó. Vẫn là 12.
+
+4
+00:00:20.270 --> 00:00:28.270
+Giờ đưa điện tích ra ngoài. Mỗi đường đi vào bong bóng cũng đi ra, nên tổng đại số bằng không.
+
+5
+00:00:28.270 --> 00:00:35.370
+Điện trường tại bong bóng không bằng không. Các đường sức đi xuyên qua nó. Chỉ có tổng đại số bằng không.
+
+6
+00:00:35.370 --> 00:00:43.600
+Đặt một điện tích dương và một điện tích âm bằng nhau bên trong. Các đường đi ra vòng lại và đi vào. Tổng: không.
+
+7
+00:00:43.600 --> 00:00:50.930
+Đây là định luật Gauss. Thông lượng toàn phần ra khỏi một mặt kín chỉ phụ thuộc vào điện tích toàn phần bên trong.
+
+8
+00:00:50.930 --> 00:00:56.830
+Vậy điện tích bên trong gấp đôi thì thông lượng gấp đôi: 24 đường thay vì 12.

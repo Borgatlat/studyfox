@@ -5,13 +5,14 @@ import { icon } from '../ui/icon-map.js';
 import { $, esc, tex } from '../util.js';
 import { store } from '../store.js';
 import { setting } from '../content/settings.js';
-import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId, stepParts } from '../content/blocks.js';
+import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, videoSrc, youtubeId, stepParts } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
 import { figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt } from '../qextra.js';
 import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
 import { mountSim } from '../ui/sims/index.js';
+import { captionedVideo } from '../ui/sub-video.js';
 
 const L = (i) => 'ABCDEFGH'[i];
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -145,7 +146,7 @@ export function mountLessonPlayer(host, opts) {
       case 'desmos': return `<div class="row between wrap gap"><b>${sfIcon('desmos', 24)} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
       case 'sim': return `<div class="lb-simhost" data-sim="${i}"></div>`;
       case 'image': return b.src ? `<figure class="lb-fig"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : '';
-      case 'video': { const id = youtubeId(b.url); return id ? `<figure class="lb-fig"><div class="lb-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption || 'Video')}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : ''; }
+      case 'video': if (videoSrc(b)) return `<div class="lb-ownvideo" data-video="${i}"></div>`; else { const id = youtubeId(b.url); return id ? `<figure class="lb-fig"><div class="lb-yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption || 'Video')}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : ''; }
       default: return '';
     }
   }
@@ -190,6 +191,7 @@ export function mountLessonPlayer(host, opts) {
       : `<div class="lp-screen">${scr.map((_, k) => screenHTML(k)).join('')}</div><div class="lp-nav"><span></span><span></span><button class="btn primary" data-act="finish">Finish lesson ${icon('right')}</button></div>`;
     mountCalcs();
     mountSims();
+    host.querySelectorAll('[data-video]').forEach((el) => { const b = flat[+el.dataset.video].b; el.append(captionedVideo(videoSrc(b), b.caption || 'Video')); });
   }
 
   // Simulations keep running across answers on the same screen; they're only rebuilt when the screen is.

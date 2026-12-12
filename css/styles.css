@@ -1262,8 +1262,8 @@ h2, .section-title { font-weight: 700; letter-spacing: -.01em; font-size: 1.35re
 .lb-drawn .qx-fig { margin: 4px 0 6px; } .lb-drawn p { text-align: center; max-width: 560px; margin: 0 auto; }
 .lb-steps .qx-fig { justify-content: flex-start; margin: 8px 0 4px; } .lb-steps .qx-fig .qf { max-width: 340px; }
 .lb-fig { margin: 0; } .lb-fig img { max-width: 100%; border-radius: 12px; display: block; }
-.lb-video { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; }
-.lb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lb-yt { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; }
+.lb-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lp-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.2rem; position: sticky; bottom: 0; padding: .8rem 0; background: linear-gradient(transparent, var(--bg) 35%); }
 .lp-done { padding: 2rem 1.2rem; } .lp-done .practice-cta { text-align: left; }
 .lp-burst .ico { width: 3rem; height: 3rem; color: var(--accent); animation: lp-pop .5s ease; }

@@ -176,3 +176,28 @@ test('lesson 10 numbers', () => {
   assert.equal(U(Ceq, 12), U(4, v1) + U(1, v23) + U(3, v23)); // energy agrees both ways
   const v = (5 * 12) / 6; printed(id, '\\frac{60}{6.0} = 10$ V', 10, v); printed(id, '= 360\\ \\mu', 360, U(5, 12)); printed(id, '= 300\\ \\mu', 300, U(6, v)); printed(id, 'missing $60\\ \\mu', 60, U(5, 12) - U(6, v));
 });
+
+test('every video in a lesson has its files: the video, a poster, and subtitles in all seven languages', async () => {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const { COURSES } = await import('../js/content/courses.js');
+  const { validateBlock, videoSrc } = await import('../js/content/blocks.js');
+  const root = new URL('../', import.meta.url), used = [];
+  for (const c of COURSES) for (const l of c.lessons || []) for (const b of l.blocks || []) {
+    if (b.type !== 'video' || !b.src) continue;
+    used.push(b.src);
+    assert.deepEqual(validateBlock(b), []); assert.ok(b.caption, b.src);
+    for (const ext of ['mp4', 'jpg', 'en.vtt', 'es.vtt', 'zh.vtt', 'vi.vtt', 'ko.vtt', 'ar.vtt', 'hi.vtt']) assert.ok(existsSync(new URL(`${b.src}.${ext}`, root)), `${b.src}.${ext}`);
+    const cues = (lang) => readFileSync(new URL(`${b.src}.${lang}.vtt`, root), 'utf8').match(/-->.*\r?\n.+/g).map((x) => x.split(/\r?\n/));
+    const en = cues('en');
+    for (const lang of ['es', 'zh', 'vi', 'ko', 'ar', 'hi']) {
+      const tr = cues(lang); assert.equal(tr.length, en.length);
+      tr.forEach(([t, text], i) => {
+        assert.equal(t, en[i][0]); assert.notEqual(text, en[i][1], `${b.src} ${lang}: not translated`);
+        const nums = (s) => (s.match(/\d+(\.\d+)?/g) || []).sort().join(); // the same numbers, in any order
+        const a = nums(en[i][1]); if (a) assert.equal(nums(text), a, `${b.src} ${lang}: ${text}`);
+      });
+    }
+  }
+  assert.equal(new Set(used).size, 8);
+  assert.equal(videoSrc({ src: 'https://example.com/x' }), ''); assert.equal(videoSrc({ src: 'assets/../x' }), '');
+});

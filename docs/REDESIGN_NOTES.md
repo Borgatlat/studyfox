@@ -742,3 +742,19 @@ None yet.
   field, so line counts show which charge is bigger, not exact strength. The capacitor ignores fringing at the edges.
 - **Browser check:** the six lessons played to the end at 375 px (light), the simulations and lab at 375 px and 1280 px,
   light and dark between them. Not opened: the logged-in routes, the iOS app, a real phone. **Not live yet**, like the lessons.
+
+## E&M videos (Prompt 16, Dec 12)
+
+- **Eight silent videos**, 54-68 seconds each, 9.2 MB in total, 720p: adding forces, Gauss's law, the field of an arc, E as the
+  slope of V, energy, induction, dielectrics, and battery on vs. off. Scenes are in `video/em_videos.py`, files in `assets/em/`.
+- **In lessons:** one each in lessons on Coulomb's law, continuous charge, Gauss's law, charging, capacitors and dielectrics,
+  and two in potential energy.
+- **Video blocks** can now use our own files: `{ type: 'video', src: 'assets/em/gauss', caption }`. YouTube links still work.
+- **Subtitles** in seven languages sit under the video, so they don't cover the drawing on a phone. The CC menu still works.
+  The translations were written by AI and need a check by native speakers.
+- **Bug fixed:** a video block's wrapper shared the class `lb-video` with the YouTube frame, which drew a black box around it.
+  The frame is now `lb-yt`.
+- **Tests:** every video in a lesson has its files, and each translation has the same timing and numbers as the English.
+- **iOS app:** `LessonPlayer.tsx` has code to play them from studyfox.org. It hasn't been run or type-checked.
+- **Browser check:** all eight load at 375 px (light) and 1280 px (dark), with no sideways scroll. Two were checked mid-video.
+  Not checked: full screen, a real phone, the logged-in route. **Not live yet**, like the lessons.

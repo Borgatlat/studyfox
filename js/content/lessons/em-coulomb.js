@@ -67,6 +67,7 @@ export const EM_COULOMB = {
   <li>Add those forces as <b>vectors</b> (arrows with a size and a direction).</li>
 </ol>
 <p>This is called <b>superposition</b>. It's the most used idea in this unit.</p>` },
+    { type: 'video', src: 'assets/em/superposition', caption: 'Watch: two pushes on one charge' },
     { type: 'steps', title: 'Worked example: forces at a right angle', steps: [
       step(R`A charge of $+2.0\ \mu\text{C}$ sits at the origin. A $-3.0\ \mu\text{C}$ charge is $0.30$ m to its right, and a $+4.0\ \mu\text{C}$ charge is $0.40$ m above it. Find the net force on the charge at the origin.`, 'charges-axes', { charges: [{ at: [0, 0], q: '+2.0 μC' }, { at: [0.3, 0], q: '−3.0 μC' }, { at: [0, 0.4], q: '+4.0 μC' }], unit: 'm', distances: true }, 'A positive charge at the origin, a negative charge 0.30 m to the right, and a positive charge 0.40 m above'),
       step(R`<b>From the charge on the right.</b> $F_1 = \frac{(8.99\times10^9)(2.0\times10^{-6})(3.0\times10^{-6})}{(0.30)^2} = 0.60$ N. Opposite charges attract, so it points <b>right</b>.`, 'force-arrows', { at: [0, 0], forces: ['F₁ = 0.60 N toward +x'] }, 'One force arrow from the origin pointing right, 0.60 N'),

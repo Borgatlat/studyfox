@@ -69,6 +69,7 @@ export const EM_POTENTIAL_ENERGY = {
     { type: 'text', html: R`<p>Now go backward. If you know $V$ along a line, the field is the <b>negative slope</b>:</p>
 <p class="lb-eq">$\displaystyle E_x = -\frac{dV}{dx}$</p>
 <p>A steep V–x graph means a strong field. A flat one means no field along x.</p>` },
+    { type: 'video', src: 'assets/em/slopes', caption: 'Watch: reading the field from a V–x graph' },
     { type: 'callout', kind: 'warning', title: 'Right vs. wrong', html: R`<p><b>Wrong:</b> "The potential is highest here, so the field is strongest here."</p><p><b>Right:</b> the field depends on the <b>slope</b> of $V$, not its value. The top of a smooth peak has the highest $V$ and zero field. It's like standing on a flat hilltop: you're high up, but you don't roll.</p>` },
     CHECK['em-u9-vx-slope'],
 
@@ -80,6 +81,7 @@ export const EM_POTENTIAL_ENERGY = {
 <p><b>Keep the signs this time.</b> Like charges give positive $U$: they'd fly apart. Opposite charges give negative $U$: you'd have to add energy to separate them.</p>` },
     fig('falloff-graph', {}, 'A graph of two curves against distance r. The 1 over r curve drops more slowly than the 1 over r squared curve', R`Potential follows the $\frac{1}{r}$ curve. Field and force follow the $\frac{1}{r^2}$ curve, which drops faster.`),
     { type: 'callout', kind: 'tip', title: 'Force or energy?', html: R`<p><b>Force:</b> $\frac{1}{r^2}$, use sizes only, and find the direction yourself.</p><p><b>Energy and potential:</b> $\frac{1}{r}$, put the signs in, and there is no direction.</p>` },
+    { type: 'video', src: 'assets/em/energy', caption: 'Watch: stored energy turns into motion' },
     { type: 'steps', title: 'Worked example: pushed away', steps: [
       step(R`A charge $Q = +5.0\ \mu\text{C}$ is fixed in place. A $0.010$ kg bead with $q = +2.0\ \mu\text{C}$ is let go $0.10$ m away. How fast is it moving when it's $0.30$ m away? Ignore gravity.`, 'charges-shape', { shape: 'line', charges: ['+Q', '+q'], gap: '0.10 m' }, 'A fixed positive charge Q and a positive bead q, 0.10 m apart'),
       R`<b>Why energy?</b> The force gets weaker as the bead moves, so the acceleration isn't constant. The constant-acceleration equations don't work here. Energy conservation does.`,

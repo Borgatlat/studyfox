@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.170
+Điện tích phân bố đều trên nửa đường tròn. Điện trường tại tâm P hướng về đâu?
+
+2
+00:00:07.170 --> 00:00:13.730
+Lấy một mẩu nhỏ. Nó dương, nên điện trường của nó tại P hướng thẳng ra xa nó.
+
+3
+00:00:13.730 --> 00:00:21.370
+Giờ đến mẩu tương ứng ở phía bên kia. Nó cách cùng khoảng cách, nên điện trường có cùng độ lớn.
+
+4
+00:00:21.370 --> 00:00:28.400
+Tách mỗi mũi tên thành hai phần. Các phần nằm ngang bằng nhau và ngược chiều, nên triệt tiêu.
+
+5
+00:00:28.400 --> 00:00:33.030
+Các phần hướng xuống cùng chiều, nên cộng lại.
+
+6
+00:00:33.030 --> 00:00:41.330
+Làm vậy với mọi cặp quanh cung. Nối tiếp nhau, các mũi tên đi zíc zắc, nhưng chỉ còn lại phần hướng xuống.
+
+7
+00:00:41.330 --> 00:00:49.270
+Các mẩu gần đỉnh hướng gần như thẳng xuống, nên đóng góp nhiều nhất. Các mẩu gần hai đầu hầu như không đóng góp.
+
+8
+00:00:49.270 --> 00:00:56.430
+Cộng mọi mẩu lại ta được kết quả này. λ là điện tích trên mỗi mét của cung, và R là bán kính.
+
+9
+00:00:56.430 --> 00:01:03.370
+Nếu cung mang điện âm, mọi mũi tên đảo chiều. Khi đó điện trường tại P hướng lên, về phía cung.

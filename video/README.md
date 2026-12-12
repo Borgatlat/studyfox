@@ -42,3 +42,13 @@ Copy `captions/es.json` to `captions/<code>.json`, translate the values (keep th
 `render.py --subs`, and add the code to `SUBS` in `js/views/desmos-course.js`.
 
 The handoff's `studyfox-video-source.zip` (3 earlier videos) never reached the repo. These scenes replace it.
+
+## AP Physics C: E&M videos
+
+`em_videos.py` has eight scenes for Units 8-10, rendered to `assets/em/` with `render.py --em`. The pictures are computed
+from the physics (forces, field lines, motion), and `assert` lines stop a render whose numbers are wrong. Only symbols and
+numbers are drawn. Captions are lists in `captions/em/<lang>.json`, in the same order as `captions/em/_en.json`; if you
+change a `self.say` line, change that line in every file, then run `render.py --em --subs`.
+
+Lessons use them as `{ type: 'video', src: 'assets/em/<scene>', caption }`. Subtitles show under the video, not over it
+(`captionedVideo` in `js/ui/sub-video.js`).

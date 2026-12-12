@@ -59,6 +59,7 @@ export const EM_CHARGING = {
 
     { type: 'break', title: 'Charging by induction' },
     { type: 'text', html: R`<p><b>Induction</b> charges an object without touching it with the charged rod. The trick is to trap the charge that grounding let in or out.</p>` },
+    { type: 'video', src: 'assets/em/induction', caption: 'Watch: charging without touching' },
     { type: 'steps', title: 'Worked example: four steps', steps: [
       step(R`<b>Bring a negative rod near.</b> The sphere's electrons move to the far side. The sphere is still neutral overall.`, 'spheres-stands', { rod: '−', spheres: [{ label: 'S', charges: 'plus near rod, opposite far' }] }, 'A negative rod near a neutral sphere, with positive charge on the near side and negative charge on the far side'),
       step(R`<b>Ground it.</b> Now the electrons can get even farther from the rod. Some leave through the wire.`, 'spheres-stands', { rod: '−', ground: true, arrows: 'electrons down the wire', spheres: [{ label: 'S', charges: 'plus near rod' }] }, 'The same sphere with a ground wire and electrons flowing down it'),

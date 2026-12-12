@@ -85,6 +85,7 @@ export const EM_CAPACITORS = {
 <tr><td>Stays fixed</td><td>$\Delta V$</td><td>$Q$</td></tr>
 <tr><td>Why</td><td>The battery holds it</td><td>The charge has no path off</td></tr>
 <tr><td>Best energy formula</td><td>$\frac{1}{2}C(\Delta V)^2$</td><td>$\frac{Q^2}{2C}$</td></tr></table>` },
+    { type: 'video', src: 'assets/em/battery', caption: 'Watch: the same change, with and without a battery' },
     { type: 'steps', title: 'Worked example: pull the plates apart', steps: [
       step(R`A capacitor is charged, and then its battery is <b>removed</b>. You pull the plates apart until the gap is twice as wide. What happens to $C$, $Q$, $\Delta V$, $E$ and $U$?`, 'plates', { battery: 'removed', labels: ['+Q', '−Q'] }, 'Two charged plates with the battery disconnected'),
       R`<b>What changes directly.</b> $C = \frac{\varepsilon_0A}{d}$, so doubling $d$ cuts $C$ in half.`,

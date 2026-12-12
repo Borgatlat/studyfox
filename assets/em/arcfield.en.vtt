@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.170
+Charge is spread evenly along a half circle. Which way does the field point at its center, P?
+
+2
+00:00:07.170 --> 00:00:13.730
+Take one tiny piece. It's positive, so its field at P points straight away from it.
+
+3
+00:00:13.730 --> 00:00:21.370
+Now the matching piece on the other side. It's the same distance away, so its field is the same size.
+
+4
+00:00:21.370 --> 00:00:28.400
+Split each arrow into two parts. The sideways parts are equal and opposite, so they cancel.
+
+5
+00:00:28.400 --> 00:00:33.030
+The downward parts point the same way, so they add.
+
+6
+00:00:33.030 --> 00:00:41.330
+Do this for every pair around the arc. Placed end to end, the arrows zigzag, but only the downward part is left.
+
+7
+00:00:41.330 --> 00:00:49.270
+Pieces near the top point almost straight down, so they count the most. Pieces near the ends hardly count.
+
+8
+00:00:49.270 --> 00:00:56.430
+Adding every piece gives this. λ is the charge on each meter of the arc, and R is the radius.
+
+9
+00:00:56.430 --> 00:01:03.370
+If the arc is negative, every arrow flips. The field at P then points up, toward the arc.

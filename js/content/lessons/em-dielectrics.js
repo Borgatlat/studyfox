@@ -26,6 +26,7 @@ export const EM_DIELECTRICS = {
     { type: 'text', html: R`<p>With the same charge on the plates, the field drops to $E = \frac{E_0}{\kappa}$. The subscript 0 means "with an empty gap". The number $\kappa$ (kappa) is the <b>dielectric constant</b>. It has no units. It's 1 for empty space, almost exactly 1 for air, and bigger for other materials.</p>
 <p>A weaker field means less voltage for the same charge. So the capacitance goes up:</p>
 <p class="lb-eq">$\displaystyle C = \kappa C_0 = \frac{\kappa\varepsilon_0A}{d}$</p>` },
+    { type: 'video', src: 'assets/em/dielectric', caption: 'Watch: what a slab does to the field' },
     CHECK['em-gold-6'],
 
     { type: 'break', title: 'Battery on or off?' },

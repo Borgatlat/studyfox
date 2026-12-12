@@ -22,6 +22,7 @@
 //   desmos   { expressions: [..], bounds? }                           live graphing calculator
 //   image    { src, alt, caption? }
 //   video    { url, caption? }                                         YouTube link (watch, youtu.be, or shorts)
+//            or { src: 'assets/em/gauss', caption }                    our own video: .mp4, .jpg and .<lang>.vtt at that path
 //   sim      { kind, params?, try? }                                    a physics simulation (js/ui/sims/index.js
 //            lists the kinds and their params); try is a "Try this:" prompt under it
 //   break    { title? }                                                new screen
@@ -154,9 +155,12 @@ export function validateBlock(b) {
   if (b.type === 'input' && !(b.answers || []).some((a) => String(a).trim())) p.push('Add at least one accepted answer.');
   if (b.type === 'order' && (b.items || []).filter((x) => String(x).trim()).length < 2) p.push('Add at least two items.');
   if (b.type === 'match' && (b.pairs || []).filter((x) => x[0] && x[1]).length < 2) p.push('Add at least two complete pairs.');
-  if (b.type === 'video' && !youtubeId(b.url)) p.push('Use a YouTube link.');
+  if (b.type === 'video' && !videoSrc(b) && !youtubeId(b.url)) p.push('Use a YouTube link.');
   return p;
 }
+
+/** The path of one of our own videos (no extension), or ''. Only files in assets/ count. */
+export const videoSrc = (b) => (/^assets(\/[a-z0-9-]+)+$/.test(b?.src || '') ? b.src : '');
 
 /** The video id in a YouTube watch, youtu.be, shorts, or embed link, or ''. */
 export function youtubeId(url) {
