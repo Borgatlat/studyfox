@@ -8,6 +8,9 @@ import { EM_GAUSS_SYMMETRY } from './lessons/em-gauss-symmetry.js';
 import { EM_POTENTIAL_ENERGY } from './lessons/em-potential-energy.js';
 import { EM_POTENTIAL_SHAPES } from './lessons/em-potential-shapes.js';
 import { EM_CONDUCTORS } from './lessons/em-conductors.js';
+import { EM_CHARGING } from './lessons/em-charging.js';
+import { EM_CAPACITORS } from './lessons/em-capacitors.js';
+import { EM_DIELECTRICS } from './lessons/em-dielectrics.js';
 
 export const AP_SCIENCE_COURSES = [
   {
@@ -813,21 +816,11 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
       // Unit 9: lessons 6-7 (`potential` keeps the old short lesson's id)
       EM_POTENTIAL_ENERGY,
       EM_POTENTIAL_SHAPES,
-      EM_CONDUCTORS, // the sample interactive lesson (docs/courses/AP_PHYSICS_C_EM.md)
-      {
-        id: 'conductors',
-        title: 'Conductors, capacitors, and dielectrics',
-        mins: 8,
-        body: `
-<ul>
-  <li>In electrostatic equilibrium, a conductor has E = 0 inside, all excess charge on the surface, and the whole conductor at one potential.</li>
-  <li><b>Capacitance:</b> $C = \\frac{Q}{\\Delta V}$. Parallel plates: $C = \\frac{\\kappa\\varepsilon_0 A}{d}$. Find C for other shapes using Gauss's law to get E, then integrate for ΔV.</li>
-  <li><b>Energy:</b> $U = \\frac{1}{2}C\\Delta V^2$; energy density $u = \\frac{1}{2}\\varepsilon_0E^2$.</li>
-  <li><b>Combinations:</b> parallel capacitors add ($C_{eq} = C_1 + C_2$); series capacitors add as reciprocals.</li>
-  <li>A <b>dielectric</b> increases capacitance by a factor κ.</li>
-</ul>`,
-        check: { q: 'Two capacitors are connected in parallel. Their equivalent capacitance:', choices: ['Is the sum of the two', 'Is less than either one', 'Equals the smaller one', 'Is the product'], answer: 0, why: 'Parallel capacitors share the same voltage and their charges add, so $C_{eq} = C_1 + C_2$.' },
-      },
+      // Unit 10: lesson 8, the charging lesson, and lessons 9-10 (`conductors` keeps the old short lesson's id)
+      EM_CONDUCTORS,
+      EM_CHARGING,
+      EM_CAPACITORS,
+      EM_DIELECTRICS,
       {
         id: 'circuits',
         title: 'Electric circuits and RC circuits',

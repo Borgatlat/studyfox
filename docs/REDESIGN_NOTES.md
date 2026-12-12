@@ -711,3 +711,19 @@ None yet.
 - **Browser check:** both played start to finish at 375 px (light) and 1280 px (dark): no console errors, no sideways
   scroll. The logged-in route and the iOS app weren't opened.
 - **Not live yet**, for the same reasons as Unit 8.
+
+## E&M Unit 10 lessons (Prompt 14, Dec 12)
+
+- **Three new interactive lessons** in `js/content/lessons/`: `em-charging` (id `charging`), `em-capacitors` (lesson 9) and
+  `em-dielectrics` (lesson 10, id `dielectrics`). Units 8-10 now have all their lessons.
+- **Charging is its own lesson**, right after lesson 8. Most of the Unit 10 reference questions are about induction,
+  grounding and sharing charge, and lesson 8 was already full.
+- **Lesson 8 finished:** pictures for the worked examples and three checks, plus a new check on the field near metal.
+- **Ids:** lesson 9 replaces the old short lesson under the same id, `conductors`, so finished marks stay.
+- **Checks:** 17 more remixes in `em-checks.js`. All five in the charging lesson are twins, and one each in lessons 9 and 10.
+- **Figure kit (also changes bank questions):** captions under the metal/insulator picture take two lines, so they don't
+  overlap; the divider shows only with two spheres; charge values on spheres are dark, not white on gray. New options: `sphere-r` `metal: true`, and
+  `charges: 'plus near rod, opposite far'` on spheres.
+- **Tests:** `tests/em-lessons.test.js` covers all 11 lessons and recomputes the numbers in their worked examples.
+- **Browser check:** all four played start to finish at 375 px (light) and 1280 px (dark): no console errors, no sideways
+  scroll. The logged-in route and the iOS app weren't opened. **Not live yet**, for the same reasons as Unit 8.

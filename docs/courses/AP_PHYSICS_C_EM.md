@@ -1,6 +1,6 @@
 # AP Physics C: E&M course plan
 
-Status: **Units 8 and 9 (lessons 1-7) are written and waiting for the owner's review.** Lesson 8 was built first, as the sample
+Status: **Units 8, 9 and 10 (lessons 1-10, plus one on charging) are written and waiting for the owner's review.** Lesson 8 was built first, as the sample
 (`js/content/lessons/em-conductors.js`). 103 practice questions cover lessons 1-10. The lessons are at
 `#/learn/ap-physics-c-em/<id>`, with ids `coulomb`, `point-fields`, `continuous-charge`, `gauss` (the old short lesson's id)
 and `gauss-symmetry`.
@@ -53,7 +53,8 @@ there now are folded into these, and their ids are kept so nobody loses progress
 7. Potential of charge distributions and equipotentials
 
 **Unit 10: Conductors and capacitors**
-8. Conductors in electrostatic equilibrium (**the sample, built**)
+8. Conductors in electrostatic equilibrium (the sample, built first)
+   - Extra lesson, id `charging`: charging, grounding and sharing charge
 9. Capacitors: parallel plate, cylindrical, spherical, and stored energy
 10. Dielectrics, and capacitors in series and parallel
 
@@ -89,6 +90,6 @@ Supabase access, so the order is: write the lessons here, the owner reviews them
 
 ## Not done
 
-- Lessons 9 and 10 (Unit 10), and Units 11-13 (lessons and questions).
+- Units 11-13 (lessons and questions).
 - A teacher's review of the physics.
 - Pushing anything to Supabase.

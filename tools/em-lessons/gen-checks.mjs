@@ -16,6 +16,10 @@ const PICKS = {
   'em-l5-which': 3, 'em-l5-line': 3, 'em-l5-ball': 3, 'em-l5-sheets': 7, 'em-l5-density': 7, // 5
   'em-u9-sign-du': 3, 'em-u9-same-volt': 7, 'em-u9-vx-slope': 3, 'em-u9-speed': 3, 'em-u9-tetra-total': 3, // 6 (all twins)
   'em-u9-dipole-points': 3, 'em-l7-ring': 7, 'em-l7-shell': 7, 'em-u9-equi-move': 7, 'em-l7-field-from-v': 3, // 7 (twins: dipole-points, equi-move)
+  'em-l8-near-metal': 3, // 8
+  'em-u10-share-rank': 7, 'em-u10-grounded-near': 7, 'em-gold-2': 3, 'em-u10-ground-order': 7, 'em-u10-electroscope': 7, // charging (all twins)
+  'em-u10-plate-voltage': 3, 'em-l9-geometry': 7, 'em-l9-spherical': 7, 'em-l9-qv-graph': 7, 'em-l9-gap-energy': 3, // 9 (twin: plate-voltage)
+  'em-gold-6': 7, 'em-l10-insert': 3, 'em-l10-mixed': 7, 'em-l10-series-voltage': 3, 'em-l10-partial-slab': 7, 'em-l10-energy-left': 3, // 10 (twin: gold-6)
 };
 
 /** A template question as a lesson mcq block (js/content/blocks.js). */

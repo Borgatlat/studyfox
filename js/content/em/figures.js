@@ -144,8 +144,10 @@ function sphereSetup(x, sp, p, w) {
   // Charges show only when asked for, or in an explanation picture (electron arrows): a question picture must not give the answer away.
   const ch = sp.charges || (rodVal && p.arrows ? (metal ? (sign(rodSign) > 0 ? 'minus near rod' : 'plus near rod') : 'dipoles') : '');
   if (/near rod/.test(ch)) { const m = /minus/.test(ch) ? '−' : '+'; [-0.6, 0, 0.6].forEach((t) => { s += label(x - r * 0.62 * Math.cos(t), cy + r * 0.62 * Math.sin(t) + 5, m, { size: 15, cls: m === '−' ? 'qf-neg' : 'qf-pos', weight: 700 }); }); }
+  // 'plus near rod, opposite far': a neutral sphere whose charge has separated.
+  if (/opposite far/.test(ch)) { const m = /minus/.test(ch) ? '+' : '−'; [-0.6, 0, 0.6].forEach((t) => { s += label(x + r * 0.62 * Math.cos(t), cy + r * 0.62 * Math.sin(t) + 5, m, { size: 15, cls: m === '−' ? 'qf-neg' : 'qf-pos', weight: 700 }); }); }
   if (ch === 'dipoles') [[-12, -10], [8, -12], [-8, 10], [12, 8]].forEach(([dx, dy]) => { s += `<ellipse cx="${x + dx}" cy="${cy + dy}" rx="8" ry="4.5" fill="none" stroke="currentColor" stroke-width="1"/>${label(x + dx - 4, cy + dy + 3, '−', { size: 8, cls: 'qf-neg' })}${label(x + dx + 4, cy + dy + 3, '+', { size: 8, cls: 'qf-pos' })}`; });
-  if (sp.text) s += label(x, cy + 5, sp.text, { size: 12, weight: 700, cls: 'qf-on' });
+  if (sp.text) s += label(x, cy + 5, sp.text, { size: 13, weight: 700 });
   if (ground) {
     const gx = x + r + 26;
     s += `<path d="M${x + r * 0.7},${cy + r * 0.7} Q${gx},${cy + 30} ${gx},${170}" fill="none" stroke="currentColor" stroke-width="1.6"/>${line(gx - 10, 172, gx + 10, 172, 2)}${line(gx - 6, 176, gx + 6, 176, 2)}${line(gx - 2, 180, gx + 2, 180, 2)}`;
@@ -158,7 +160,7 @@ function spheresStands(p) {
   const sps = p.spheres && p.spheres.length ? p.spheres : [{ label: '', fill: 'solid' }];
   const xs = panelSplit(sps.length).map((x) => x + 14);
   const hatch = `<defs><pattern id="qfh${uid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.2" opacity=".55"/></pattern></defs>`;
-  return hatch + sps.map((sp, i) => sphereSetup(xs[i], sp, p, W / sps.length)).join('') + (sps.length > 1 ? line(W / 2, 20, W / 2, 180, 1, ' opacity=".3"') : '');
+  return hatch + sps.map((sp, i) => sphereSetup(xs[i], sp, p, W / sps.length)).join('') + (sps.length === 2 ? line(W / 2, 20, W / 2, 180, 1, ' opacity=".3"') : '');
 }
 function dipoles(p) {
   const caps = p.compare || (p.material === 'insulator' ? ['insulator: molecules stretch'] : ['metal: free electrons drift', 'insulator: molecules stretch']);
@@ -171,7 +173,7 @@ function dipoles(p) {
       s += metal ? `${label(cx, cy + 4, '+', { size: 12, cls: 'qf-pos' })}` : `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="6" fill="none" stroke="currentColor" stroke-width="1"/>${label(cx - 5, cy + 3, '−', { size: 9, cls: 'qf-neg' })}${label(cx + 5, cy + 3, '+', { size: 9, cls: 'qf-pos' })}`;
     }
     if (metal) [[-30, 72], [0, 100], [28, 58], [-12, 120], [40, 112]].forEach(([dx, y], j) => { s += `<circle cx="${x + dx}" cy="${y}" r="3.5" class="qf-neg" fill="currentColor"/>${j % 2 ? arrow(x + dx + 5, y, x + dx + 18, y - 4, 'qf-neg', 1.2) : ''}`; });
-    return s + caption(x, 160, c);
+    return s + c.split(': ').map((t, j) => caption(x, 160 + j * 16, t)).join(''); // 'metal: what happens' takes two lines, so panels don't collide
   }).join('');
 }
 // Corners of a triangle or square. charges: labels in corner order (null = empty corner); target: index to ring;
@@ -502,9 +504,11 @@ function sheets(p) {
   return s;
 }
 // A charged ball of radius R with a dashed sphere of radius r (r in units of R) and point P on it.
+// metal: a gray ball with its charge on the surface. hollow: a thin shell.
 function sphereR(p) {
   const r = p.r ?? 0.5, sc = 76 / Math.max(1, r), R = sc, rr = sc * r, cx = 150, cy = 100;
-  let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="qf-pos" fill="${p.hollow ? 'none' : 'currentColor'}" opacity="${p.hollow ? 1 : 0.28}" stroke="currentColor" stroke-width="${p.hollow ? 4 : 2}"/>`;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="${p.metal ? 'qf-mut' : 'qf-pos'}" fill="${p.hollow ? 'none' : 'currentColor'}" opacity="${p.hollow ? 1 : 0.28}" stroke="currentColor" stroke-width="${p.hollow ? 4 : 2}"/>`;
+  if (p.metal) s += around(cx, cy, R - 9, R - 9, 12, '+');
   s += `<circle cx="${cx}" cy="${cy}" r="${r1(rr)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>`;
   s += line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.56 + 5, cy + R * 0.56 + 10, 'R', { italic: true, anchor: 'start' });
   s += `<circle cx="${r1(cx + rr)}" cy="${cy}" r="4" fill="currentColor"/>` + line(cx, cy, cx + rr, cy, 1.2, ' opacity=".7"') + label(cx + rr / 2, cy - 8, 'r', { italic: true }) + label(cx + rr + 10, cy + 4, 'P', { weight: 700, anchor: 'start' });

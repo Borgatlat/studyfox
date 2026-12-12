@@ -10,12 +10,12 @@ const { validateBlock, stepParts, isQuestion, gradeInput } = await import('../js
 const { figure, figurePlain, FIGURE_KINDS } = await import('../js/content/em/figures.js');
 const { checksSource } = await import('../tools/em-lessons/gen-checks.mjs');
 
-const IDS = ['coulomb', 'point-fields', 'continuous-charge', 'gauss', 'gauss-symmetry', 'potential', 'potential-shapes'];
+const IDS = ['coulomb', 'point-fields', 'continuous-charge', 'gauss', 'gauss-symmetry', 'potential', 'potential-shapes', 'conductors-equilibrium', 'charging', 'conductors', 'dielectrics'];
 const course = getCourse('ap-physics-c-em');
 const lessons = IDS.map((id) => course.lessons.find((l) => l.id === id));
 const figuresOf = (b) => [b.figure, ...(b.steps || []).map((s) => s?.figure)].filter(Boolean);
 
-test('unit 8 and 9 lessons come first, in order, and old lesson ids still exist', () => {
+test('unit 8 to 10 lessons come first, in order, and old lesson ids still exist', () => {
   assert.deepEqual(course.lessons.slice(0, IDS.length).map((l) => l.id), IDS);
   for (const id of ['gauss', 'potential', 'conductors-equilibrium', 'conductors', 'circuits', 'magnetic', 'induction']) assert.ok(course.lessons.some((l) => l.id === id), id);
 });
@@ -142,4 +142,37 @@ test('lesson 7 numbers', () => {
   printed('potential-shapes', '\\frac{10}{0.020} = 500$ V/m', 500, 10 / 0.02);
   // Ring: the field printed in the tip is minus the slope of the printed potential.
   const ring = (x) => 1 / Math.sqrt(x * x + 1), h = 1e-5; assert.ok(Math.abs(-(ring(0.7 + h) - ring(0.7 - h)) / (2 * h) - 0.7 / (0.49 + 1) ** 1.5) < 1e-8);
+});
+test('lesson 8 numbers', () => {
+  const id = 'conductors-equilibrium';
+  accepts(id, (k * 4e-9) / 0.2); slip(id, 0); slip(id, (k * 4e-9) / 0.04);
+  printed(id, '\\approx 72$ N/C', 72, (k * 2e-9) / 0.25);
+  // Joined spheres: equal potential and the total charge, solved as two equations.
+  const q1 = 8 * (2 / 8), V1 = (k * q1 * 1e-9) / 0.02, V2 = (k * (8 - q1) * 1e-9) / 0.06;
+  printed(id, 'both are at $V = 899$ V', 899, V1); assert.ok(Math.abs(V1 - V2) < 1e-6);
+  printed(id, '45{,}000$ V/m', 45000, V1 / 0.02); printed(id, '15{,}000$ V/m', 15000, V2 / 0.06);
+  const second = lessons[IDS.indexOf(id)].blocks.filter((b) => b.type === 'input')[1];
+  assert.ok(gradeInput(second, String((12 * 3) / 12)).ok); assert.ok(gradeInput(second, String((12 * 9) / 90)).why);
+});
+test('charging lesson numbers', () => {
+  accepts('charging', 3.2e-9 / 1.6e-19 / 1e9); slip('charging', 2); slip('charging', 3.2 * 1.6);
+  let [a, b, c] = [10, -4, 0]; a = b = (a + b) / 2; assert.equal(a, 3); b = c = (b + c) / 2; assert.equal(c, 1.5); assert.equal(a + b + c, 6);
+});
+test('lesson 9 numbers', () => {
+  const id = 'conductors';
+  accepts(id, (30 / 12) * 20); slip(id, 30); slip(id, (30 * 12) / 20);
+  const C = (e0 * 0.01) / 1e-3; printed(id, '= 8.9\\times10^{-11}$ F, or $89$ pF', 8.9e-11, C); printed(id, '= 1.1\\times10^{-9}$ C', 1.1e-9, C * 12, 0.04);
+  // Cable: add up E dr across the gap for 1 C/m, then C = 1/V.
+  let V = 0; const n = 20000, a = 0.5e-3, b = 2e-3; for (let i = 0; i < n; i++) V += ((2 * k) / (a + ((i + 0.5) * (b - a)) / n)) * ((b - a) / n);
+  printed(id, '= 4.0\\times10^{-11}$ F, or $40$ pF', 4e-11, 1 / V);
+  printed(id, '= 5.4$ J', 5.4, 0.5 * 120e-6 * 300 ** 2); printed(id, '= 5400$ W', 5400, 5.4 / 0.001);
+});
+test('lesson 10 numbers', () => {
+  const id = 'dielectrics', U = (c, v) => 0.5 * c * v * v;
+  printed(id, '= 200\\ \\mu', 200, U(4, 10)); printed(id, '\\frac{40}{10} = 4.0$ V', 4, (4 * 10) / (2.5 * 4)); printed(id, '= 80\\ \\mu', 80, U(10, 4)); printed(id, 'did $120\\ \\mu', 120, U(4, 10) - U(10, 4));
+  accepts(id, 1 / (1 / 3 + 1 / 6)); slip(id, 0.5); slip(id, 9);
+  const Ceq = 1 / (1 / 4 + 1 / (1 + 3)), Q = Ceq * 12, v1 = Q / 4, v23 = 12 - v1;
+  printed(id, '(2.0)(12) = 24\\ \\mu', 24, Q); printed(id, '\\frac{24}{4.0} = 6.0$ V', 6, v1); assert.equal(1 * v23 + 3 * v23, Q);
+  assert.equal(U(Ceq, 12), U(4, v1) + U(1, v23) + U(3, v23)); // energy agrees both ways
+  const v = (5 * 12) / 6; printed(id, '\\frac{60}{6.0} = 10$ V', 10, v); printed(id, '= 360\\ \\mu', 360, U(5, 12)); printed(id, '= 300\\ \\mu', 300, U(6, v)); printed(id, 'missing $60\\ \\mu', 60, U(5, 12) - U(6, v));
 });
