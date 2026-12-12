@@ -23,6 +23,7 @@ import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreH
 import { FRQ_ON, FRQS, FRQ_TYPES, frqPoints, frqMinutes } from '../content/em/frq.js';
 import { mountFrq, frqStatus } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
+import { UNIT_COURSES, unitOf, unitLabel, topicOf, topicsIn, courseTabs } from '../content/physics-units.js';
 
 const client = () => (cloudEnabled ? db() : null);
 // Mock mode (localhost) uses a small sample bank; the real bank lives in StudyFox's Supabase.
@@ -120,6 +121,11 @@ export function apCourseView(main, { course: cid }) {
   const host = () => $('#apRoot', root);
 
   const stats = apStats;
+  // AP Physics C is grouped by the exam's units, the same ones as on its Lessons tab. Other classes use the questions' own units.
+  const official = UNIT_COURSES[cid]?.units;
+  const groupOf = (q) => { const u = official && unitOf(cid, q); return u ? unitLabel(u) : q.unit; };
+  const topic = (q) => (official ? topicOf(cid, q) : q.concept);
+  const unitNames = () => (official ? [...new Set([...official.map(unitLabel), ...st.qs.map(groupOf)])] : unitOrder(course, st.qs));
 
   // Free-response questions (E&M only so far), in a list that opens like a unit.
   const frqs = FRQ_ON && cid === EM_COURSE ? FRQS : [];
@@ -157,11 +163,11 @@ export function apCourseView(main, { course: cid }) {
   function drawIndex() {
     closeFrq();
     setLook(null);
-    const units = unitOrder(course, st.qs);
+    const units = unitNames();
     const all = stats(st.qs);
     const hard = course.id === HARDEST_ID;
-    const unitStats = units.map((u) => stats(st.qs.filter((q) => q.unit === u)));
-    const unitDone = unitStats.filter((s) => s.n && s.did >= s.n).length;
+    const unitStats = units.map((u) => stats(st.qs.filter((q) => groupOf(q) === u)));
+    const unitDone = unitStats.filter((s) => s.n && s.did >= s.n).length, unitN = (i) => official?.[i]?.n ?? i + 1;
     const curUnit = unitStats.findIndex((s) => s.did < s.n);
     const decks = BUILTIN_DECKS.filter((d) => [d.tag, d.title].some((x) => x && (x === course.title || x.includes(course.title.replace(/^AP /, '')))));
     const missed = all.did - all.right;
@@ -173,7 +179,7 @@ export function apCourseView(main, { course: cid }) {
           <p class="sf-lead">${hard ? `<b>${all.n} max-difficulty</b> SAT and AP questions, harder than the hardest real exam items. Every one is fair, with every choice explained. Expect to miss some.`
             : `<b>${units.length} units</b> in the same order as the official course. <b>${all.n} questions</b>, every answer explained.`}</p>
           ${hard ? '' : examBox(course.id)}
-          <div class="cp-prog"><span class="hd-bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></span><span><b>${all.did} of ${all.n}</b> questions done${all.did ? `, ${all.right} right` : ''}.${!hard && units.length ? ` ${unitDone} of ${units.length} units finished${curUnit >= 0 ? `. You're on unit ${curUnit + 1}.` : '.'}` : ''}</span></div>
+          <div class="cp-prog"><span class="hd-bar"><i style="width:${all.n ? (100 * all.did) / all.n : 0}%"></i></span><span><b>${all.did} of ${all.n}</b> questions done${all.did ? `, ${all.right} right` : ''}.${!hard && units.length ? ` ${unitDone} of ${units.length} units finished${curUnit >= 0 ? `. You're on unit ${unitN(curUnit)}.` : '.'}` : ''}</span></div>
         </div>
         <div class="ap-fast">
           <span class="cr-k">${sfIcon('speed', 32)} Start fast</span>
@@ -185,6 +191,7 @@ export function apCourseView(main, { course: cid }) {
           <span class="ap-fast-n">Quick 10 mixes every unit, new questions first.</span>
         </div>
       </div>
+      ${courseTabs(cid, 'practice')}
       <div class="cp-cols">
         <div class="ap-units2">
           <div class="ap-opts2">
@@ -193,20 +200,21 @@ export function apCourseView(main, { course: cid }) {
           </div>
           ${frqListHTML()}
           ${units.map((u, i) => {
-            const pool = st.qs.filter((q) => q.unit === u);
+            const pool = st.qs.filter((q) => groupOf(q) === u);
             const s = unitStats[i];
-            const concepts = [...new Set(pool.map((q) => q.concept).filter(Boolean))];
+            const concepts = official ? topicsIn(cid, pool) : [...new Set(pool.map((q) => q.concept).filter(Boolean))];
+            if (!pool.length) return `<section class="ap-u"><div class="ap-u-h ap-u-none"><span class="ap-u-n">${unitN(i)}</span><span class="ap-u-t"><b>${esc(u)}</b><span>Questions are coming.</span></span></div></section>`;
             const open = st.open === u;
             return `<section class="ap-u${open ? ' open' : ''}">
               <div class="ap-u-h">
                 <button type="button" class="ap-u-btn" data-open="${i}" aria-expanded="${open}">
-                  <span class="ap-u-n">${i + 1}</span>
-                  <span class="ap-u-t"><b>${esc(u)}</b><span>${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${concepts.length ? ` · ${concepts.length} concepts` : ''}</span><span class="hd-bar"><i style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></span></span>
+                  <span class="ap-u-n">${unitN(i)}</span>
+                  <span class="ap-u-t"><b>${esc(u)}</b><span>${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${concepts.length ? ` · ${concepts.length} ${official ? 'topic' : 'concept'}${concepts.length === 1 ? '' : 's'}` : ''}</span><span class="hd-bar"><i style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></span></span>
                   ${uiIcon('chevron-down')}
                 </button>
                 <button type="button" class="go line sm" data-start="${i}">Practice this unit</button>
               </div>
-              ${open ? `<div class="ap-u-open">
+              ${open && official ? `<div class="ap-u-open ap-topics">${concepts.map((c) => { const cs = stats(pool.filter((q) => topic(q) === c)); return `<button type="button" class="cp-row" data-concept="${i}|${esc(c)}"><span class="cp-l"><b>${esc(c)}</b><span>${cs.did} of ${cs.n} done${cs.did ? `, ${cs.right} right` : ''}</span></span><em class="${cs.did < cs.n ? 'on' : ''}">${!cs.did ? 'Start' : cs.did < cs.n ? 'Continue' : 'Again'}</em></button>`; }).join('')}</div>` : open ? `<div class="ap-u-open">
                 ${concepts.length ? `<div class="ap-chips"><span>Or one concept:</span>${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button type="button" class="qb-chip" data-concept="${i}|${esc(c)}">${esc(c)} <small>${cs.did}/${cs.n}</small></button>`; }).join('')}</div>` : ''}
                 <div class="ap-u-cta">${sfIcon('bank', 32)}<span><b>${s.n} questions</b> for this unit, every answer explained.</span><button type="button" class="go green" data-start="${i}">Practice this unit</button></div>
               </div>` : ''}
@@ -221,8 +229,8 @@ export function apCourseView(main, { course: cid }) {
             ${decks.map((d) => { const k = store.data().setProgress?.[d.id]?.session?.known?.length || 0; return `<a class="cp-link" href="#/flashcards/${encodeURIComponent(d.id)}"><span><b>${esc(d.title)}</b><span>${d.cards.length} cards · ${k ? `you know ${k}` : 'not started'}</span></span></a>`; }).join('')}
             <a class="cp-link" href="#/flashcards/new"><span><b>Make a deck from your notes</b><span>Paste them and they turn into cards.</span></span></a>
           </div>
-          ${/^ap-physics-(1|c-mech)$/.test(course.id) ? `<a class="cp-link big ph-lab" href="${course.id === 'ap-physics-1' ? '#/physics' : '#/physics-c'}">${sfIcon('physics', 32)}<span><b>The full ${esc(course.title)} course</b><span>Lessons with simulations you can change, diagrams and worked free response.</span></span></a>` : ''}
-          <a class="cp-link big" href="#/learn/${course.id}">${sfIcon('courses', 32)}<span><b>Lessons for ${esc(course.title)}</b><span>Short lessons with worked examples and a quick check.</span></span></a>`}
+          ${course.id === 'ap-physics-1' ? `<a class="cp-link big ph-lab" href="#/physics">${sfIcon('physics', 32)}<span><b>The full ${esc(course.title)} course</b><span>Lessons with simulations you can change, diagrams and worked free response.</span></span></a>` : ''}
+          ${official ? '' : `<a class="cp-link big" href="#/learn/${course.id}">${sfIcon('courses', 32)}<span><b>Lessons for ${esc(course.title)}</b><span>Short lessons with worked examples and a quick check.</span></span></a>`}`}
           <a class="cp-link big" href="#/formulas?s=calc">${sfIcon('formulas', 32)}<span><b>Formula sheets</b><span>Every formula, with what each letter means.</span></span></a>
         </aside>
       </div>`;
@@ -385,13 +393,13 @@ export function apCourseView(main, { course: cid }) {
     if (t.dataset.start) {
       const all = t.dataset.start === '*';
       const u = units[+t.dataset.start];
-      st.lastPool = all ? st.qs : st.qs.filter((q) => q.unit === u); st.lastTitle = all ? 'Mixed review' : u;
+      st.lastPool = all ? st.qs : st.qs.filter((q) => groupOf(q) === u); st.lastTitle = all ? 'Mixed review' : u;
       return start(st.lastPool, st.lastTitle);
     }
     if (t.dataset.concept) {
       const [ui, c] = [t.dataset.concept.slice(0, t.dataset.concept.indexOf('|')), t.dataset.concept.slice(t.dataset.concept.indexOf('|') + 1)];
       const u = units[+ui];
-      st.lastPool = st.qs.filter((q) => q.unit === u && q.concept === c); st.lastTitle = c;
+      st.lastPool = st.qs.filter((q) => groupOf(q) === u && topic(q) === c); st.lastTitle = c;
       return start(st.lastPool, c);
     }
     if (t.dataset.pick) return pick(+t.dataset.pick);
@@ -411,7 +419,13 @@ export function apCourseView(main, { course: cid }) {
     st.qs = qs;
     if (!host()) return;
     if (!qs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
-    else drawIndex();
+    else {
+      // ?unit=9 (from a lesson or the Lessons tab) opens that unit.
+      const want = official?.find((u) => u.n === +new URLSearchParams(location.hash.split('?')[1]).get('unit'));
+      if (want) st.open = unitLabel(want);
+      drawIndex();
+      if (want) root.querySelectorAll('.ap-units2 > .ap-u')[official.indexOf(want)]?.scrollIntoView({ block: 'center' });
+    }
   });
   return () => { closeFrq(); setLook(null); removeEventListener('keydown', onKey); };
 }

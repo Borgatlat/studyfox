@@ -8,6 +8,8 @@ import { PHYSICS_1, PHYSICS_C } from '../content/physics-courses.js';
 import { mountCanvasPage } from '../ui/dc-runtime.js';
 import { examBox } from './ap.js';
 import { SIMS, mountSim } from '../ui/sims/index.js';
+import { getCourse } from '../content/courses.js';
+import { UNIT_COURSES, unitLabel, courseTabs } from '../content/physics-units.js';
 
 // Built lessons: key -> where it sits in the courses. `topics` are "unit.topic" numbers it covers.
 export const PHYSICS_LESSONS = {
@@ -84,7 +86,93 @@ function coursePage(root, key) {
   draw();
 }
 export const physicsCourseView = (root) => coursePage(root, 'p1');
-export const physicsCCourseView = (root) => coursePage(root, 'c');
+export const physicsCCourseView = (root) => unitCoursePage(root, 'ap-physics-c-mech');
+export const physicsEMCourseView = (root) => unitCoursePage(root, 'ap-physics-c-em');
+
+// The two AP Physics C courses: a Lessons tab grouped by exam unit, next to the Practice tab (js/views/ap.js).
+// Three kinds of lesson sit in a unit: full course lessons (E&M), engine lessons above (Mechanics), and older one-page lessons.
+function unitCoursePage(main, cid) {
+  main.replaceChildren();
+  const root = main.appendChild(document.createElement('div'));
+  const { units } = UNIT_COURSES[cid], course = getCourse(cid), em = cid === 'ap-physics-c-em';
+  const ids = new Map(course.lessons.map((l) => [l.id, l]));
+  const courseRow = (id, short) => { const l = ids.get(id); return l && { href: `#/learn/${cid}/${id}`, key: id, title: l.title, mins: l.mins, done: !!store.data().learned[`${cid}/${id}`], short: short || !l.blocks }; };
+  const engineRow = (n, ti) => { const k = em ? null : lessonFor('c', `${n}.${ti + 1}`); return k && { href: `#/physics/${k}`, key: k, title: PHYSICS_LESSONS[k].title, done: !!seen()[k] }; };
+  const listed = new Set(units.flatMap((u) => [u.short, ...u.topics.flatMap((t) => t[1])]));
+  // A course lesson no unit lists (added later in the database) still has to be reachable.
+  const extra = course.lessons.filter((l) => !listed.has(l.id)).map((l) => courseRow(l.id));
+  const rowsOf = (u) => u.topics.map(([name, lessons, also, sim], ti) => ({
+    num: `${u.n}.${ti + 1}`, name, sim, rows: [...lessons.map((id) => courseRow(id)), engineRow(u.n, ti)].filter(Boolean), also: also && ids.has(also) ? courseRow(also) : null,
+  }));
+  const unique = (rows) => [...new Map(rows.map((r) => [r.key, r])).values()];
+  const lessonsOf = (u) => unique([u.short && courseRow(u.short, true), ...rowsOf(u).flatMap((t) => t.rows)].filter(Boolean));
+  const left = (u) => lessonsOf(u).some((r) => !r.done);
+  const open = new Set([units.find((u) => left(u)) || units[0]].map((u) => u.n));
+
+  const word = em ? 'done' : 'opened'; // Mechanics' engine lessons only record that they were opened
+  function draw() {
+    const all = unique([...units.flatMap(lessonsOf), ...extra]), done = all.filter((r) => r.done).length;
+    // Lesson order: the course's own for E&M; Mechanics goes unit by unit.
+    const order = em ? course.lessons.map((l) => all.find((r) => r.key === l.id)).filter(Boolean) : all;
+    const next = order.find((r) => !r.done) || order[0];
+    const full = all.filter((r) => !r.short).length;
+    root.innerHTML = `
+    <div class="ph sf-wrap">
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><span aria-current="page">${esc(course.title)}</span></nav>
+      <div class="cp-head">
+        <div class="cp-t"><div class="cp-title">${sfIcon('physics', 48)}<h1 class="qb-h1">${esc(course.title)}</h1></div>
+          <p class="sf-lead"><b>${units.length} units</b>, the same ones as on the AP exam. <b>${full} full lessons</b> so far${all.length > full ? `, plus ${all.length - full} short ones` : ''}.</p>${examBox(cid)}</div>
+        <div class="ph-cta">
+          <div class="cp-prog"><span class="hd-bar"><i style="width:${all.length ? (100 * done) / all.length : 0}%"></i></span><span><b>${done} of ${all.length}</b> lessons ${word}</span></div>
+          ${next ? `<a class="go green lg" href="${next.href}">${done === all.length ? 'Review' : done ? 'Continue' : 'Start'}: ${esc(next.title)}</a>${next.href.startsWith('#/physics/') ? `<a class="ph-step" href="${next.href}?step">Step by step ${uiIcon('chevron-forward')}</a>` : ''}` : ''}
+        </div>
+      </div>
+      ${courseTabs(cid, 'lessons')}
+      <div class="ph-legend"><span>Open a unit to see its topics.</span><button type="button" class="ph-all" id="phAll">${open.size === units.length ? 'Close all units' : 'Open all units'}</button></div>
+      <div class="cp-cols">
+        <div class="ph-units">
+          ${units.map((u) => {
+            const ls = lessonsOf(u), d = ls.filter((r) => r.done).length, isOpen = open.has(u.n), short = u.short && ids.has(u.short), fullHere = ls.some((r) => !r.short);
+            return `<section class="ph-u${isOpen ? ' open' : ''}">
+              <button type="button" class="ph-u-btn" data-u="${u.n}" aria-expanded="${isOpen}">
+                <span><b>${esc(unitLabel(u))}</b><span>${[`${u.topics.length} topics`, u.weight && `${u.weight} of the exam`].filter(Boolean).join(' · ')}${ls.length ? ` · <em>${d} of ${ls.length} ${ls.length === 1 ? 'lesson' : 'lessons'} ${word}</em>` : ''}</span></span>
+                <span class="ph-sign" aria-hidden="true">${isOpen ? '−' : '+'}</span>
+              </button>
+              ${isOpen ? `<div class="ph-topics">
+                ${short ? (() => { const r = courseRow(u.short, true); return `<a class="ph-row" href="${r.href}">${dot(r.done)}<span class="ph-t">${esc(r.title)}<small>${r.mins} min${fullHere ? '' : '. A quick overview for now. Fuller lessons are coming.'}</small></span><span class="ph-tags"><span>Short lesson</span>${r.done ? '<span class="ready">Done</span>' : ''}</span></a>`; })() : ''}
+                ${rowsOf(u).map((t) => {
+                  const name = `${t.num} ${esc(t.name)}`, sim = t.sim ? `<span>Sim: ${esc(t.sim)}</span>` : '';
+                  if (t.rows.length) return t.rows.map((r) => `<a class="ph-row" href="${r.href}">${dot(r.done)}<span class="ph-t">${name}<small>${esc(r.title)}${r.mins ? ` · ${r.mins} min` : ''}</small></span><span class="ph-tags">${sim}<span class="ready">${r.done ? (em ? 'Done' : 'Opened') : 'Ready'}</span></span></a>`).join('');
+                  if (t.also) return `<a class="ph-row" href="${t.also.href}">${dot(t.also.done)}<span class="ph-t">${name}<small>Part of: ${esc(t.also.title)}</small></span><span class="ph-tags"><span class="ready">${t.also.done ? 'Done' : 'Ready'}</span></span></a>`;
+                  return `<div class="ph-row off">${dot(false)}<span class="ph-t">${name}</span><span class="ph-tags">${sim}<span class="soon">Coming soon</span></span></div>`;
+                }).join('')}
+                <div class="ph-u-foot"><a class="go line sm" href="#/ap/${cid}?unit=${u.n}">Practice Unit ${u.n}</a></div>
+              </div>` : ''}
+            </section>`;
+          }).join('')}
+          ${extra.length ? `<section class="ph-u open"><div class="ph-u-btn"><span><b>More lessons</b></span></div><div class="ph-topics">${extra.map((r) => `<a class="ph-row" href="${r.href}">${dot(r.done)}<span class="ph-t">${esc(r.title)}<small>${r.mins} min</small></span></a>`).join('')}</div></section>` : ''}
+          <p class="ph-foot">Units and topics follow the AP course outline. Ready means there's a full lesson.</p>
+        </div>
+        <aside class="cp-side ph-side">
+          <a class="cp-link big ph-lab" href="#/lab">${sfIcon('physics', 40)}<span><b>Physics lab</b><span>${em ? 'Charges, fields, circuits and capacitors. Change anything and watch what happens.' : 'Collisions, ramps, pendulums and more. Change anything and watch the formulas and arrows update.'}</span></span></a>
+          ${Object.entries(PHYSICS_LESSONS).filter(([, l]) => (em ? l.course === 'e' : l.course === 'p1')).map(([k, l]) => `<a class="cp-link" href="#/physics/${k}"><span><b>${esc(l.title)}</b><span>${em ? '' : 'AP Physics 1. '}${esc(l.note)}</span></span></a>`).join('')}
+          <a class="cp-link" href="${em ? '#/physics-c' : '#/learn/ap-physics-c-em'}"><span><b>${em ? 'AP Physics C: Mechanics' : 'AP Physics C: Electricity and Magnetism'}</b><span>The other half of AP Physics C.</span></span></a>
+          ${em ? '' : '<a class="cp-link" href="#/physics"><span><b>AP Physics 1</b><span>The algebra-based course.</span></span></a>'}
+        </aside>
+      </div>
+    </div>`;
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-u],#phAll');
+    if (!b) return;
+    if (b.id === 'phAll') { const all = open.size === units.length; open.clear(); if (!all) units.forEach((u) => open.add(u.n)); }
+    else { const n = +b.dataset.u; open.has(n) ? open.delete(n) : open.add(n); }
+    draw();
+    (b.id ? root.querySelector('#phAll') : root.querySelector(`[data-u="${b.dataset.u}"]`))?.focus({ preventScroll: true });
+  });
+  draw();
+}
+const dot = (done) => `<span class="ph-dot${done ? ' done' : ''}" aria-hidden="true"></span>`;
 
 // ---------- loading the engine ----------
 const loading = {};

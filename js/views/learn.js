@@ -12,6 +12,7 @@ import { launchPractice } from './practice.js';
 import { classesBar, myStudying } from '../studying.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
+import { UNIT_COURSES, unitOfLesson } from '../content/physics-units.js';
 
 const learned = () => store.data().learned;
 const doneCount = (c) => c.lessons.filter((l) => learned()[`${c.id}/${l.id}`]).length;
@@ -93,6 +94,13 @@ export function learnHubView(root) {
 export function courseView(root, { course }) {
   const c = getCourse(course);
   if (!c) { location.hash = '#/learn'; return; }
+  // AP Physics C is grouped by exam unit, with a Practice tab.
+  if (UNIT_COURSES[c.id]) {
+    const at = location.hash;
+    import('./physics.js').then((m) => { if (location.hash === at) (c.id === 'ap-physics-c-em' ? m.physicsEMCourseView : m.physicsCCourseView)(root); });
+    root.innerHTML = '<p class="hd-empty sf-wrap">Loading the course…</p>';
+    return;
+  }
   const n = doneCount(c), ni = nextLesson(c), next = c.lessons[ni >= 0 ? ni : 0];
   const decks = decksFor(c);
   const practiced = c.lessons.find((l) => l.practice);
@@ -146,8 +154,10 @@ export function lessonView(root, { course, lesson }) {
   const key = `${c.id}/${l.id}`;
   const interactive = Array.isArray(l.blocks) && l.blocks.length;
   const practice = l.practice ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice this skill</b><span>${esc(l.practice.skills ? l.practice.skills.join(', ') : 'Mixed questions from this section')} · ${l.practice.test}</span></span></span><button type="button" class="go" data-practice>Start 10 questions</button></div>` : '';
+  const unit = unitOfLesson(c.id, l.id);
+  const unitPractice = unit ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice Unit ${unit.n}</b><span>AP-style questions, every answer explained</span></span></span><a class="go" href="#/ap/${c.id}?unit=${unit.n}">Open practice</a></div>` : '';
   const finishHTML = `<p class="ls-done-sub">That's <b>${doneCount(c) + (learned()[key] ? 0 : 1)} of ${c.lessons.length}</b> in ${esc(c.title)}.${next ? ` Up next: lesson ${idx + 2}, ${esc(next.title)}.` : ' You finished the course.'}</p>
-    <div class="ls-done-b">${next ? `<a class="go green lg" href="#/learn/${c.id}/${next.id}">Start lesson ${idx + 2}</a>` : `<a class="go green lg" href="#/learn">Find your next course</a>`}<a class="go ghost lg" href="#/learn/${c.id}">Back to ${esc(c.title)}</a></div>${practice}`;
+    <div class="ls-done-b">${next ? `<a class="go green lg" href="#/learn/${c.id}/${next.id}">Start lesson ${idx + 2}</a>` : `<a class="go green lg" href="#/learn">Find your next course</a>`}<a class="go ghost lg" href="#/learn/${c.id}">Back to ${esc(c.title)}</a></div>${unitPractice}${practice}`;
 
   // Focus page (canvas: Lesson): its own minimal header, no site nav. Close goes back to the course.
   document.body.classList.add('focus-page');

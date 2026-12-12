@@ -382,6 +382,21 @@ html.motion-ok .fs-in { transition: transform .28s var(--ease-out); }
 .ph-u-btn em { font-style: normal; font-weight: 600; color: var(--green); }
 .ph-sign { flex: none; width: 32px; height: 32px; border-radius: 16px; background: var(--panel); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; }
 .ph-topics { border-top: 1px solid var(--line-3); }
+/* AP Physics C: Lessons / Practice, the same place on both pages */
+.ph-tabs { margin-top: clamp(20px, 2.6vw, 32px); display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.ph-tabs a { min-height: 48px; box-sizing: border-box; display: flex; align-items: center; padding: 0 18px; margin-bottom: -1px; border-bottom: 3px solid transparent; font-size: 17px; font-weight: 600; color: var(--gray) !important; text-decoration: none !important; }
+.ph-tabs a:hover { color: var(--ink) !important; }
+.ph-tabs a[aria-current] { color: var(--ink) !important; border-bottom-color: var(--green); }
+.ph-tabs + .cp-cols { margin-top: 20px; }
+.ph-tabs + .ph-legend { margin-top: 12px; }
+.ph-t small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--gray); }
+.ph-u-foot { padding: 14px 22px; border-top: 1px solid var(--line-3); }
+.ap-topics { padding: 0; }
+.ap-topics .cp-row { width: 100%; font: inherit; text-align: left; background: none; border-width: 0 0 1px; border-style: solid; border-color: var(--line-3); cursor: pointer; }
+.ap-topics .cp-row:last-child { border-bottom: 0; }
+.ap-topics .cp-row:hover { background: var(--hover); }
+.ap-u-none { padding: 18px; color: var(--gray); }
+@media (max-width: 600px) { .ph-tabs a { flex: 1; justify-content: center; } }
 .ph-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 56px; padding: 10px 22px; border-top: 1px solid var(--line-3); color: var(--ink) !important; text-decoration: none !important; }
 .ph-row:first-child { border-top: 0; }
 a.ph-row:hover { background: var(--hover); }

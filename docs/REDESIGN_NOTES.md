@@ -814,3 +814,16 @@ is built to be safe for them.
   The daily limits work, but start over when the server restarts. Mock exams still show the sample: they need a real sign-in.
 - **`npm run pack`** makes `../StudyFox-for-friends.zip` with an empty `key.txt`. It stops if it finds a key in any file.
 - Not tested: a real key, the copy on a Mac, double-clicking "Start StudyFox" on another Windows computer.
+
+## AP Physics C: Lessons and Practice tabs (Dec 12)
+
+- Both AP Physics C courses have two tabs at the top, **Lessons** and **Practice**, grouped by the exam's own units (Mechanics 1-7,
+  E&M 8-13). `js/content/physics-units.js` holds the units, their topics, and which lesson covers each one.
+- Same addresses as before. `#/learn/ap-physics-c-mech` now shows the same page as `#/physics-c`, with its six short lessons inside
+  their units. `#/ap/<course>?unit=9` opens Practice at that unit; each unit and the end of each lesson link to it.
+- Practice lists each unit's topics with how many are done. Questions keep the unit name they were saved with, so past progress and
+  weak-unit history still work; they are only shown under the exam unit (`unitOf`). Older E&M questions share "More from this unit".
+- Units 11-13 show their short lesson, marked "Short lesson". Units with no questions say "Questions are coming".
+- [CHECK] College Board's outline couldn't be opened, so compare the topic names with it. The exam weights of Units 12 and 13 aren't
+  confirmed, so they aren't shown. Mechanics weights were already marked [CHECK].
+- Not checked: the live question bank (real questions per unit), and the iOS app, which doesn't have these tabs.
