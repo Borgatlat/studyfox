@@ -514,7 +514,7 @@ function capCircuit(p) {
     s += wH(T, [[120, 4]]) + wH(B, []) + capV(120, labs[0]) + [195, R].map((x, i) => wV(x, [[Y, 4]]) + capH(x, labs[i + 1])).join('');
   } else {
     const xs = bat ? labs.map((_, i) => L + ((R - L) * (i + 1)) / labs.length) : [L, R];
-    s += wH(T, []) + wH(B, []) + xs.map((x, i) => (x === L ? '' : wV(x, [[Y, 4]])) + capH(x, labs[i])).join('');
+    s += wH(T, []) + wH(B, []) + xs.map((x, i) => (x === L ? '' : wV(x, [[Y, 4]])) + capH(x, labs[i]) + (p.marks ? label(x - 18, Y - 8, i ? '−' : '+', { weight: 700, cls: i ? 'qf-neg' : 'qf-pos' }) + label(x - 18, Y + 18, i ? '+' : '−', { weight: 700, cls: i ? 'qf-pos' : 'qf-neg' }) : '')).join('');
   }
   return s;
 }
@@ -630,12 +630,66 @@ function slabField(p) {
   return s + line(cx, 72, P, 72, 1.3) + label((cx + P) / 2, 88, 'x', { italic: true });
 }
 
+// Two positive charges and point P at a right angle: one left of P, one below it. arrows: their fields at P; net: the total.
+function cornerCharges(p) {
+  const x = 190, y = 88, labs = p.labels || ['q_1', 'q_2'];
+  let s = dash(80, y, x, y) + dash(x, y, x, 172) + line(x - 12, y, x - 12, y + 12, 1) + line(x - 12, y + 12, x, y + 12, 1) + charge(70, y, '+', 13) + label(70, y - 20, labs[0], { italic: true }) + charge(x, 178, '+', 13) + label(x + 22, 183, labs[1], { italic: true, anchor: 'start' });
+  if (p.arrows) s += arrow(x, y, x + 46, y, 'qf-acc', 2.2) + label(x + 54, y + 5, 'E_1', { anchor: 'start', italic: true }) + arrow(x, y, x, y - 58, 'qf-acc2', 2.2) + label(x - 8, y - 48, 'E_2', { anchor: 'end', italic: true });
+  if (p.net) s += arrow(x, y, x + 46, y - 58, 'qf-net', 3) + label(x + 54, y - 58, 'E', { anchor: 'start', italic: true, weight: 700 });
+  return s + `<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>` + label(x - 10, y - 10, 'P', { weight: 700 });
+}
+// An electron crossing between two level plates and bending up toward the positive one.
+function deflectPath() {
+  const x0 = 80, x1 = 230, y = 100;
+  let s = `<rect x="${x0}" y="32" width="${x1 - x0}" height="7" class="qf-pos" fill="currentColor"/><rect x="${x0}" y="161" width="${x1 - x0}" height="7" class="qf-neg" fill="currentColor"/>` + label(x0 - 12, 41, '+', { cls: 'qf-pos', weight: 700 }) + label(x0 - 12, 170, '−', { cls: 'qf-neg', weight: 700 });
+  for (const x of [110, 155, 200]) s += arrow(x, 46, x, 154, 'qf-mut', 1.3);
+  s += label(212, 146, 'E', { italic: true, anchor: 'start' }) + `<path d="M${x0},${y} Q${(x0 + x1) / 2},${y} ${x1},${y - 42} L${x1 + 38},${y - 63}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2.5"/>`;
+  s += dash(x0, y, x1 + 30, y) + line(x1 + 8, y - 42, x1 + 8, y, 1.4) + label(x1 + 16, y - 16, 'y_0', { italic: true, anchor: 'start' });
+  return s + charge(30, y, '−', 10) + arrow(42, y, 72, y, 'qf-net', 2.5) + label(56, y - 10, 'v', { italic: true });
+}
+// Charges q1 (left) and q2 (right) a distance d apart with M halfway. arrows: [dir1, dir2], +1 right or −1 left.
+function midCharges(p) {
+  const a = 60, b = 260, m = 160, y = 92, sg = p.signs || ['+', '−'], labs = p.labels || ['q_1', 'q_2'];
+  let s = dash(a, y, b, y) + charge(a, y, sg[0], 14) + charge(b, y, sg[1], 14) + label(a, y - 22, labs[0], { italic: true }) + label(b, y - 22, labs[1], { italic: true }) + dim(a, 142, b, 142, p.d || 'd');
+  if (p.arrows) p.arrows.forEach((d, i) => { const yy = y + (i ? 16 : -16); s += arrow(m, yy, m + d * 46, yy, i ? 'qf-acc2' : 'qf-acc', 2.4) + label(m + d * 56, yy + 5, i ? 'E_2' : 'E_1', { italic: true, anchor: d > 0 ? 'start' : 'end' }); });
+  return s + `<circle cx="${m}" cy="${y}" r="4.5" fill="currentColor"/>` + label(m, p.arrows ? y - 34 : y - 12, 'M', { weight: 700 });
+}
+// A small charged drop at rest between a top and a bottom plate. dir: the field, 'up' | 'down'; forces: show the balance.
+function dropField(p) {
+  const up = p.dir === 'up', x = 170, y = 98;
+  let s = `<rect x="70" y="26" width="200" height="7" class="${up ? 'qf-neg' : 'qf-pos'}" fill="currentColor"/><rect x="70" y="163" width="200" height="7" class="${up ? 'qf-pos' : 'qf-neg'}" fill="currentColor"/>`;
+  for (const a of [95, 245]) s += up ? arrow(a, 154, a, 42, 'qf-acc', 1.8) : arrow(a, 42, a, 154, 'qf-acc', 1.8);
+  s += label(256, 102, 'E', { italic: true, anchor: 'start' });
+  if (p.forces) s += arrow(x, y - 10, x, y - 50, 'qf-acc3', 2.6) + label(x + 10, y - 40, 'F_E', { anchor: 'start' }) + arrow(x, y + 10, x, y + 50, 'qf-acc2', 2.6) + label(x + 10, y + 48, 'mg', { anchor: 'start', italic: true });
+  return s + `<circle cx="${x}" cy="${y}" r="9" fill="currentColor" opacity=".75"/>` + label(x - 18, y + 5, p.q || 'q', { italic: true, anchor: 'end' });
+}
+// Charge against voltage for a capacitor: a straight line to one marked point. area: shade the triangle under it.
+function qvGraph(p) {
+  const x0 = 70, y0 = 160, x = 230, y = 50;
+  return (p.area ? `<path d="M${x0},${y0} L${x},${y} L${x},${y0} Z" class="qf-acc" fill="currentColor" opacity=".3"/>` : '') + arrow(x0, y0, 285, y0, 'qf-mut', 1.5) + arrow(x0, y0, x0, 18, 'qf-mut', 1.5) + label(292, y0 + 4, 'V', { italic: true, anchor: 'start' }) + label(x0 + 8, 20, 'Q', { italic: true, anchor: 'start' })
+    + line(x0, y0, x + 22, y - 15, 2.5) + dash(x0, y, x, y) + dash(x, y, x, y0) + `<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>` + label(x, y0 + 18, p.V || 'V', { size: 12 }) + label(x0 - 6, y + 4, p.Q || 'Q', { size: 12, anchor: 'end' });
+}
+// End view of a cable: a metal wire of radius a inside a thin tube of radius b.
+function cableRadii() {
+  const cx = 150, cy = 100, a = 28, b = 80, t = -0.6, u = (3 * Math.PI) / 4;
+  return `<circle cx="${cx}" cy="${cy}" r="${b}" fill="none" class="qf-neg" stroke="currentColor" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${a}" class="qf-pos" fill="currentColor" opacity=".4"/><circle cx="${cx}" cy="${cy}" r="${a}" class="qf-pos" fill="none" stroke="currentColor" stroke-width="2"/>`
+    + line(cx, cy, cx + a * Math.cos(t), cy + a * Math.sin(t), 1.6) + label(cx + 34, cy - 18, 'a', { italic: true, anchor: 'start' }) + line(cx, cy, cx + b * Math.cos(u), cy + b * Math.sin(u), 1.6) + label(cx - 46, cy + 34, 'b', { italic: true, anchor: 'end' });
+}
+// Parallel plates with a metal block filling the fraction f of the gap.
+function metalGap(p) {
+  const L = 95, R = 215, w = (R - L) * (p.f ?? 1 / 3), x = L + (R - L - w) * 0.4, g = [x + 1, x + w - 1];
+  let s = `<rect x="${L - 7}" y="28" width="7" height="110" class="qf-pos" fill="currentColor"/><rect x="${R}" y="28" width="7" height="110" class="qf-neg" fill="currentColor"/><rect x="${r1(x)}" y="32" width="${r1(w)}" height="102" class="qf-mut" fill="currentColor" opacity=".45"/>`;
+  for (const y of [50, 83, 116]) s += arrow(L + 2, y, g[0] - 3, y, 'qf-acc', 1.5) + arrow(g[1] + 3, y, R - 2, y, 'qf-acc', 1.5);
+  return s + dim(x, 22, x + w, 22, 't') + dim(L, 166, R, 166, 'd');
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
   'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells, 'line-charges': lineCharges, orbit, float: floatBead, 'equi-circles': equiCircles,
   'rod-bisector': rodBisector, 'rod-density': rodDensity, 'gap-ring': gapRing, 'flux-box': fluxBox, dome, 'line-cylinder': lineCylinder, coax, 'ball-shell': ballShell, 'slab-field': slabField,
+  'corner-charges': cornerCharges, deflect: deflectPath, 'mid-charges': midCharges, drop: dropField, 'qv-graph': qvGraph, 'cable-radii': cableRadii, 'metal-gap': metalGap,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 

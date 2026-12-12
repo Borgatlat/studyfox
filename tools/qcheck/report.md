@@ -1,9 +1,9 @@
 # Question check report
 
-`node tools/qcheck/run.mjs `. 78 templates, each checked as its gold version plus 40 remixes.
+`node tools/qcheck/run.mjs `. 93 templates, each checked as its gold version plus 40 remixes.
 Copying was checked against the private reference questions (only percentages are shown here).
 
-**All 78 pass.**
+**All 93 pass.**
 
 | Template | Concept | Gold | Remixes ok | Different remixes | Answer positions | Overlap with reference |
 |---|---|---|---|---|---|---|
@@ -85,6 +85,21 @@ Copying was checked against the private reference questions (only percentages ar
 | em-l5-shells | Charge in a ball whose density changes | ok | 40/40 | 6 | 2 | not checked |
 | em-l5-which | When Gauss's law gives the field | ok | 40/40 | 37 | 4 | not checked |
 | em-l5-slab | Field inside and outside a thick charged slab | ok | 40/40 | 4 | 2 | not checked |
+| em-l2-corner | Adding two fields at a right angle | ok | 40/40 | 12 | 2 | not checked |
+| em-l2-deflect | How far a moving charge bends in a field | ok | 40/40 | 12 | 2 | not checked |
+| em-l2-midpoint | Field halfway between two charges | ok | 40/40 | 15 | 3 | not checked |
+| em-l2-stop | How far a charge goes before it stops | ok | 40/40 | 17 | 2 | not checked |
+| em-l2-drop | A charged drop floating in a field | ok | 40/40 | 39 | 4 | not checked |
+| em-l9-qv-graph | Stored energy from a graph | ok | 40/40 | 7 | 3 | not checked |
+| em-l9-gap-energy | Stored energy when the gap changes | ok | 40/40 | 8 | 2 | not checked |
+| em-l9-cable | Voltage between a wire and a tube | ok | 40/40 | 26 | 2 | not checked |
+| em-l9-field-energy | Energy stored in an electric field | ok | 40/40 | 10 | 3 | not checked |
+| em-l9-metal | A metal block between the plates | ok | 40/40 | 6 | 2 | not checked |
+| em-l10-energy-left | Energy left after sharing charge | ok | 40/40 | 8 | 2 | not checked |
+| em-l10-insert | What changes when a dielectric goes in | ok | 40/40 | 39 | 4 | not checked |
+| em-l10-branch | Charge on one capacitor in a circuit | ok | 40/40 | 6 | 2 | not checked |
+| em-l10-breakdown | The most energy a capacitor can hold | ok | 40/40 | 16 | 2 | not checked |
+| em-l10-opposite | Joining two charged capacitors backward | ok | 40/40 | 11 | 2 | not checked |
 
 What is checked: 4–5 different choices; solve() matches only the marked answer; every wrong choice equals what its
 mistake gives (traps()); a reason and "Explain more" on every choice; a known mistake on every wrong choice; at least

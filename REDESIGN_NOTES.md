@@ -59,3 +59,11 @@
 - New figure kinds: rod-bisector, rod-density, gap-ring, flux-box, dome, line-cylinder, coax, ball-shell, slab-field. `cube` can place its charge on a face or an edge.
 - `tools/qcheck` now matches a λ label in a figure to `\lambda` in the question.
 - Questions per lesson: 1: 11, 2: 5, 3: 9, 4: 8, 5: 8, 6: 9, 7: 9, 8: 7, 9: 6, 10: 6 (78 in all).
+
+## E&M lesson 2, 9 and 10 questions, second batch
+- `js/content/em/lessons-2-9-10.js` adds 15 original questions (not twins):
+  - Lesson 2: two fields at a right angle, an electron bending between plates, field halfway between two charges, stopping distance in a field, a charged drop floating.
+  - Lesson 9: energy from a Q–V graph, energy when the gap changes, voltage between a wire and a tube, energy stored in a field, a metal block in the gap.
+  - Lesson 10: energy left after sharing charge, what changes when a dielectric goes in, charge on one branch, most energy before a spark, two charged capacitors joined backward.
+- New figure kinds: corner-charges, deflect, mid-charges, drop, qv-graph, cable-radii, metal-gap. `cap-circuit` can mark + and − on each plate (`marks`).
+- Questions per lesson: 1: 11, 2: 10, 3: 9, 4: 8, 5: 8, 6: 9, 7: 9, 8: 7, 9: 11, 10: 11 (93 in all).

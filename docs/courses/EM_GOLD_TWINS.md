@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 78 of 78 templates pass, gold and 40 remixes each.
+**Check results:** 93 of 93 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -8428,6 +8428,1616 @@ A. $0$
 B. $\frac{1}{2}E_0$ ✓
 C. $E_0$
 D. $2E_0$
+
+
+</details>
+
+---
+
+## em-l2-corner: Adding two fields at a right angle
+
+Unit 8 · difficulty 2 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`corner-charges`): Two positive charges and point P make a right angle at P: one charge is to the left of P and the other is straight below it.
+
+Two positive charges and point P form a right angle at P, as shown. Charge $q_1 = +3$ nC is $30$ cm to the left of P. Charge $q_2 = +4$ nC is $30$ cm straight below P. What is the size of the net electric field at P? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $100$ N/C
+B. $400$ N/C
+C. $500$ N/C ✓
+D. $700$ N/C
+
+**Hint:** Find each field by itself. Which way does each one point?
+
+**The big idea:** Fields are arrows. When two meet at a right angle, the net field is the long side of a right triangle.
+
+<details><summary>Explain it like I'm 10</summary>
+
+One friend pushes you right. Another pushes you forward. You slide on a slant. The slanted push is bigger than each one, but smaller than both added.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Subtracting works only when the two fields point opposite ways.** This subtracts the sizes, which fits fields that point opposite ways. These are at a right angle, so neither cancels any part of the other. The net is $500$ N/C. *Mistake: Thinking opposite charges cancel.*
+  <details><summary>Explain more</summary>
+
+  Two pushes at a right angle never weaken each other. The net is always bigger than each one alone.
+
+  </details>
+- **B. This is the stronger field alone; the other charge still counts.** This keeps only the stronger field. The weaker one still turns the net field and makes it longer, so the total is $500$ N/C. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Make a list with one field for every charge before you combine anything. Here the list has two entries.
+
+  </details>
+- **C. The two fields are at a right angle, so add them like the sides of a right triangle.** Right. $E_1 = 300$ N/C points right and $E_2 = 400$ N/C points up. Then $E = \sqrt{300^2 + 400^2} = 500$ N/C.
+  <details><summary>Explain more</summary>
+
+  The net field is longer than either side but shorter than the two sides laid end to end. Use that to test any answer.
+
+  </details>
+- **D. Plain adding works only when both fields point the same way.** This adds $300 + 400$ as if both fields pointed the same way. One points right and one points up, so the net field is the long side of a right triangle: $500$ N/C. *Mistake: Adding forces as plain numbers.*
+  <details><summary>Explain more</summary>
+
+  Walk three steps east and four steps north. You are five steps from the start, not seven.
+
+  </details>
+
+**Step by step**
+
+1. **Find the field from each charge.** $E_1 = \frac{kq_1}{r_1^2} = \frac{(9.0 \times 10^9)(3 \times 10^{-9})}{(0.3)^2} = 300$ N/C. In the same way, $E_2 = \frac{(9.0 \times 10^9)(4 \times 10^{-9})}{(0.3)^2} = 400$ N/C.
+   *Figure (`corner-charges`):* Two positive charges and point P make a right angle at P: one charge is to the left of P and the other is straight below it.
+2. **Draw the directions.** Fields point away from positive charge. So $E_1$ points right and $E_2$ points up.
+   *Figure (`corner-charges`):* Two positive charges and point P make a right angle at P: one charge is to the left of P and the other is straight below it.
+3. **Combine them.** $E = \sqrt{(300)^2 + (400)^2} = 500$ N/C.
+   *Figure (`corner-charges`):* Two positive charges and point P make a right angle at P: one charge is to the left of P and the other is straight below it.
+
+**Common mistakes**
+
+> **Do not just add the sizes.** The arrows point different ways.
+>
+> **Both charges count.** Give each one its own arrow.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+
+**Going deeper**
+
+The direction comes from the same triangle: the net field is tilted up from the right by $\tan^{-1}(400/300)$. **Limiting case:** if one charge were zero, the net would be just the other field. **Units check:** (N·m²/C²)(C)/m² = N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two positive charges and point P form a right angle at P, as shown. Charge $q_1 = +3$ nC is $30$ cm to the left of P. Charge $q_2 = +4$ nC is $30$ cm straight below P. What is the size of the net electric field at P? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $100$ N/C
+B. $400$ N/C
+C. $500$ N/C ✓
+D. $700$ N/C
+
+
+**Remix B**
+
+Two positive charges and point P form a right angle at P, as shown. Charge $q_1 = +3$ nC is $30$ cm to the left of P. Charge $q_2 = +4$ nC is $30$ cm straight below P. What is the size of the net electric field at P? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $100$ N/C
+B. $400$ N/C
+C. $500$ N/C ✓
+D. $700$ N/C
+
+
+</details>
+
+---
+
+## em-l2-deflect: How far a moving charge bends in a field
+
+Unit 8 · difficulty 3 · format: ratio · 12 different remixes in 40 tries
+
+**Figure** (`deflect`): An electron enters the space between two flat plates moving right with speed v, and curves upward by a distance y before it leaves.
+
+An electron enters the space between two charged plates with speed $v$, moving parallel to the plates, as shown. The uniform field $E$ bends it sideways by a distance $y_0$ before it leaves. The field is then tripled and the electron's speed is doubled. How far is it bent now? It still passes through without touching a plate. Ignore gravity.
+
+A. $\frac{3}{4}y_0$ ✓
+B. $\frac{3}{2}y_0$
+C. $3y_0$
+D. $12y_0$
+
+**Hint:** How long is the electron between the plates? What is its acceleration?
+
+**The big idea:** The field bends the path. How far it bends depends on the field and on the square of the time inside.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Roll a ball across a windy doorway. The wind pushes it sideways. A fast ball is through quickly, so the wind barely moves it.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Sideways distance grows with the field and with the square of the time spent inside.** Right. The acceleration is tripled. The time inside is $\frac{1}{2}$ of what it was, and it is squared in $y = \frac{1}{2}at^2$. So $y$ becomes $\frac{3}{(2)^2} = \frac{3}{4}$ times $y_0$.
+  <details><summary>Explain more</summary>
+
+  This is the same as throwing a ball off a table. Across at a steady speed, and speeding up in the other direction.
+
+  </details>
+- **B. The time inside is squared, so a change in speed counts twice.** This uses the time only once. In $y = \frac{1}{2}at^2$ the time is squared, so the change in speed counts as $(2)^2$, giving $\frac{3}{4}y_0$. *Mistake: Forgetting a square.*
+  <details><summary>Explain more</summary>
+
+  A shorter time hurts twice. The electron falls for less time, and it never gets going as fast.
+
+  </details>
+- **C. This counts the new field but forgets that the speed changed too.** This updates only the field. The speed was also doubled, which changes the time spent between the plates. Both changes together give $\frac{3}{4}y_0$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Underline each change in the question and cross it off as you use it. One is left over here.
+
+  </details>
+- **D. A faster electron spends less time inside, so it bends less, not more.** This multiplies by $(2)^2$ when it should divide. The time inside is $t = \frac{L}{v}$, so speed goes on the bottom. The result is $\frac{3}{4}y_0$. *Mistake: Scaling the wrong way.*
+  <details><summary>Explain more</summary>
+
+  Try an extreme case. A very fast electron shoots straight through and hardly bends at all.
+
+  </details>
+
+**Step by step**
+
+1. **Find the time inside.** The speed along the plates does not change, so for plates of length $L$ the time is $t = \frac{L}{v}$.
+   *Figure (`deflect`):* An electron enters the space between two flat plates moving right with speed v, and curves upward by a distance y before it leaves.
+2. **Find the sideways distance.** The sideways acceleration is $\frac{eE}{m}$, so $y = \frac{1}{2}\frac{eE}{m}\left(\frac{L}{v}\right)^2$.
+   *Figure (`deflect`):* An electron enters the space between two flat plates moving right with speed v, and curves upward by a distance y before it leaves.
+3. **Put in the changes.** $y \propto \frac{E}{v^2}$, so the new bend is $\frac{3}{(2)^2}y_0 = \frac{3}{4}y_0$.
+
+**Common mistakes**
+
+> **Square the time.** Speed counts twice.
+>
+> **Faster means less time inside.** Speed goes on the bottom.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Acceleration from a force.** *Simply:* Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass. *In physics:* Newton's second law: $a = \frac{F}{m}$. In a field, $F = qE$, so $a = \frac{qE}{m}$.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Why the speed along the plates stays the same: the field points across, so there is no push along the path. **Limiting case:** with no field, the electron goes straight. **Units check:** (C)(N/C)/kg = m/s², and times s² gives m.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+An electron enters the space between two charged plates with speed $v$, moving parallel to the plates, as shown. The uniform field $E$ bends it sideways by a distance $y_0$ before it leaves. The field is then doubled and the electron's speed is doubled. How far is it bent now? It still passes through without touching a plate. Ignore gravity.
+
+A. $\frac{1}{2}y_0$ ✓
+B. $y_0$
+C. $2y_0$
+D. $8y_0$
+
+
+**Remix B**
+
+An electron enters the space between two charged plates with speed $v$, moving parallel to the plates, as shown. The uniform field $E$ bends it sideways by a distance $y_0$ before it leaves. The field is then doubled and the electron's speed is doubled. How far is it bent now? It still passes through without touching a plate. Ignore gravity.
+
+A. $\frac{1}{2}y_0$ ✓
+B. $y_0$
+C. $2y_0$
+D. $8y_0$
+
+
+</details>
+
+---
+
+## em-l2-midpoint: Field halfway between two charges
+
+Unit 8 · difficulty 2 · format: number and direction · 15 different remixes in 40 tries
+
+**Figure** (`mid-charges`): Charge q1 on the left and charge q2 on the right, 60 cm apart, with point M halfway between them.
+
+Charge $q_1 = +6$ nC is on the left and charge $q_2 = -2$ nC is on the right, $60$ cm apart, as shown. What is the electric field at M, halfway between them? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $800$ N/C, to the left
+B. $200$ N/C, to the right
+C. $400$ N/C, to the right
+D. $800$ N/C, to the right ✓
+
+**Hint:** How far is M from each charge? Which way does each field point there?
+
+**The big idea:** Find each charge's field at the point, draw which way it points, and then add or subtract.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two fans sit at the ends of a hall. One blows and one sucks. In the middle, do they help each other or fight? Draw the arrows to find out.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The size is right, but the direction is backward.** The size is right. The stronger field here and the weaker one both point to the right: away from a positive charge, toward a negative one. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Put a tiny positive charge at the point and ask which way it would be shoved. That is the direction of the field.
+
+  </details>
+- **B. The point is in the middle, so each distance is half of the gap.** This uses the full $60$ cm as the distance to each charge. M is halfway, so each charge is only $30$ cm away. Half the distance makes each field 4 times as strong. *Mistake: Using the distance between the charges.*
+  <details><summary>Explain more</summary>
+
+  The distance in the field formula runs from one charge to the point, never from charge to charge.
+
+  </details>
+- **C. The charges sit on opposite sides of the point, and that flips one of the directions.** This adds the two charges with their signs, as if both were on the same side of M. They are on opposite sides. So the two fields point the same way and should add: $800$ N/C. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  Leave the signs of the charges out of the formula. Use them only to draw the arrows, then add or subtract.
+
+  </details>
+- **D. Each field points away from plus and toward minus; then add them with their directions.** Right. At M, the field from $q_1$ is $600$ N/C to the right and the field from $q_2$ is $200$ N/C to the right. They point the same way and add: $800$ N/C to the right.
+  <details><summary>Explain more</summary>
+
+  Between opposite charges the fields help each other. Between like charges they fight.
+
+  </details>
+
+**Step by step**
+
+1. **Find the size of each field.** M is $30$ cm from each charge. $E_1 = \frac{(9.0 \times 10^9)(6 \times 10^{-9})}{(0.3)^2} = 600$ N/C, and $E_2 = \frac{(9.0 \times 10^9)(2 \times 10^{-9})}{(0.3)^2} = 200$ N/C.
+   *Figure (`mid-charges`):* Charge q1 on the left and charge q2 on the right, 60 cm apart, with point M halfway between them.
+2. **Draw the directions.** Away from plus, toward minus. So $E_1$ points right and $E_2$ points right.
+   *Figure (`mid-charges`):* Charge q1 on the left and charge q2 on the right, 60 cm apart, with point M halfway between them.
+3. **Add them.** They point the same way, so $E = 600 + 200 = 800$ N/C to the right.
+
+**Common mistakes**
+
+> **Draw the arrows first.** The signs of the charges set them.
+>
+> **Use half the gap.** Measure from each charge to M.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Coulomb's law.** *Simply:* Bigger charges push harder. Farther apart, they push much less: twice as far means only a quarter of the push. *In physics:* $F = \frac{k|q_1q_2|}{r^2}$ with $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Force falls off as the distance squared.
+- **Adding arrows (vectors).** *Simply:* Two pushes in different directions don't just add up. Walk 3 steps east then 4 steps north and you are only 5 steps from where you started. *In physics:* Perpendicular vectors add by the Pythagorean theorem: $|\vec{A}+\vec{B}| = \sqrt{A^2 + B^2}$. "Perpendicular" means at a right angle, like the corner of a page.
+
+**Going deeper**
+
+Why the halfway point is easy: both distances match, so only the charges differ. **Limiting case:** two equal charges of the same sign give zero there. **Units check:** (N·m²/C²)(C)/m² = N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Charge $q_1 = +6$ nC is on the left and charge $q_2 = -2$ nC is on the right, $20$ cm apart, as shown. What is the electric field at M, halfway between them? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $7200$ N/C, to the left
+B. $1800$ N/C, to the right
+C. $3600$ N/C, to the right
+D. $7200$ N/C, to the right ✓
+
+
+**Remix B**
+
+Charge $q_1 = +6$ nC is on the left and charge $q_2 = -2$ nC is on the right, $20$ cm apart, as shown. What is the electric field at M, halfway between them? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $7200$ N/C, to the left
+B. $1800$ N/C, to the right
+C. $3600$ N/C, to the right
+D. $7200$ N/C, to the right ✓
+
+
+</details>
+
+---
+
+## em-l2-stop: How far a charge goes before it stops
+
+Unit 8 · difficulty 3 · format: number · 17 different remixes in 40 tries
+
+**Figure** (`plates`): A proton between two plates in a field that points right. The proton is moving to the left.
+
+A uniform electric field of $1000$ N/C points to the right. A proton is moving to the left at $2 \times 10^{5}$ m/s, as shown. How far does it travel before it stops for a moment? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg. Ignore gravity.)
+
+A. $1.04 \times 10^{-6}$ m
+B. $1.14 \times 10^{-4}$ m
+C. $20.9$ cm ✓
+D. $41.8$ cm
+
+**Hint:** Find the acceleration first. The speed at the end is zero.
+
+**The big idea:** A uniform field gives a steady push. A charge moving against that push slows down evenly and stops.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Roll a ball up a ramp. It slows, stops, and rolls back. The field is the ramp. A faster ball gets much farther up.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The speed must be squared in this formula.** This puts $v$ where $v^2$ belongs. From $v^2 = 2ad$, the distance is $\frac{v^2}{2a}$, which is $20.9$ cm. *Mistake: Forgetting a square.*
+  <details><summary>Explain more</summary>
+
+  Units catch it: a speed divided by an acceleration is a time in seconds, not a distance.
+
+  </details>
+- **B. This uses the mass of an electron, not of a proton.** A proton has about 1800 times the mass of an electron. This puts in the mass of the electron. With the mass of the proton, the distance is $20.9$ cm. *Mistake: Using the wrong mass.*
+  <details><summary>Explain more</summary>
+
+  Both have the same size of charge, so the push is the same size. Only the mass differs, and it matters a lot.
+
+  </details>
+- **C. The steady push slows it at a steady rate, so one motion formula gives the distance.** Right. The slowing is $a = \frac{eE}{m} = 9.58 \times 10^{10}\ \text{m/s}^2$. With final speed zero, $d = \frac{v^2}{2a} = \frac{(2 \times 10^{5})^2}{2(9.58 \times 10^{10})}$, which is $20.9$ cm.
+  <details><summary>Explain more</summary>
+
+  After it stops, the push is still there. It turns around and speeds back the way it came.
+
+  </details>
+- **D. This leaves out the two on the bottom, so it is twice too far.** This uses $\frac{v^2}{a}$. The formula is $v^2 = 2ad$, so $d = \frac{v^2}{2a}$. That is $20.9$ cm. *Mistake: Forgetting the ½ in stored energy.*
+  <details><summary>Explain more</summary>
+
+  On the way to a stop, the average speed is only half of the starting speed. That is where the two comes from.
+
+  </details>
+
+**Step by step**
+
+1. **Find which way the push points.** The field points right, so a positive charge is pushed right. That is against its motion, so it slows down.
+   *Figure (`plates`):* A proton between two plates in a field that points right. The proton is moving to the left.
+2. **Find the acceleration.** $a = \frac{eE}{m} = \frac{(1.6 \times 10^{-19})(1000)}{1.67 \times 10^{-27}} = 9.58 \times 10^{10}\ \text{m/s}^2$.
+   *Figure (`plates`):* A proton between two plates in a field that points right. The proton is moving to the left.
+3. **Find the distance.** $0 = v^2 - 2ad$, so $d = \frac{v^2}{2a} = \frac{(2 \times 10^{5})^2}{2(9.58 \times 10^{10})}$, which is $20.9$ cm.
+
+**Common mistakes**
+
+> **Check which particle it is.** The masses are very different.
+>
+> **Keep the two.** The formula is v² = 2ad.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Acceleration from a force.** *Simply:* Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass. *In physics:* Newton's second law: $a = \frac{F}{m}$. In a field, $F = qE$, so $a = \frac{qE}{m}$.
+
+**Going deeper**
+
+Why this works: the push is the same everywhere in a uniform field, so the acceleration never changes. **Limiting case:** double the speed and it goes four times as far. **Units check:** (m/s)² ÷ (m/s²) = m.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A uniform electric field of $5000$ N/C points to the right. A proton is moving to the left at $1 \times 10^{5}$ m/s, as shown. How far does it travel before it stops for a moment? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg. Ignore gravity.)
+
+A. $1.04 \times 10^{-7}$ m
+B. $5.69 \times 10^{-6}$ m
+C. $1.04$ cm ✓
+D. $2.09$ cm
+
+
+**Remix B**
+
+A uniform electric field of $2000$ N/C points to the right. A proton is moving to the left at $1 \times 10^{5}$ m/s, as shown. How far does it travel before it stops for a moment? (Charge: $1.6 \times 10^{-19}$ C; electron mass $9.11 \times 10^{-31}$ kg; proton mass $1.67 \times 10^{-27}$ kg. Ignore gravity.)
+
+A. $2.61 \times 10^{-7}$ m
+B. $1.42 \times 10^{-5}$ m
+C. $2.61$ cm ✓
+D. $5.22$ cm
+
+
+</details>
+
+---
+
+## em-l2-drop: A charged drop floating in a field
+
+Unit 8 · difficulty 2 · format: number with sign · 21 different remixes in 40 tries
+
+**Figure** (`drop`): A small drop floats at rest between a top plate and a bottom plate. The electric field between them points down.
+
+A tiny drop of mass $3.2 \times 10^{-14}$ kg floats at rest between two level plates. The uniform field between them is $E = 1 \times 10^5$ N/C and points down, as shown. What is the charge $q$ on the drop? (Use $g = 10\ \text{m/s}^2$.)
+
+A. $-3.2 \times 10^{-18}$ C ✓
+B. $+3.2 \times 10^{-18}$ C
+C. $-3.2 \times 10^{-19}$ C
+D. $+3.2 \times 10^{-19}$ C
+
+**Hint:** Which way must the electric force point for the drop to float?
+
+**The big idea:** A drop floats when the electric push up equals its weight. That gives both the size and the sign of its charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A ball can float on a jet of air. The air pushes up as hard as gravity pulls down. Here the field does the pushing.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The electric push must be up and must equal the weight of the drop.** Right. The push is up while the field points down, so the charge is negative. Its size is $\frac{mg}{E} = \frac{3.2 \times 10^{-13}}{1 \times 10^5} = 3.2 \times 10^{-18}$ C.
+  <details><summary>Explain more</summary>
+
+  That is 20 times the charge of one electron. Any charge you measure should be a whole number of those.
+
+  </details>
+- **B. The size is right, but this sign would be pushed down, along with gravity.** The size is right. But a positive charge in a field that points down is pushed down. Then both forces point down and the drop could not float. *Mistake: Mixing up attract and repel.*
+  <details><summary>Explain more</summary>
+
+  Positive charge is pushed along the field and negative charge against it. Decide the push you need, then choose the sign.
+
+  </details>
+- **C. This uses the mass where the weight is needed.** This is $\frac{m}{E}$. The electric force must match the weight, $mg$, which is 10 times the number for the mass here. So the charge is $-3.2 \times 10^{-18}$ C. *Mistake: Using mass where weight is needed.*
+  <details><summary>Explain more</summary>
+
+  Forces balance forces. A mass in kilograms can never balance a push in newtons.
+
+  </details>
+- **D. This uses mass instead of weight, and the sign would push the drop down.** Two slips here. The weight is $mg$, not $m$, so the size is 10 times too small. And this sign is pushed down by a field that points down. The charge is $-3.2 \times 10^{-18}$ C. *Mistake: Using mass where weight is needed.*
+  <details><summary>Explain more</summary>
+
+  Take it in two steps. First find the sign from the direction, then find the size from the balance.
+
+  </details>
+
+**Step by step**
+
+1. **Balance the forces.** The drop is at rest, so the electric force points up and equals the weight: $|q|E = mg$.
+   *Figure (`drop`):* A small drop floats at rest between a top plate and a bottom plate. The electric field between them points down.
+2. **Find the sign.** The force is up and the field points down. They point opposite ways, so the charge is negative.
+   *Figure (`drop`):* A small drop floats at rest between a top plate and a bottom plate. The electric field between them points down.
+3. **Find the size.** $|q| = \frac{mg}{E} = \frac{(3.2 \times 10^{-14})(10)}{1 \times 10^5} = 3.2 \times 10^{-18}$ C, so $q = -3.2 \times 10^{-18}$ C.
+
+**Common mistakes**
+
+> **Check the direction of the push.** Negative charge is pushed against the field.
+>
+> **Use mg, not m.** Forces balance forces.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Equilibrium (balanced forces).** *Simply:* When something stays still, every push on it is matched by an equal push the other way. That is how a tug-of-war can be stuck. *In physics:* An object at rest has zero net force: the forces up equal the forces down, and the forces left equal the forces right. Write that sum and solve for the unknown force.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+
+**Going deeper**
+
+Floating drops like this were used to show that charge comes in equal small lumps. **Limiting case:** turn the field off and the drop falls. **Units check:** (kg·m/s²) ÷ (N/C) = C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A tiny drop of mass $1.6 \times 10^{-14}$ kg floats at rest between two level plates. The uniform field between them is $E = 1 \times 10^5$ N/C and points down, as shown. What is the charge $q$ on the drop? (Use $g = 10\ \text{m/s}^2$.)
+
+A. $+1.6 \times 10^{-19}$ C
+B. $-1.6 \times 10^{-18}$ C ✓
+C. $+1.6 \times 10^{-18}$ C
+D. $-1.6 \times 10^{-19}$ C
+
+
+**Remix B**
+
+A tiny drop of mass $1.6 \times 10^{-14}$ kg floats at rest between two level plates. The uniform field between them is $E = 1 \times 10^5$ N/C and points down, as shown. What is the charge $q$ on the drop? (Use $g = 10\ \text{m/s}^2$.)
+
+A. $+1.6 \times 10^{-19}$ C
+B. $-1.6 \times 10^{-19}$ C
+C. $-1.6 \times 10^{-18}$ C ✓
+D. $+1.6 \times 10^{-18}$ C
+
+
+</details>
+
+---
+
+## em-l9-qv-graph: Stored energy from a graph
+
+Unit 10 · difficulty 2 · format: number from a graph · 7 different remixes in 40 tries
+
+**Figure** (`qv-graph`): A graph of charge Q against voltage V: a straight line from zero up to 12 microcoulombs at 6 volts.
+
+The graph shows the charge $Q$ on a capacitor as the voltage $V$ across it is raised from zero. At $6$ V the charge is $12\ \mu\text{C}$, as shown. How much energy is stored in the capacitor at that point?
+
+A. $2\ \mu\text{J}$
+B. $12\ \mu\text{J}$
+C. $36\ \mu\text{J}$ ✓
+D. $72\ \mu\text{J}$
+
+**Hint:** Energy is charge times voltage. But was the voltage the same the whole time?
+
+**The big idea:** On a graph of charge against voltage, the slope is the capacitance and the area under the line is the stored energy.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Stack blocks to build a tower. The first is easy to place. The last must go up high. The total effort is like the average height times the blocks.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the slope of the line, which gives the capacitance, not the energy.** This divides: $\frac{Q}{V} = \frac{12}{6}$. The slope tells you the capacitance, in microfarads. Energy is the area under the line: $36\ \mu\text{J}$. *Mistake: Using the slope instead of the area.*
+  <details><summary>Explain more</summary>
+
+  Slope means divide and area means multiply. A joule is a coulomb times a volt, so you need to multiply.
+
+  </details>
+- **B. This is the charge read from the graph, with the units changed.** 12 is the charge on the plates in microcoulombs. Energy also depends on the voltage: $\frac{1}{2}QV = 36\ \mu\text{J}$. *Mistake: Giving the charge instead of the energy.*
+  <details><summary>Explain more</summary>
+
+  Reading the point is only the start. Ask what the question wants, then combine the two numbers.
+
+  </details>
+- **C. The stored energy is the area of the triangle under the line.** Right. The energy is the area under the line, a triangle: $U = \frac{1}{2}QV = \frac{1}{2}(12\ \mu\text{C})(6\ \text{V}) = 36\ \mu\text{J}$.
+  <details><summary>Explain more</summary>
+
+  The first bit of charge moves onto empty plates, which is easy. The last bit faces the full voltage. On average it is half.
+
+  </details>
+- **D. This is the area of the whole rectangle, but only the triangle counts.** This is $QV$, the box around the line. The voltage grows from 0 to 6 V as the charge builds up, so the average is half of that. The energy is $36\ \mu\text{J}$. *Mistake: Forgetting the ½ in stored energy.*
+  <details><summary>Explain more</summary>
+
+  The battery does give out this much energy. Half is stored, and the other half is lost as heat in the wires.
+
+  </details>
+
+**Step by step**
+
+1. **Read the graph.** At $V = 6$ V, the charge is $Q = 12\ \mu\text{C}$.
+   *Figure (`qv-graph`):* A graph of charge Q against voltage V: a straight line from zero up to 12 microcoulombs at 6 volts.
+2. **See what the area means.** Moving a little charge $dQ$ across voltage $V$ takes energy $V\,dQ$. Adding it all up gives the area of a triangle.
+   *Figure (`qv-graph`):* The same graph with the triangle between the line and the voltage axis shaded.
+3. **Find the area.** $U = \frac{1}{2}QV = \frac{1}{2}(12\ \mu\text{C})(6\ \text{V}) = 36\ \mu\text{J}$.
+
+**Common mistakes**
+
+> **It is a triangle, not a box.** Take half.
+>
+> **Slope is not energy.** Slope gives the capacitance.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+
+**Going deeper**
+
+Since the line is straight, the area on the $V$ side and on the $Q$ side are equal, so either way works. **Check with another formula:** $C = \frac{Q}{V}$, and then $\frac{1}{2}CV^2$ gives the same energy. **Units check:** (C)(V) = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+The graph shows the charge $Q$ on a capacitor as the voltage $V$ across it is raised from zero. At $6$ V the charge is $12\ \mu\text{C}$, as shown. How much energy is stored in the capacitor at that point?
+
+A. $2\ \mu\text{J}$
+B. $12\ \mu\text{J}$
+C. $36\ \mu\text{J}$ ✓
+D. $72\ \mu\text{J}$
+
+
+**Remix B**
+
+The graph shows the charge $Q$ on a capacitor as the voltage $V$ across it is raised from zero. At $6$ V the charge is $12\ \mu\text{C}$, as shown. How much energy is stored in the capacitor at that point?
+
+A. $2\ \mu\text{J}$
+B. $12\ \mu\text{J}$
+C. $36\ \mu\text{J}$ ✓
+D. $72\ \mu\text{J}$
+
+
+</details>
+
+---
+
+## em-l9-gap-energy: Stored energy when the gap changes
+
+Unit 10 · difficulty 3 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel charged plates with the battery unhooked.
+
+A parallel-plate capacitor is charged by a battery and stores energy $U_0$. The battery is then unhooked, as shown, while the gap between the plates is changed to three times what it was. How much energy is stored now?
+
+A. $\frac{1}{3}U_0$
+B. $U_0$
+C. $3U_0$ ✓
+D. $9U_0$
+
+**Hint:** What stays the same here, the charge or the voltage?
+
+**The big idea:** Ask what stays the same. Battery on keeps the voltage. Battery off keeps the charge. Then pick the matching energy formula.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two magnets stuck together are hard to pull apart. The effort you use is saved as energy. Charged plates pull on each other in the same way.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This fits a battery that stays connected, which holds the voltage steady.** This would be right if the voltage stayed the same. Here the battery is gone, so the charge stays the same. Use $U = \frac{Q^2}{2C}$ to get $3U_0$. *Mistake: Forgetting whether the battery is connected.*
+  <details><summary>Explain more</summary>
+
+  Start every problem like this with one question: is the battery on? On means same voltage, and off means same charge.
+
+  </details>
+- **B. Changing the gap changes the capacitance, and the energy depends on it.** Only the charge stays the same. The capacitance is $\frac{\varepsilon_0A}{d}$, so it changes with the gap, and the energy changes with it to $3U_0$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  One thing staying the same does not mean that everything does. List charge, voltage, capacitance and energy one by one.
+
+  </details>
+- **C. The charge is trapped, so energy goes the opposite way from the capacitance.** Right. The charge stays the same, so use $U = \frac{Q^2}{2C}$. The capacitance becomes $\frac{1}{3}$ times as large, so the energy becomes $3U_0$.
+  <details><summary>Explain more</summary>
+
+  The plates pull on each other. Moving them by hand puts energy in or takes it out, and that is where the change comes from.
+
+  </details>
+- **D. The gap shows up only once here, so it should not be squared.** This squares the change. The charge is squared in $U = \frac{Q^2}{2C}$, but it does not change. The capacitance appears once, so the energy becomes $3U_0$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Square only the quantity that has the square on it, and only if that quantity changes.
+
+  </details>
+
+**Step by step**
+
+1. **Decide what stays the same.** The battery is gone, so the charge $Q$ has nowhere to go. It stays the same.
+   *Figure (`plates`):* Two parallel charged plates with the battery unhooked.
+2. **Find the new capacitance.** $C = \frac{\varepsilon_0A}{d}$. With $3$ times the gap, $C$ becomes $\frac{1}{3}$ times as large.
+   *Figure (`plates`):* Two parallel charged plates with the battery unhooked.
+3. **Use the matching energy formula.** $U = \frac{Q^2}{2C}$ with the same $Q$. So the energy is $3U_0$, which is more than before.
+
+**Common mistakes**
+
+> **Check the battery first.** It decides what stays the same.
+>
+> **Do not square the gap.** It appears only once.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+
+**Going deeper**
+
+Another way to see it when the battery is off: the field stays the same, and the energy fills the space between the plates, so more space means more energy. **Limiting case:** leave the gap alone and the energy stays $U_0$. **Units check:** a ratio has no units, so the answer is in joules like $U_0$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor is charged by a battery and stores energy $U_0$. The battery stays connected, as shown, while the gap between the plates is changed to twice what it was. How much energy is stored now?
+
+A. $\frac{1}{4}U_0$
+B. $\frac{1}{2}U_0$ ✓
+C. $U_0$
+D. $2U_0$
+
+
+**Remix B**
+
+A parallel-plate capacitor is charged by a battery and stores energy $U_0$. The battery stays connected, as shown, while the gap between the plates is changed to twice what it was. How much energy is stored now?
+
+A. $\frac{1}{4}U_0$
+B. $\frac{1}{2}U_0$ ✓
+C. $U_0$
+D. $2U_0$
+
+
+</details>
+
+---
+
+## em-l9-cable: Voltage between a wire and a tube
+
+Unit 10 · difficulty 3 · format: number · 17 different remixes in 40 tries
+
+**Figure** (`cable-radii`): End view of a long cable: a metal wire of radius a at the center of a thin metal tube of radius b.
+
+A long cable is a metal wire of radius $a = 1$ cm at the center of a thin metal tube of radius $b = 3$ cm, as shown. The wire carries $+5$ nC on each meter and the tube carries $-5$ nC on each meter. What is the voltage between the wire and the tube? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $98.9$ V ✓
+B. $180$ V
+C. $270$ V
+D. $3000$ V
+
+**Hint:** The field between them is 2kλ/r. How do you get voltage from a field that changes?
+
+**The big idea:** Voltage is the field added up across the gap. Around a wire the field fades, so the sum is a logarithm.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You walk away from a hot stove. It is hottest close up and cooler farther out. To find the total heat you felt, add up every step.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field fades with distance, so add it up from the wire to the tube.** Right. Between them $E = \frac{2k\lambda}{r}$. Adding it from $a$ to $b$ gives $V = 2k\lambda\ln\frac{b}{a} = 90\ln 3 = 98.9$ V.
+  <details><summary>Explain more</summary>
+
+  The voltage depends on the ratio of the two radii, not on their difference. Double both and nothing changes.
+
+  </details>
+- **B. This uses the strong field at the wire for the whole gap.** This multiplies the field at $r = a$ by the gap $b - a$. That works for flat plates, where the field is the same everywhere. Here it gets weaker farther out, so this is too big. *Mistake: Treating curved plates as flat.*
+  <details><summary>Explain more</summary>
+
+  If the field changes along the way, field times distance must become an integral.
+
+  </details>
+- **C. The integral of one over distance is a logarithm, which is missing here.** This is $2k\lambda\frac{b}{a}$, with the logarithm left out. The integral of $\frac{1}{r}$ is $\ln r$, so the voltage is $2k\lambda\ln\frac{b}{a} = 98.9$ V. *Mistake: Leaving out the logarithm.*
+  <details><summary>Explain more</summary>
+
+  Test it with b equal to a. With no gap the voltage must be zero. The logarithm of one is zero, but the plain ratio is one.
+
+  </details>
+- **D. This uses the rule for a small ball, but a long wire has a different field.** This uses $k\lambda(\frac{1}{a} - \frac{1}{b})$, which comes from a field that falls as $\frac{1}{r^2}$. A long wire's field falls as $\frac{1}{r}$, so the voltage is 98.9 V. *Mistake: Using the rule for a different shape.*
+  <details><summary>Explain more</summary>
+
+  Match the rule to the shape before you integrate. A ball gives one over r squared, and a wire gives one over r.
+
+  </details>
+
+**Step by step**
+
+1. **Find the field in the gap.** Gauss's law with a cylinder around the wire gives $E = \frac{2k\lambda}{r}$. The tube adds nothing inside itself.
+   *Figure (`cable-radii`):* End view of a long cable: a metal wire of radius a at the center of a thin metal tube of radius b.
+2. **Add it up across the gap.** $V = \int_a^b \frac{2k\lambda}{r}\,dr = 2k\lambda\ln\frac{b}{a}$.
+   *Figure (`graph`):* The field gets weaker from the wire out to the tube, following one over r.
+3. **Put in the numbers.** $V = 2(9.0 \times 10^9)(5 \times 10^{-9})\ln\frac{3}{1} = 90\ln 3 = 98.9$ V.
+
+**Common mistakes**
+
+> **The field is not the same across the gap.** Use an integral.
+>
+> **One over r gives a logarithm.** Keep the ln.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Setting up an integral.** *Simply:* To weigh a long loaf of bread, you can weigh one slice and add up all the slices. An integral adds up tiny slices the same way. *In physics:* Cut the charge into small pieces $dq$, write each piece's field $dE = \frac{k\,dq}{r^2}$ with its own distance $r$, then add them: $E = \int dE$ between the right limits.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Charge per length.** *Simply:* Spread a spoonful of sugar along a string. A long string gets a thin coat, and a short string gets a thick one. Charge spreads out the same way. *In physics:* Linear charge density $\lambda = Q/L$, in C/m. For an arc of radius $R$ and angle $\theta$ (in radians), $L = R\theta$, so $\lambda = Q/(R\theta)$.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+From here the capacitance is one step away: for a length $L$, $C = \frac{\lambda L}{V} = \frac{L}{2k\ln(b/a)}$. **Limiting case:** a very thin gap acts like flat plates, because the field has no room to change. **Units check:** (N·m²/C²)(C/m) = N·m/C = V.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A long cable is a metal wire of radius $a = 1$ cm at the center of a thin metal tube of radius $b = 4$ cm, as shown. The wire carries $+2$ nC on each meter and the tube carries $-2$ nC on each meter. What is the voltage between the wire and the tube? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $27$ V
+B. $49.9$ V ✓
+C. $144$ V
+D. $1350$ V
+
+
+**Remix B**
+
+A long cable is a metal wire of radius $a = 1$ cm at the center of a thin metal tube of radius $b = 3$ cm, as shown. The wire carries $+2$ nC on each meter and the tube carries $-2$ nC on each meter. What is the voltage between the wire and the tube? ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $39.6$ V ✓
+B. $72$ V
+C. $108$ V
+D. $1200$ V
+
+
+</details>
+
+---
+
+## em-l9-field-energy: Energy stored in an electric field
+
+Unit 10 · difficulty 3 · format: ratio · 10 different remixes in 40 tries
+
+**Figure** (`plates`): Two parallel plates with opposite charges and a uniform field between them.
+
+The uniform field $E$ between two charged plates stores energy $U_0$, as shown. The charge on the plates is then changed so that the field is tripled, and the gap between the plates is doubled. The plates keep the same area. How much energy does the field store now?
+
+A. $6U_0$
+B. $9U_0$
+C. $12U_0$
+D. $18U_0$ ✓
+
+**Hint:** Energy per volume is ½ε₀E². What happens to the volume?
+
+**The big idea:** An electric field holds energy in the space it fills. The energy per volume grows with the square of the field.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Fill a room with wind. A bigger room holds more windy air. A stronger wind holds much more energy, because strength counts twice.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The energy depends on the square of the field.** This uses the change in the field only once. Energy per volume is $\frac{1}{2}\varepsilon_0E^2$, so the field's change counts as $(3)^2$. The total is $18U_0$. *Mistake: Forgetting a square.*
+  <details><summary>Explain more</summary>
+
+  Reversing the field should not make the energy negative. Squaring the field takes care of that.
+
+  </details>
+- **B. This gets the energy per volume right but leaves out the change in volume.** This is how the energy in each bit of space changes. The gap was also doubled, so there is $2$ times as much space for it to fill. The total is $18U_0$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Energy per volume and total energy are different things, like price per pound and the total bill.
+
+  </details>
+- **C. The square belongs on the field, not on the gap.** This squares the change in the gap instead of the change in the field. From $U = \frac{1}{2}\varepsilon_0E^2(Ad)$, the field is squared and the gap is not: $18U_0$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Write the formula out in full before you put in the changes. Then you can see which letter carries the square.
+
+  </details>
+- **D. Energy in each bit of space goes as the field squared, and the space changed too.** Right. Energy per volume is $\frac{1}{2}\varepsilon_0E^2$, so it becomes $(3)^2$ times as large. The volume becomes $2$ times as large. Together that is $18U_0$.
+  <details><summary>Explain more</summary>
+
+  This way of thinking says the energy lives in the field itself, spread through the space between the plates.
+
+  </details>
+
+**Step by step**
+
+1. **Write the total energy.** Energy per volume times volume: $U = \frac{1}{2}\varepsilon_0E^2\,(Ad)$.
+   *Figure (`plates`):* Two parallel plates with opposite charges and a uniform field between them.
+2. **Put in each change.** The field part becomes $(3)^2 = 9$ times as large. The gap part becomes $2$ times as large.
+   *Figure (`plates`):* Two parallel plates with opposite charges and a uniform field between them.
+3. **Multiply them.** $9 \times 2 = 18$, so the energy is $18U_0$.
+   *Figure (`bar-compare`):* Bars comparing the stored energy before and after.
+
+**Common mistakes**
+
+> **Square the field.** Its change counts twice.
+>
+> **Count the space too.** A new gap means a new volume.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+It agrees with the capacitor formula: put $C = \frac{\varepsilon_0A}{d}$ and $V = Ed$ into $\frac{1}{2}CV^2$ and you get $\frac{1}{2}\varepsilon_0E^2Ad$. **Limiting case:** no field, no energy. **Units check:** (C²/(N·m²))(N/C)²(m³) = N·m = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+The uniform field $E$ between two charged plates stores energy $U_0$, as shown. The charge on the plates is then changed so that the field is cut in half, and the gap between the plates is made 4 times as large. The plates keep the same area. How much energy does the field store now?
+
+A. $\frac{1}{4}U_0$
+B. $U_0$ ✓
+C. $2U_0$
+D. $8U_0$
+
+
+**Remix B**
+
+The uniform field $E$ between two charged plates stores energy $U_0$, as shown. The charge on the plates is then changed so that the field is made 4 times as large, and the gap between the plates is tripled. The plates keep the same area. How much energy does the field store now?
+
+A. $12U_0$
+B. $16U_0$
+C. $36U_0$
+D. $48U_0$ ✓
+
+
+</details>
+
+---
+
+## em-l9-metal: A metal block between the plates
+
+Unit 10 · difficulty 3 · format: ratio · 6 different remixes in 40 tries
+
+**Figure** (`metal-gap`): Two parallel plates with gap d. A flat metal block of thickness t fills part of the gap without touching either plate.
+
+A parallel-plate capacitor has gap $d$ and capacitance $C_0$. A flat metal block with the same area as the plates and thickness $t = \frac{d}{3}$ is slid between them without touching either one, as shown. What is the capacitance now?
+
+A. $\frac{2}{3}C_0$
+B. $C_0$
+C. $\frac{3}{2}C_0$ ✓
+D. $3C_0$
+
+**Hint:** What is the electric field inside the metal?
+
+**The big idea:** Metal has no field inside it. A metal block in the gap acts as if the plates were closer together.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You swim across a pool with a big island in it. You walk over the island for free. Only the water parts count as swimming.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. A smaller gap makes the capacitance larger, not smaller.** This is the gap that is left, as a fraction of $d$. Capacitance goes as one over the gap, so flip it: $\frac{3}{2}C_0$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Less voltage for the same charge means more capacitance. The metal removes some of the voltage.
+
+  </details>
+- **B. The block touches nothing, but it still changes the field between the plates.** The block has no net charge, but its electrons shift until the field inside it is zero. That removes part of the voltage, so the capacitance rises to $\frac{3}{2}C_0$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Each face of the block picks up charge opposite to the plate it faces. That is enough to cancel the field inside.
+
+  </details>
+- **C. There is no field inside metal, so only the remaining air gap counts.** Right. The field inside the metal is zero, so it adds no voltage. The gap that counts is $d - t = \frac{2d}{3}$. Since $C = \frac{\varepsilon_0A}{\text{gap}}$, the capacitance is $\frac{3}{2}C_0$.
+  <details><summary>Explain more</summary>
+
+  It does not matter where the block sits. The two leftover air gaps always add up to the same total.
+
+  </details>
+- **D. This uses the thickness of the metal as the gap instead of the air that is left.** This puts $t = \frac{d}{3}$ in the formula as the gap. But the field lives in the air, not in the metal. The air left over is $d - t = \frac{2d}{3}$, which gives $\frac{3}{2}C_0$. *Mistake: Using the metal as the gap.*
+  <details><summary>Explain more</summary>
+
+  Try a very thin block. It should change almost nothing, but this rule would make the capacitance huge.
+
+  </details>
+
+**Step by step**
+
+1. **Find the field in the metal.** Electrons in the block move until the field inside it is zero. No field means no voltage across the block.
+   *Figure (`metal-gap`):* Two parallel plates with gap d. A flat metal block of thickness t fills part of the gap without touching either plate.
+2. **Find the gap that counts.** Only the air has a field. Its total thickness is $d - t = d - \frac{d}{3} = \frac{2d}{3}$.
+   *Figure (`metal-gap`):* Two parallel plates with gap d. A flat metal block of thickness t fills part of the gap without touching either plate.
+3. **Compare the capacitances.** $\frac{C}{C_0} = \frac{d}{d - t} = \frac{3}{2}$, so $C = \frac{3}{2}C_0$.
+
+**Common mistakes**
+
+> **Use the air that is left.** The metal does not count.
+>
+> **Smaller gap, larger capacitance.** They go opposite ways.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+You can also see it as two capacitors in a row, one for each air gap. **Limiting cases:** a very thin metal sheet changes nothing, and a block that nearly fills the gap makes the capacitance huge. **Units check:** $\frac{d}{d - t}$ has no units, so the answer is in farads like $C_0$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor has gap $d$ and capacitance $C_0$. A flat metal block with the same area as the plates and thickness $t = \frac{d}{3}$ is slid between them without touching either one, as shown. What is the capacitance now?
+
+A. $\frac{2}{3}C_0$
+B. $C_0$
+C. $\frac{3}{2}C_0$ ✓
+D. $3C_0$
+
+
+**Remix B**
+
+A parallel-plate capacitor has gap $d$ and capacitance $C_0$. A flat metal block with the same area as the plates and thickness $t = \frac{d}{3}$ is slid between them without touching either one, as shown. What is the capacitance now?
+
+A. $\frac{2}{3}C_0$
+B. $C_0$
+C. $\frac{3}{2}C_0$ ✓
+D. $3C_0$
+
+
+</details>
+
+---
+
+## em-l10-energy-left: Energy left after sharing charge
+
+Unit 10 · difficulty 3 · format: symbolic · 8 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): Two capacitors C1 and C2 connected across each other, with no battery.
+
+Capacitor $C_1 = 2C$ is charged and stores energy $U_0$. It is taken off its battery and connected across an uncharged capacitor $C_2 = C$, as shown. After the charge stops moving, how much energy is stored in the two capacitors together?
+
+A. $\frac{1}{3}U_0$
+B. $\frac{4}{9}U_0$
+C. $\frac{2}{3}U_0$ ✓
+D. $U_0$
+
+**Hint:** What stays the same when the two are connected?
+
+**The big idea:** When charge spreads onto a second capacitor, the charge is kept but some stored energy turns into heat.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Pour water from a tall full glass into a wide empty one beside it. All the water is still there. But it sits lower, so it has less energy.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the share of the energy that is lost, not the share that is left.** $\frac{1}{3}U_0$ is the part that turns into heat. The question asks for what is still stored, which is the rest: $\frac{2}{3}U_0$. *Mistake: Giving the part lost instead of the part left.*
+  <details><summary>Explain more</summary>
+
+  Read the last sentence of the question again after you get a number. Lost and left are easy to swap.
+
+  </details>
+- **B. This updates the voltage but still uses only the old capacitor.** The voltage does drop to $\frac{2}{3}$ of what it was, and it is squared in $\frac{1}{2}CV^2$. But the capacitance also grew, from $2C$ to $3C$. Counting both gives $\frac{2}{3}U_0$. *Mistake: Using the old capacitance after a change.*
+  <details><summary>Explain more</summary>
+
+  This is the energy left in just one of the two capacitors. The other one holds some too.
+
+  </details>
+- **C. The charge stays the same while the capacitance grows, so the energy drops.** Right. The charge $Q$ is kept, and the total capacitance grows from $2C$ to $3C$. With $U = \frac{Q^2}{2C}$, the energy becomes $\frac{2}{3}U_0$.
+  <details><summary>Explain more</summary>
+
+  The lost energy turns into heat in the wires while the charge moves over. A small spark can carry some of it too.
+
+  </details>
+- **D. Charge is kept here, but stored energy is not.** The charge has nowhere else to go, so it is kept. But moving through the wires turns some of the stored energy into heat. Only $\frac{2}{3}U_0$ is left. *Mistake: Thinking stored energy is always kept.*
+  <details><summary>Explain more</summary>
+
+  It is like two balls of clay that stick together. Something is kept, but some energy of motion is always lost.
+
+  </details>
+
+**Step by step**
+
+1. **Find what stays the same.** No battery is attached, so the total charge $Q$ stays the same.
+   *Figure (`cap-circuit`):* Two capacitors C1 and C2 connected across each other, with no battery.
+2. **Find the new capacitance.** Connected side by side, they add: $2C + C = 3C$.
+   *Figure (`cap-circuit`):* Two capacitors C1 and C2 connected across each other, with no battery.
+3. **Compare the energies.** $\frac{U}{U_0} = \frac{Q^2/(2 \cdot 3C)}{Q^2/(2 \cdot 2C)} = \frac{2}{3}$.
+   *Figure (`bar-compare`):* Bars comparing the stored energy before and after: there is less after.
+
+**Common mistakes**
+
+> **Charge is kept, energy is not.** Some becomes heat.
+>
+> **Read carefully.** The question asks what is left.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+
+**Going deeper**
+
+The loss does not depend on the wires. Thin wires or thick ones, the same amount is lost. **Limiting cases:** a tiny second capacitor takes almost nothing, and a huge one takes nearly all the energy. **Units check:** C²/F = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Capacitor $C_1 = C$ is charged and stores energy $U_0$. It is taken off its battery and connected across an uncharged capacitor $C_2 = 2C$, as shown. After the charge stops moving, how much energy is stored in the two capacitors together?
+
+A. $\frac{1}{9}U_0$
+B. $\frac{1}{3}U_0$ ✓
+C. $\frac{2}{3}U_0$
+D. $U_0$
+
+
+**Remix B**
+
+Capacitor $C_1 = C$ is charged and stores energy $U_0$. It is taken off its battery and connected across an uncharged capacitor $C_2 = 2C$, as shown. After the charge stops moving, how much energy is stored in the two capacitors together?
+
+A. $\frac{1}{9}U_0$
+B. $\frac{1}{3}U_0$ ✓
+C. $\frac{2}{3}U_0$
+D. $U_0$
+
+
+</details>
+
+---
+
+## em-l10-insert: What changes when a dielectric goes in
+
+Unit 10 · difficulty 2 · format: which statement · 15 different remixes in 40 tries
+
+**Figure** (`plates`): A parallel-plate capacitor with a plastic slab filling the gap and the battery still connected.
+
+A parallel-plate capacitor is charged by a battery. The battery stays connected while a slab with dielectric constant $\kappa = 3$ is slid in to fill the gap, as shown. How do the charge on the plates and the stored energy compare with before?
+
+A. The charge is 3 times as large; the energy is 3 times as large ✓
+B. The charge is unchanged; the energy is $\frac{1}{3}$ as large
+C. Both the charge and the energy are unchanged
+D. The charge is 3 times as large; the energy is $\frac{1}{3}$ as large
+
+**Hint:** What does the battery, or its absence, keep the same?
+
+**The big idea:** A dielectric raises the capacitance. Then the battery decides: on keeps the voltage, off keeps the charge.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You swap a small bucket for a big one. If the tap is on, more water flows in. If the tap is off, the same water sits lower.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The battery holds the voltage, so more capacitance means more charge and more energy.** Right. The slab makes the capacitance 3 times as large. With the battery on, the voltage stays the same, so $Q = CV$ becomes 3 times as large, and $U = \frac{1}{2}CV^2$ becomes 3 times as large.
+  <details><summary>Explain more</summary>
+
+  The battery sends more charge onto the plates as the slab goes in. That is where the extra energy comes from.
+
+  </details>
+- **B. This is what happens when the battery has been unhooked.** This keeps the charge the same, which fits a battery that is unhooked. Here the battery is on, so the voltage stays the same, so $Q = CV$ becomes 3 times as large. *Mistake: Forgetting whether the battery is connected.*
+  <details><summary>Explain more</summary>
+
+  Battery on: same voltage. Battery off: same charge. Write that down before anything else.
+
+  </details>
+- **C. The slab changes the capacitance, so something else has to change too.** The slab makes the capacitance 3 times as large. Only the voltage stays the same, so $U = \frac{1}{2}CV^2$ becomes 3 times as large. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  Charge, voltage and capacitance are tied together. If one changes, at least one of the others must change with it.
+
+  </details>
+- **D. The charge is right, but the energy goes the other way.** The charge part is right. For the energy, use the formula with the quantity that stays the same, $\frac{1}{2}CV^2$. Then $U = \frac{1}{2}CV^2$ becomes 3 times as large. *Mistake: Getting the energy change backward.*
+  <details><summary>Explain more</summary>
+
+  Both energy formulas are always true. The easy one to use is the one where only the capacitance changes.
+
+  </details>
+
+**Step by step**
+
+1. **Find the new capacitance.** The slab fills the gap, so $C = \kappa C_0 = 3C_0$.
+   *Figure (`plates`):* A parallel-plate capacitor with a plastic slab filling the gap and the battery still connected.
+2. **Decide what stays the same.** The battery holds the voltage steady. So $Q = CV$ becomes 3 times as large.
+   *Figure (`plates`):* A parallel-plate capacitor with a plastic slab filling the gap and the battery still connected.
+3. **Find the energy.** Use the formula with the quantity that stays the same: $U = \frac{1}{2}CV^2$ becomes 3 times as large.
+
+**Common mistakes**
+
+> **Check the battery first.** It decides what stays the same.
+>
+> **Choose the energy formula with care.** Pick the one with the steady quantity.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Dielectric (filler slab).** *Simply:* A sheet of plastic slid between the plates. Its atoms lean (polarize) and weaken the push between the plates, so the plates can hold more charge for the same voltage. *In physics:* A dielectric with constant $\kappa \ge 1$ multiplies the capacitance: $C = \kappa C_0$. With the battery disconnected, $Q$ is fixed, so $V$ drops by $\kappa$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+
+**Going deeper**
+
+Why the capacitance grows: the slab's molecules line up and cancel part of the field, so the same charge makes less voltage. **Limiting case:** with $\kappa = 1$ the slab is just like air and nothing changes. **Units check:** $\kappa$ has no units, so it only scales each quantity.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A parallel-plate capacitor is charged by a battery. The battery stays connected while a slab with dielectric constant $\kappa = 2$ is slid in to fill the gap, as shown. How do the voltage between the plates and the stored energy compare with before?
+
+A. The voltage is unchanged; the energy is $\frac{1}{2}$ as large
+B. The voltage is unchanged; the energy is 2 times as large ✓
+C. The voltage is $\frac{1}{2}$ as large; the energy is $\frac{1}{2}$ as large
+D. Both the voltage and the energy are unchanged
+
+
+**Remix B**
+
+A parallel-plate capacitor is charged by a battery. The battery stays connected while a slab with dielectric constant $\kappa = 2$ is slid in to fill the gap, as shown. How do the voltage between the plates and the stored energy compare with before?
+
+A. The voltage is unchanged; the energy is $\frac{1}{2}$ as large
+B. Both the voltage and the energy are unchanged
+C. The voltage is unchanged; the energy is 2 times as large ✓
+D. The voltage is $\frac{1}{2}$ as large; the energy is $\frac{1}{2}$ as large
+
+
+</details>
+
+---
+
+## em-l10-branch: Charge on one capacitor in a circuit
+
+Unit 10 · difficulty 3 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): A battery V connected to capacitor C1 in series with a pair, C2 and C3, that are in parallel with each other.
+
+A battery with $V = 12$ V is connected to three capacitors, as shown. $C_1 = 6\ \mu\text{F}$ is in series with the pair $C_2 = 2\ \mu\text{F}$ and $C_3 = 4\ \mu\text{F}$, which are in parallel with each other. How much charge is on $C_2$?
+
+A. $12\ \mu\text{C}$ ✓
+B. $18\ \mu\text{C}$
+C. $24\ \mu\text{C}$
+D. $36\ \mu\text{C}$
+
+**Hint:** First find the total charge the battery sends out.
+
+**The big idea:** Shrink the circuit to one capacitor to find the total charge. Then go back to each piece.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Fold up a paper map to see the whole trip. Then unfold it one part at a time. Soon you find your own street.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Find the voltage left for the side-by-side pair, then use it on this capacitor.** Right. The battery sends out $36\ \mu\text{C}$. The pair has $\frac{36}{6} = 6$ V across it, so $Q_2 = (2)(6) = 12\ \mu\text{C}$.
+  <details><summary>Explain more</summary>
+
+  Check it: $C_3$ holds $(4)(6) = 24\ \mu\text{C}$. Together the pair holds $36\ \mu\text{C}$, the same as $C_1$.
+
+  </details>
+- **B. The pair shares the charge, but not in equal halves.** This splits the total in half. Side by side, the capacitors have the same voltage, so the larger one holds more charge. $C_2$ gets $\frac{2}{6}$ of it: $12\ \mu\text{C}$. *Mistake: Splitting the charge into equal halves.*
+  <details><summary>Explain more</summary>
+
+  Two buckets joined at the bottom fill to the same level. The wider one holds more water.
+
+  </details>
+- **C. This gives the capacitor the full battery voltage, but the one in front takes a share.** This uses $Q_2 = C_2V$ with the full 12 V. Some of the voltage is across $C_1$. Only $6$ V is left for the pair, so $Q_2 = 12\ \mu\text{C}$. *Mistake: Giving every capacitor the full voltage.*
+  <details><summary>Explain more</summary>
+
+  A capacitor has the full battery voltage only if both of its wires run straight to the battery. Trace them to check.
+
+  </details>
+- **D. This is the total charge, which the two side-by-side capacitors must share.** $36\ \mu\text{C}$ is on $C_1$. On the other side it spreads over both $C_2$ and $C_3$. The share on $C_2$ is $12\ \mu\text{C}$. *Mistake: Using one rule for a whole mixed circuit.*
+  <details><summary>Explain more</summary>
+
+  In a row, every capacitor has the same charge. Side by side, they split it. This circuit has both.
+
+  </details>
+
+**Step by step**
+
+1. **Shrink the circuit.** In parallel, $C_2 + C_3 = 6\ \mu\text{F}$. In series with $C_1$: $C_{eq} = \frac{(6)(6)}{6 + 6} = 3\ \mu\text{F}$.
+   *Figure (`cap-circuit`):* A battery V connected to capacitor C1 in series with a pair, C2 and C3, that are in parallel with each other.
+2. **Find the total charge.** $Q = C_{eq}V = (3)(12) = 36\ \mu\text{C}$. All of it is on $C_1$, and the pair shares the same amount.
+   *Figure (`cap-circuit`):* A battery V connected to capacitor C1 in series with a pair, C2 and C3, that are in parallel with each other.
+3. **Find the share on this capacitor.** The pair has voltage $\frac{36}{6} = 6$ V. So $Q_2 = (2)(6) = 12\ \mu\text{C}$.
+
+**Common mistakes**
+
+> **The pair does not get the full voltage.** $C_1$ takes some.
+>
+> **Same voltage, not same charge.** The larger one holds more.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Check the voltages: $C_1$ has $\frac{36}{6} = 6$ V and the pair has $6$ V, which add to 12 V. **Limiting case:** a huge $C_1$ takes almost no voltage, so the pair would get nearly all of it. **Units check:** (μF)(V) = μC.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A battery with $V = 12$ V is connected to three capacitors, as shown. $C_1 = 6\ \mu\text{F}$ is in series with the pair $C_2 = 2\ \mu\text{F}$ and $C_3 = 4\ \mu\text{F}$, which are in parallel with each other. How much charge is on $C_2$?
+
+A. $12\ \mu\text{C}$ ✓
+B. $18\ \mu\text{C}$
+C. $24\ \mu\text{C}$
+D. $36\ \mu\text{C}$
+
+
+**Remix B**
+
+A battery with $V = 12$ V is connected to three capacitors, as shown. $C_1 = 6\ \mu\text{F}$ is in series with the pair $C_2 = 2\ \mu\text{F}$ and $C_3 = 4\ \mu\text{F}$, which are in parallel with each other. How much charge is on $C_2$?
+
+A. $12\ \mu\text{C}$ ✓
+B. $18\ \mu\text{C}$
+C. $24\ \mu\text{C}$
+D. $36\ \mu\text{C}$
+
+
+</details>
+
+---
+
+## em-l10-breakdown: The most energy a capacitor can hold
+
+Unit 10 · difficulty 3 · format: ratio · 9 different remixes in 40 tries
+
+**Figure** (`plates`): A parallel-plate capacitor with a sheet of plastic filling the gap.
+
+With air between its plates, a capacitor can store at most $U_0$ of energy before a spark jumps across. The gap is then filled with plastic, as shown. The plastic has dielectric constant $\kappa = 3$, and it can stand a field 2 times as strong as air can. The plates do not move. What is the most energy it can store now?
+
+A. $3U_0$
+B. $6U_0$
+C. $12U_0$ ✓
+D. $36U_0$
+
+**Hint:** How does the plastic change the capacitance? How does it change the highest voltage?
+
+**The big idea:** Plastic helps twice: it raises the capacitance, and it stands a stronger field before a spark jumps through.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You get a wider jar with a stronger lid. Wider means it holds more. Stronger means you can also pack it tighter. Both help at the same time.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This counts the larger capacitance but not the larger safe voltage.** This would be right at the same voltage. But the plastic also stands a field 2 times as strong, so the capacitor can be charged to 2 times the voltage. That brings it to $12U_0$. *Mistake: Ignoring a change that already happened.*
+  <details><summary>Explain more</summary>
+
+  The question asks for the most energy it can hold, so push each part to its new limit.
+
+  </details>
+- **B. The voltage is squared in the energy formula, so its change counts twice.** This multiplies the two changes once each. In $U = \frac{1}{2}CV^2$ the voltage is squared, so the second change counts as $2^2$. The energy becomes $12U_0$. *Mistake: Forgetting a square.*
+  <details><summary>Explain more</summary>
+
+  This number is how much more charge it can hold, since charge is capacitance times voltage with no square.
+
+  </details>
+- **C. The capacitance grows, and the larger safe voltage counts as a square.** Right. The capacitance becomes 3 times as large. The highest voltage, $V = Ed$, becomes 2 times as large. With $U = \frac{1}{2}CV^2$, the energy becomes $(3)(2)^2 = 12$ times $U_0$.
+  <details><summary>Explain more</summary>
+
+  This is why real capacitors use thin plastic or ceramic films. They gain from both effects at once.
+
+  </details>
+- **D. Only the voltage is squared; the capacitance is not.** This squares both changes. In $U = \frac{1}{2}CV^2$ only the voltage has the square. The capacitance counts once, so the energy becomes $12U_0$. *Mistake: Squaring when nothing is squared.*
+  <details><summary>Explain more</summary>
+
+  Look at where the little two sits in the formula. It belongs to the letter right before it.
+
+  </details>
+
+**Step by step**
+
+1. **Find the new capacitance.** The plastic fills the gap, so the capacitance becomes $\kappa = 3$ times as large.
+   *Figure (`plates`):* A parallel-plate capacitor with a sheet of plastic filling the gap.
+2. **Find the highest voltage.** $V = Ed$ with the same gap $d$. The field can be 2 times as strong, so the voltage can be 2 times as large.
+   *Figure (`plates`):* A parallel-plate capacitor with a sheet of plastic filling the gap.
+3. **Put both into the energy.** $U = \frac{1}{2}CV^2$ becomes $(3)(2)^2 = 12$ times as large, so the most it can store is $12U_0$.
+
+**Common mistakes**
+
+> **Square the voltage change.** It counts twice.
+>
+> **Use both facts.** The capacitance and the limit both change.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Dielectric (filler slab).** *Simply:* A sheet of plastic slid between the plates. Its atoms lean (polarize) and weaken the push between the plates, so the plates can hold more charge for the same voltage. *In physics:* A dielectric with constant $\kappa \ge 1$ multiplies the capacitance: $C = \kappa C_0$. With the battery disconnected, $Q$ is fixed, so $V$ drops by $\kappa$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Insulator.** *Simply:* In plastic, glass or rubber, every electron is stuck to its own atom, like kids who must stay in their seats. *In physics:* An insulator has no free electrons. Its charges can shift a tiny bit inside each molecule, but they cannot travel through the material.
+- **Electron.** *Simply:* Electrons are the tiny minus-charged bits inside every atom. They are the only charges that can move around in a metal. *In physics:* Each electron has charge $-1.6\times10^{-19}$ C. An object is negative when it has extra electrons and positive when it is missing some.
+
+**Going deeper**
+
+Why a spark jumps: a very strong field rips electrons off the atoms, and the insulator suddenly lets charge through. **Limiting case:** a plastic that is just like air, with both numbers equal to 1, changes nothing. **Units check:** (F)(V²) = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+With air between its plates, a capacitor can store at most $U_0$ of energy before a spark jumps across. The gap is then filled with plastic, as shown. The plastic has dielectric constant $\kappa = 5$, and it can stand a field 3 times as strong as air can. The plates do not move. What is the most energy it can store now?
+
+A. $5U_0$
+B. $15U_0$
+C. $45U_0$ ✓
+D. $225U_0$
+
+
+**Remix B**
+
+With air between its plates, a capacitor can store at most $U_0$ of energy before a spark jumps across. The gap is then filled with plastic, as shown. The plastic has dielectric constant $\kappa = 2$, and it can stand a field 2 times as strong as air can. The plates do not move. What is the most energy it can store now?
+
+A. $2U_0$
+B. $4U_0$
+C. $8U_0$ ✓
+D. $16U_0$
+
+
+</details>
+
+---
+
+## em-l10-opposite: Joining two charged capacitors backward
+
+Unit 10 · difficulty 3 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`cap-circuit`): Capacitors C1 and C2 joined at top and bottom. The top plate of C1 is positive and the top plate of C2 is negative.
+
+Capacitor $C_1 = 4\ \mu\text{F}$ is charged to $12$ V, and $C_2 = 2\ \mu\text{F}$ is charged to $6$ V. The batteries are removed. The two are then joined so that the positive plate of each touches the negative plate of the other, as shown. What is the final voltage across them?
+
+A. $6$ V ✓
+B. $8$ V
+C. $9$ V
+D. $10$ V
+
+**Hint:** Find each charge first. What happens when plus meets minus?
+
+**The big idea:** Charge is what gets shared. Joined plus to minus, the charges cancel in part, and the rest spreads over both.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You have twelve dollars and your friend owes four. Put it together and you have eight. Then the two of you share what is left.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. Joined backward, the charges partly cancel, and what is left spreads over both.** Right. The charges are $48\ \mu\text{C}$ and $12\ \mu\text{C}$. Joined plus to minus, they leave $36\ \mu\text{C}$. Spread over $6\ \mu\text{F}$, that gives $6$ V.
+  <details><summary>Explain more</summary>
+
+  The capacitor with more charge wins. Both end up with the same voltage, in the direction that $C_1$ had at the start.
+
+  </details>
+- **B. This forgets that the second capacitor was charged too.** This spreads only the $48\ \mu\text{C}$ from $C_1$. The other capacitor started with $12\ \mu\text{C}$ of its own, joined backward, so it cancels some. The voltage is $6$ V. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  This would be right for an uncharged second capacitor. Read how each one starts.
+
+  </details>
+- **C. Voltages do not average; the charge decides where they end up.** This takes half of the sum of the two voltages. Voltage is not what gets shared. Combine the charges, $36\ \mu\text{C}$, then divide by $6\ \mu\text{F}$ to get $6$ V. *Mistake: Splitting the voltage equally.*
+  <details><summary>Explain more</summary>
+
+  Voltage is like water level. Where it settles depends on how wide each tank is, not just on the two levels.
+
+  </details>
+- **D. This adds the charges, which is right only if plus is joined to plus.** This adds $48 + 12\ \mu\text{C}$. Here a positive plate is joined to a negative one, so the charges cancel in part. Only $36\ \mu\text{C}$ is left, which gives $6$ V. *Mistake: Dropping the signs of the charges.*
+  <details><summary>Explain more</summary>
+
+  Mark a plus or minus on each plate before you connect them. Then add the charges on the plates that are joined.
+
+  </details>
+
+**Step by step**
+
+1. **Find each charge.** $Q_1 = (4)(12) = 48\ \mu\text{C}$ and $Q_2 = (2)(6) = 12\ \mu\text{C}$.
+   *Figure (`cap-circuit`):* Capacitors C1 and C2 joined at top and bottom. The top plate of C1 is positive and the top plate of C2 is negative.
+2. **Find what is left.** Plus is joined to minus, so the charges cancel in part: $48 - 12 = 36\ \mu\text{C}$.
+   *Figure (`cap-circuit`):* Capacitors C1 and C2 joined at top and bottom. The top plate of C1 is positive and the top plate of C2 is negative.
+3. **Spread it over both.** They are now in parallel, with $4 + 2 = 6\ \mu\text{F}$. So $V = \frac{36}{6} = 6$ V.
+
+**Common mistakes**
+
+> **Plus to minus cancels.** Subtract the charges.
+>
+> **Do not average the voltages.** Share the charge.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Capacitors in series and parallel.** *Simply:* Side by side, two buckets hold more water together. One after another, they act like one smaller bucket. *In physics:* Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}$. This is the opposite of resistors.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+
+**Going deeper**
+
+Why charge is the thing to track: the joined plates are cut off from everything else, so their total charge cannot change. **Limiting case:** if the two charges were equal, they would cancel fully and the voltage would be zero. **Units check:** μC/μF = V.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Capacitor $C_1 = 4\ \mu\text{F}$ is charged to $12$ V, and $C_2 = 2\ \mu\text{F}$ is charged to $6$ V. The batteries are removed. The two are then joined so that the positive plate of each touches the negative plate of the other, as shown. What is the final voltage across them?
+
+A. $6$ V ✓
+B. $8$ V
+C. $9$ V
+D. $10$ V
+
+
+**Remix B**
+
+Capacitor $C_1 = 4\ \mu\text{F}$ is charged to $12$ V, and $C_2 = 2\ \mu\text{F}$ is charged to $6$ V. The batteries are removed. The two are then joined so that the positive plate of each touches the negative plate of the other, as shown. What is the final voltage across them?
+
+A. $6$ V ✓
+B. $8$ V
+C. $9$ V
+D. $10$ V
 
 
 </details>
