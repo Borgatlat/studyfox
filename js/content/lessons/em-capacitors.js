@@ -114,9 +114,5 @@ export const EM_CAPACITORS = {
         { text: 'With the battery removed, moving the plates closer lowers the voltage.', correct: true, why: R`$Q$ stays fixed and $C$ goes up, so $\Delta V = \frac{Q}{C}$ goes down.` },
         { text: 'A charged capacitor has a total charge of 2Q.', correct: false, why: 'One plate has +Q and the other has −Q, so the total is zero.' },
       ] },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-epsilon' },
   ],
 };

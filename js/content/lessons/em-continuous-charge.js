@@ -89,9 +89,5 @@ export const EM_CONTINUOUS_CHARGE = {
       { front: 'Why do the sideways parts disappear for an arc?', back: 'Matching pieces on the two sides have equal and opposite sideways parts.' },
       { front: 'A free way to check your answer?', back: 'Go very far away. It should turn into $\\frac{kQ}{r^2}$.' },
     ] },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-rod' },
   ],
 };

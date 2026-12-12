@@ -11,7 +11,6 @@
 //
 // The answer comes back as JSON blocks (text, steps, hint, simulation, graph, free-body diagram, practice
 // question) that js/fox/render.js draws. The teaching rules are in SYSTEM below; docs/AI_TUTOR.md explains them.
-import { getStore } from '@netlify/blobs';
 import { SIMS } from '../../js/ui/sims/index.js';
 import { recompute } from '../lib/calc.mjs';
 import { take } from '../lib/limits.mjs';
@@ -104,7 +103,7 @@ async function confirmed(doFetch, b, until) {
   } catch (e) { console.error('practice check', e.message); return false; }
 }
 
-/** deps (store, fetch) are only passed by tests. */
+/** deps (store, fetch) are only passed by tests and tools/local.mjs. */
 export async function handle(req, ctx, deps = {}) {
   if (req.method !== 'POST') return json(405, { error: 'Use POST.' });
   if (!process.env.OPENAI_API_KEY) return json(503, { error: 'The tutor isn’t set up yet.' });
@@ -117,7 +116,7 @@ export async function handle(req, ctx, deps = {}) {
   const day = new Date().toISOString().slice(0, 10), ip = ctx?.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
   let use;
   try {
-    const store = deps.store || getStore('fox-usage');
+    const store = deps.store || (await import('@netlify/blobs')).getStore('fox-usage'); // only needed on Netlify (tools/local.mjs passes its own)
     use = await take(store, [
       { name: 'browser', key: `${day}/browser/${await hash(`${ip}|${clip(req.headers.get('x-fox-id'), 64)}`)}`, limit: DAILY() },
       { name: 'ip', key: `${day}/ip/${await hash(ip)}`, limit: PER_IP() },

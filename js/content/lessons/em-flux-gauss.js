@@ -74,9 +74,5 @@ export const EM_FLUX_GAUSS = {
       { front: 'Does a charge outside change the net flux?', back: 'No. Its lines go in and come back out. It does change the field.' },
       { front: 'Net flux is zero. What do you know for sure?', back: 'The net charge inside is zero. The field might not be.' },
     ] },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-box' },
   ],
 };

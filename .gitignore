@@ -1,6 +1,8 @@
 .DS_Store
 node_modules/
 .env
+# Your OpenAI key for local use (tools/local.mjs). Never commit it.
+key.txt
 .claude/
 .expo/
 .netlify/

@@ -1,8 +1,11 @@
 // Original free-response questions for AP Physics C: E&M, one per lesson in Units 8-10. DOM-free.
-// Used by js/ui/frq.js, in lessons ({ type: 'frq', id } blocks) and in the practice bank (js/views/ap.js).
+// OFF for now: free response will start with Mechanics. With FRQ_ON false, no lesson or practice page shows any of these.
+// To use them: set FRQ_ON to true (practice list, js/views/ap.js) and add { type: 'frq', id } blocks to lessons. js/ui/frq.js draws one.
 // Text is HTML with math between dollar signs. Every scoring point has the line of work that earns it:
 //   parts [{ q, draw?: answered with a drawing, figure?: shown with the answer, pts: [{ a: model line, t: what earns it }], slip }]
 // Numbers are recomputed in tests/em-frq.test.js.
+export const FRQ_ON = false;
+
 const R = String.raw;
 const fig = (kind, params, alt) => ({ kind, params, alt });
 

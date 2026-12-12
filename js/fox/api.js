@@ -1,5 +1,5 @@
 // Talk to "Ask your fox" (netlify/functions/fox.mjs at /api/fox). Chats are kept on this device.
-// On localhost there's no function, so a clearly labeled demo answer shows how every block type looks.
+// On localhost, tools/local.mjs answers with the key in key.txt. Without a key, a clearly labeled sample shows how every block type looks.
 import { store } from '../store.js';
 import { weakSkills as weakest } from '../skills.js';
 import { DATA_MODE } from '../data/mode.js';
@@ -58,7 +58,7 @@ export function deleteChat(id) { localStorage.setItem(CHATS, JSON.stringify(chat
 // ---------- Local demo (localhost only) ----------
 function demoAnswer(q) {
   const t = q.toLowerCase();
-  const note = { type: 'text', md: '_Demo answer: on localhost there’s no tutor server, so this is a sample that shows the layout. On the live site your fox answers for real._' };
+  const note = { type: 'text', md: '_Sample answer: there’s no OpenAI key on this computer yet. Paste one into key.txt, save, and ask again for a real answer._' };
   if (/hint/.test(t)) return { lead: 'Here’s a small push.', blocks: [{ type: 'hint', md: 'Which force makes the box speed up along the ramp? Write it in terms of $g$ and $\\theta$ before you plug in numbers.' }, note], followups: ['Another hint', 'Check my answer'], left: DAILY };
   if (/parallel|axis|torque|rotat|roll/.test(t)) {
     return {

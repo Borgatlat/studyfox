@@ -1,7 +1,7 @@
 // E&M free-response questions (js/content/em/frq.js): shape, diagrams, lesson placement, and every number recomputed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FRQS, FRQ_TYPES, frqPoints, frqMinutes, getFrq } from '../js/content/em/frq.js';
+import { FRQ_ON, FRQS, FRQ_TYPES, frqPoints, frqMinutes, getFrq } from '../js/content/em/frq.js';
 import { figure } from '../js/content/em/figures.js';
 import { validateBlock, isQuestion } from '../js/content/blocks.js';
 import { getCourse } from '../js/content/courses.js';
@@ -28,15 +28,12 @@ test('every question has a type, parts, points with a model line, and diagrams t
   }
   assert.equal(new Set(FRQS.map((f) => f.type)).size, 4);
 });
-test('each unit 8 to 10 lesson ends with its own question, which never counts in the lesson score', () => {
+test('free response is off: no lesson shows one, and a block would never count in the lesson score', () => {
+  assert.equal(FRQ_ON, false);
   const c = getCourse('ap-physics-c-em');
-  for (const f of FRQS) {
-    const b = c.lessons.find((l) => l.id === f.course).blocks.at(-1);
-    assert.deepEqual(b, { type: 'frq', id: f.id });
-    assert.deepEqual(validateBlock(b), []);
-    assert.equal(isQuestion(b), false);
-  }
-  assert.equal(c.lessons.filter((l) => l.blocks).length, FRQS.length);
+  assert.ok(!c.lessons.some((l) => (l.blocks || []).some((b) => b.type === 'frq')));
+  for (const f of FRQS) { assert.ok(c.lessons.some((l) => l.id === f.course), f.id); assert.deepEqual(validateBlock({ type: 'frq', id: f.id }), []); }
+  assert.equal(isQuestion({ type: 'frq', id: 'em-frq-rod' }), false);
   assert.ok(validateBlock({ type: 'frq', id: '' }).length);
 });
 test('numbers', () => {

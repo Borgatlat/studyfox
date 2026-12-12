@@ -106,9 +106,5 @@ export const EM_DIELECTRICS = {
         ['Battery connected, slab with κ = 3 slides in', 'It triples'],
         ['Battery removed, slab with κ = 3 slides in', 'It drops to a third'],
       ], why: R`With $\Delta V$ fixed, $U$ goes up with $C$. With $Q$ fixed, $U$ goes down as $C$ goes up.` },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-circuit' },
   ],
 };

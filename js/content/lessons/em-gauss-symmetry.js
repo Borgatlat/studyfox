@@ -96,9 +96,5 @@ export const EM_GAUSS_SYMMETRY = {
       { front: 'Density changes with $r$. How do you find the charge inside?', back: '$Q_{enc} = \\int\\rho\\,4\\pi r^2\\,dr$, from the center to your surface.' },
       { front: 'Why don\'t the ends of the cylinder count for a wire?', back: 'The field runs along the ends, so no field passes through them.' },
     ] },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-cylinder' },
   ],
 };

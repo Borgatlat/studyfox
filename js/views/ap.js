@@ -20,7 +20,7 @@ import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
 import { EM_COURSE, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
 import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
-import { FRQS, FRQ_TYPES, frqPoints, frqMinutes } from '../content/em/frq.js';
+import { FRQ_ON, FRQS, FRQ_TYPES, frqPoints, frqMinutes } from '../content/em/frq.js';
 import { mountFrq, frqStatus } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
 
@@ -122,7 +122,7 @@ export function apCourseView(main, { course: cid }) {
   const stats = apStats;
 
   // Free-response questions (E&M only so far), in a list that opens like a unit.
-  const frqs = cid === EM_COURSE ? FRQS : [];
+  const frqs = FRQ_ON && cid === EM_COURSE ? FRQS : [];
   let stopFrq = null;
   const closeFrq = () => { stopFrq?.(); stopFrq = null; };
   function frqListHTML() {

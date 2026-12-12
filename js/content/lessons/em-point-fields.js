@@ -92,9 +92,5 @@ export const EM_POINT_FIELDS = {
         ['Twice as far from one point charge', 'One quarter as strong'],
         ['At a spot where you double the test charge', 'No change'],
       ], why: R`Fields add as vectors, they fall off as $\frac{1}{r^2}$, and they don't depend on the test charge you use to measure them.` },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-bisector' },
   ],
 };

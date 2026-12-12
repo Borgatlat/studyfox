@@ -804,3 +804,13 @@ is built to be safe for them.
 - **iOS app:** shows a line pointing to the website. Not run or type-checked.
 - [CHECK] with a physics teacher: the model answers and points, and the suggested time (2.5 minutes a point, from 100 minutes for 40 points).
 - Not checked: printing, a real phone, sync between two devices.
+
+## Free response off, and StudyFox with AI on your own computer (Dec 12)
+
+- **Free response is off.** It will start with Mechanics, from questions the owner provides (rewritten as new, original ones). No lesson or
+  practice page shows any. The E&M ones and the page that draws them are kept behind `FRQ_ON` in `js/content/em/frq.js`.
+- **`npm start`** (`tools/local.mjs`) runs the site and the AI tutor at http://localhost:8081. The OpenAI key goes in `key.txt`,
+  which Git ignores. Only this computer can open the site, other websites can't call the tutor, and `key.txt` can't be opened as a page.
+  The daily limits work, but start over when the server restarts. Mock exams still show the sample: they need a real sign-in.
+- **`npm run pack`** makes `../StudyFox-for-friends.zip` with an empty `key.txt`. It stops if it finds a key in any file.
+- Not tested: a real key, the copy on a Mac, double-clicking "Start StudyFox" on another Windows computer.

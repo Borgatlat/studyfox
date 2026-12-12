@@ -120,9 +120,5 @@ export const EM_POTENTIAL_ENERGY = {
         ['A proton moves between two points at the same potential', 'It stays the same'],
         ['Two electrons are moved very far apart', 'It drops to zero'],
       ], why: R`$\Delta U = q\Delta V$: a positive $q$ follows $V$, and a negative $q$ does the opposite. For two like charges, $U = \frac{kq_1q_2}{r}$ starts positive and shrinks to zero as $r$ grows.` },
-
-    { type: 'break', title: 'Try a free-response question' },
-    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
-    { type: 'frq', id: 'em-frq-track' },
   ],
 };
