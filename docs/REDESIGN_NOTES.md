@@ -789,3 +789,18 @@ is built to be safe for them.
 - Questions from templates are labeled "AP-style question"; four-choice ones written by hand, typing, ordering, matching and
   select-all say "Concept check". Lessons have no free-response questions.
 - `toBlock` moved from `tools/em-lessons/gen-checks.mjs` to `similar.js`. The checks file and the Supabase SQL were regenerated.
+
+## Free-response questions and the AP look in lessons (Dec 12)
+
+- **11 original E&M free-response questions** in `js/content/em/frq.js`, one per lesson in Units 8-10, covering all four types on the
+  AP Physics C exam (mathematical routines, translation between representations, experimental design, qualitative/quantitative).
+  114 points in all. Every point has the line of work that earns it, and every part has a common mistake.
+- **`js/ui/frq.js`** shows one: type or work on paper, check a part, tick the points you earned. Students score themselves; no AI.
+  Work is saved in `lessonState['frq/<id>']`, so it syncs like lesson progress.
+- **In lessons:** an optional last screen, block `{ type: 'frq', id }`. It isn't in the lesson score and never blocks Finish.
+  **In AP practice:** a "Free-response questions" list above the units. Other AP courses have none yet.
+- **AP look in lessons:** "Test-day look" switch on AP-style questions and free response. It lasts until the student leaves the lesson.
+  The look now also works from dark mode, where cards used to stay dark behind black text.
+- **iOS app:** shows a line pointing to the website. Not run or type-checked.
+- [CHECK] with a physics teacher: the model answers and points, and the suggested time (2.5 minutes a point, from 100 minutes for 40 points).
+- Not checked: printing, a real phone, sync between two devices.

@@ -272,6 +272,8 @@ export default function LessonPlayer({ lesson, lessonKey, onFinish, onScreen, fo
           </View>
         ) : null;
       }
+      // The app can't show these yet (js/ui/frq.js is web only), so point to the website instead of an empty screen.
+      case 'frq': return <RichText html="This free-response question is on studyfox.org for now. Open this lesson there to try it." size={16} color={c.label2} />;
       default: return null;
     }
   }

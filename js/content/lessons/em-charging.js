@@ -88,5 +88,9 @@ export const EM_CHARGING = {
         ['Positive rod near, ground, remove wire, remove rod', 'Negative: electrons came in and were trapped'],
         ['Positive rod near, ground, remove rod, remove wire', 'Neutral: electrons came in, then left again'],
       ], why: 'An object\'s net charge changes only when electrons have a path on or off it. The charge stays only if the path is cut while the rod is still there.' },
+
+    { type: 'break', title: 'Try a free-response question' },
+    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
+    { type: 'frq', id: 'em-frq-share' },
   ],
 };

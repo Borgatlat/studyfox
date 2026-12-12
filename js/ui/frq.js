@@ -1,0 +1,103 @@
+// A free-response question (js/content/em/frq.js): write an answer for each part, check it against the scoring guide,
+// and tick the points you earned. No AI needed. Used in lessons (js/views/lesson-player.js) and AP practice (js/views/ap.js).
+// Answers and points are kept in lessonState['frq/<id>'], so they sync the same way lesson progress does (newest wins).
+import { esc, tex } from '../util.js';
+import { store } from '../store.js';
+import { figureHTML } from '../qextra.js';
+import { FRQ_TYPES, getFrq, frqPoints, frqMinutes } from '../content/em/frq.js';
+import { lookSwitchHTML, lookOn, toggleLook } from '../test-look.js';
+import { sfIcon } from './icon.js';
+
+const L = (i) => 'ABCDEFGH'[i];
+const MAX_TEXT = 2000; // per part, so saved answers stay small
+const keyOf = (id) => `frq/${id}`;
+const blank = (f) => ({ text: f.parts.map(() => ''), open: f.parts.map(() => false), got: f.parts.map((p) => p.pts.map(() => false)) });
+const count = (got) => got.flat().filter(Boolean).length;
+
+/** Saved work fitted to the question's current parts, so an edited question can't break an old save. */
+function load(f) {
+  const s = (store.data().lessonState || {})[keyOf(f.id)], b = blank(f);
+  if (!s) return b;
+  return { text: b.text.map((_, i) => String(s.text?.[i] || '')), open: b.open.map((_, i) => !!s.open?.[i]), got: b.got.map((g, i) => g.map((_, k) => !!s.got?.[i]?.[k])) };
+}
+
+/** { started, done, got, max } for lists. */
+export function frqStatus(f) {
+  const s = load(f);
+  return { started: s.open.some(Boolean) || s.text.some(Boolean), done: s.open.every(Boolean), got: count(s.got), max: frqPoints(f) };
+}
+
+/** Mount a question by id. Returns a cleanup function. preview: save nothing. */
+export function mountFrq(host, id, { preview = false } = {}) {
+  const f = getFrq(id);
+  if (!f) { host.innerHTML = '<p class="muted">This question isn’t available.</p>'; return () => {}; }
+  let s = preview ? blank(f) : load(f), timer = 0;
+  const max = frqPoints(f);
+  const write = () => {
+    clearTimeout(timer); timer = 0;
+    if (preview) return;
+    (store.data().lessonState ||= {})[keyOf(f.id)] = { ...s, ts: Date.now() };
+    store.save();
+  };
+  const partPts = (n) => `${n} point${n === 1 ? '' : 's'}`;
+
+  const guideHTML = (p, i) => `<div class="fq-guide">
+      <p class="fq-tell"><b>Scoring guide.</b> Tick each point your answer earned. Different words are fine if the idea is there.</p>
+      ${p.figure ? figureHTML(p.figure) : ''}
+      <ul>${p.pts.map((x, k) => `<li><label><input type="checkbox" data-fq-pt="${i}|${k}" ${s.got[i][k] ? 'checked' : ''}><span><span class="fq-a">${tex(x.a)}</span><span class="fq-t"><b>1 point:</b> ${tex(x.t)}</span></span></label></li>`).join('')}</ul>
+      ${p.slip ? `<p class="fq-slip"><b>Common mistake:</b> ${tex(p.slip)}</p>` : ''}
+      <p class="fq-sub" data-fq-sub="${i}" role="status"></p></div>`;
+  const partHTML = (p, i) => `<section class="fq-part" data-fq-part="${i}" aria-label="Part ${L(i)}">
+      <div class="fq-q"><b class="fq-l">${L(i)}</b><div>${tex(p.q)} <span class="fq-n">${partPts(p.pts.length)}</span></div></div>
+      <textarea data-fq-text="${i}" rows="${p.draw ? 2 : 4}" maxlength="${MAX_TEXT}" aria-label="Your answer to part ${L(i)}" placeholder="${p.draw ? 'Draw this on paper. You can describe it here.' : 'Type your answer, or work on paper.'}">${esc(s.text[i])}</textarea>
+      ${s.open[i] ? guideHTML(p, i) : `<button type="button" class="btn primary sm" data-fq-check="${i}">Check part ${L(i)}</button>`}</section>`;
+
+  function totals() {
+    f.parts.forEach((p, i) => { const el = host.querySelector(`[data-fq-sub="${i}"]`); if (el) el.textContent = `${s.got[i].filter(Boolean).length} of ${partPts(p.pts.length)} on part ${L(i)}`; });
+    const el = host.querySelector('.fq-total'), left = s.open.filter((x) => !x).length;
+    el.innerHTML = left
+      ? `<span>${left === f.parts.length ? 'Answer each part, then check it.' : `${left} part${left === 1 ? '' : 's'} left to check.`}</span>`
+      : `<span><b>You scored ${count(s.got)} of ${max}.</b> ${count(s.got) === max ? 'Every point. Nice work.' : 'The unticked points show what to add next time.'}</span><button type="button" class="btn ghost sm" data-fq-reset>Clear and redo</button>`;
+  }
+
+  function draw() {
+    host.innerHTML = `<article class="fq">
+      <div class="fq-top"><span class="lx-kind">AP-style free response</span>${lookSwitchHTML(lookOn(), 'AP')}</div>
+      <h3>${esc(f.title)}</h3>
+      <p class="fq-meta">${max} points · about ${frqMinutes(f)} minutes · ${esc(FRQ_TYPES[f.type].name)}. ${esc(FRQ_TYPES[f.type].about)}</p>
+      <div class="fq-stem">${tex(f.stem)}${f.figure ? figureHTML(f.figure, 'qx-stem-fig') : ''}</div>
+      ${f.parts.map(partHTML).join('')}
+      <div class="fq-total">${sfIcon('correct', 24)}</div></article>`;
+    totals();
+  }
+
+  const onClick = (e) => {
+    if (e.target.closest('[data-act="look"]')) { e.stopPropagation(); return toggleLook('AP'); }
+    const c = e.target.closest('[data-fq-check]');
+    if (c) {
+      e.stopPropagation();
+      const i = +c.dataset.fqCheck, el = host.querySelector(`[data-fq-part="${i}"]`);
+      s.open[i] = true; write();
+      el.outerHTML = partHTML(f.parts[i], i);
+      totals();
+      host.querySelector(`[data-fq-pt="${i}|0"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('[data-fq-reset]')) { e.stopPropagation(); if (!confirm('Clear your answers and points for this question?')) return; s = blank(f); write(); draw(); host.scrollIntoView({ block: 'start' }); }
+  };
+  const onInput = (e) => {
+    const t = e.target.closest('[data-fq-text]');
+    if (!t) return;
+    s.text[+t.dataset.fqText] = t.value.slice(0, MAX_TEXT);
+    clearTimeout(timer); timer = setTimeout(write, 600);
+  };
+  const onChange = (e) => {
+    const t = e.target.closest('[data-fq-pt]');
+    if (!t) return;
+    const [i, k] = t.dataset.fqPt.split('|').map(Number);
+    s.got[i][k] = t.checked; write(); totals();
+  };
+  host.addEventListener('click', onClick); host.addEventListener('input', onInput); host.addEventListener('change', onChange);
+  draw();
+  return () => { if (timer) write(); host.removeEventListener('click', onClick); host.removeEventListener('input', onInput); host.removeEventListener('change', onChange); };
+}

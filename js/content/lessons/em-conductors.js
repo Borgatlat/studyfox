@@ -117,5 +117,9 @@ export const EM_CONDUCTORS = {
         { text: 'Charge spreads evenly over the surface whatever its shape.', correct: false, why: 'It piles up where the surface curves most sharply.' },
         { text: 'Every point of the conductor is at the same potential.', correct: true, why: 'Rule 4: E = 0 inside, so no potential difference.' },
       ] },
+
+    { type: 'break', title: 'Try a free-response question' },
+    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
+    { type: 'frq', id: 'em-frq-wired' },
   ],
 };

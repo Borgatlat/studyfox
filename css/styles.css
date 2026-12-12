@@ -1598,6 +1598,10 @@ a.hx-t:hover { border-color: var(--brand); }
 body.look-digital, body.look-act {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #f2f2f2; --ink: #1a1a1a; --ink-2: #3d3d3d; --muted: #6b6b6b; --line: #d6d6d6; --line-strong: #9e9e9e;
   --good: #1e7a3c; --good-soft: #e8f4ec; --bad: #b3261e; --bad-soft: #fbe9e7; color-scheme: light;
+  /* also the redesign's own names, or dark mode would leave dark cards behind black text */
+  --page: #ffffff; --card: #ffffff; --panel: #f2f2f2; --gray: #5b5b5b; --gray-2: #3d3d3d; --line-2: #d6d6d6; --line-3: #e6e6e6; --hover: rgba(0, 0, 0, .06);
+  --green: #1e7a3c; --green-soft: #e8f4ec; --on-green: #ffffff; --ok-soft: #e8f4ec; --red: #b3261e; --red-soft: #fbe9e7;
+  --tint-yellow: #fbe6a6; --tint-yellow-ink: #8a5708; --tint-green: #cdeedb; --tint-green-ink: #1f6b47;
 }
 body.look-digital { --brand: #324dc7; --brand-soft: #e8ecfb; --brand-ink: #fff; }
 body.look-act { --brand: #1f3f75; --brand-soft: #e6ecf6; --brand-ink: #fff; --font: Arial, Helvetica, sans-serif; }

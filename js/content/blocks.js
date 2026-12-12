@@ -23,6 +23,8 @@
 //   image    { src, alt, caption? }
 //            A lesson question may also have `similar` (an E&M template id): "Try a similar question" uses it. Checks made from
 //            a template carry `template` instead (js/content/em/similar.js).
+//   frq      { id }                                                  a free-response question (js/content/em/frq.js, js/ui/frq.js);
+//            students score themselves, so it doesn't count in the lesson score
 //   video    { url, caption? }                                         YouTube link (watch, youtu.be, or shorts)
 //            or { src: 'assets/em/gauss', caption }                    our own video: .mp4, .jpg and .<lang>.vtt at that path
 //   sim      { kind, params?, try? }                                    a physics simulation (js/ui/sims/index.js
@@ -46,6 +48,7 @@ export const BLOCK_TYPES = {
   image: { label: 'Image', interactive: false, template: () => ({ type: 'image', src: '', alt: '', caption: '' }) },
   video: { label: 'Video', interactive: false, template: () => ({ type: 'video', url: '', caption: '' }) },
   sim: { label: 'Physics simulation', interactive: false, template: () => ({ type: 'sim', kind: 'incline-race', params: {}, try: '' }) },
+  frq: { label: 'Free-response question', interactive: false, template: () => ({ type: 'frq', id: 'em-frq-balance' }) },
   break: { label: 'New screen', interactive: false, template: () => ({ type: 'break', title: '' }) },
 };
 
@@ -157,6 +160,7 @@ export function validateBlock(b) {
   if (b.type === 'input' && !(b.answers || []).some((a) => String(a).trim())) p.push('Add at least one accepted answer.');
   if (b.type === 'order' && (b.items || []).filter((x) => String(x).trim()).length < 2) p.push('Add at least two items.');
   if (b.type === 'match' && (b.pairs || []).filter((x) => x[0] && x[1]).length < 2) p.push('Add at least two complete pairs.');
+  if (b.type === 'frq' && !/^[a-z]+-frq-[a-z0-9-]+$/.test(b.id || '')) p.push('Add the id of a free-response question.');
   if (b.type === 'video' && !videoSrc(b) && !youtubeId(b.url)) p.push('Use a YouTube link.');
   return p;
 }

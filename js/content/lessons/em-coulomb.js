@@ -96,5 +96,9 @@ export const EM_COULOMB = {
         { text: 'An object becomes positive by gaining protons.', correct: false, why: 'Protons are locked inside atoms. An object becomes positive by losing electrons.' },
         { text: 'A third charge nearby changes the force between the first two.', correct: false, why: 'Each pair\'s force stays the same. The third charge adds its own force on top.' },
       ] },
+
+    { type: 'break', title: 'Try a free-response question' },
+    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
+    { type: 'frq', id: 'em-frq-balance' },
   ],
 };

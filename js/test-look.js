@@ -21,6 +21,15 @@ export function setLook(style) {
   if (style) document.body.classList.add('look-' + style);
 }
 
+export const lookOn = () => document.body.classList.contains('look-digital') || document.body.classList.contains('look-act');
+
+/** Flip the look without redrawing the page, and keep every switch on it in step (lessons can show several). */
+export function toggleLook(test) {
+  const on = !lookOn();
+  setLook(on ? lookStyle(test) : null);
+  document.querySelectorAll('.look-switch').forEach((b) => b.setAttribute('aria-checked', on));
+}
+
 export const lookSwitchHTML = (on, test) => `<button type="button" class="look-switch" role="switch" aria-checked="${on}" data-act="look"
   title="Make this session look like the real ${/act/i.test(test || '') ? 'ACT' : test === 'AP' ? 'AP exam' : 'SAT'}"><span class="ls-track"><span class="ls-knob"></span></span><span class="ls-label">Test-day look</span></button>`;
 

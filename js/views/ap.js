@@ -4,7 +4,7 @@ import { AP_EXAM_WINDOW, examDatesFor, examCardLabel, daysUntil, fmtExamDate } f
 import { icon, courseIcon } from '../ui/icon-map.js';
 // Practice mode cards name a feature, so they use StudyFox icons.
 const PQ_SF = { shuffle: 'bank', timer: 'mockexam', target: 'mistakes', chart: 'mistakes' };
-import { lookOnByDefault, lookStyle, setLook, lookSwitchHTML } from '../test-look.js';
+import { lookOnByDefault, lookOn, lookStyle, setLook, lookSwitchHTML } from '../test-look.js';
 import { $, esc, tex, toast, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
 import { db, cloudEnabled } from '../cloud.js';
@@ -20,6 +20,8 @@ import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
 import { EM_COURSE, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
 import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
+import { FRQS, FRQ_TYPES, frqPoints, frqMinutes } from '../content/em/frq.js';
+import { mountFrq, frqStatus } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
 
 const client = () => (cloudEnabled ? db() : null);
@@ -119,7 +121,41 @@ export function apCourseView(main, { course: cid }) {
 
   const stats = apStats;
 
+  // Free-response questions (E&M only so far), in a list that opens like a unit.
+  const frqs = cid === EM_COURSE ? FRQS : [];
+  let stopFrq = null;
+  const closeFrq = () => { stopFrq?.(); stopFrq = null; };
+  function frqListHTML() {
+    if (!frqs.length) return '';
+    const all = frqs.map((f) => [f, frqStatus(f)]), done = all.filter(([, x]) => x.done), open = st.open === 'frq';
+    const got = done.reduce((n, [, x]) => n + x.got, 0), max = done.reduce((n, [, x]) => n + x.max, 0);
+    return `<section class="ap-u fq-list${open ? ' open' : ''}">
+      <div class="ap-u-h">
+        <button type="button" class="ap-u-btn" data-frq-open aria-expanded="${open}">
+          <span class="ap-u-n">${sfIcon('test', 24)}</span>
+          <span class="ap-u-t"><b>Free-response questions</b><span>${done.length}/${frqs.length} done${max ? `, ${got} of ${max} points` : ''} · with scoring guides</span><span class="hd-bar"><i style="width:${(100 * done.length) / frqs.length}%"></i></span></span>
+          ${uiIcon('chevron-down')}
+        </button>
+        <button type="button" class="go line sm" data-frq-go="${(all.find(([, x]) => !x.done) || all[0])[0].id}">${done.length || all.some(([, x]) => x.started) ? 'Continue' : 'Start one'}</button>
+      </div>
+      ${open ? `<div class="ap-u-open fq-rows">${all.map(([f, x]) => `<button type="button" class="cp-row" data-frq-go="${f.id}"><span class="cp-l"><b>${esc(f.title)}</b><span>Unit ${f.unit} · ${esc(FRQ_TYPES[f.type].name)} · ${frqPoints(f)} points, about ${frqMinutes(f)} min</span></span><em class="${x.done ? '' : 'on'}">${x.done ? `${x.got} of ${x.max}` : x.started ? 'Continue' : 'Start'}</em></button>`).join('')}</div>` : ''}
+    </section>`;
+  }
+  function drawFrq(id) {
+    closeFrq();
+    st.session = null;
+    if (!lookOn() && lookOnByDefault()) setLook(lookStyle('AP'));
+    const i = frqs.findIndex((f) => f.id === id), nx = frqs[i + 1];
+    host().innerHTML = `<div class="qp ap-qp">
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><button type="button" class="qp-crumb" data-frq-back>${esc(course.title)}</button><span aria-hidden="true">/</span><span aria-current="page">Free response ${i + 1} of ${frqs.length}</span></nav>
+      <div class="qp-card" id="apFrq"></div>
+      <div class="qp-foot"><button type="button" class="go line" data-frq-back>Back to the list</button>${nx ? `<button type="button" class="go" data-frq-go="${nx.id}">Next question</button>` : ''}</div></div>`;
+    stopFrq = mountFrq($('#apFrq', root), id);
+    scrollTo(0, 0);
+  }
+
   function drawIndex() {
+    closeFrq();
     setLook(null);
     const units = unitOrder(course, st.qs);
     const all = stats(st.qs);
@@ -155,6 +191,7 @@ export function apCourseView(main, { course: cid }) {
             <div class="qb-seg sm" role="group" aria-label="How many">${[10, 20, 40].map((n) => `<button type="button" data-count="${n}" aria-pressed="${st.count === n}">${n} questions</button>`).join('')}</div>
             <div class="qb-seg sm" role="group" aria-label="Which questions">${[['smart', 'New first'], ['new', 'Only new'], ['missed', 'Only missed']].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${st.mode === k}">${t}</button>`).join('')}</div>
           </div>
+          ${frqListHTML()}
           ${units.map((u, i) => {
             const pool = st.qs.filter((q) => q.unit === u);
             const s = unitStats[i];
@@ -313,6 +350,10 @@ export function apCourseView(main, { course: cid }) {
   }
 
   root.addEventListener('click', (e) => {
+    const fg = e.target.closest('[data-frq-go]');
+    if (fg) return drawFrq(fg.dataset.frqGo);
+    if (e.target.closest('[data-frq-open]')) { st.open = st.open === 'frq' ? null : 'frq'; return drawIndex(); }
+    if (e.target.closest('[data-frq-back]')) { st.open = 'frq'; drawIndex(); return scrollTo(0, 0); }
     if (e.target.closest('[data-act="look"]')) { st.look = !st.look; setLook(st.look ? lookStyle('AP') : null); return drawQ(); }
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
     if (e.target.closest('[data-remix]')) {
@@ -372,7 +413,7 @@ export function apCourseView(main, { course: cid }) {
     if (!qs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
     else drawIndex();
   });
-  return () => removeEventListener('keydown', onKey);
+  return () => { closeFrq(); setLook(null); removeEventListener('keydown', onKey); };
 }
 
 // The class's 2027 exam date(s), with a countdown. Hidden once they've passed.

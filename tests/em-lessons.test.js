@@ -30,7 +30,7 @@ test('each lesson has an opener, a worked example, right vs. wrong, checks with 
     assert.ok(b.filter((x) => x.type === 'mcq' && x.figure).length >= 3, `${l.id}: checks with figures`);
     for (const t of ['reveal', 'steps', 'figure', 'flip']) assert.ok(b.some((x) => x.type === t), `${l.id}: ${t}`);
     assert.ok(b.some((x) => x.kind === 'warning' && /Wrong:|conductor/.test(x.html + x.title)), `${l.id}: right vs. wrong`);
-    assert.equal(b.filter((x) => x.type === 'break').at(-1).title, 'Recap');
+    assert.deepEqual(b.filter((x) => x.type === 'break').slice(-2).map((x) => x.title), ['Recap', 'Try a free-response question']);
   }
 });
 test('every block is valid and every figure draws, with alt text', () => {

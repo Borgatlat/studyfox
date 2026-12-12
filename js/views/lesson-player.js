@@ -11,6 +11,7 @@ import { figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistake
 import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
+import { lookSwitchHTML, lookOn, setLook, toggleLook } from '../test-look.js';
 import { mountSim } from '../ui/sims/index.js';
 import { captionedVideo } from '../ui/sub-video.js';
 
@@ -55,7 +56,7 @@ export function mountLessonPlayer(host, opts) {
   const verdict = (s, okText = 'Correct.') => s.done ? `<div class="lb-verdict ${s.ok ? 'ok' : 'bad'}">${s.ok ? `${sfIcon('correct', 24)} ${s.tries === 1 ? okText : 'Got it.'}` : `${icon('x')} Here's the answer.`}</div>` : '';
 
   // What kind of question this is, so students know which ones feel like the exam.
-  const kindHTML = (b) => `<div class="lx-kind">${b.template ? 'AP-style question' : 'Concept check'}</div>`;
+  const kindHTML = (b) => b.template ? `<div class="lx-bar"><span class="lx-kind">AP-style question</span>${lookSwitchHTML(lookOn(), 'AP')}</div>` : '<div class="lx-kind">Concept check</div>';
 
   // The first thing a student sees after a wrong pick: what they chose, the slip in one line, then why.
   function missHTML(b, x, i, why, left) {
@@ -172,6 +173,7 @@ export function mountLessonPlayer(host, opts) {
       case 'figure': return `<div class="lb-drawn">${figureHTML(b.figure, 'qx-stem-fig')}${b.caption ? `<p class="muted small">${tex(b.caption)}</p>` : ''}</div>`;
       case 'flip': return `<div class="lb-flips">${b.cards.map((c, k) => `<button class="lb-flip${s.flipped.includes(k) ? ' on' : ''}" data-act="flip" data-v="${k}" aria-pressed="${s.flipped.includes(k)}"><span class="lb-face">${tex(s.flipped.includes(k) ? c.back : c.front)}</span><span class="muted small">${s.flipped.includes(k) ? 'Tap to flip back' : 'Tap to flip'}</span></button>`).join('')}</div>`;
       case 'desmos': return `<div class="row between wrap gap"><b>${sfIcon('desmos', 24)} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
+      case 'frq': return `<div class="card lb-frq" data-frq="${i}"><p class="muted">Loading the question…</p></div>`;
       case 'sim': return `<div class="lb-simhost" data-sim="${i}"></div>`;
       case 'image': return b.src ? `<figure class="lb-fig"><img src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : '';
       case 'video': if (videoSrc(b)) return `<div class="lb-ownvideo" data-video="${i}"></div>`; else { const id = youtubeId(b.url); return id ? `<figure class="lb-fig"><div class="lb-yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(b.caption || 'Video')}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${b.caption ? `<figcaption class="muted small">${tex(b.caption)}</figcaption>` : ''}</figure>` : ''; }
@@ -219,6 +221,7 @@ export function mountLessonPlayer(host, opts) {
       : `<div class="lp-screen">${scr.map((_, k) => screenHTML(k)).join('')}</div><div class="lp-nav"><span></span><span></span><button class="btn primary" data-act="finish">Finish lesson ${icon('right')}</button></div>`;
     mountCalcs();
     mountSims();
+    mountFrqs();
     host.querySelectorAll('[data-video]').forEach((el) => { const b = flat[+el.dataset.video].b; el.append(captionedVideo(videoSrc(b), b.caption || 'Video')); });
   }
 
@@ -228,6 +231,17 @@ export function mountLessonPlayer(host, opts) {
       const i = +el.dataset.sim;
       if (sims.has(i)) return;
       sims.set(i, mountSim(el, flat[i].b));
+    });
+  }
+
+  // Free-response questions load on demand: the text of all of them is only needed here and in AP practice.
+  function mountFrqs() {
+    host.querySelectorAll('[data-frq]').forEach(async (el) => {
+      const i = +el.dataset.frq;
+      try {
+        const { mountFrq } = await import('../ui/frq.js');
+        if (alive && el.isConnected) sims.set(i, mountFrq(el, flat[i].b.id, { preview: opts.preview }));
+      } catch (e) { console.warn(e); el.innerHTML = '<p class="muted">This question didn’t load. Check your connection, then go back and open it again.</p>'; }
     });
   }
 
@@ -311,6 +325,7 @@ export function mountLessonPlayer(host, opts) {
     const t = e.target.closest('[data-act]');
     if (!t || !host.contains(t)) return;
     const a = t.dataset.act;
+    if (a === 'look') return toggleLook('AP');
     if (a === 'next') {
       if (!screenReady(cur)) return;
       if (cur < scr.length - 1) { cur++; remember(); draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
@@ -347,5 +362,5 @@ export function mountLessonPlayer(host, opts) {
   host.addEventListener('submit', onSubmit);
   host.addEventListener('change', onChange);
   draw();
-  return () => { alive = false; calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
+  return () => { alive = false; setLook(null); calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
 }

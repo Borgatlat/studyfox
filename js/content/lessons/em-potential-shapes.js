@@ -97,5 +97,9 @@ export const EM_POTENTIAL_SHAPES = {
         { text: 'Two equipotential lines at different voltages can cross.', correct: false, why: 'The crossing point would have two different potentials at once, which is impossible.' },
         { text: 'An electron let go from rest moves toward higher potential.', correct: true, why: 'It is negative, so it is pushed against the field, and the field points toward lower potential.' },
       ] },
+
+    { type: 'break', title: 'Try a free-response question' },
+    { type: 'text', html: '<p>This is optional. It shows how the exam asks about this lesson. You can come back to it later, here or in AP practice.</p>' },
+    { type: 'frq', id: 'em-frq-vgraph' },
   ],
 };
