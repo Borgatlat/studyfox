@@ -97,7 +97,7 @@ export function clarity(q) {
 
 // ---- Figures ----------------------------------------------------------------------------------------------------
 // Math and plain text written the same way, so "+4.0 μC" in a figure matches "$+4.0\ \mu\text{C}$" in the stem.
-const norm = (s) => String(s).replace(/\\theta(?![a-z])/g, 'θ').replace(/\\kappa(?![a-z])/g, 'κ').replace(/\\mu(?![a-z])/g, 'μ').replace(/\\text\{([^}]*)\}/g, '$1')
+const norm = (s) => String(s).replace(/\\theta(?![a-z])/g, 'θ').replace(/\\kappa(?![a-z])/g, 'κ').replace(/\\lambda(?![a-z])/g, 'λ').replace(/\\mu(?![a-z])/g, 'μ').replace(/\\text\{([^}]*)\}/g, '$1')
   .replace(/\\[,;! ]/g, ' ').replace(/[${}]/g, '').replace(/-/g, '−');
 const IGNORE = /^[+−?\s]+$|^[xy0]$/; // charge signs drawn on beads, axis names
 /** A stem that points at a figure has one; every label the figure draws appears in the stem. */

@@ -50,3 +50,12 @@
 - Math fixes: KaTeX 0.16 cannot draw "·" inside `\text{}` (as in N·m²), so `texDots` in `js/util.js` moves it out, for the whole site. Also fixed broken fractions in em-u10-share-rank and stray `$` signs in em-l9-pull.
 - `tools/qcheck` now fails unpaired `$` and LaTeX typed with a single backslash.
 - Questions per lesson: 1: 11, 2: 5, 3: 4, 4: 3, 5: 3, 6: 9, 7: 9, 8: 7, 9: 6, 10: 6 (63 in all). The plan's goal is 8 to 12 new ones per lesson, so lessons 3, 4 and 5 are the thinnest.
+
+## E&M lesson 3, 4 and 5 questions, second batch
+- `js/content/em/lessons-3-5.js` adds 15 original questions (not twins):
+  - Lesson 3: size of an arc's field, where a ring's field peaks, field beside the middle of a rod, total charge from a changing λ, a ring with a gap.
+  - Lesson 4: net flux in a changing field, flux through a dome or cone, a bigger sphere, finding a hidden charge, a cube with the charge on its face, edge or corner.
+  - Lesson 5: a long wire, a coaxial cable, charge in a ball with changing density, when Gauss's law gives the field, a thick charged layer.
+- New figure kinds: rod-bisector, rod-density, gap-ring, flux-box, dome, line-cylinder, coax, ball-shell, slab-field. `cube` can place its charge on a face or an edge.
+- `tools/qcheck` now matches a λ label in a figure to `\lambda` in the question.
+- Questions per lesson: 1: 11, 2: 5, 3: 9, 4: 8, 5: 8, 6: 9, 7: 9, 8: 7, 9: 6, 10: 6 (78 in all).

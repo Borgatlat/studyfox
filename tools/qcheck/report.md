@@ -1,9 +1,9 @@
 # Question check report
 
-`node tools/qcheck/run.mjs `. 63 templates, each checked as its gold version plus 40 remixes.
+`node tools/qcheck/run.mjs `. 78 templates, each checked as its gold version plus 40 remixes.
 Copying was checked against the private reference questions (only percentages are shown here).
 
-**All 63 pass.**
+**All 78 pass.**
 
 | Template | Concept | Gold | Remixes ok | Different remixes | Answer positions | Overlap with reference |
 |---|---|---|---|---|---|---|
@@ -70,6 +70,21 @@ Copying was checked against the private reference questions (only percentages ar
 | em-l7-field-from-v | Finding the field from V(x) | ok | 40/40 | 23 | 3 | not checked |
 | em-l7-shell | Potential inside and outside a charged shell | ok | 40/40 | 4 | 2 | not checked |
 | em-l7-circles | Equipotential circles around a point charge | ok | 40/40 | 24 | 2 | not checked |
+| em-l3-arc-center | Size of the field at the center of an arc | ok | 40/40 | 8 | 2 | not checked |
+| em-l3-ring-max | Where the field of a ring is strongest | ok | 40/40 | 10 | 2 | not checked |
+| em-l3-bisector | Field beside the middle of a charged rod | ok | 40/40 | 26 | 2 | not checked |
+| em-l3-total-charge | Total charge from a changing charge per length | ok | 40/40 | 17 | 2 | not checked |
+| em-l3-gap | Field at the center of a ring with a gap | ok | 40/40 | 40 | 4 | not checked |
+| em-l4-changing-field | Net flux when the field changes with position | ok | 40/40 | 29 | 2 | not checked |
+| em-l4-dome | Flux through a curved surface | ok | 40/40 | 6 | 2 | not checked |
+| em-l4-bigger-sphere | Flux when the surface grows | ok | 40/40 | 8 | 2 | not checked |
+| em-l4-hidden-charge | Finding a charge from the flux | ok | 40/40 | 32 | 4 | not checked |
+| em-l4-cube-share | Flux through a cube with a charge on its surface | ok | 40/40 | 9 | 2 | not checked |
+| em-l5-line | Field of a long charged wire | ok | 40/40 | 14 | 2 | not checked |
+| em-l5-coax | Field in and around a coaxial cable | ok | 40/40 | 40 | 4 | not checked |
+| em-l5-shells | Charge in a ball whose density changes | ok | 40/40 | 6 | 2 | not checked |
+| em-l5-which | When Gauss's law gives the field | ok | 40/40 | 37 | 4 | not checked |
+| em-l5-slab | Field inside and outside a thick charged slab | ok | 40/40 | 4 | 2 | not checked |
 
 What is checked: 4–5 different choices; solve() matches only the marked answer; every wrong choice equals what its
 mistake gives (traps()); a reason and "Explain more" on every choice; a known mistake on every wrong choice; at least

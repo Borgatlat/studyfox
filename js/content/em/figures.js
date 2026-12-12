@@ -474,7 +474,7 @@ function cube(p) {
   let s = '';
   if (p.face) s += `<path d="M${v[1]} L${v[5]} L${v[6]} L${v[2]} Z" class="qf-acc" fill="currentColor" opacity=".25"/>` + label((v[5][0] + v[2][0]) / 2 + 2, (v[5][1] + v[2][1]) / 2 + 4, 'F', { weight: 700 });
   for (const [a, b, hidden] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5, 1], [5, 6], [6, 7], [7, 4, 1], [0, 4, 1], [1, 5], [2, 6], [3, 7]]) s += hidden ? dash(...v[a], ...v[b]) : line(...v[a], ...v[b], 1.6);
-  const at = p.at === 'corner' ? v[0] : P(0.5, 0.5, 0.5);
+  const at = p.at === 'corner' ? v[0] : p.at === 'face' ? P(0.5, 0.5, 0) : p.at === 'edge' ? P(0.5, 0, 0) : P(0.5, 0.5, 0.5);
   return s + charge(at[0], at[1], p.q || '+', 10) + label(at[0] + (p.at === 'corner' ? -14 : 14), at[1] + 18, p.label || 'q', { italic: true, size: 13 });
 }
 // Two large parallel sheets seen edge-on: signs [left, right] labels; regions I, II, III; fields: ['left' | 'right' | 0] per region.
@@ -559,11 +559,83 @@ function equiCircles(p) {
   return s;
 }
 
+// An upright rod of length L with P a distance d out from its middle. pieces: two matching bits and their fields at P.
+function rodBisector(p) {
+  const x = 90, cy = 100, h = 76, P = 220;
+  let s = `<rect x="${x - 7}" y="${cy - h}" width="14" height="${2 * h}" rx="3" class="qf-pos" fill="currentColor" opacity=".85"/>` + line(x - 30, cy - h, x - 30, cy + h, 1.2, ' opacity=".7"') + line(x - 35, cy - h, x - 25, cy - h, 1.2) + line(x - 35, cy + h, x - 25, cy + h, 1.2) + label(x - 40, cy + 4, 'L', { italic: true, anchor: 'end' });
+  s += dash(x + 7, cy, P, cy) + `<circle cx="${P}" cy="${cy}" r="4" fill="currentColor"/>` + label(P, cy - 12, 'P', { weight: 700 }) + label((x + P) / 2, cy + (p.pieces ? 5 : -8), p.pieces ? '' : 'd', { italic: true });
+  if (p.pieces) for (const k of [-1, 1]) s += `<rect x="${x - 7}" y="${cy + k * 50 - 5}" width="14" height="10" class="qf-acc" fill="currentColor"/>` + dash(x + 7, cy + k * 50, P, cy) + arrow(P, cy, P + 52, cy - k * 20, 'qf-acc', 2);
+  return s;
+}
+// A rod along x from 0 to L, shaded darker where the charge per length is larger.
+function rodDensity() {
+  const n = 12, w = 200 / n;
+  let s = arrow(40, 100, 305, 100, 'qf-mut', 1.4) + label(312, 104, 'x', { italic: true, anchor: 'start' });
+  for (let i = 0; i < n; i++) s += `<rect x="${r1(60 + i * w)}" y="90" width="${r1(w + 0.5)}" height="20" class="qf-pos" fill="currentColor" opacity="${(0.12 + (0.83 * i) / (n - 1)).toFixed(2)}"/>`;
+  return s + `<rect x="60" y="90" width="200" height="20" fill="none" stroke="currentColor" stroke-width="1.4"/>` + label(60, 130, '0', { size: 12 }) + label(260, 130, 'L', { italic: true });
+}
+// A ring with a small gap at its right side and P at its center. net: 'toward' | 'away' (from the gap); mark: the bit across from it.
+function gapRing(p) {
+  const cx = 150, cy = 100, R = 74, g = 0.14, pt = (a) => `${r1(cx + R * Math.cos(a))},${r1(cy + R * Math.sin(a))}`, neg = sign(p.sign || '+') < 0;
+  let s = `<path d="M${pt(g)} A${R},${R} 0 1 1 ${pt(-g)}" fill="none" class="${neg ? 'qf-neg' : 'qf-pos'}" stroke="currentColor" stroke-width="7"/>` + label(cx + R + 14, cy + 4, 's', { italic: true, anchor: 'start' });
+  s += dash(cx, cy, cx - R * 0.6, cy - R * 0.8) + label(cx - R * 0.36 - 4, cy - R * 0.3 - 12, 'R', { italic: true }) + `<circle cx="${cx}" cy="${cy}" r="4" fill="currentColor"/>` + label(cx, cy + 20, 'P', { weight: 700 });
+  if (p.mark) s += `<path d="M${pt(Math.PI - g)} A${R},${R} 0 0 1 ${pt(Math.PI + g)}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="10"/>`;
+  if (p.net) s += arrow(cx, cy, cx + (p.net === 'toward' ? 50 : -50), cy, 'qf-net', 3);
+  return s;
+}
+// A cube in a field along x that is stronger at the right face. up: the field points right (true) or left (false).
+function fluxBox(p) {
+  const x0 = 120, x1 = 200, y0 = 55, y1 = 135, k = [24, -18], d = p.up === false ? -1 : 1;
+  let s = `<path d="M${x0},${y0} L${x1},${y0} L${x1},${y1} L${x0},${y1} Z M${x0},${y0} L${x0 + k[0]},${y0 + k[1]} L${x1 + k[0]},${y0 + k[1]} L${x1},${y0} M${x1 + k[0]},${y0 + k[1]} L${x1 + k[0]},${y1 + k[1]} L${x1},${y1}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  for (const y of [75, 115]) s += (d > 0 ? arrow(84, y, 112, y, 'qf-acc', 2) + arrow(230, y - 8, 296, y - 8, 'qf-acc', 3) : arrow(112, y, 84, y, 'qf-acc', 2) + arrow(296, y - 8, 230, y - 8, 'qf-acc', 3));
+  return s + arrow(40, 178, 300, 178, 'qf-mut', 1.4) + label(308, 182, 'x', { italic: true, anchor: 'start' }) + dim(x0, 160, x1, 160, 's');
+}
+// A dome or cone whose open circular end (radius R) faces left, in a uniform field. dir: 'right' | 'left'; cap: draw the flat circle.
+function dome(p) {
+  const x = 130, cy = 100, R = 60;
+  let s = [28, 64, 100, 136, 172].map((y) => (p.dir === 'left' ? arrow(292, y, 24, y, 'qf-mut', 1.3) : arrow(24, y, 292, y, 'qf-mut', 1.3))).join('') + label(304, 34, 'E', { italic: true, anchor: 'start' });
+  s += `<path d="${p.shape === 'cone' ? `M${x},${cy - R} L${x + 108},${cy} L${x},${cy + R}` : `M${x},${cy - R} A${R},${R} 0 0 1 ${x},${cy + R}`}" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="3"/>`;
+  s += `<ellipse cx="${x}" cy="${cy}" rx="11" ry="${R}" ${p.cap ? 'class="qf-acc" fill="currentColor" fill-opacity=".4"' : 'fill="none" stroke-dasharray="5 4"'} stroke="currentColor" stroke-width="1.8"/>`;
+  return s + line(x, cy, x, cy - R, 1.6) + label(x - 18, cy - R / 2 + 10, 'R', { italic: true, anchor: 'end' });
+}
+// A long wire with an imaginary cylinder of radius r and length L around it; P on its side.
+function lineCylinder() {
+  const cy = 96, x0 = 90, x1 = 230, R = 46;
+  let s = `<rect x="20" y="${cy - 3}" width="280" height="6" class="qf-pos" fill="currentColor"/>`;
+  s += line(x0, cy - R, x1, cy - R, 1.5, ' stroke-dasharray="6 4"') + line(x0, cy + R, x1, cy + R, 1.5, ' stroke-dasharray="6 4"');
+  s += [x0, x1].map((x) => `<ellipse cx="${x}" cy="${cy}" rx="12" ry="${R}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('');
+  s += line(160, cy - 3, 160, cy - R, 1.5) + label(168, cy - R / 2 + 4, 'r', { italic: true, anchor: 'start' }) + `<circle cx="160" cy="${cy - R}" r="4" fill="currentColor"/>` + label(160, cy - R - 10, 'P', { weight: 700 });
+  return s + dim(x0, 172, x1, 172, 'L');
+}
+// End view of a coaxial cable. inner, outer: labels; out: P outside the tube (else between).
+function coax(p) {
+  const cx = 130, cy = 100, B = 54, o = p.outer || '−λ', i = p.inner || '+λ', r = p.out ? 84 : 32, cls = (q) => (sign(q) < 0 ? 'qf-neg' : 'qf-pos');
+  let s = `<circle cx="${cx}" cy="${cy}" r="${B}" fill="none" class="${cls(o)}" stroke="currentColor" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="8" class="${cls(i)}" fill="currentColor"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/><circle cx="${cx + r}" cy="${cy}" r="4" fill="currentColor"/>` + line(cx + 8, cy, cx + r, cy, 1.2) + label(p.out ? cx + r + 10 : cx + r + 1, p.out ? cy + 5 : cy - 8, 'P', { weight: 700, anchor: p.out ? 'start' : 'middle' }) + label(cx + (p.out ? 34 : 19), cy + 16, 'r', { italic: true });
+  return s + line(cx - 5, cy - 6, 228, 34, 1, ' opacity=".5"') + label(233, 38, i, { size: 13, weight: 600, anchor: 'start' }) + line(cx + B * 0.75, cy + B * 0.75, 228, 164, 1, ' opacity=".5"') + label(233, 168, o, { size: 13, weight: 600, anchor: 'start' });
+}
+// A ball of radius R with a thin shell (radius r, thickness dr). half: also a dashed sphere at R/2.
+function ballShell(p) {
+  const cx = 150, cy = 100, R = 82, r = p.half ? 27 : 50;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" class="qf-pos" fill="currentColor" opacity=".2"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="6"/>`;
+  if (p.half) s += `<circle cx="${cx}" cy="${cy}" r="${R / 2}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  s += line(cx, cy, cx + r, cy, 1.4) + label(cx + r / 2, cy - 6, 'r', { italic: true }) + line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.52 - 8, cy + R * 0.52 - 4, 'R', { italic: true, anchor: 'end' });
+  return s + line(cx + r * 0.71, cy - r * 0.71, 248, 34, 1, ' opacity=".6"') + label(253, 38, 'dr', { italic: true, anchor: 'start' });
+}
+// A thick charged slab seen edge-on, reaching d on each side of its middle plane (dashed). P at x (in units of d).
+function slabField(p) {
+  const cx = 110, x = p.x ?? 0.5, d = 56, P = cx + d * Math.min(x, 3);
+  let s = `<rect x="${cx - d}" y="14" width="${2 * d}" height="128" class="qf-pos" fill="currentColor" opacity=".25"/>` + line(cx - d, 14, cx - d, 142, 1.6) + line(cx + d, 14, cx + d, 142, 1.6) + dash(cx, 8, cx, 150);
+  s += dim(cx - d, 166, cx, 166, 'd') + dim(cx, 166, cx + d, 166, 'd') + `<circle cx="${P}" cy="72" r="4" fill="currentColor"/>` + label(P, 60, 'P', { weight: 700 });
+  return s + line(cx, 72, P, 72, 1.3) + label((cx + P) / 2, 88, 'x', { italic: true });
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
   'charges-axes': chargesAxes, 'energy-bars': energyBars, 'energy-flow': energyFlow, 'bar-compare': barCompare, plates, 'falloff-graph': falloff,
   'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells, 'line-charges': lineCharges, orbit, float: floatBead, 'equi-circles': equiCircles,
+  'rod-bisector': rodBisector, 'rod-density': rodDensity, 'gap-ring': gapRing, 'flux-box': fluxBox, dome, 'line-cylinder': lineCylinder, coax, 'ball-shell': ballShell, 'slab-field': slabField,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 
