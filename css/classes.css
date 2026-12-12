@@ -402,6 +402,9 @@ a.ph-row .ph-t { font-weight: 600; }
 .ph-lab-head { padding-top: clamp(28px, 3vw, 44px); }
 .ph-lab-head .cp-title { align-items: center; gap: 16px; }
 .ph-lab-head .sf-lead { margin-top: 6px; }
+.ph-em { padding-top: 40px; padding-bottom: 56px; } .ph-em h2 { font-size: 26px; } .ph-em .sf-lead { margin-top: 6px; }
+.ph-em-host { margin-top: 18px; max-width: 760px; }
+.ph-em .qb-chip[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 .ph-sims { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ph-sims .qb-chip { min-height: 40px; font-size: 14px; }
 @media (max-width: 900px) { .ph-side { position: static; } }

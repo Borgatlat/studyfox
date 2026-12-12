@@ -727,3 +727,18 @@ None yet.
 - **Tests:** `tests/em-lessons.test.js` covers all 11 lessons and recomputes the numbers in their worked examples.
 - **Browser check:** all four played start to finish at 375 px (light) and 1280 px (dark): no console errors, no sideways
   scroll. The logged-in route and the iOS app weren't opened. **Not live yet**, for the same reasons as Unit 8.
+
+## E&M simulations (Prompt 15, Dec 12)
+
+- **Five new simulations** in `js/ui/sims/electro.js`: `induction`, `charge-share`, `field-map` (1-4 charges and a point P you
+  drag, or move with the arrow keys), `plate-energy` (U and K bars) and `capacitor-lab` (battery connected or removed, with a slab).
+- **The physics is separate**, in `js/ui/sims/electro-model.js`, so `tests/sims.test.js` (now part of `npm test`) can check
+  it against the lessons' formulas. It also checks that every simulation in a lesson exists and its settings are in range.
+- **In lessons:** point fields, potential energy, potential shapes, charging (two), capacitors and dielectrics. Each has a task.
+- **In the physics lab:** an "Electricity" section under the mechanics lab. `#/lab?em=<kind>` opens one directly.
+- **Fox** can show them too, because it reads the same `SIMS` list.
+- **Every simulation, old ones too:** sliders lost a stray outline, and dark mode has dark tracks and lighter reading colors.
+- **Simplified on purpose:** induction treats the rod as a 6 nC point charge 20 cm away. Field lines are a flat slice of a 3D
+  field, so line counts show which charge is bigger, not exact strength. The capacitor ignores fringing at the edges.
+- **Browser check:** the six lessons played to the end at 375 px (light), the simulations and lab at 375 px and 1280 px,
+  light and dark between them. Not opened: the logged-in routes, the iOS app, a real phone. **Not live yet**, like the lessons.

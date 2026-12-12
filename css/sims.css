@@ -8,10 +8,11 @@
 .sim-stage { margin-top: 8px; }
 .sim-stage svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; user-select: none; }
 .sim-controls { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px 24px; }
+.sim.compact .sim-controls { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
 .sim-sl { display: block; }
 .sim-sl-t { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--ink-2, #2b322e); }
 .sim-sl-t b { font-weight: 650; color: var(--ink, #111613); font-variant-numeric: tabular-nums; }
-.sim-sl input[type=range] { width: 100%; margin: 8px 0 0; height: 28px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.sim-sl input[type=range] { padding: 0; border: 0; border-radius: 14px; width: 100%; margin: 8px 0 0; height: 28px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .sim-sl input[type=range]::-webkit-slider-runnable-track { height: 28px; border-radius: 14px; background: #f1f2f3; }
 .sim-sl input[type=range]::-moz-range-track { height: 28px; border-radius: 14px; background: #f1f2f3; }
 .sim-sl input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: #fff; border: 1px solid #d6d9dd; box-shadow: 0 1px 3px rgba(17, 22, 19, .25); }
@@ -25,16 +26,25 @@
 .sim-read span { display: block; font-size: 13px; color: var(--gray, #5b635e); }
 .sim-read b { display: block; margin-top: 2px; font-size: 22px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .sim-status:not(:empty) { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2, #2b322e); }
+.sim-status.sim-status { font-weight: 400; }
 .sim-status b { display: block; font-size: 17px; font-weight: 650; color: var(--ink, #111613); }
 .sim-status.ok b { color: var(--green, #1f6b47); }
 .sim-status.warn b { color: #b45309; }
 .sim-btns:not(:empty) { margin-top: 14px; display: flex; gap: 8px; }
 .sim-btn { flex: 1 1 0; font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 999px; border: 1px solid #d6d9dd; background: #fff; color: var(--ink, #111613); cursor: pointer; }
 .sim-btn:hover { background: #f6f7f8; }
+.sim-btn:disabled { opacity: .45; cursor: default; }
+.sim-btns { flex-wrap: wrap; } .sim-btn { padding: 0 14px; white-space: nowrap; }
+.sim-read small { font-size: 14px; font-weight: 600; color: var(--gray, #5b635e); white-space: nowrap; }
+.sim-grab:focus { outline: none; } .sim-grab:focus-visible { outline: 3px solid var(--green, #1f6b47); outline-offset: -6px; border-radius: 50%; }
 .sim-try { margin: 14px 0 0; padding: 12px 16px; border-radius: 16px; background: #f4f6f4; font-size: 15px; line-height: 1.5; color: var(--ink-2, #2b322e); }
 .sim-try b { color: var(--green, #1f6b47); }
 :root[data-theme="dark"] .sim-try, :root[data-theme="dark"] .sim-loading { background: var(--panel); }
 :root[data-theme="dark"] .sim-btn, :root[data-theme="dark"] .sim-ch button[aria-pressed="true"] { background: var(--panel); color: var(--ink); }
+:root[data-theme="dark"] .sim-sl input[type=range]::-webkit-slider-runnable-track { background: #39403c; }
+:root[data-theme="dark"] .sim-sl input[type=range]::-moz-range-track { background: #39403c; }
+:root[data-theme="dark"] .sim-ch > div { background: #39403c; } :root[data-theme="dark"] .sim-ch button { color: var(--ink-2); }
+:root[data-theme="dark"] .sim-read b[style] { filter: brightness(1.55) saturate(.8); }
 :root[data-theme="dark"] .sim-stage svg { background: #fff; border-radius: 14px; }
 
 /* Question figures (js/content/em/figures.js): lines are currentColor; these set the colored parts. */

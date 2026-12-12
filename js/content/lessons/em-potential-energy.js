@@ -47,6 +47,7 @@ export const EM_POTENTIAL_ENERGY = {
       R`<b>Find the speed.</b> $v = \sqrt{\frac{2K}{m}} = \sqrt{\frac{2(3.2\times10^{-17})}{9.11\times10^{-31}}} = 8.4\times10^6$ m/s.`,
       R`<b>Check it.</b> That's about 3% of the speed of light, so the ordinary formula for $K$ still works well.`,
     ] },
+    { type: 'sim', kind: 'plate-energy', params: { particle: 'electron', V: 200, x0: 2 }, try: 'Let the electron go. It gains the same energy as in the example, measured in electronvolts (explained just below). Then try the proton. Same energy? Same speed?' },
     { type: 'callout', kind: 'tip', title: 'Electronvolts', html: R`<p>One <b>electronvolt</b> (eV) is the energy a charge of size $e$ gains across 1 V: $1.60\times10^{-19}$ J. The electron above gained $200$ eV. You can often finish a problem in eV and skip the tiny numbers.</p>` },
     CHECK['em-u9-same-volt'],
 

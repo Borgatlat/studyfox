@@ -42,8 +42,9 @@ export const fmt = (v, d = 2) => (Math.abs(v) < 1e-9 ? '0' : Number(v.toFixed(d)
  * The card. Returns { stage (svg), slider(), choice(), readouts(), status(), button(), loop(), destroy }.
  * viewBox is the stage's coordinate box, e.g. [0, 0, 640, 300].
  */
-export function card(host, { title, viewBox = [0, 0, 640, 300], tryThis = '' }) {
+export function card(host, { title, viewBox = [0, 0, 640, 300], tryThis = '', compact = false }) {
   host.classList.add('sim');
+  host.classList.toggle('compact', compact); // sliders two to a row on phones, so the picture stays in view
   host.innerHTML = `
     ${title ? `<div class="sim-h"><b>${title}</b><span>Simulation</span></div>` : ''}
     <div class="sim-stage"></div>

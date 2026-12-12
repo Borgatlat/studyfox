@@ -50,6 +50,7 @@ export const EM_POINT_FIELDS = {
     { type: 'text', html: R`<p>The small gray arrows in this simulation show the field's direction at each spot. Darker arrows mean a stronger field.</p>` },
     { type: 'sim', kind: 'charges', params: { q1: 4, q2: 4, r: 0.6 }, try: 'With two equal positive charges, look halfway between them. Which way do the arrows on each side point? Then make one charge smaller. Which way does that balance spot move?' },
 
+    { type: 'sim', kind: 'field-map', params: { set: 'opposite', show: 'lines' }, try: 'Drag the purple point P around. The arrow always runs along the nearest field line. Then make one charge +3 nC. Which charge do more lines touch?' },
     { type: 'break', title: 'Where is the field zero?' },
     { type: 'text', html: R`<p>With more than one charge, find each field alone and then add them as vectors. The total can be <b>zero</b> at a spot where two fields are equal in size and opposite in direction.</p>
 <p>Start with <b>direction</b>, before any math:</p>

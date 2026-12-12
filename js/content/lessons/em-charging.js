@@ -47,6 +47,7 @@ export const EM_CHARGING = {
     { type: 'callout', kind: 'tip', title: 'Different sizes', html: R`<p>The even split works only for identical spheres. For spheres of different sizes joined by a long wire, charge splits in proportion to <b>radius</b>: $\frac{Q_1}{Q_2} = \frac{R_1}{R_2}$.</p>` },
     CHECK['em-u10-share-rank'],
 
+    { type: 'sim', kind: 'charge-share', params: { qA: 8, qB: -4, qC: 0 }, try: 'Predict each charge before you touch two spheres. Then press Reset and touch the same pairs in a different order. Do the final charges match?' },
     { type: 'break', title: 'Grounding' },
     { type: 'text', html: R`<p><b>Grounding</b> means connecting an object to the Earth with a conductor, such as a wire or your finger. The Earth is so big that it can give or take electrons without changing noticeably.</p>
 <p>Electrons flow until the object reaches the same potential as the Earth, which we call <b>zero</b>.</p>` },
@@ -65,6 +66,7 @@ export const EM_CHARGING = {
       step(R`<b>Take the rod away.</b> The positive charge spreads evenly over the sphere. It ended with the sign <b>opposite</b> to the rod's.`, 'spheres-stands', { rod: null, spheres: [{ label: 'S', text: '+' }] }, 'A single sphere with positive charge and no rod nearby'),
     ] },
     { type: 'callout', kind: 'key', title: 'The order matters', html: R`<p>Remove the <b>wire first</b>, then the rod. If the rod goes first while the wire is still there, electrons flow back and the sphere ends up neutral.</p>` },
+    { type: 'sim', kind: 'induction', params: { rod: 'negative', material: 'metal' }, try: 'Follow the four steps to charge the sphere. Start over, but take the rod away before the wire. What changed? Then try the insulator.' },
     CHECK['em-u10-ground-order'],
     { type: 'text', html: R`<p>An <b>electroscope</b> shows charge. It's a metal knob joined to two thin metal leaves. When the leaves have the same sign of charge, they push each other apart. The leaves spread for either sign, so spreading alone doesn't tell you which sign it is.</p>` },
     CHECK['em-u10-electroscope'],

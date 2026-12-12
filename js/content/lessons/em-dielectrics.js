@@ -44,6 +44,7 @@ export const EM_DIELECTRICS = {
       step(R`<b>New energy.</b> $U = \frac{1}{2}(10)(4.0)^2 = 80\ \mu\text{J}$.`, 'bar-compare', { before: [200], after: [80], names: ['before', 'after'], unit: 'μJ', legend: false }, 'Two bars showing energy: 200 microjoules before and 80 microjoules after'),
       R`<b>Where did $120\ \mu\text{J}$ go?</b> The charged plates pull the slab in. If you lower it in slowly, they do that work on your hand.`,
     ] },
+    { type: 'sim', kind: 'capacitor-lab', params: { battery: 'removed', kappa: 2.5, V: 9 }, try: 'Push the slab all the way in and compare with the table. Then pull it out, reconnect the battery, and push it in again.' },
     CHECK['em-l10-insert'],
 
     { type: 'break', title: 'Parallel and series' },

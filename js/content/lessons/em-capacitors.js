@@ -93,6 +93,7 @@ export const EM_CAPACITORS = {
       step(R`<b>Energy.</b> $U = \frac{Q^2}{2C}$, so the energy doubles.`, 'bar-compare', { before: [1], after: [2], names: ['gap d', 'gap 2d'], legend: false }, 'Two bars showing stored energy: 1 before and 2 after the gap doubles'),
       R`<b>Where did it come from?</b> From you. The plates attract each other, so pulling them apart takes work.`,
     ] },
+    { type: 'sim', kind: 'capacitor-lab', params: { battery: 'removed', slab: 'no', d: 2 }, try: 'The battery is removed. Double the gap to 4 mm and check the example. Then go back to 2 mm, reconnect the battery, and double the gap again. Which numbers behave differently?' },
     CHECK['em-l9-gap-energy'],
 
     { type: 'break', title: 'Recap' },

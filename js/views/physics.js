@@ -7,6 +7,7 @@ import { sfIcon, uiIcon } from '../ui/icon.js';
 import { PHYSICS_1, PHYSICS_C } from '../content/physics-courses.js';
 import { mountCanvasPage } from '../ui/dc-runtime.js';
 import { examBox } from './ap.js';
+import { SIMS, mountSim } from '../ui/sims/index.js';
 
 // Built lessons: key -> where it sits in the courses. `topics` are "unit.topic" numbers it covers.
 export const PHYSICS_LESSONS = {
@@ -128,6 +129,14 @@ export function physicsLessonView(root, { lesson }) {
 }
 
 // ---------- the lab ----------
+// Electricity simulations under the engine's lab (js/ui/sims/electro.js). #/lab?em=<kind> opens one directly.
+const LAB_EM = [
+  ['induction', 'Try to leave the sphere positive, then negative, without changing the rod. Can you do both?'],
+  ['charge-share', 'Start with 8, −4 and 0 nC. In how few touches can you leave C with +2 nC?'],
+  ['field-map', 'Find a spot where the field is zero but the potential isn’t. Then find one where the potential is zero but the field isn’t.'],
+  ['plate-energy', 'Run a proton, then an electron, at the same voltage. Same energy? Same speed?'],
+  ['capacitor-lab', 'Double the gap with the battery connected, then reset it, disconnect, and double it again. Compare the energy.'],
+];
 export function labView(root) {
   const q = new URLSearchParams(location.hash.split('?')[1] || '');
   root.innerHTML = `<div class="ph-lab-page">
@@ -136,8 +145,24 @@ export function labView(root) {
       <div class="ph-sims" id="phSims" role="tablist" aria-label="Experiments"></div>
     </div>
     <div class="ph-host" id="phHost"><p class="hd-empty">Loading the lab…</p></div>
+    <section class="sf-wrap ph-em" id="phEm" aria-labelledby="phEmH">
+      <h2 id="phEmH">Electricity</h2><p class="sf-lead">Charge things up, map a field, and take a capacitor apart.</p>
+      <div class="ph-sims" role="group" aria-label="Electricity simulations">${LAB_EM.map(([k]) => `<button type="button" class="qb-chip" data-em="${k}" aria-pressed="false">${esc(SIMS[k].title)}</button>`).join('')}</div>
+      <div class="ph-em-host" id="phEmHost"></div>
+    </section>
   </div>`;
   const host = root.querySelector('#phHost'), tabs = root.querySelector('#phSims');
+  const em = root.querySelector('#phEm'), emHost = root.querySelector('#phEmHost');
+  let stopEm = null;
+  const openEm = (kind) => {
+    stopEm?.();
+    em.querySelectorAll('[data-em]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.em === kind));
+    emHost.innerHTML = '<div></div>';
+    stopEm = mountSim(emHost.firstChild, { kind, try: LAB_EM.find(([k]) => k === kind)[1] });
+  };
+  em.addEventListener('click', (e) => { const b = e.target.closest('[data-em]'); if (b) openEm(b.dataset.em); });
+  const want = LAB_EM.some(([k]) => k === q.get('em')) ? q.get('em') : '';
+  openEm(want || LAB_EM[0][0]);
   loadEngine('lab').then((PL) => {
     if (!host.isConnected) return;
     window.PL = PL;
@@ -147,5 +172,7 @@ export function labView(root) {
     host.innerHTML = '';
     PL.mount(host, { sim: keys.includes(q.get('sim')) ? q.get('sim') : keys[0] });
     tabs.remove();
+    if (want) em.scrollIntoView();
   }).catch((e) => { if (host.isConnected) host.innerHTML = failHTML(e.message); });
+  return () => stopEm?.();
 }

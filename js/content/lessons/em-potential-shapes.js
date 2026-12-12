@@ -75,6 +75,7 @@ export const EM_POTENTIAL_SHAPES = {
 </ul>` },
     fig('equi-circles', { rings: [{ r: 28, v: '60 V' }, { r: 42, v: '40 V', up: true }, { r: 84, v: '20 V' }] }, 'Dashed circles around a positive charge: 60 volts close in, 40 volts farther out, and 20 volts farthest out', 'Around a positive point charge, the equipotentials are circles. Equal steps of 20 V get farther apart as the field gets weaker.'),
     { type: 'text', html: R`<p>You can estimate the field from two nearby lines. If the potential changes by $\Delta V$ over a short distance $\Delta s$ straight across, then $E \approx \frac{|\Delta V|}{\Delta s}$.</p><p>For example, lines $10$ V apart and $2.0$ cm apart mean a field of about $\frac{10}{0.020} = 500$ V/m.</p>` },
+    { type: 'sim', kind: 'field-map', params: { set: 'opposite', show: 'equi' }, try: 'Move P along the green 0 V line. Does the field ever become zero? Then choose Alike and put P halfway between the charges.' },
     CHECK['em-u9-equi-move'],
     { type: 'text', html: R`<p>With a formula for $V$ instead of a picture, use the derivative. Find the slope first, then plug in the point, then flip the sign.</p>` },
     CHECK['em-l7-field-from-v'],
