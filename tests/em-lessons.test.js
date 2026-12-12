@@ -201,3 +201,26 @@ test('every video in a lesson has its files: the video, a poster, and subtitles 
   assert.equal(new Set(used).size, 8);
   assert.equal(videoSrc({ src: 'https://example.com/x' }), ''); assert.equal(videoSrc({ src: 'assets/../x' }), '');
 });
+
+test('"Try a similar question" makes a valid, different question for every lesson question that offers it', async () => {
+  const { similarBlock } = await import('../js/content/em/similar.js');
+  let n = 0;
+  for (const l of getCourse('ap-physics-c-em').lessons) for (const b of l.blocks || []) {
+    const id = b.template || b.similar;
+    if (!id) continue;
+    n++;
+    const seen = [b];
+    for (let k = 0; k < 4; k++) {
+      const q = similarBlock(id, seen, k * 1000);
+      assert.ok(q, `${l.id}: no template ${id}`);
+      assert.deepEqual(validateBlock(q), [], id);
+      if (!k) assert.equal(q.template, id);
+      const face = (x) => JSON.stringify([x.q, x.figure, x.choices?.map((c) => c.text).sort()]);
+      assert.ok(seen.every((x) => face(x) !== face(q)), `${id}: repeated question`);
+      assert.ok(q.choices.every((c, i) => c.why && (i === q.answer || c.short)), id);
+      seen.push(q);
+    }
+  }
+  assert.equal(n, 65);
+  assert.equal(similarBlock('nope'), null);
+});

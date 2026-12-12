@@ -73,7 +73,7 @@ export const EM_GAUSS_SYMMETRY = {
 <p class="lb-eq">$\displaystyle E\cdot2A = \frac{\sigma A}{\varepsilon_0}\quad\text{so}\quad E = \frac{\sigma}{2\varepsilon_0}$</p>
 <p>There's no distance in the answer. Near a very large sheet, the field is the same at 1 cm and at 5 cm.</p>` },
     { type: 'callout', kind: 'warning', title: 'One sheet or a conductor?', html: R`<p><b>One thin sheet of charge:</b> $E = \frac{\sigma}{2\varepsilon_0}$, because the field leaves on two sides.</p><p><b>Just outside a conductor's surface:</b> $E = \frac{\sigma}{\varepsilon_0}$, because the field inside the metal is zero and everything leaves on one side.</p><p>Ask yourself: how many sides does the field come out of?</p>` },
-    { type: 'input', q: R`A very large thin plastic sheet has $+17.7$ nC on each square meter. How big is the field $3$ cm from it, in N/C? (Use $\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2/(\text{N·m}^2)$.)`, answers: ['1000'], numeric: true, tolerance: 5, placeholder: 'N/C',
+    { type: 'input', similar: 'em-l5-sheets', q: R`A very large thin plastic sheet has $+17.7$ nC on each square meter. How big is the field $3$ cm from it, in N/C? (Use $\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2/(\text{N·m}^2)$.)`, answers: ['1000'], numeric: true, tolerance: 5, placeholder: 'N/C',
       hint: 'Do you need the 3 cm?',
       why: R`$E = \frac{\sigma}{2\varepsilon_0} = \frac{17.7\times10^{-9}}{2(8.85\times10^{-12})} = 1000$ N/C. The distance doesn't matter near a very large sheet.`,
       mistakes: [{ answer: '2000', why: R`That's $\frac{\sigma}{\varepsilon_0}$, the rule for just outside a conductor. A thin sheet sends its field out on both sides, so each side gets half.` }] },

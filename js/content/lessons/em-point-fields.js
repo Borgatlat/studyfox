@@ -32,7 +32,7 @@ export const EM_POINT_FIELDS = {
 <p>Here $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.</p>` },
     fig('falloff-graph', {}, 'A graph of two curves against distance r. The 1 over r squared curve drops much faster than the 1 over r curve', R`A point charge's field follows the $\frac{1}{r^2}$ curve. It drops fast at first, but never reaches zero.`),
     CHECK['em-l2-field-ratio'],
-    { type: 'input', q: R`How strong is the electric field $0.30$ m from a $-2.0$ nC point charge, in N/C? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. One nC is $10^{-9}$ C.)`, answers: ['200', '199.8'], numeric: true, tolerance: 2, placeholder: 'N/C',
+    { type: 'input', similar: 'em-l2-field-ratio', q: R`How strong is the electric field $0.30$ m from a $-2.0$ nC point charge, in N/C? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. One nC is $10^{-9}$ C.)`, answers: ['200', '199.8'], numeric: true, tolerance: 2, placeholder: 'N/C',
       hint: 'Use the size of the charge, without its sign, and square the distance.',
       why: R`$E = \frac{(8.99\times10^9)(2.0\times10^{-9})}{(0.30)^2} = \frac{17.98}{0.0900} = 200$ N/C. The charge is negative, so the field points toward it.`,
       mistakes: [{ answer: '60', why: R`That divides by $0.30$ instead of $(0.30)^2$. The distance is squared.` }, { answer: '-200', why: 'The size of a field is never negative. The minus sign tells you the direction: toward the charge.' }, { answer: '-199.8', why: 'The size of a field is never negative. The minus sign tells you the direction: toward the charge.' }] },

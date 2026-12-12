@@ -29,7 +29,7 @@ export const EM_POTENTIAL_SHAPES = {
       R`<b>From the negative charge.</b> $V_2 = \frac{(8.99\times10^9)(-2.0\times10^{-9})}{0.40} = -45$ V.`,
       R`<b>Add.</b> $V = 180 - 45 = 135$ V. The picture has P on the line between the charges, but that didn't matter. Only the two distances count.`,
     ] },
-    { type: 'input', q: R`A point is $0.10$ m from a $+5.0$ nC charge and $0.30$ m from a $-3.0$ nC charge. What is the potential there, in volts? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['360'], numeric: true, tolerance: 3, placeholder: 'volts',
+    { type: 'input', similar: 'em-gold-5', q: R`A point is $0.10$ m from a $+5.0$ nC charge and $0.30$ m from a $-3.0$ nC charge. What is the potential there, in volts? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['360'], numeric: true, tolerance: 3, placeholder: 'volts',
       hint: 'Find each potential with its sign, then add.',
       why: R`$V = \frac{(8.99\times10^9)(5.0\times10^{-9})}{0.10} - \frac{(8.99\times10^9)(3.0\times10^{-9})}{0.30} = 450 - 90 = 360$ V.`,
       mistakes: [{ answer: '539', why: 'That adds both as positive. The −3.0 nC charge makes a negative potential.' }, { answer: '540', why: 'That adds both as positive. The −3.0 nC charge makes a negative potential.' }, { answer: '4195', why: R`That squares the distances. Potential goes as $\frac{1}{r}$. The field is the one with $\frac{1}{r^2}$.` }] },

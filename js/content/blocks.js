@@ -21,6 +21,8 @@
 //   flip     { cards: [{ front, back }] }                             flip cards for quick recall
 //   desmos   { expressions: [..], bounds? }                           live graphing calculator
 //   image    { src, alt, caption? }
+//            A lesson question may also have `similar` (an E&M template id): "Try a similar question" uses it. Checks made from
+//            a template carry `template` instead (js/content/em/similar.js).
 //   video    { url, caption? }                                         YouTube link (watch, youtu.be, or shorts)
 //            or { src: 'assets/em/gauss', caption }                    our own video: .mp4, .jpg and .<lang>.vtt at that path
 //   sim      { kind, params?, try? }                                    a physics simulation (js/ui/sims/index.js

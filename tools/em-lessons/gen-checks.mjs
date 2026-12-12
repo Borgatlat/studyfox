@@ -6,6 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { remix } from '../../js/content/em/templates.js';
 import { TEMPLATES } from '../../js/content/em/all.js';
+import { toBlock } from '../../js/content/em/similar.js';
 
 // Template id -> remix seed. Grouped by lesson number in docs/courses/AP_PHYSICS_C_EM.md. (twin) = skill of a reference question.
 const PICKS = {
@@ -21,16 +22,6 @@ const PICKS = {
   'em-u10-plate-voltage': 3, 'em-l9-geometry': 7, 'em-l9-spherical': 7, 'em-l9-qv-graph': 7, 'em-l9-gap-energy': 3, // 9 (twin: plate-voltage)
   'em-gold-6': 7, 'em-l10-insert': 3, 'em-l10-mixed': 7, 'em-l10-series-voltage': 3, 'em-l10-partial-slab': 7, 'em-l10-energy-left': 3, // 10 (twin: gold-6)
 };
-
-/** A template question as a lesson mcq block (js/content/blocks.js). */
-export function toBlock(q) {
-  return {
-    type: 'mcq', q: q.stem, figure: q.figure || undefined, answer: q.answer, hint: q.hint || '',
-    choices: q.choices.map((c) => ({ text: c.text, why: c.why, short: c.short, more: c.more, mistake: c.mistake || undefined })),
-    idea: q.idea, simple: q.simple, steps: q.steps.map((s) => ({ title: s.title, text: s.text, figure: s.figure || undefined })),
-    mistakes: q.mistakes, more: q.more, concepts: q.concepts,
-  };
-}
 
 export function checksSource() {
   const out = Object.entries(PICKS).map(([id, seed]) => {

@@ -92,3 +92,25 @@
 .cv-h { display: block; margin-bottom: 10px; font-size: 17px; }
 .cv-text { margin: 10px 0 0; min-height: 4.5em; font-size: 17px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 @media (max-width: 560px) { .cv-text { min-height: 6em; } }
+
+/* Lesson answers: what went wrong, how to get it right, and a similar question (js/views/lesson-player.js) */
+.lx-kind { margin-bottom: 10px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.lx-miss, .lx-right { margin: 16px 0; padding: 16px 18px; border-radius: 14px; font-size: 17px; line-height: 1.55; color: var(--ink); }
+.lx-miss { background: var(--bad-soft); }
+.lx-right { background: var(--good-soft); }
+.lx-miss p, .lx-right p { margin: 8px 0 0; max-width: 62ch; }
+.lx-right > p:first-child { margin-top: 0; }
+.lx-h { display: flex; align-items: center; gap: 8px; }
+.lx-you { padding: 8px 12px; border-radius: 10px; background: var(--card); overflow-x: auto; }
+.lx-you > span { display: block; font-size: 13px; font-weight: 650; color: var(--bad); }
+.lx-you.ok > span { color: var(--good); }
+.lx-short { font-weight: 650; }
+.lx-left { font-size: 15px; color: var(--ink-2); }
+.lx-pic { margin-top: 8px; } .lx-pic summary { display: inline-block; padding: 6px 0; cursor: pointer; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lx-fold { margin: 12px 0; border-top: 1px solid var(--line); }
+.lx-fold > summary { cursor: pointer; padding: 12px 0 4px; font-size: 17px; font-weight: 600; }
+.lx-fold > .choice-why, .lx-fold > .qx-mist { margin: 8px 0; padding: 0; border: 0; background: none; }
+.lx-fold > .qx-mist > h4 { display: none; }
+.lx-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); }
+.lx-more > span { flex: 1 1 240px; line-height: 1.5; }
+.lx-sub { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--line); scroll-margin-top: 90px; outline: none; }

@@ -58,7 +58,7 @@ export const EM_DIELECTRICS = {
 <p><b>Why the same charge?</b> The plates in the middle are joined only to each other. They started neutral, so if one gains $-Q$, the other must be left with $+Q$.</p>` },
     fig('cap-circuit', { layout: 'series', labels: ['C_1', 'C_2'] }, 'A battery connected to two capacitors one after the other in a single loop', 'In series, it works like one capacitor with a wider gap. The equivalent is smaller than either one.'),
     { type: 'callout', kind: 'tip', title: 'Backward from resistors', html: R`<p>Resistors add in <b>series</b>. Capacitors add in <b>parallel</b>. If you mix them up, check the answer: a series equivalent must be <b>smaller</b> than the smallest capacitor.</p>` },
-    { type: 'input', q: R`A $3.0\ \mu\text{F}$ capacitor and a $6.0\ \mu\text{F}$ capacitor are connected in series. What is the equivalent capacitance, in $\mu\text{F}$?`, answers: ['2'], numeric: true, tolerance: 0.02, placeholder: 'μF',
+    { type: 'input', similar: 'em-l10-mixed', q: R`A $3.0\ \mu\text{F}$ capacitor and a $6.0\ \mu\text{F}$ capacitor are connected in series. What is the equivalent capacitance, in $\mu\text{F}$?`, answers: ['2'], numeric: true, tolerance: 0.02, placeholder: 'μF',
       hint: 'Add the reciprocals. Then remember the last step.',
       why: R`$\frac{1}{C_{eq}} = \frac{1}{3} + \frac{1}{6} = \frac{1}{2}$, so $C_{eq} = 2.0\ \mu\text{F}$. It's smaller than either one.`,
       mistakes: [{ answer: '0.5', why: R`That's $\frac{1}{C_{eq}}$. Flip it over to get $C_{eq}$.` }, { answer: '9', why: 'That adds them, which is the rule for parallel. In series, add the reciprocals.' }] },
@@ -99,7 +99,7 @@ export const EM_DIELECTRICS = {
       { front: 'What do capacitors in parallel share?', back: 'The same voltage. Their charges add.' },
       { front: 'Two capacitors share charge with no battery. What is conserved?', back: 'Total charge, but not stored energy.' },
     ] },
-    { type: 'match', q: 'Match each change to a charged capacitor with what happens to its stored energy.', hint: R`Battery connected: use $\frac{1}{2}C(\Delta V)^2$. Battery removed: use $\frac{Q^2}{2C}$.`,
+    { type: 'match', similar: 'em-l10-insert', q: 'Match each change to a charged capacitor with what happens to its stored energy.', hint: R`Battery connected: use $\frac{1}{2}C(\Delta V)^2$. Battery removed: use $\frac{Q^2}{2C}$.`,
       pairs: [
         ['Battery connected, slab with κ = 2 slides in', 'It doubles'],
         ['Battery removed, slab with κ = 2 slides in', 'It halves'],

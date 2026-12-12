@@ -7,7 +7,7 @@ import { store } from '../store.js';
 import { setting } from '../content/settings.js';
 import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, videoSrc, youtubeId, stepParts } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
-import { figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt } from '../qextra.js';
+import { figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt, fixHTML, md as mdRich } from '../qextra.js';
 import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
@@ -50,24 +50,51 @@ export function mountLessonPlayer(host, opts) {
   const maxTries = Math.max(1, +cfg.max_tries || 1);
 
   // ---------- Block HTML ----------
+  const md = mdRich((t) => t); // **bold** in text that is already typeset
   const hintHTML = (b, s) => b.hint && cfg.show_hint_after_wrong && s.tries > 0 && !s.done ? `<div class="lb-hint">${icon('brain')} <b>Hint.</b> ${tex(b.hint)}</div>` : '';
   const verdict = (s, okText = 'Correct.') => s.done ? `<div class="lb-verdict ${s.ok ? 'ok' : 'bad'}">${s.ok ? `${sfIcon('correct', 24)} ${s.tries === 1 ? okText : 'Got it.'}` : `${icon('x')} Here's the answer.`}</div>` : '';
 
-  function mcqHTML(b, s) {
+  // What kind of question this is, so students know which ones feel like the exam.
+  const kindHTML = (b) => `<div class="lx-kind">${b.template ? 'AP-style question' : 'Concept check'}</div>`;
+
+  // The first thing a student sees after a wrong pick: what they chose, the slip in one line, then why.
+  function missHTML(b, x, i, why, left) {
+    const c = b.choices[i], m = mistakeAt(x, i), rich = (t) => md(tex(String(t || '')));
+    return `<div class="lx-miss" role="status">
+      <div class="lx-h">${sfIcon('incorrect', 24)} <b>${left ? 'Not quite. Here’s what went wrong' : 'Where your answer went wrong'}</b></div>
+      <p class="lx-you"><span>You picked ${L(i)}</span> ${tex(c.text)}</p>
+      ${c.short ? `<p class="lx-short">${rich(c.short)}</p>` : ''}${why ? `<p>${rich(why)}</p>` : c.short ? '' : '<p>Take another look.</p>'}
+      ${m ? fixHTML(m, (t) => tex(t)) : ''}
+      ${left ? `<p class="lx-left">Try again. ${left} ${left === 1 ? 'try' : 'tries'} left.</p>` : ''}</div>`;
+  }
+
+  // A button that makes a new question on the same skill, then that question, right under the explanation.
+  const similarHTML = (b, s) => (!s.done || !(b.template || b.similar) ? '' : s.sub ? subHTML(s)
+    : `<div class="lx-more"><span><b>${s.ok && s.tries === 1 ? 'Want one more?' : 'Try the idea again.'}</b> Same skill, new question. It doesn’t change your score.</span><button type="button" class="btn primary sm" data-act="similar" ${s.loading ? 'disabled' : ''}>${s.loading ? 'Making it…' : 'Try a similar question'}</button>${s.failed ? '<span role="alert">That didn’t load. Check your connection and try again.</span>' : ''}</div>`);
+  const subHTML = (s) => `<div class="lx-sub" data-sub tabindex="-1" aria-label="Similar question">${mcqHTML(s.sub.b, s.sub.s, s)}</div>`;
+
+  function mcqHTML(b, s, parent = null) {
     const q = { choices: b.choices.map((c) => c.text), answer: b.answer, choiceExpl: b.choices.map((c) => c.why || '') };
     const notes = choiceNotes(q);
     const last = s.wrong[s.wrong.length - 1];
     const x = mcqExtra(b), rich = (t) => tex(String(t || ''));
-    return `${stemFigureHTML(x)}<div class="lb-q">${tex(b.q)}</div>
+    const fold = (title, html, open = false) => (html ? `<details class="lx-fold"${open ? ' open' : ''}><summary>${title}</summary>${html}</details>` : '');
+    const right = b.choices[b.answer];
+    return `${parent ? `<div class="lx-kind">${b.template === parent.subs[0].template ? 'Similar question' : 'New question from this lesson,'} ${parent.subs.length}</div>` : kindHTML(b)}${stemFigureHTML(x)}<div class="lb-q">${tex(b.q)}</div>
       <ol class="choices">${b.choices.map((c, i) => {
         const cls = s.done && i === b.answer ? 'correct' : s.wrong.includes(i) ? 'wrong' : '';
         return `<li class="${cls}"><button class="choice" data-act="mcq" data-v="${i}" ${s.done || s.wrong.includes(i) ? 'disabled' : ''}><span class="letter">${L(i)}</span><span class="ctext">${tex(c.text)}</span></button></li>`;
       }).join('')}</ol>
-      ${!s.done && last != null ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${notes[last].why ? tex(notes[last].why) : 'Take another look.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
-      ${hintHTML(b, s)}${verdict(s)}
-      ${s.done && x.extra ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}${ideaHTML(x, rich)}${choicesXHTML(x, s.wrong[0] ?? null, rich)}${stepsXHTML(x, rich) || ''}${mistakesHTML(x, rich, mistakeAt(x, s.wrong[0]))}${moreHTML(x, rich)}` : ''}
-      ${s.done && !x.extra ? `${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
-        ${cfg.explain_every_choice && notes.some((n) => n.why) ? `<details class="choice-why"${s.wrong.length ? ' open' : ''}><summary>${icon('clipboard')} Why each choice is right or wrong</summary><ol>${b.choices.map((c, i) => `<li class="${i === b.answer ? 'right' : s.wrong.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${i === b.answer ? '<span class="tag good">Correct</span>' : s.wrong.includes(i) ? '<span class="tag bad">You picked</span>' : ''}</div><div class="cw-why">${notes[i].why ? tex(notes[i].why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}` : ''}`;
+      ${!s.done && last != null ? missHTML(b, x, last, notes[last].why, maxTries - s.tries) : ''}
+      ${hintHTML(b, s)}${s.done && s.ok ? verdict(s) : ''}
+      ${s.done && !s.ok ? missHTML(b, x, last, notes[last].why, 0) : ''}
+      ${s.done ? `<div class="lx-right">${s.ok ? '' : `<div class="lx-h">${sfIcon('correct', 24)} <b>How to get it right</b></div><p class="lx-you ok"><span>The answer is ${L(b.answer)}</span> ${tex(right.text)}</p>`}
+        ${right.short || notes[b.answer].why ? `<p>${md(rich(right.short || notes[b.answer].why))}</p>` : ''}</div>` : ''}
+      ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
+      ${s.done && x.extra ? `${fold('Solve it step by step', stepsXHTML(x, rich), !s.ok)}${s.ok && s.tries === 1 ? '' : ideaHTML(x, rich)}` : ''}
+      ${parent ? (s.done ? `<div class="lx-more"><span><b>${s.ok ? 'Nice work.' : 'Give it another go.'}</b> You can do as many as you like.</span><button type="button" class="btn ghost sm" data-act="similar">Another one</button></div>` : '') : similarHTML(b, s)}
+      ${s.done && x.extra ? `${s.ok && s.tries === 1 ? fold('The big idea', ideaHTML(x, rich)) : ''}${fold('Why each choice is right or wrong', choicesXHTML(x, null, rich).replace(/^<details[^>]*><summary>.*?<\/summary>/, '<div class="choice-why qx-choices">').replace(/<\/details>$/, '</div>'))}${fold('Common mistakes', mistakesHTML(x, rich, mistakeAt(x, s.wrong[0])))}${moreHTML(x, rich)}` : ''}
+      ${s.done && !x.extra && cfg.explain_every_choice && notes.some((n) => n.why) ? `<details class="choice-why"><summary>${icon('clipboard')} Why each choice is right or wrong</summary><ol>${b.choices.map((c, i) => `<li class="${i === b.answer ? 'right' : s.wrong.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${i === b.answer ? '<span class="tag good">Correct</span>' : s.wrong.includes(i) ? '<span class="tag bad">You picked</span>' : ''}</div><div class="cw-why">${notes[i].why ? tex(notes[i].why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}`;
   }
 
   // A check block with the richer fields (figure, idea, simple, steps [{ title, text, figure }], mistakes, more,
@@ -95,12 +122,13 @@ export function mountLessonPlayer(host, opts) {
   }
 
   function inputHTML(b, s, i) {
-    return `<div class="lb-q">${tex(b.q)}</div>
+    return `${kindHTML(b)}<div class="lb-q">${tex(b.q)}</div>
       <form class="row gap wrap lb-input" data-form="${i}"><input name="v" value="${esc(s.value || '')}" placeholder="${esc(b.placeholder || (b.numeric ? 'Your answer, like 12 or 3/4' : 'Your answer'))}" ${s.done ? 'disabled' : ''} autocomplete="off" inputmode="${b.numeric ? 'decimal' : 'text'}" aria-label="Your answer">
         ${s.done ? '' : '<button class="btn primary sm">Check</button>'}</form>
       ${!s.done && s.tries ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>Not quite.</b> ${s.why ? tex(s.why) : 'Check your work and try again.'} <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
-      ${s.done ? `${!s.ok ? `<div class="lb-try">${s.why ? `<div><b>Your answer.</b> ${tex(s.why)}</div>` : ''}<div><b>Answer:</b> ${tex(String(b.answers[0]))}</div></div>` : ''}${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}` : ''}`;
+      ${s.done ? `${!s.ok ? `<div class="lx-miss"><div class="lx-h">${sfIcon('incorrect', 24)} <b>Where your answer went wrong</b></div><p class="lx-you"><span>You wrote</span> ${esc(s.value)}</p><p>${s.why ? tex(s.why) : 'That isn’t one of the usual slips. Compare your work with the steps below, one line at a time.'}</p></div>
+        <div class="lx-right"><div class="lx-h">${sfIcon('correct', 24)} <b>How to get it right</b></div><p class="lx-you ok"><span>The answer is</span> ${tex(String(b.answers[0]))}</p></div>` : ''}${b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}` : ''}${similarHTML(b, s)}`;
   }
 
   function orderHTML(b, s) {
@@ -112,7 +140,7 @@ export function mountLessonPlayer(host, opts) {
       ${!s.done && g ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>${g.right} of ${b.items.length} are in the right spot.</b> The highlighted ones are placed correctly. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
       ${hintHTML(b, s)}${verdict(s)}
       ${s.done && !s.ok ? `<div class="lb-try"><b>Correct order:</b><ol>${b.items.map((x) => `<li>${tex(x)}</li>`).join('')}</ol></div>` : ''}
-      ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}`;
+      ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}${similarHTML(b, s)}`;
   }
 
   function matchHTML(b, s, i) {
@@ -125,7 +153,7 @@ export function mountLessonPlayer(host, opts) {
       }).join('')}</div>
       ${!s.done ? `<div class="row gap"><button class="btn primary sm" data-act="check" ${s.pairing.includes(-1) ? 'disabled' : ''}>Check matches</button></div>` : ''}
       ${!s.done && g ? `<div class="lb-try">${sfIcon('incorrect', 24)} <b>${g.right} of ${b.pairs.length} match.</b> The green ones are right. <span class="muted small">${maxTries - s.tries} ${maxTries - s.tries === 1 ? 'try' : 'tries'} left.</span></div>` : ''}
-      ${hintHTML(b, s)}${verdict(s)}${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}`;
+      ${hintHTML(b, s)}${verdict(s)}${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}${similarHTML(b, s)}`;
   }
 
   function blockHTML(b, i) {
@@ -233,23 +261,43 @@ export function mountLessonPlayer(host, opts) {
   }
 
   // ---------- Answers ----------
-  function settle(i, ok) {
-    const s = st[i];
+  function settle(s, ok) {
     s.tries++;
     if (ok || s.tries >= maxTries) { s.done = true; s.ok = ok; }
   }
 
+  // A new question on the same skill, under the one just answered. It never counts toward the lesson or blocks Continue.
+  async function similar(i) {
+    const b = flat[i].b, s = st[i];
+    if (s.loading) return;
+    s.loading = true; s.failed = false;
+    if (!s.sub) paint(i);
+    let nb = null;
+    try { nb = (await import('../content/em/similar.js')).similarBlock(b.template || b.similar, [b, ...(s.subs || [])]); } catch (e) { console.warn(e); }
+    s.loading = false;
+    if (!alive || st[i] !== s) return;
+    if (nb) { (s.subs ||= []).push(nb); s.sub = { b: nb, s: init(nb) }; } else s.failed = true;
+    if (!host.querySelector(`[data-b="${i}"]`)) return; // they moved on; it's there when they come back
+    paint(i);
+    const el = host.querySelector(`[data-b="${i}"] [data-sub]`);
+    el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' });
+  }
+
   function act(t, i) {
-    const b = flat[i]?.b, s = st[i];
+    const sub = t.closest('[data-sub]') ? st[i].sub : null;
+    const b = sub ? sub.b : flat[i]?.b, s = sub ? sub.s : st[i];
     const a = t.dataset.act, v = +t.dataset.v;
+    if (a === 'similar') return similar(i);
     if (a === 'mcq' && !s.done) {
       if (v !== b.answer) { s.wrong.push(v); noteMistake(store.data(), b.choices[v]?.mistake, `lesson:${b.q.slice(0, 40)}`); } else if (!s.wrong.length) noteRight(store.data(), b.choices.filter((c, i) => i !== b.answer).map((c) => c.mistake).filter(Boolean));
-      settle(i, v === b.answer); return paint(i); }
+      settle(s, v === b.answer);
+      if (sub) { host.querySelector(`[data-b="${i}"] [data-sub]`).outerHTML = subHTML(st[i]); return; }
+      return paint(i); }
     if (a === 'multi' && !s.done) { s.picked = s.picked.includes(v) ? s.picked.filter((x) => x !== v) : [...s.picked, v]; s.last = null; return paint(i); }
     if (a === 'check') {
-      if (b.type === 'multi') { s.last = gradeMulti(b, s.picked); settle(i, s.last.ok); }
-      if (b.type === 'order') { s.last = gradeOrder(b, s.order); settle(i, s.last.ok); }
-      if (b.type === 'match') { s.last = gradeMatch(b, s.pairing); settle(i, s.last.ok); }
+      if (b.type === 'multi') { s.last = gradeMulti(b, s.picked); settle(s, s.last.ok); }
+      if (b.type === 'order') { s.last = gradeOrder(b, s.order); settle(s, s.last.ok); }
+      if (b.type === 'match') { s.last = gradeMatch(b, s.pairing); settle(s, s.last.ok); }
       return paint(i);
     }
     if (a === 'up' || a === 'down') { const j = a === 'up' ? v - 1 : v + 1; [s.order[v], s.order[j]] = [s.order[j], s.order[v]]; s.last = null; return paint(i); }
@@ -283,7 +331,7 @@ export function mountLessonPlayer(host, opts) {
     s.value = v;
     const g = gradeInput(flat[i].b, v);
     s.why = g.why;
-    settle(i, g.ok);
+    settle(s, g.ok);
     paint(i);
     host.querySelector(`[data-form="${i}"] input`)?.focus();
   };

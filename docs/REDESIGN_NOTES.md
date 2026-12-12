@@ -777,3 +777,15 @@ is built to be safe for them.
 - **To go back:** `supabase/em_units_8_10_undo.sql` restores the six lessons as they were live on Dec 12.
 - **Tested** on a local Postgres with a copy of the live E&M rows: run twice, read by the new site's code and by the code on `main`
   (which the installed app is assumed to match), then undone. Not tested on a phone.
+
+## Clearer wrong answers and similar questions in lessons (Dec 12)
+
+- **After a wrong answer,** the student first sees their own pick, the slip in one line, why it's wrong, and what to remember
+  (picture behind a button). Then the right answer and the steps. Every choice, common mistakes and "Explain more" are folded.
+- **"Try a similar question"** shows after 65 of the E&M lesson questions: every check made from a template (`template`), and 18
+  hand-written ones with a matching template (`similar: 'template-id'` on the block). `js/content/em/similar.js` loads only when
+  clicked. It doesn't change the lesson score or block Continue. When a template's versions run out, the next one comes from the
+  same lesson and says so. Other courses have no templates, so no button.
+- Questions from templates are labeled "AP-style question"; four-choice ones written by hand, typing, ordering, matching and
+  select-all say "Concept check". Lessons have no free-response questions.
+- `toBlock` moved from `tools/em-lessons/gen-checks.mjs` to `similar.js`. The checks file and the Supabase SQL were regenerated.

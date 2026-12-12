@@ -50,7 +50,7 @@ export const EM_COULOMB = {
     ] },
     { type: 'callout', kind: 'warning', title: 'Right vs. wrong', html: R`<p><b>Wrong:</b> "Bead 1 has more charge, so it pulls harder."</p><p><b>Right:</b> the forces are <b>equal in size</b> and opposite in direction. Both charges are in the same formula, so there is only one $F$. This is Newton's third law. If the beads have different masses, the lighter one speeds up more, but the forces still match.</p>` },
     CHECK['em-l1-split'],
-    { type: 'input', q: R`Two beads with charges $+5.0\ \mu\text{C}$ and $+2.0\ \mu\text{C}$ are $0.15$ m apart. How big is the force on each one, in newtons? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['4.0', '4'], numeric: true, tolerance: 0.05, placeholder: 'newtons',
+    { type: 'input', similar: 'em-l1-line', q: R`Two beads with charges $+5.0\ \mu\text{C}$ and $+2.0\ \mu\text{C}$ are $0.15$ m apart. How big is the force on each one, in newtons? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['4.0', '4'], numeric: true, tolerance: 0.05, placeholder: 'newtons',
       hint: 'Change both charges to coulombs first, and remember to square the distance.',
       why: R`$F = \frac{(8.99\times10^9)(5.0\times10^{-6})(2.0\times10^{-6})}{(0.15)^2} = \frac{0.0899}{0.0225} = 4.0$ N. Both are positive, so they push apart.`,
       mistakes: [{ answer: '0.6', why: R`That divides by $0.15$ instead of $(0.15)^2$. The distance is squared in Coulomb's law.` }, { answer: '2', why: 'The force isn\'t shared between the beads. Each one feels the full force.' }, { answer: '8', why: 'Each bead feels one force from the other. Don\'t add the two beads\' forces together.' }] },

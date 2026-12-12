@@ -56,7 +56,7 @@ export const EM_POTENTIAL_ENERGY = {
 <p class="lb-eq">$\displaystyle \Delta V = V_B - V_A = -\int_A^B \vec E\cdot d\vec r$</p>
 <p>The minus sign says that moving <b>along</b> the field takes you to <b>lower</b> potential. In a uniform field, moving a distance $d$ along the field gives $\Delta V = -Ed$.</p>
 <p>That also means 1 N/C is the same as 1 V/m.</p>` },
-    { type: 'input', q: R`Two large parallel plates are $2.0$ cm apart, with $300$ V between them. How strong is the uniform field between the plates, in V/m?`, answers: ['15000'], numeric: true, tolerance: 100, placeholder: 'V/m',
+    { type: 'input', similar: 'em-u9-uniform-k', q: R`Two large parallel plates are $2.0$ cm apart, with $300$ V between them. How strong is the uniform field between the plates, in V/m?`, answers: ['15000'], numeric: true, tolerance: 100, placeholder: 'V/m',
       hint: 'Change the distance to meters first.',
       why: R`$E = \frac{|\Delta V|}{d} = \frac{300}{0.020} = 15{,}000$ V/m, pointing from the high plate to the low plate.`,
       mistakes: [{ answer: '150', why: 'That uses 2.0 cm as if it were 2.0 m. Change it to 0.020 m.' }, { answer: '6', why: 'That multiplies voltage by distance. The field is voltage divided by distance, as its unit (V/m) shows.' }] },
@@ -113,7 +113,7 @@ export const EM_POTENTIAL_ENERGY = {
       { front: 'Energy of two point charges?', back: '$U = \\frac{kq_1q_2}{r}$, with the signs kept.' },
       { front: 'When should you use energy instead of forces?', back: 'When the force changes along the way and you want a speed or a distance.' },
     ] },
-    { type: 'match', q: 'Match each move with what happens to the charge\'s potential energy.', hint: R`Use $\Delta U = q\,\Delta V$, with the signs.`,
+    { type: 'match', similar: 'em-u9-sign-du', q: 'Match each move with what happens to the charge\'s potential energy.', hint: R`Use $\Delta U = q\,\Delta V$, with the signs.`,
       pairs: [
         ['A proton goes to a higher potential', 'It goes up'],
         ['An electron goes to a higher potential', 'It goes down'],

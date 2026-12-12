@@ -31,7 +31,7 @@ export const EM_CONTINUOUS_CHARGE = {
 
     { type: 'break', title: 'The recipe' },
     { type: 'text', html: R`<p>Every problem like this follows the same steps. Learn the order, and the calculus part is usually short.</p>` },
-    { type: 'order', q: 'Put the steps for finding the field of a charged object in order.', hint: 'You can\'t integrate until everything is written with one variable.',
+    { type: 'order', similar: 'em-l3-rod', q: 'Put the steps for finding the field of a charged object in order.', hint: 'You can\'t integrate until everything is written with one variable.',
       items: ['Draw the object and mark one tiny piece with charge $dq$', 'Draw the field $d\\vec E$ from that piece at the point you care about', 'Use symmetry to see which parts cancel', 'Write $dq$ and the distance using one variable', 'Integrate over the whole object', 'Check the answer very far away: it should look like a point charge'],
       why: R`The picture comes first because symmetry often removes half of the work. The last step is a free check: from far away, any charged object looks like a dot, so $E$ should become $\frac{kQ}{r^2}$.` },
     { type: 'steps', title: 'Worked example: a point in line with a rod', steps: [
@@ -43,7 +43,7 @@ export const EM_CONTINUOUS_CHARGE = {
       R`<b>Finish.</b> Since $\lambda L = Q$, the field is $E = \frac{kQ}{a(a+L)}$, pointing away from the rod.`,
       R`<b>Check far away.</b> If $a$ is much bigger than $L$, then $a + L \approx a$, and $E \approx \frac{kQ}{a^2}$. That's a point charge, as it should be.`,
     ] },
-    { type: 'input', q: R`A $0.10$ m rod has $+2.0$ nC spread evenly. How big is the field at a point in line with the rod, $0.10$ m past its end, in N/C? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['900', '899'], numeric: true, tolerance: 5, placeholder: 'N/C',
+    { type: 'input', similar: 'em-l3-rod', q: R`A $0.10$ m rod has $+2.0$ nC spread evenly. How big is the field at a point in line with the rod, $0.10$ m past its end, in N/C? (Use $k = 8.99\times10^9\ \text{N·m}^2/\text{C}^2$.)`, answers: ['900', '899'], numeric: true, tolerance: 5, placeholder: 'N/C',
       hint: R`Use $E = \frac{kQ}{a(a+L)}$ with $a = L = 0.10$ m.`,
       why: R`$E = \frac{(8.99\times10^9)(2.0\times10^{-9})}{(0.10)(0.20)} = \frac{17.98}{0.0200} = 899$ N/C.`,
       mistakes: [

@@ -30,7 +30,7 @@ export const EM_CHARGING = {
 </ul>
 <p>Charge is never made or destroyed. If one object gains $-3$ nC, something else must lose $-3$ nC. This is called <b>conservation of charge</b>.</p>` },
     fig('dipoles', { compare: ['metal: free electrons drift', 'insulator: molecules stretch'] }, 'Two blocks: in metal, loose electrons drift to one side; in an insulator, each molecule only stretches', 'A charge brought nearby separates charge in both materials. This separation is called polarization. Only in the metal do electrons travel across the object.'),
-    { type: 'input', q: R`A metal sphere has a charge of $+3.2$ nC. How many <b>billion</b> electrons is it missing? (One electron has charge $-1.60\times10^{-19}$ C.)`, answers: ['20'], numeric: true, tolerance: 0.2, placeholder: 'billion electrons',
+    { type: 'input', similar: 'em-l1-count', q: R`A metal sphere has a charge of $+3.2$ nC. How many <b>billion</b> electrons is it missing? (One electron has charge $-1.60\times10^{-19}$ C.)`, answers: ['20'], numeric: true, tolerance: 0.2, placeholder: 'billion electrons',
       hint: 'Divide the total charge by the size of one electron\'s charge.',
       why: R`$N = \frac{3.2\times10^{-9}}{1.60\times10^{-19}} = 2.0\times10^{10}$, which is $20$ billion.`,
       mistakes: [{ answer: '2', why: R`Check the power of ten: $2.0\times10^{10}$ is $20$ billion, because a billion is $10^9$.` }, { answer: '5.12', why: 'That multiplies by the electron\'s charge. Divide to count how many electrons make up the total.' }] },
@@ -81,7 +81,7 @@ export const EM_CHARGING = {
       { front: 'Which comes off first, the wire or the rod?', back: 'The wire. Otherwise the charge flows back.' },
       { front: 'Can you charge glass by grounding it near a rod?', back: 'No. Its electrons can\'t flow to the wire.' },
     ] },
-    { type: 'match', q: 'Each metal sphere starts neutral. Match what is done with its final charge.', hint: 'Ask whether electrons had a path, and whether they could come back.',
+    { type: 'match', similar: 'em-u10-induction-reason', q: 'Each metal sphere starts neutral. Match what is done with its final charge.', hint: 'Ask whether electrons had a path, and whether they could come back.',
       pairs: [
         ['A negative rod comes near, then goes away', 'Neutral: no path for electrons'],
         ['Negative rod near, ground, remove wire, remove rod', 'Positive: electrons left and were trapped outside'],

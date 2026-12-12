@@ -7,6 +7,7 @@
     .venv/Scripts/python render.py L03 L05    (some)
     .venv/Scripts/python render.py --subs     (rewrite subtitles only, from the last render's cues)
     .venv/Scripts/python render.py --reading  (the Reading traps videos -> assets/reading/t1..t7)
+    .venv/Scripts/python render.py --em       (the AP Physics C: E&M videos -> assets/em/<scene>)
 """
 import json
 import shutil
@@ -15,21 +16,24 @@ import sys
 from pathlib import Path
 import av
 import desmos_videos
+import em_videos
 import reading_videos
 
 HERE = Path(__file__).parent
-READING = "--reading" in sys.argv
-MODULE, ORDER = ("reading_videos.py", reading_videos.ORDER) if READING else ("desmos_videos.py", desmos_videos.ORDER)
-OUT = HERE.parent / "assets" / ("reading" if READING else "desmos")
+SET = "reading" if "--reading" in sys.argv else "em" if "--em" in sys.argv else "desmos"
+MODULE = f"{SET}_videos.py"
+ORDER = {"reading": reading_videos, "em": em_videos, "desmos": desmos_videos}[SET].ORDER
+OUT = HERE.parent / "assets" / SET
 OUT.mkdir(parents=True, exist_ok=True)
 manim = HERE / ".venv" / "Scripts" / "manim"
 LANGS = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in sorted((HERE / "captions").glob("*.json"))}
-# Reading captions are lists in the same order as captions/reading/_en.json (their English has curly quotes).
-_en = json.loads((HERE / "captions" / "reading" / "_en.json").read_text(encoding="utf8"))
-for p in (HERE / "captions" / "reading").glob("[!_]*.json"):
-    tr = json.loads(p.read_text(encoding="utf8"))
-    assert len(tr) == len(_en), f"{p.name}: {len(tr)} lines, expected {len(_en)}"
-    LANGS[p.stem].update(dict(zip(_en, tr)))
+# Reading and E&M captions are lists in the same order as their _en.json.
+for d in ("reading", "em"):
+    _en = json.loads((HERE / "captions" / d / "_en.json").read_text(encoding="utf8"))
+    for p in (HERE / "captions" / d).glob("[!_]*.json"):
+        tr = json.loads(p.read_text(encoding="utf8"))
+        assert len(tr) == len(_en), f"{d}/{p.name}: {len(tr)} lines, expected {len(_en)}"
+        LANGS[p.stem].update(dict(zip(_en, tr)))
 
 
 def ts(t):

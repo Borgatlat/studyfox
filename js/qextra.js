@@ -9,7 +9,7 @@ import { CONCEPTS } from './content/em/concepts.js';
 
 const LET = 'ABCDEFGH';
 // **bold** is the only markup the question text uses.
-const md = (rich) => (s) => rich(String(s || '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+export const md = (rich) => (s) => rich(String(s || '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 export const figureHTML = (spec, cls = '') => {
   const svg = spec ? figure(spec) : '';
@@ -50,6 +50,13 @@ export function choicesXHTML(q, picked, rich) {
       ${e.short ? `<div class="qx-short">${r(e.short)}</div>` : ''}${why ? `<div class="cw-why">${r(why)}</div>` : ''}${ok ? '' : tagHTML(e.mistake)}
       ${e.more ? `<details class="qx-more"><summary>Explain more</summary><div>${r(e.more)}</div></details>` : ''}</div></li>`;
   }).join('')}</ol></details>`;
+}
+
+/** The right idea behind one mistake, with its picture behind a button so the main point stays short. */
+export function fixHTML(id, rich) {
+  const c = MISTAKES[id], r = md(rich);
+  if (!c) return '';
+  return `<p class="lx-fix"><b>Remember:</b> ${r(c.fix)}</p>${c.figure ? `<details class="lx-pic"><summary>Show me a picture</summary>${figureHTML({ ...c.figure, alt: c.fix })}</details>` : ''}`;
 }
 
 /** Common mistakes, each with a picture of the right idea. The one the student just made comes first. */
