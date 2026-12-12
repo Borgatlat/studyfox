@@ -17,7 +17,7 @@ import { TEST_PREP_COURSES } from './courses-test-prep.js';
 import { applyHSUnits } from './hs-units.js';
 
 // Subjects in display order. Each course has a subject from this list.
-export const SUBJECTS = ['Math', 'Science', 'English', 'History', 'Social Science', 'Computer Science', 'Arts', 'World Languages', 'Study Skills', 'SAT & ACT'];
+export const SUBJECTS = ['Math', 'Science', 'English', 'History', 'Social Science', 'Computer Science', 'Arts', 'World Languages', 'Health Science', 'Business', 'Study Skills', 'SAT & ACT'];
 
 const TEST_PREP = [
   {

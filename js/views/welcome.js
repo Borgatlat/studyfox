@@ -1,5 +1,6 @@
 // Onboarding after sign-up (and after the first Google/Apple sign-in): goals, age check, email preference, terms.
 import { $, esc, toast } from '../util.js';
+import { checkName, NAME_MAX } from '../name-filter.js';
 import { store } from '../store.js';
 import { langOptions, profOptions } from '../i18n.js';
 import { cloudSignOut, deleteAccount, db, cloudSynced } from '../cloud.js';
@@ -8,6 +9,22 @@ import { pendingRef, clearRef, setReferrer, updateMemberProfile, loadMember, ord
 import { recordAgreement, takeAfterLogin } from './account.js';
 import { studyPicker, setStudying } from '../studying.js';
 import { joinClass, cleanCode, pendingClassCode, setPendingClassCode } from '../classes.js';
+import { launchPractice } from './practice.js';
+import { keysFor } from '../gen/index.js';
+
+// A brand-new student goes straight into a few easy questions instead of an empty dashboard: almost nobody who
+// skipped this ever answered a question (Dec 2026). course picks open that course; SAT/ACT get a 3-question warm-up.
+export function firstQuestions(studying, focus) {
+  const d = store.data();
+  if (d.attempts.length || Object.keys(d.bank || {}).length) return false;
+  const ap = studying.find((id) => id !== 'SAT' && id !== 'ACT');
+  if (ap && !studying.includes('SAT') && !studying.includes('ACT')) { location.hash = `#/learn/${ap}`; return true; }
+  const test = focus === 'ACT' ? 'ACT' : 'SAT', section = 'math';
+  const keys = keysFor(test, section);
+  if (!keys.length) return false;
+  launchPractice({ test, section, keys, count: 3, difficulty: '1', feedback: true, title: `Your first 3 ${test} questions` });
+  return true;
+}
 
 const MIN_AGE = 13;
 const AGE_BLOCK = 'sf_age_block'; // ISO date this device may sign up again (a year after an under-13 answer)
@@ -68,7 +85,7 @@ export function welcomeView(root) {
       <h1>Welcome to StudyFox</h1>
       <p class="muted center">A few quick questions so we can set things up for you.</p>
 
-      <label>What should we call you?<input name="name" value="${esc(u.name || '')}" autocomplete="given-name" required></label>
+      <label>What should we call you?<input name="name" value="${esc(u.name || '')}" autocomplete="given-name" required maxlength="${NAME_MAX}"></label>
 
       <fieldset class="goals"><legend>How old are you? <span class="muted small">StudyFox is for students 13 and older. We don't ask for your birthday.</span></legend>
         <label class="goal"><input type="radio" name="age" value="ok" required><span>13 or older</span></label>
@@ -78,6 +95,7 @@ export function welcomeView(root) {
       <fieldset class="goals"><legend>What are you studying for? <span class="muted small">Search for the SAT, the ACT, or any AP class.</span></legend>
         <div id="studyPick"></div>
       </fieldset>
+      <details class="more-opts" ${pendingRef() || pendingClassCode() ? 'open' : ''}><summary>More about you <span class="muted small">Optional, you can skip this</span></summary>
       <fieldset class="goals"><legend>Anything else? <span class="muted small">Pick any.</span></legend>
         ${GOALS.map(([v, t]) => `<label class="goal"><input type="checkbox" name="goals" value="${v}" ${(s.goals || []).includes(v) ? 'checked' : ''}><span>${t}</span></label>`).join('')}
       </fieldset>
@@ -93,6 +111,7 @@ export function welcomeView(root) {
 
       ${store.user()?.cloud ? `<label>Class or study group code <span class="muted small">Optional: from your teacher or friends. You can join more later from your dashboard.</span>
         <input name="classCode" class="code-input" maxlength="7" autocapitalize="characters" autocomplete="off" value="${esc(pendingClassCode())}" placeholder="Like ABC123"></label>` : ''}
+      </details>
 
       <div class="consents">
         <label class="consent"><input type="checkbox" name="emails" ${s.emails ? 'checked' : ''}> <span>Email me about new courses, features, and study opportunities like scholarships and competitions. You can turn this off anytime in Settings.</span></label>
@@ -112,8 +131,10 @@ export function welcomeView(root) {
     e.preventDefault();
     const err = $('#err', root); err.textContent = '';
     const age = f.querySelector('[name=age]:checked')?.value;
-    const fail = (msg, el) => { err.textContent = msg; el?.focus(); };
-    if (!f.name.value.trim()) return fail('Enter your name.', f.name);
+    const fail = (msg, el) => { err.textContent = msg; const dt = el?.closest?.('details'); if (dt) dt.open = true; el?.focus(); };
+    const nm = checkName(f.name.value);
+    if (!nm.ok) return fail(nm.error, f.name);
+    f.name.value = nm.name;
     if (!age) return fail(`Tell us if you're ${MIN_AGE} or older.`, f.querySelector('[name=age]'));
     if (age === 'ok' && !f.agree.checked) return fail('Please agree to the Terms of Use and Privacy Policy to continue.', f.agree);
     const friend = (f.friend?.value || '').trim().replace(/^#/, '');
@@ -166,6 +187,7 @@ export function welcomeView(root) {
       updateMemberProfile(db(), f.name.value.trim(), true);
       loadMember(db()).then((m) => m && toast(`Welcome to StudyFox, ${f.name.value.trim()}! You're user #${m.no}, the ${ordinal(m.no)} student to join.`, 'good'));
     } else toast(`Welcome to StudyFox, ${f.name.value.trim()}!`, 'good');
-    location.hash = takeAfterLogin();
+    const after = takeAfterLogin();
+    if (after !== '#/dashboard' || !firstQuestions(studying, cur.focus)) location.hash = after;
   });
 }

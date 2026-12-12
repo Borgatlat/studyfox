@@ -1,6 +1,6 @@
 // Flashcard helpers. Sets and progress live in the shared store (same shape as the website's
 // js/views/flashcards.js), so sets made on the phone show up on the site and vice versa.
-import { BUILTIN_DECKS, newSeed, parseImportShared, rng, SITE_URL, store } from './shared';
+import { BUILTIN_DECKS, newSeed, parseImportShared, publicName, rng, SITE_URL, store } from './shared';
 
 export type CardT = { t: string; d: string };
 export type SetT = { id: string; title: string; desc?: string; tag?: string; cards: CardT[]; builtin?: boolean; updated?: number };
@@ -87,4 +87,4 @@ export function boardKey(s: SetT, pairs: number) {
   return `set-${h.toString(36)}-${s.cards.length}:${pairs}`;
 }
 /** "Daniel Johnson" shows as "Daniel J." on the public board. */
-export const boardName = (n?: string) => { const [a, b] = String(n || 'Student').trim().split(/\s+/); return (b ? `${a} ${b[0]}.` : a).slice(0, 40); };
+export const boardName = (n?: string) => publicName(n);

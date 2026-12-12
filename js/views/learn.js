@@ -18,7 +18,7 @@ function progressBar(c) {
 }
 
 // Each subject gets its own accent so the catalog doesn't read as one wall of identical cards.
-const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'users', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
+const SUBJECT_ICON = { Math: 'integral', Science: 'flask', English: 'book', History: 'landmark', 'Social Science': 'users', 'Computer Science': 'code', Arts: 'palette', 'World Languages': 'globe', 'Health Science': 'heart', Business: 'chart', 'Study Skills': 'brain', 'SAT & ACT': 'target' };
 const tone = (s) => `tone-${Math.max(0, SUBJECTS.indexOf(s)) % 10}`;
 
 export const courseCard = (c, { progress = true } = {}) => {
@@ -94,6 +94,7 @@ export function courseView(root, { course }) {
       <div class="cc-art course-art" aria-hidden="true"><span class="cc-art-big">${icon(courseIcon(c))}</span><span class="cc-icon">${icon(courseIcon(c))}</span></div>
       <div><h1>${esc(c.title)}</h1><p class="muted">${esc(c.blurb)}</p></div>
     </div>
+    ${notice(c)}
     ${progressBar(c)}
     <a class="btn primary" href="#/learn/${c.id}/${next.id}">${doneCount(c) ? 'Continue' : 'Start the course'} ${icon('right')}</a>
     <ol class="lesson-list">
@@ -108,6 +109,9 @@ export function courseView(root, { course }) {
     </ol>
   </div>`;
 }
+
+// A note the admin sets on a course (for example, "not medical advice" on health courses).
+const notice = (c) => c.notice ? `<div class="course-notice" role="note">${icon('shield')}<span>${esc(c.notice)}</span></div>` : '';
 
 export function lessonView(root, { course, lesson }) {
   const c = getCourse(course);
@@ -126,6 +130,7 @@ export function lessonView(root, { course, lesson }) {
       <span class="muted small">Lesson ${idx + 1} of ${c.lessons.length} · ${l.mins} min${interactive ? ' · interactive' : ''}</span>
     </div>
     <h1>${esc(l.title)}</h1>
+    ${notice(c)}
     <div id="player"></div>
     <div class="lesson-nav">
       ${prev ? `<a class="btn ghost" href="#/learn/${c.id}/${prev.id}">${icon('left')} Previous lesson</a>` : '<span></span>'}

@@ -1,4 +1,5 @@
 import { $, esc, toast, passwordProblem, PASSWORD_HINT } from '../util.js';
+import { checkName, NAME_MAX } from '../name-filter.js';
 import { studyPicker, setStudying } from '../studying.js';
 import { icon } from '../icons.js';
 import { store } from '../store.js';
@@ -52,10 +53,10 @@ function authPage(root, mode) {
     <div class="auth card">
       <div class="auth-logo"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"/><path d="M26.5 54h11L32 60z" fill="#1a1a1a"/><circle cx="23" cy="28" r="3" fill="#1a1a1a"/><circle cx="41" cy="28" r="3" fill="#1a1a1a"/></svg></div>
       <h1>${signup ? 'Create your free account' : 'Sign in'}</h1>
-      <p class="muted center">${signup ? 'Save your scores, mistakes, and flashcards. Free forever.' : 'Welcome back. Pick up where you left off.'}</p>
+      <p class="muted center">${signup ? 'SAT, ACT, and AP practice for high school students. Save your scores, mistakes, and flashcards.' : 'Welcome back. Pick up where you left off.'}</p>
       ${socialHTML()}
       <form id="authForm" class="stack" novalidate>
-        ${signup ? '<label>Name<input name="name" autocomplete="name" required placeholder="Your first name"></label>' : ''}
+        ${signup ? `<label>Name<input name="name" autocomplete="given-name" required maxlength="${NAME_MAX}" placeholder="Your first name"></label>` : ''}
         <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Password<input name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" placeholder="${signup ? PASSWORD_HINT : ''}"></label>
         ${signup ? '' : '<button class="link-btn small" type="button" id="forgot">Forgot your password?</button>'}
@@ -77,6 +78,7 @@ function authPage(root, mode) {
     const err = $('#err', root);
     err.textContent = '';
     if (!/^\S+@\S+\.\S+$/.test(f.email || '')) { err.textContent = 'Please enter a valid email address.'; return; }
+    if (signup) { const n = checkName(f.name); if (!n.ok) { err.textContent = n.error; return; } f.name = n.name; }
     if (signup && passwordProblem(f.password)) { err.textContent = passwordProblem(f.password); return; }
     if (!f.password) { err.textContent = 'Enter your password.'; return; }
     const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
@@ -119,7 +121,7 @@ export function settingsView(root) {
     <a class="card hover row gap fox-link" href="#/fox">${foxSVG(myAvatar(), { size: 64 })}<span class="grow"><b>Your fox</b><span class="muted small block">Change its fur, face, shirt, hat, and glasses.</span></span>${icon('right')}</a>
     <div class="card stack">
       <h2 class="h3">Profile</h2>
-      ${u ? `<label>Name<input id="name" value="${esc(u.name)}"></label><p class="muted small">Signed in as ${esc(u.email || u.name)}${u.cloud ? `${u.provider === 'email' ? '' : ` with ${providerName(u.provider)}`}. Progress syncs across your devices.` : ' (this device only). Sign out and sign back in to move this account to the cloud.'}</p>` : ''}
+      ${u ? `<label>Name<input id="name" maxlength="${NAME_MAX}" value="${esc(u.name)}"></label><p class="muted small">Signed in as ${esc(u.email || u.name)}${u.cloud ? `${u.provider === 'email' ? '' : ` with ${providerName(u.provider)}`}. Progress syncs across your devices.` : ' (this device only). Sign out and sign back in to move this account to the cloud.'}</p>` : ''}
       <div class="grid2">
         <label>Main test<select id="focus"><option ${s.focus === 'SAT' ? 'selected' : ''}>SAT</option><option ${s.focus === 'ACT' ? 'selected' : ''}>ACT</option></select></label>
         <label>Test date<input id="testDate" type="date" value="${esc(s.testDate || '')}"></label>
@@ -186,9 +188,11 @@ export function settingsView(root) {
   let studying = s.studying || [];
   if ($('#studyPick', root)) studyPicker($('#studyPick', root), studying, (ids) => { studying = ids; });
   $('#saveBtn', root).onclick = () => {
+    const nm = u ? checkName($('#name', root).value || u.name) : null;
+    if (nm && !nm.ok) { toast(nm.error, 'bad'); $('#name', root).focus(); return; }
     setStudying(studying);
-    if (u) store.updateProfile({ name: $('#name', root).value.trim() || u.name });
-    if (u?.cloud) updateMemberProfile(db(), $('#name', root).value.trim() || u.name);
+    if (u) store.updateProfile({ name: nm.name });
+    if (u?.cloud) updateMemberProfile(db(), nm.name);
     const em = $('#emails', root).checked; if (em !== !!s.emails) { s.emails = em; s.emailsAt = new Date().toISOString(); }
     Object.assign(s, { focus: $('#focus', root).value, testDate: $('#testDate', root).value, theme: $('#theme', root).value, practiceLook: $('#practiceLook', root).value, lang: $('#lang', root).value });
     s.english = s.lang === 'en' ? '' : $('#english', root).value;

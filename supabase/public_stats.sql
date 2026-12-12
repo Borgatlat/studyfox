@@ -1,6 +1,7 @@
 -- Aggregate-only usage numbers for the public #/stats report (proof of real users).
 -- Applied to the live project as migration "public_stats". Safe to re-run. No per-user data leaves this function.
--- Active = signed-in student who opened StudyFox that day (public.user_activity, one row per student per day, America/Chicago).
+-- Active = signed-in student who opened StudyFox that day; studying_* and daily.studied = they actually studied
+-- (user_activity.studied, see studied_activity.sql) (public.user_activity, one row per student per day, America/Chicago).
 create or replace function public.public_stats()
 returns json language sql stable security definer set search_path = '' as $$
   with today as (select (now() at time zone 'America/Chicago')::date d),
@@ -18,6 +19,9 @@ returns json language sql stable security definer set search_path = '' as $$
     'dau',         (select count(distinct user_id) from public.user_activity where day = (select d from today)),
     'wau',         (select count(distinct user_id) from public.user_activity where day > (select d from today) - 7),
     'mau',         (select count(distinct user_id) from public.user_activity where day > (select d from today) - 30),
+    'studying_dau', (select count(distinct user_id) from public.user_activity where studied and day = (select d from today)),
+    'studying_wau', (select count(distinct user_id) from public.user_activity where studied and day > (select d from today) - 7),
+    'studying_mau', (select count(distinct user_id) from public.user_activity where studied and day > (select d from today) - 30),
     'mau_prev',    (select count(distinct user_id) from public.user_activity where day <= (select d from today) - 30 and day > (select d from today) - 60),
     'platforms',   (select coalesce(json_agg(json_build_object('platform', platform, 'n', n) order by n desc), '[]'::json) from (
                       select coalesce(platform, 'web') platform, count(distinct user_id) n from public.user_activity
@@ -25,6 +29,7 @@ returns json language sql stable security definer set search_path = '' as $$
     'daily',       (select json_agg(json_build_object('d', days.d,
                       'new', (select count(*) from signups s where s.d = days.d),
                       'active', (select count(distinct user_id) from public.user_activity a where a.day = days.d),
+                      'studied', (select count(distinct user_id) from public.user_activity a where a.day = days.d and a.studied),
                       'total', (select count(*) from signups s where s.d <= days.d)) order by days.d) from days),
     'weekly',      (select json_agg(json_build_object('d', weeks.w,
                       'new', (select count(*) from signups s where s.d >= weeks.w and s.d < weeks.w + 7),

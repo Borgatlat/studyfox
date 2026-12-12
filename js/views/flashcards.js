@@ -8,6 +8,7 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { modal, confirmBox } from '../tools.js';
 import { parseImport, importPrefs } from '../cardimport.js';
 import { db, cloudEnabled } from '../cloud.js';
+import { publicName } from '../name-filter.js';
 
 const getSet = (id) => BUILTIN_DECKS.find((d) => d.id === id) || store.getSet(id);
 const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -430,7 +431,7 @@ function boardKey(s, pairs) {
   return `set-${h.toString(36)}-${s.cards.length}:${pairs}`;
 }
 // "Daniel Johnson" shows as "Daniel J." on the public board.
-const boardName = (n) => { const [a, b] = String(n || 'Student').trim().split(/\s+/); return (b ? `${a} ${b[0]}.` : a).slice(0, 40); };
+const boardName = publicName;
 
 async function fetchBoard(key) {
   if (!cloudEnabled) return [];

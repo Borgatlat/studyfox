@@ -9,8 +9,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Field, menu, Pill, Row, Section, SwitchRow } from '../components/ui';
 import { cloudSignOut, contentClient, deleteAccount } from '../lib/cloud';
 import { setStudying, StudyPicker } from '../components/StudyPicker';
-import { cleanCode, clearRef, joinClass, LANGS, loadMember, ordinal, pendingRef, PROFICIENCY, setReferrer, setting, store, TERMS_VERSION, updateMemberProfile } from '../lib/shared';
+import { checkName, NAME_MAX, cleanCode, clearRef, joinClass, LANGS, loadMember, ordinal, pendingRef, PROFICIENCY, setReferrer, setting, store, TERMS_VERSION, updateMemberProfile } from '../lib/shared';
 import { AGE_BLOCK } from '../lib/store-hooks';
+import { setSession } from '../lib/questions';
+import { buildSet, keysFor, newSeed } from '../lib/shared';
 import { type, useColors } from '../lib/theme';
 
 const MIN_AGE = 13;
@@ -45,7 +47,8 @@ export default function Welcome() {
 
   const submit = async () => {
     setErr('');
-    if (!name.trim()) return setErr('Enter your name.');
+    const nm = checkName(name);
+    if (!nm.ok) return setErr(nm.error);
     if (!age) return setErr(`Tell us if you're ${MIN_AGE} or older.`);
     if (!agree && age === 'ok') return setErr('Please agree to the Terms of Use and Privacy Policy to continue.');
     const fr = friend.trim().replace(/^#/, '');
@@ -67,7 +70,7 @@ export default function Welcome() {
     const cc = cleanCode(classCode);
     if (cc && u?.cloud) {
       if (cc.length !== 6) return setErr('Class codes are 6 letters and numbers, like ABC123.');
-      try { await joinClass(contentClient(), cc, name.trim()); } catch (e: any) { return setErr(e.message); }
+      try { await joinClass(contentClient(), cc, nm.name); } catch (e: any) { return setErr(e.message); }
     }
     if (heard) {
       const detail = DETAIL_FOR.includes(heard) ? heardDetail.trim().slice(0, 200) : '';
@@ -84,10 +87,19 @@ export default function Welcome() {
       legal: { version: TERMS_VERSION, at: new Date().toISOString() },
     });
     setStudying(studying);
-    store.updateProfile({ name: name.trim() });
+    store.updateProfile({ name: nm.name });
+    // Brand-new students start with 3 easy questions instead of an empty Home tab (same as the website's
+    // firstQuestions in js/views/welcome.js); students who picked only classes land on Home as before.
+    const d: any = store.data();
+    const onlyClasses = studying.length > 0 && !studying.includes('SAT') && !studying.includes('ACT');
+    if (!d.attempts.length && !Object.keys(d.bank || {}).length && !onlyClasses) {
+      const test = cur.focus === 'ACT' ? 'ACT' : 'SAT';
+      const questions = buildSet({ test, keys: keysFor(test, 'math'), difficulty: '1', count: 3, seed: newSeed() });
+      if (questions.length) { setSession({ title: `Your first 3 ${test} questions`, test, section: 'math', questions }); setTimeout(() => router.push('/quiz'), 400); }
+    }
     if (u?.cloud) {
-      updateMemberProfile(contentClient(), name.trim(), true);
-      loadMember(contentClient()).then((m: any) => m && Alert.alert(`Welcome to StudyFox, ${name.trim()}!`, `You're user #${m.no}, the ${ordinal(m.no)} student to join.`)).catch(() => {});
+      updateMemberProfile(contentClient(), nm.name, true);
+      loadMember(contentClient()).then((m: any) => m && Alert.alert(`Welcome to StudyFox, ${nm.name}!`, `You're user #${m.no}, the ${ordinal(m.no)} student to join.`)).catch(() => {});
     }
   };
 
@@ -100,7 +112,7 @@ export default function Welcome() {
         </View>
 
         <Section header="About you">
-          <Field value={name} onChangeText={setName} placeholder="First name" textContentType="givenName" autoComplete="given-name" />
+          <Field value={name} onChangeText={setName} maxLength={NAME_MAX} placeholder="First name" textContentType="givenName" autoComplete="given-name" />
           <Row title="Grade" value={grade || 'Choose'} onPress={() => menu('Grade', GRADES.map((g) => ({ title: g, onPress: () => setGrade(g) })))} />
         </Section>
 

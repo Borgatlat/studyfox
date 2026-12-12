@@ -1,3 +1,4 @@
+import { publicName } from './name-filter.js';
 // Question of the Day race (supabase/qotd_race.sql). One shared SAT question a day.
 // The card shows only "Start". Starting records the time on the server and reveals the question.
 // One answer: right answers are timed on the server and go on the day's leaderboard, fastest first.
@@ -6,7 +7,7 @@ import { store } from './store.js';
 import { memberCards } from './members.js';
 
 // "Daniel Johnson" shows as "Daniel J." on the public board (same as the Match leaderboards).
-export const qotdBoardName = (n) => { const [a, b] = String(n || 'Student').trim().split(/\s+/); return (b ? `${a} ${b[0]}.` : a).slice(0, 40); };
+export const qotdBoardName = publicName;
 export const fmtMs = (ms) => (ms == null ? '' : ms < 60000 ? `${(ms / 1000).toFixed(1)}s` : `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s`);
 
 const rpc = async (client, fn, args) => {

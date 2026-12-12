@@ -18,7 +18,7 @@ import { cloudSignOut, deleteAccount, linkedProviders, linkProvider, syncNow, sy
 import { openWeb } from '../../../../lib/links';
 import { pushPrefs, setAnnouncementPush, syncPushToken } from '../../../../lib/announcements';
 import { getPrefs, KINDS, openSystemSettings, reschedule, setKind, setReminders, timeLabel, type Kind } from '../../../../lib/reminders';
-import { myAvatar, BUILTIN_DECKS, CREATOR, SHARE_KINDS, shareMessage, socials, loadMember, ordinal, referralUrl, updateMemberProfile, LANGS, PROFICIENCY, SITE_URL, store, SUPPORT_EMAIL, SUPPORT_FORM_URL, timeAgo } from '../../../../lib/shared';
+import { checkName, myAvatar, BUILTIN_DECKS, CREATOR, SHARE_KINDS, shareMessage, socials, loadMember, ordinal, referralUrl, updateMemberProfile, LANGS, PROFICIENCY, SITE_URL, store, SUPPORT_EMAIL, SUPPORT_FORM_URL, timeAgo } from '../../../../lib/shared';
 import { useStore } from '../../../../lib/store-hooks';
 import { THEME_PRESETS, type, useColors } from '../../../../lib/theme';
 import { contentClient } from '../../../../lib/cloud';
@@ -124,7 +124,7 @@ export default function Me() {
     <>
       <Screen header={{ title: 'Your', accent: 'account' }} refreshControl={u?.cloud ? <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={c.tint} /> : undefined}>
         <Card style={{ marginHorizontal: 16, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 14 }}
-          onPress={() => ask('Name', undefined, u.name, 'default', (v) => { if (v.trim()) store.updateProfile({ name: v.trim() }); })}>
+          onPress={() => ask('Name', undefined, u.name, 'default', (v) => { const nm = checkName(v); if (!nm.ok) { Alert.alert('Name not saved', nm.error); return; } store.updateProfile({ name: nm.name }); if (u.cloud) updateMemberProfile(contentClient(), nm.name); })}>
           <Pressable accessibilityRole="button" accessibilityLabel="Change your fox" onPress={() => router.push('/fox')}>
             <Fox avatar={myAvatar()} size={60} />
           </Pressable>

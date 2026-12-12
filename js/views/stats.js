@@ -42,11 +42,13 @@ function reportHTML(s) {
   const plats = (s.platforms || []).filter((p) => PLATFORM[p.platform]);
   const ptotal = plats.reduce((a, p) => a + p.n, 0) || 1;
   const sticky = s.mau ? Math.round((s.dau / s.mau) * 100) : 0;
+  // Once studied counts exist (supabase/studied_activity.sql), headline students who studied, not just opened the site.
+  const st = s.studying_dau != null;
   const tiles = [
     [s.total_users, 'Total accounts', `since ${day(s.since, { month: 'short', day: 'numeric', year: 'numeric' })}`],
-    [s.dau, 'Active today', 'daily active students'],
-    [s.wau, 'Active this week', 'last 7 days'],
-    [s.mau, 'Active this month', delta(pct(s.mau, s.mau_prev)) || 'last 30 days'],
+    st ? [s.studying_dau, 'Studied today', `${fmt(s.dau)} opened StudyFox`] : [s.dau, 'Active today', 'daily active students'],
+    st ? [s.studying_wau, 'Studied this week', `${fmt(s.wau)} opened it, last 7 days`] : [s.wau, 'Active this week', 'last 7 days'],
+    st ? [s.studying_mau, 'Studied this month', `${fmt(s.mau)} opened it, last 30 days`] : [s.mau, 'Active this month', delta(pct(s.mau, s.mau_prev)) || 'last 30 days'],
     [s.new_30d, 'New accounts, 30 days', delta(pct(s.new_30d, s.new_prev_30d)) || `${fmt(s.new_7d)} in the last 7 days`],
     [`${sticky}%`, 'Daily / monthly active', 'how often students come back'],
   ];
