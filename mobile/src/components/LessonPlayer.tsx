@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { Text, TextInput } from './AppText';
 import { WebView } from 'react-native-webview';
-import { blocksFor, choiceNotes, gradeInput, gradeMatch, gradeMulti, gradeOrder, isQuestion, screens as splitScreens, setting, store, youtubeId } from '../lib/shared';
+import { blocksFor, choiceNotes, figurePlain, gradeInput, gradeMatch, gradeMulti, gradeOrder, isQuestion, screens as splitScreens, setting, stepParts, store, youtubeId } from '../lib/shared';
 import { type, useColors } from '../lib/theme';
 import { Rich, RichText } from './Rich';
 import { Bar, Button, buzz, Icon, menu, tap } from './ui';
@@ -75,6 +75,9 @@ export default function LessonPlayer({ lesson, lessonKey, onFinish, onScreen, fo
     );
   }
 
+  // Drawn figures (js/content/em/figures.js) with their colors written out, since the native SVG view has no CSS.
+  const drawn = (f: B, inset: number) => (f ? <View accessible accessibilityRole="image" accessibilityLabel={f.alt || ''}><Rich html={figurePlain(f, { ink: c.label, muted: c.label2, dark: c.dark })} variant="small" inset={inset} /></View> : null);
+
   function block(b: B, i: number) {
     const s = st[i];
     switch (b.type) {
@@ -93,6 +96,7 @@ export default function LessonPlayer({ lesson, lessonKey, onFinish, onScreen, fo
         const last = s.wrong[s.wrong.length - 1];
         return (
           <View style={{ gap: 10 }}>
+            {drawn(b.figure, 56)}
             <Rich html={b.q} variant="question" inset={56} box={c.bg} />
             {b.choices.map((x: B, k: number) => (
               <Choice key={k} text={x.text} disabled={s.done || s.wrong.includes(k)} state={s.done && k === b.answer ? 'right' : s.wrong.includes(k) ? 'wrong' : ''}
@@ -209,12 +213,13 @@ export default function LessonPlayer({ lesson, lessonKey, onFinish, onScreen, fo
       case 'steps': return (
         <View style={{ backgroundColor: c.bg, borderRadius: 14, padding: 14, gap: 10 }}>
           {b.title ? <RichText html={b.title} weight="700" /> : null}
-          {b.steps.slice(0, s.shown).map((x: string, k: number) => (
-            <View key={k} style={{ flexDirection: 'row', gap: 8 }}><Text style={[type.headline, { color: c.tint }]}>{k + 1}.</Text><View style={{ flex: 1 }}><RichText html={x} /></View></View>
+          {b.steps.slice(0, s.shown).map(stepParts).map((x: B, k: number) => (
+            <View key={k} style={{ flexDirection: 'row', gap: 8 }}><Text style={[type.headline, { color: c.tint }]}>{k + 1}.</Text><View style={{ flex: 1, gap: 6 }}><RichText html={x.html} />{drawn(x.figure, 110)}</View></View>
           ))}
           {s.shown < b.steps.length ? <Button title={`Next Step (${s.shown + 1} of ${b.steps.length})`} size="small" kind="tinted" style={{ alignSelf: 'flex-start' }} onPress={() => upd(i, (n) => { n.shown++; return n; })} /> : null}
         </View>
       );
+      case 'figure': return <View style={{ gap: 6 }}>{drawn(b.figure, 40)}{b.caption ? <RichText html={b.caption} size={14} color={c.label2} /> : null}</View>;
       case 'flip': return (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {b.cards.map((x: { front: string; back: string }, k: number) => {

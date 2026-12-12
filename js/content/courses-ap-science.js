@@ -1,5 +1,10 @@
 // AP science courses: Biology, Chemistry, Environmental Science, and the four Physics courses.
 import { rule, tip, worked } from './lesson-kit.js';
+import { EM_COULOMB } from './lessons/em-coulomb.js';
+import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
+import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
+import { EM_FLUX_GAUSS } from './lessons/em-flux-gauss.js';
+import { EM_GAUSS_SYMMETRY } from './lessons/em-gauss-symmetry.js';
 import { EM_CONDUCTORS } from './lessons/em-conductors.js';
 
 export const AP_SCIENCE_COURSES = [
@@ -797,20 +802,12 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
     blurb: 'Calculus-based E&M: Gauss\'s law, potential, capacitors, RC circuits, Ampère\'s law, induction, and inductors.',
     level: 'AP · Grade 12 · Calculus',
     lessons: [
-      {
-        id: 'gauss',
-        title: 'Electric charges, fields, and Gauss\'s law',
-        mins: 9,
-        body: `
-<p>The exam: 40 multiple-choice questions (80 min, 50%) and 4 free-response questions (100 min, 50%).</p>
-<ul>
-  <li><b>Continuous charge:</b> $\\vec{E} = \\int \\frac{k\\,dq}{r^2}\\hat{r}$. Use linear ($\\lambda$), surface ($\\sigma$), or volume ($\\rho$) charge density.</li>
-  <li><b>Gauss's law:</b> $\\oint \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$. Pick a symmetric Gaussian surface (sphere, cylinder, pillbox).</li>
-  <li><b>Results:</b> outside a sphere of charge, $E = \\frac{kQ}{r^2}$. A long line of charge: $E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$. An infinite sheet: $E = \\frac{\\sigma}{2\\varepsilon_0}$.</li>
-  <li>Inside a uniformly charged solid sphere, E grows linearly with r.</li>
-</ul>`,
-        check: { q: 'What is the electric field inside a charged hollow conducting sphere?', choices: ['$\\frac{kQ}{r^2}$', 'Zero', 'Infinite', '$\\frac{kQ}{R^2}$'], answer: 1, why: 'A Gaussian surface inside encloses no charge, so by symmetry E = 0.' },
-      },
+      // Unit 8: lessons 1-5 of docs/courses/AP_PHYSICS_C_EM.md (interactive; `gauss` keeps the old short lesson's id)
+      EM_COULOMB,
+      EM_POINT_FIELDS,
+      EM_CONTINUOUS_CHARGE,
+      EM_FLUX_GAUSS,
+      EM_GAUSS_SYMMETRY,
       {
         id: 'potential',
         title: 'Electric potential',

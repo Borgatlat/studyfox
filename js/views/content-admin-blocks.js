@@ -11,6 +11,8 @@ const pipes = (a) => (a || []).map((x) => x.join(' | ')).join('\n');
 const area = (f, v, rows = 3, ph = '') => `<textarea data-f="${f}" rows="${rows}" placeholder="${esc(ph)}">${esc(v ?? '')}</textarea>`;
 const inp = (f, v, ph = '') => `<input data-f="${f}" value="${esc(v ?? '')}" placeholder="${esc(ph)}">`;
 
+const jsonField = (b) => `<label>Raw JSON${area('json', JSON.stringify(b, null, 2), 6)}</label>`;
+
 function fields(b) {
   switch (b.type) {
     case 'text': return `<label>Text (HTML, math in $...$)${area('html', b.html, 6)}</label>`;
@@ -33,13 +35,14 @@ function fields(b) {
     case 'order': return `<label>Question${area('q', b.q, 2)}</label><label>Items in the CORRECT order (one per line; students see them shuffled)${area('lines:items', lines(b.items), 4)}</label><label>Hint${inp('hint', b.hint)}</label><label>Explanation${area('why', b.why, 2)}</label>`;
     case 'match': return `<label>Question${area('q', b.q, 2)}</label><label>Pairs, one per line: <code>left | right</code>${area('pairs:pairs', pipes(b.pairs), 4)}</label><label>Hint${inp('hint', b.hint)}</label><label>Explanation${area('why', b.why, 2)}</label>`;
     case 'reveal': return `<label>Prompt (think about this first)${area('prompt', b.prompt, 2)}</label><label>Button label${inp('label', b.label)}</label><label>Revealed text${area('html', b.html, 3)}</label>`;
-    case 'steps': return `<label>Title${inp('title', b.title)}</label><label>Steps (one per line, revealed one at a time)${area('lines:steps', lines(b.steps), 5)}</label>`;
+    // Steps with pictures are objects, so they're edited as JSON (the default below) to keep the pictures.
+    case 'steps': if (b.steps.some((x) => typeof x === 'object')) return jsonField(b); return `<label>Title${inp('title', b.title)}</label><label>Steps (one per line, revealed one at a time)${area('lines:steps', lines(b.steps), 5)}</label>`;
     case 'flip': return `<label>Cards, one per line: <code>front | back</code>${area('cards:cards', (b.cards || []).map((c) => `${c.front} | ${c.back}`).join('\n'), 4)}</label>`;
     case 'desmos': return `<label>Desmos expressions (one per line; JSON objects work too)${area('lines:expressions', lines(b.expressions), 3)}</label>`;
     case 'image': return `<label>Image URL (https)${inp('src', b.src)}</label><div class="grid2"><label>Alt text${inp('alt', b.alt)}</label><label>Caption${inp('caption', b.caption)}</label></div>`;
     case 'video': return `<label>YouTube link${inp('url', b.url, 'https://youtu.be/...')}</label><label>Caption${inp('caption', b.caption)}</label>`;
     case 'break': return `<label>Screen title (optional)${inp('title', b.title, 'Try it yourself')}</label>`;
-    default: return `<label>Raw JSON${area('json', JSON.stringify(b, null, 2), 6)}</label>`;
+    default: return jsonField(b);
   }
 }
 

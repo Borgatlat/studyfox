@@ -313,12 +313,28 @@ export function fieldLine(qs, c, k) {
   }
   return pts;
 }
-// charges: [{ x, y, q }] in figure pixels (q sets the number of lines); points: [{ x, y, label }] to mark.
+// charges: [{ x, y, q }] in figure pixels (q sets the number of lines); points: [{ x, y, label }] to mark;
+// full: also draw the lines that reach a negative charge from outside the picture, and an arrowhead on every line.
 function fieldLines(p) {
   const qs = (p.charges || [{ x: 110, y: 100, q: 1 }, { x: 210, y: 100, q: -1 }]);
   let s = '';
+  const head = (pts) => { // a small arrowhead partway along the line, pointing the way the field points
+    const i = Math.min(pts.length - 2, Math.max(8, Math.floor(pts.length * 0.5))), [x, y] = pts[i], a = Math.atan2(pts[i + 1][1] - y, pts[i + 1][0] - x);
+    const q = (d) => `${r1(x - 9 * Math.cos(a + d))},${r1(y - 9 * Math.sin(a + d))}`;
+    return `<path d="M${r1(x)},${r1(y)} L${q(0.45)} L${q(-0.45)} Z" fill="currentColor" opacity=".75"/>`;
+  };
+  if (p.full) { // trace back from each negative charge by flipping every sign; lines that end on a charge are drawn below
+    const flip = qs.map((o) => ({ ...o, q: -o.q }));
+    for (const c of flip.filter((o) => o.q > 0)) for (let k = 0; k < 8 * c.q; k++) {
+      const pts = fieldLine(flip, c, k), [ex, ey] = pts[pts.length - 1];
+      if (flip.some((o) => o.q < 0 && Math.hypot(ex - o.x, ey - o.y) < 18)) continue;
+      pts.reverse();
+      s += `<path d="${pts.map(([x, y], i) => `${i ? 'L' : 'M'}${r1(x)},${r1(y)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>${head(pts)}`;
+    }
+  }
   for (const c of qs.filter((c) => c.q > 0)) for (let k = 0; k < 8 * c.q; k++) {
     const pts = fieldLine(qs, c, k);
+    if (p.full) s += head(pts);
     s += `<path d="${pts.map(([x, y], i) => `${i ? 'L' : 'M'}${r1(x)},${r1(y)}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>`;
   }
   s += qs.map((c) => charge(c.x, c.y, c.q > 0 ? '+' : '−', 13)).join('');
@@ -334,7 +350,7 @@ function arcOne(p, cx, cy, R) {
   let s = '';
   if (p.axes) s += dash(cx - R - 20, cy, cx + R + 20, cy) + dash(cx, cy - R - 16, cx, cy + R + 16);
   s += `<path d="M${r1(x0)},${r1(y0)} A${R},${R} 0 ${deg > 180 ? 1 : 0} 0 ${r1(x1)},${r1(y1)}" fill="none" class="${neg ? 'qf-neg' : 'qf-pos'}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
-  s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>${label(cx + 8, cy + 16, p.point || 'P', { anchor: 'start', weight: 700 })}`;
+  s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="currentColor"/>${p.pieces && Math.sin(rad(mid)) > 0.5 ? label(cx + 8, cy - 8, p.point || 'P', { anchor: 'start', weight: 700 }) : label(cx + 8, cy + 16, p.point || 'P', { anchor: 'start', weight: 700 })}`;
   if (p.label) { const [lx, ly] = P(mid, R + 18); s += label(lx, ly + 4, p.label, { italic: true }); }
   if (p.R) { const [rx, ry] = P(mid + deg / 2 + (deg < 300 ? 0 : -20)); s += dash(cx, cy, rx, ry) + label((cx + rx) / 2 + 6, (cy + ry) / 2 - 4, p.R, { italic: true, anchor: 'start' }); }
   if (p.pieces) for (const d of [mid - deg / 2 + deg * 0.2, mid + deg / 2 - deg * 0.2]) {
@@ -490,7 +506,7 @@ function sphereR(p) {
   const r = p.r ?? 0.5, sc = 76 / Math.max(1, r), R = sc, rr = sc * r, cx = 150, cy = 100;
   let s = `<circle cx="${cx}" cy="${cy}" r="${r1(R)}" class="qf-pos" fill="${p.hollow ? 'none' : 'currentColor'}" opacity="${p.hollow ? 1 : 0.28}" stroke="currentColor" stroke-width="${p.hollow ? 4 : 2}"/>`;
   s += `<circle cx="${cx}" cy="${cy}" r="${r1(rr)}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>`;
-  s += line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.35 - 8, cy + R * 0.35 + 14, 'R', { italic: true, anchor: 'end' });
+  s += line(cx, cy, cx - R * 0.71, cy + R * 0.71, 1.2) + label(cx - R * 0.56 + 5, cy + R * 0.56 + 10, 'R', { italic: true, anchor: 'start' });
   s += `<circle cx="${r1(cx + rr)}" cy="${cy}" r="4" fill="currentColor"/>` + line(cx, cy, cx + rr, cy, 1.2, ' opacity=".7"') + label(cx + rr / 2, cy - 8, 'r', { italic: true }) + label(cx + rr + 10, cy + 4, 'P', { weight: 700, anchor: 'start' });
   return s;
 }
@@ -746,6 +762,27 @@ const KINDS = {
   approach, 'path-points': pathPoints, 'two-beads': twoBeads, 'wired-spheres': wiredSpheres, cavity: cavityMetal, 'metal-surface': metalSurface, 'shell-ground': shellGround,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
+
+/**
+ * The same SVG with every color written out, for places without css/sims.css or currentColor (the app's native SVG
+ * view). colors: { ink, muted, dark }. The qf-* classes mean the same colors as in css/sims.css.
+ */
+export function figurePlain(spec, colors = {}) {
+  const ink = colors.ink || '#111613', dark = !!colors.dark;
+  const C = { 'qf-pos': dark ? '#f07470' : '#d64541', 'qf-neg': dark ? '#6ea8ec' : '#2f74c0', 'qf-acc': '#c98a12', 'qf-acc2': '#8a5cc2', 'qf-acc3': '#23948a',
+    'qf-net': '#2f9e62', 'qf-mut': colors.muted || '#5b635e', 'qf-metal': dark ? '#6f7a80' : '#b4bcc1', 'qf-slab': '#d6a24a' };
+  const stack = [ink]; // the color each open element passes down, as `color` does in CSS
+  return figure(spec).replace(/<title>[^]*?<\/title>/, '').replace(/<(\/?)(\w+)([^>]*?)(\/?)>/g, (_, close, tag, attrs, self) => {
+    if (close) { stack.pop(); return `</${tag}>`; }
+    const cls = (attrs.match(/ class="([^"]*)"/)?.[1] || '').split(/\s+/);
+    const c = C[cls.find((k) => C[k])] || stack[stack.length - 1];
+    let a = attrs.replace(/ (class|font-family|role|aria-label)="[^"]*"/g, '');
+    if (cls.includes('qf-on')) a = `${a.replace(/ fill="[^"]*"/, '')} fill="#ffffff"`;
+    else if (tag === 'text' && !/ fill=/.test(a)) a += ` fill="${c}"`;
+    if (!self) stack.push(c);
+    return `<${tag}${a.replace(/currentColor/g, c)}${self}>`;
+  });
+}
 
 /** The SVG for a figure spec, or '' if the kind is unknown. */
 export function figure(spec) {

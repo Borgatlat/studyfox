@@ -16,7 +16,8 @@
 //   order    { q, items: [..in the correct order], why, hint? }    students drag or tap them into order
 //   match    { q, pairs: [[left, right], ..], why, hint? }          students pair each left item with a right item
 //   reveal   { prompt, html, label? }                                 "think first", then tap to reveal
-//   steps    { title?, steps: [html, ..] }                             a worked example shown one step at a time
+//   steps    { title?, steps: [html | { html, figure }, ..] }          a worked example shown one step at a time
+//   figure   { figure: { kind, params, alt }, caption? }               a drawn figure (js/content/em/figures.js)
 //   flip     { cards: [{ front, back }] }                             flip cards for quick recall
 //   desmos   { expressions: [..], bounds? }                           live graphing calculator
 //   image    { src, alt, caption? }
@@ -36,6 +37,7 @@ export const BLOCK_TYPES = {
   match: { label: 'Match pairs', interactive: true, template: () => ({ type: 'match', q: '', pairs: [['', ''], ['', ''], ['', '']], why: '', hint: '' }) },
   reveal: { label: 'Think, then reveal', interactive: false, template: () => ({ type: 'reveal', prompt: '', html: '', label: 'Show me' }) },
   steps: { label: 'Step-by-step example', interactive: false, template: () => ({ type: 'steps', title: 'Example', steps: ['', ''] }) },
+  figure: { label: 'Drawn figure', interactive: false, template: () => ({ type: 'figure', figure: { kind: 'field-lines', params: {}, alt: '' }, caption: '' }) },
   flip: { label: 'Flip cards', interactive: false, template: () => ({ type: 'flip', cards: [{ front: '', back: '' }, { front: '', back: '' }] }) },
   desmos: { label: 'Desmos graph', interactive: false, template: () => ({ type: 'desmos', expressions: ['y=x^2'] }) },
   image: { label: 'Image', interactive: false, template: () => ({ type: 'image', src: '', alt: '', caption: '' }) },
@@ -43,6 +45,9 @@ export const BLOCK_TYPES = {
   sim: { label: 'Physics simulation', interactive: false, template: () => ({ type: 'sim', kind: 'incline-race', params: {}, try: '' }) },
   break: { label: 'New screen', interactive: false, template: () => ({ type: 'break', title: '' }) },
 };
+
+/** One step of a `steps` block as { html, figure }; a step can be plain HTML or an object. */
+export const stepParts = (x) => (x && typeof x === 'object' ? { html: x.html || '', figure: x.figure || null } : { html: String(x ?? ''), figure: null });
 
 export const isQuestion = (b) => !!BLOCK_TYPES[b?.type]?.interactive;
 
@@ -138,6 +143,13 @@ export function validateBlock(b) {
     if (!b.q) p.push('Add the question.');
     if (!b.choices?.some((c) => c.correct)) p.push('Mark at least one choice correct.');
     if (b.choices?.some((c) => !String(c.text).trim())) p.push('Fill in every choice.');
+  }
+  if (b.type === 'figure' && !FIGURE_KINDS.includes(b.figure?.kind)) p.push('Pick a figure kind that exists.');
+  if (b.type === 'figure' && !String(b.figure?.alt || '').trim()) p.push('Describe the figure in alt text.');
+  if (b.type === 'steps') {
+    const parts = (b.steps || []).map(stepParts);
+    if (parts.some((x) => x.figure && !FIGURE_KINDS.includes(x.figure.kind))) p.push('A figure has an unknown kind.');
+    if (parts.some((x) => x.figure && !x.html.trim())) p.push('Every step needs text.');
   }
   if (b.type === 'input' && !(b.answers || []).some((a) => String(a).trim())) p.push('Add at least one accepted answer.');
   if (b.type === 'order' && (b.items || []).filter((x) => String(x).trim()).length < 2) p.push('Add at least two items.');

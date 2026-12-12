@@ -5,9 +5,9 @@ import { icon } from '../ui/icon-map.js';
 import { $, esc, tex } from '../util.js';
 import { store } from '../store.js';
 import { setting } from '../content/settings.js';
-import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId } from '../content/blocks.js';
+import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId, stepParts } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
-import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt } from '../qextra.js';
+import { figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt } from '../qextra.js';
 import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
@@ -138,8 +138,9 @@ export function mountLessonPlayer(host, opts) {
       case 'order': return orderHTML(b, s);
       case 'match': return matchHTML(b, s, i);
       case 'reveal': return `<div class="lb-reveal"><div>${tex(b.prompt || '')}</div>${s.open ? `<div class="lb-why">${tex(b.html || '')}</div>` : `<button class="btn sm" data-act="reveal">${icon('expand')} ${esc(b.label || 'Show me')}</button>`}</div>`;
-      case 'steps': return `<div class="worked lb-steps">${b.title ? `<b>${tex(b.title)}</b>` : ''}<ol>${b.steps.slice(0, s.shown).map((x) => `<li>${tex(x)}</li>`).join('')}</ol>
+      case 'steps': return `<div class="worked lb-steps">${b.title ? `<b>${tex(b.title)}</b>` : ''}<ol>${b.steps.slice(0, s.shown).map(stepParts).map((x) => `<li>${tex(x.html)}${figureHTML(x.figure)}</li>`).join('')}</ol>
         ${s.shown < b.steps.length ? `<button class="btn sm" data-act="step">Next step (${s.shown + 1} of ${b.steps.length})</button>` : ''}</div>`;
+      case 'figure': return `<div class="lb-drawn">${figureHTML(b.figure, 'qx-stem-fig')}${b.caption ? `<p class="muted small">${tex(b.caption)}</p>` : ''}</div>`;
       case 'flip': return `<div class="lb-flips">${b.cards.map((c, k) => `<button class="lb-flip${s.flipped.includes(k) ? ' on' : ''}" data-act="flip" data-v="${k}" aria-pressed="${s.flipped.includes(k)}"><span class="lb-face">${tex(s.flipped.includes(k) ? c.back : c.front)}</span><span class="muted small">${s.flipped.includes(k) ? 'Tap to flip back' : 'Tap to flip'}</span></button>`).join('')}</div>`;
       case 'desmos': return `<div class="row between wrap gap"><b>${sfIcon('desmos', 24)} Try it in Desmos</b><button class="btn sm ghost" data-act="calc-reset">Reset</button></div><div class="calc-full lesson-calc" data-calc="${i}"><div class="calc-loading">Loading Desmos…</div></div>`;
       case 'sim': return `<div class="lb-simhost" data-sim="${i}"></div>`;

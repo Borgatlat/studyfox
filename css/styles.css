@@ -1258,6 +1258,9 @@ h2, .section-title { font-weight: 700; letter-spacing: -.01em; font-size: 1.35re
 .lb-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .7rem; }
 .lb-flip { min-height: 110px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; padding: .9rem; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .4rem; text-align: center; }
 .lb-flip.on { background: var(--brand-soft); border-color: var(--brand); }
+.lb-eq { text-align: center; margin: .8rem 0; overflow-x: auto; overflow-y: hidden; }
+.lb-drawn .qx-fig { margin: 4px 0 6px; } .lb-drawn p { text-align: center; max-width: 560px; margin: 0 auto; }
+.lb-steps .qx-fig { justify-content: flex-start; margin: 8px 0 4px; } .lb-steps .qx-fig .qf { max-width: 340px; }
 .lb-fig { margin: 0; } .lb-fig img { max-width: 100%; border-radius: 12px; display: block; }
 .lb-video { position: relative; padding-top: 56.25%; border-radius: 12px; overflow: hidden; background: #000; }
 .lb-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

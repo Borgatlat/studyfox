@@ -668,3 +668,30 @@ None yet.
 - Browser check of the review page: 375 px in dark mode and desktop in light mode, with no new console errors and no
   sideways scroll. The only boxes past the right edge are KaTeX's deliberately clipped √ paths. The download button
   was not clicked.
+
+## E&M Unit 8 lessons (Prompt 12, Dec 12)
+
+- **Five interactive lessons** in `js/content/lessons/`: `em-coulomb`, `em-point-fields`, `em-continuous-charge`,
+  `em-flux-gauss`, `em-gauss-symmetry`. Each has an everyday opener, the idea in plain words, worked examples with
+  pictures, right vs. wrong, 5-7 checks, and a recap. Lessons 1, 2 and 4 include the two-charge simulation.
+- **Ids:** the old short lesson `gauss` is replaced by lesson 4 under the same id, so finished marks stay. Its exam-format
+  line moved to lesson 1. The other old lessons are unchanged.
+- **Checks from the question bank:** `node tools/em-lessons/gen-checks.mjs` writes `em-checks.js`: 20 remixes (new numbers)
+  of bank templates, as plain mcq blocks. It's generated because every page loads `courses.js`, and importing the whole
+  bank there would slow every page. Rerun it after changing a template; a test fails if it's out of date.
+- **Twins:** lessons 1, 2 and 3 include twins of reference questions. There are no reference questions for flux or
+  Gauss's law, so lessons 4 and 5 use original questions only.
+- **New block type `figure`** (`{ figure: { kind, params, alt }, caption }`), and `steps` items can be `{ html, figure }`.
+  Steps with pictures are edited as JSON in the admin editor, so the pictures aren't lost.
+- **iOS app:** the lesson player draws figures too. `figurePlain()` writes every color into the SVG, since the native view
+  has no CSS. The app still shows the plain reasons, not the big idea or Explain more. **Not run on a device.**
+- **Figure kit:** `field-lines` has `full: true` (arrowheads, and lines arriving from outside the picture). The P label on
+  arcs and the R label in the charged ball no longer overlap lines.
+- **Math:** the site and the app only read single `$`. Centered formulas are `<p class="lb-eq">$\displaystyle ...$</p>`.
+- **Tests:** `tests/em-lessons.test.js` recomputes the numbers in worked examples and typed answers, and checks figures,
+  alt text, sentence length and that the checks file is current.
+- **Browser check:** all five played from start to finish at 375 px, with no console errors and no sideways scroll; dark
+  mode spot-checked on lesson 1. The logged-in route wasn't opened (the same page component was mounted directly).
+- **Not live yet:** the live site reads courses from Supabase, so these show only where the built-in copy is used. The
+  static pages in `courses/ap-physics-c-em/` weren't regenerated (`npm run seo`); do that when the lessons go live.
+- **[CHECK] for a teacher:** the exam format line in lesson 1 (40 questions in 80 minutes, 4 free response in 100 minutes).

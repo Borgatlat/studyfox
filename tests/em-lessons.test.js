@@ -1,0 +1,119 @@
+// E&M lessons (js/content/lessons/em-*.js): the checks match the question bank, every figure draws, the writing keeps
+// the style guide's clarity rules, and every number printed in a worked example or typed answer is recomputed here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+globalThis.window ??= globalThis;
+globalThis.katex ??= { renderToString: (src) => src };
+const { getCourse } = await import('../js/content/courses.js');
+const { validateBlock, stepParts, isQuestion, gradeInput } = await import('../js/content/blocks.js');
+const { figure, figurePlain, FIGURE_KINDS } = await import('../js/content/em/figures.js');
+const { checksSource } = await import('../tools/em-lessons/gen-checks.mjs');
+
+const IDS = ['coulomb', 'point-fields', 'continuous-charge', 'gauss', 'gauss-symmetry'];
+const course = getCourse('ap-physics-c-em');
+const lessons = IDS.map((id) => course.lessons.find((l) => l.id === id));
+const figuresOf = (b) => [b.figure, ...(b.steps || []).map((s) => s?.figure)].filter(Boolean);
+
+test('unit 8 lessons come first, in order, and old lesson ids still exist', () => {
+  assert.deepEqual(course.lessons.slice(0, 5).map((l) => l.id), IDS);
+  for (const id of ['gauss', 'potential', 'conductors-equilibrium', 'conductors', 'circuits', 'magnetic', 'induction']) assert.ok(course.lessons.some((l) => l.id === id), id);
+});
+test('generated checks match the question bank (run node tools/em-lessons/gen-checks.mjs)', () => {
+  const file = readFileSync(new URL('../js/content/lessons/em-checks.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(file, checksSource());
+});
+test('each lesson has an opener, a worked example, right vs. wrong, checks with figures and a recap', () => {
+  for (const l of lessons) {
+    const b = l.blocks, n = b.filter(isQuestion).length;
+    assert.ok(n >= 4 && n <= 8, `${l.id}: ${n} checks`);
+    assert.ok(b.filter((x) => x.type === 'mcq' && x.figure).length >= 3, `${l.id}: checks with figures`);
+    for (const t of ['reveal', 'steps', 'figure', 'flip']) assert.ok(b.some((x) => x.type === t), `${l.id}: ${t}`);
+    assert.ok(b.some((x) => x.kind === 'warning' && /Wrong:|conductor/.test(x.html + x.title)), `${l.id}: right vs. wrong`);
+    assert.equal(b.filter((x) => x.type === 'break').at(-1).title, 'Recap');
+  }
+});
+test('every block is valid and every figure draws, with alt text', () => {
+  for (const l of lessons) for (const b of l.blocks) {
+    assert.deepEqual(validateBlock(b), [], `${l.id}: ${b.type}`);
+    for (const f of figuresOf(b)) {
+      const svg = figure(f);
+      assert.ok(svg && !/NaN|undefined/.test(svg), `${l.id}: ${f.kind}`);
+      assert.ok(f.alt?.length > 10, `${l.id}: ${f.kind} alt`);
+    }
+  }
+});
+test('no $$ math: the site and the app only read single $', () => {
+  for (const l of lessons) assert.ok(!JSON.stringify(l).includes('$$'), l.id);
+});
+test('lesson prose: sentences of 30 words or fewer', () => {
+  for (const l of lessons) for (const b of l.blocks) {
+    const html = [b.html, b.prompt, b.q, b.why, b.hint, b.caption, ...(b.type === 'steps' ? b.steps.map((s) => stepParts(s).html) : [])].filter(Boolean).join('</p>');
+    const text = html.replace(/\$\$[^]*?\$\$/g, ' M. ').replace(/\$[^$]*\$/g, 'M').replace(/<\/(p|li|td|th|tr)>/g, '. ').replace(/<[^>]+>/g, '');
+    for (const s of text.split(/[.?!:]\s+|\.\s*$/)) assert.ok(s.trim().split(/\s+/).length <= 30, `${l.id}: "${s.trim()}"`);
+  }
+});
+test('figurePlain writes out every color and keeps the markup balanced', () => {
+  for (const kind of FIGURE_KINDS) {
+    const s = figurePlain({ kind, params: {}, alt: 'x' }, { ink: '#ffffff', muted: '#999999', dark: true });
+    assert.ok(!/currentColor|class=|<title/.test(s), kind);
+    assert.equal((s.match(/<[a-z][^>]*(?<!\/)>/gi) || []).length, (s.match(/<\//g) || []).length, kind);
+  }
+});
+test('old step blocks (plain HTML) still read the same', () => {
+  assert.deepEqual(stepParts('<b>x</b>'), { html: '<b>x</b>', figure: null });
+  assert.deepEqual(validateBlock({ type: 'steps', steps: ['a', 'b'] }), []);
+  assert.ok(validateBlock({ type: 'steps', steps: [{ html: 'a', figure: { kind: 'nope' } }] }).length);
+  assert.ok(validateBlock({ type: 'figure', figure: { kind: 'arc', params: {}, alt: '' } }).length);
+});
+
+// ---- numbers ---------------------------------------------------------------------------------------------------
+const k = 8.99e9, e0 = 8.85e-12, PI = Math.PI;
+const all = (id) => JSON.stringify(lessons[IDS.indexOf(id)].blocks).replace(/\\\\/g, '\\');
+/** The lesson prints `text`, and the recomputed value agrees with the printed number to the digits shown. */
+function printed(id, text, shown, value, rel = 0.01) {
+  assert.ok(all(id).includes(text), `${id} should print "${text}"`);
+  assert.ok(Math.abs(value - shown) <= Math.abs(shown) * rel, `${id}: ${text}: recomputed ${value}`);
+}
+const typed = (id) => lessons[IDS.indexOf(id)].blocks.find((b) => b.type === 'input');
+const accepts = (id, v) => assert.ok(gradeInput(typed(id), String(+v.toPrecision(4))).ok, `${id}: typed answer ${v}`);
+const slip = (id, v) => { const r = gradeInput(typed(id), String(+v.toPrecision(3))); assert.ok(!r.ok && r.why, `${id}: slip ${v} should be recognized`); };
+
+test('lesson 1 numbers', () => {
+  const F = (a, b, r) => (k * a * b * 1e-12) / r ** 2;
+  printed('coulomb', '= \\frac{0.0539}{0.0900} = 0.60$ N', 0.6, F(3, 2, 0.3));
+  const f1 = F(2, 3, 0.3), f2 = F(2, 4, 0.4);
+  printed('coulomb', '= 0.60$ N. Opposite', 0.6, f1); printed('coulomb', '= 0.45$ N. Like', 0.45, f2);
+  printed('coulomb', '= 0.75$ N', 0.75, Math.hypot(f1, f2)); printed('coulomb', '\\theta = 37°', 37, (Math.atan2(f2, f1) * 180) / PI);
+  accepts('coulomb', F(5, 2, 0.15)); slip('coulomb', 2); slip('coulomb', 8);
+  assert.ok(gradeInput(typed('coulomb'), '0.6').why, 'unsquared distance'); assert.ok(Math.abs((k * 10e-12) / 0.15 - 0.6) < 0.01);
+});
+test('lesson 2 numbers', () => {
+  accepts('point-fields', (k * 2e-9) / 0.09); slip('point-fields', -200);
+  const s = 0.2; // zero spot, measured past the −4.0 nC charge
+  printed('point-fields', '= 899$ N/C to the right', 899, (k * 9e-9) / (0.1 + s) ** 2, 0.001);
+  printed('point-fields', '= 899$ N/C to the left', 899, (k * 4e-9) / s ** 2, 0.001);
+});
+test('lesson 3 numbers', () => {
+  const rod = (Q, a, L, n = 20000) => { let E = 0; for (let i = 0; i < n; i++) { const x = a + ((i + 0.5) * L) / n; E += (k * (Q / n)) / x ** 2; } return E; }; // adds up pieces, not the formula
+  accepts('continuous-charge', rod(2e-9, 0.1, 0.1)); slip('continuous-charge', 1800); slip('continuous-charge', (k * 2e-9) / 0.15 ** 2);
+  let E = 0; const n = 20000, Q = 3e-9, r = 0.05;
+  for (let i = 0; i < n; i++) E += ((k * (Q / n)) / r ** 2) * Math.sin(((i + 0.5) * PI) / n);
+  printed('continuous-charge', '= 6.9\\times10^3$ N/C', 6900, E); printed('continuous-charge', '= 1.91\\times10^{-8}$ C/m', 1.91e-8, Q / (PI * r));
+  printed('continuous-charge', '= 1.08\\times10^4$ N/C', 1.08e4, (k * Q) / r ** 2);
+  // Ring: add up the axis parts of the pieces' fields and compare with the formula the lesson gives.
+  const x = 0.7, d2 = x * x + 1; assert.ok(Math.abs((1 / d2) * (x / Math.sqrt(d2)) - x / d2 ** 1.5) < 1e-12);
+});
+test('lesson 4 numbers', () => {
+  const cos = (d) => Math.cos((d * PI) / 180);
+  printed('gauss', '\\cos 30° = 87$', 87, 200 * 0.5 * cos(30)); printed('gauss', '\\cos 60° = 50$', 50, 200 * 0.5 * cos(60));
+  let phi = 0; for (let i = 0; i < 1000; i++) phi += 40 * ((i + 0.5) * 0.0005) * 0.2 * 0.0005;
+  printed('gauss', '(0.50)^2 = 1.0$', 1, phi);
+  accepts('gauss', 4e-9 / e0); for (const q of [9, 8, 6]) slip('gauss', (q * 1e-9) / e0);
+});
+test('lesson 5 numbers', () => {
+  printed('gauss-symmetry', '= 7.2\\times10^2$ N/C', 720, (2 * k * 4e-9) / 0.1);
+  accepts('gauss-symmetry', 17.7e-9 / (2 * e0)); slip('gauss-symmetry', 17.7e-9 / e0);
+  // ρ = c/r: add up shells and check the field is c/(2ε₀) at two radii.
+  for (const r of [0.2, 0.9]) { let q = 0; const n = 5000; for (let i = 0; i < n; i++) { const s = ((i + 0.5) * r) / n; q += (1 / s) * 4 * PI * s * s * (r / n); } assert.ok(Math.abs(q / (4 * PI * r * r * e0) - 1 / (2 * e0)) < 1e-3 / e0); }
+});
