@@ -794,7 +794,7 @@ is built to be safe for them.
 
 - **11 original E&M free-response questions** in `js/content/em/frq.js`, one per lesson in Units 8-10, covering all four types on the
   AP Physics C exam (mathematical routines, translation between representations, experimental design, qualitative/quantitative).
-  114 points in all. Every point has the line of work that earns it, and every part has a common mistake.
+  112 points in all. Every point has the line of work that earns it, and every part has a common mistake.
 - **`js/ui/frq.js`** shows one: type or work on paper, check a part, tick the points you earned. Students score themselves; no AI.
   Work is saved in `lessonState['frq/<id>']`, so it syncs like lesson progress.
 - **In lessons:** an optional last screen, block `{ type: 'frq', id }`. It isn't in the lesson score and never blocks Finish.
