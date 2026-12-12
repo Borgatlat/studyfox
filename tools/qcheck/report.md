@@ -1,9 +1,9 @@
 # Question check report
 
-`node tools/qcheck/run.mjs `. 93 templates, each checked as its gold version plus 40 remixes.
+`node tools/qcheck/run.mjs `. 103 templates, each checked as its gold version plus 40 remixes.
 Copying was checked against the private reference questions (only percentages are shown here).
 
-**All 93 pass.**
+**All 103 pass.**
 
 | Template | Concept | Gold | Remixes ok | Different remixes | Answer positions | Overlap with reference |
 |---|---|---|---|---|---|---|
@@ -100,6 +100,16 @@ Copying was checked against the private reference questions (only percentages ar
 | em-l10-branch | Charge on one capacitor in a circuit | ok | 40/40 | 6 | 2 | not checked |
 | em-l10-breakdown | The most energy a capacitor can hold | ok | 40/40 | 16 | 2 | not checked |
 | em-l10-opposite | Joining two charged capacitors backward | ok | 40/40 | 11 | 2 | not checked |
+| em-l6-closest | How close a moving charge can get | ok | 40/40 | 6 | 2 | not checked |
+| em-l6-path | Work along a path with a detour | ok | 40/40 | 34 | 3 | not checked |
+| em-l6-zero-v | Where the potential is zero | ok | 40/40 | 20 | 2 | not checked |
+| em-l6-third | Work to bring in one more charge | ok | 40/40 | 35 | 4 | not checked |
+| em-l6-two-release | Two free charges flying apart | ok | 40/40 | 8 | 2 | not checked |
+| em-l8-unequal | Sharing charge between different spheres | ok | 40/40 | 8 | 2 | not checked |
+| em-l8-sharp | Where the field is strongest on metal | ok | 40/40 | 8 | 2 | not checked |
+| em-l8-cavity | Charge on a metal object with a cavity | ok | 40/40 | 17 | 3 | not checked |
+| em-l8-near-metal | Field just outside a metal surface | ok | 40/40 | 10 | 2 | not checked |
+| em-l8-shell-ground | A charged sphere inside a metal shell | ok | 40/40 | 36 | 4 | not checked |
 
 What is checked: 4–5 different choices; solve() matches only the marked answer; every wrong choice equals what its
 mistake gives (traps()); a reason and "Explain more" on every choice; a known mistake on every wrong choice; at least

@@ -67,3 +67,11 @@
   - Lesson 10: energy left after sharing charge, what changes when a dielectric goes in, charge on one branch, most energy before a spark, two charged capacitors joined backward.
 - New figure kinds: corner-charges, deflect, mid-charges, drop, qv-graph, cable-radii, metal-gap. `cap-circuit` can mark + and − on each plate (`marks`).
 - Questions per lesson: 1: 11, 2: 10, 3: 9, 4: 8, 5: 8, 6: 9, 7: 9, 8: 7, 9: 11, 10: 11 (93 in all).
+
+## E&M lesson 6 and 8 questions
+- `js/content/em/lessons-6-8.js` adds 10 original questions (not twins), so every lesson now has both twins or earlier questions and new ones:
+  - Lesson 6: closest approach to a fixed charge, work along a path with a detour, where the potential is zero, work to bring in a third charge, two free beads flying apart.
+  - Lesson 8: charge split between joined spheres of different sizes, where the field is strongest, charge on metal with a cavity, field just outside metal, a charged sphere inside a shell (grounded or not).
+- New figure kinds: approach, path-points, two-beads, wired-spheres, cavity, metal-surface, shell-ground.
+- Fixed: `bar-compare` showed a "bead 1 / bead 2" legend even for single-part bars. It now shows only for stacked bars.
+- Questions per lesson: 1: 11, 2: 10, 3: 9, 4: 8, 5: 8, 6: 14, 7: 9, 8: 12, 9: 11, 10: 11 (103 in all).

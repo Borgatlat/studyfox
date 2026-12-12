@@ -12,7 +12,7 @@ every wrong choice (from `js/content/em/mistakes.js`) so a student's misses buil
 steps with a plain title and a figure on each one; a one-line plain reason on every choice; 2 or 3 common mistakes; Explain more; and a **Remix** that makes a fresh version
 with new numbers or a new situation, checked the same way.
 
-**Check results:** 93 of 93 templates pass, gold and 40 remixes each.
+**Check results:** 103 of 103 templates pass, gold and 40 remixes each.
 
 ---
 
@@ -10038,6 +10038,1079 @@ A. $6$ V ✓
 B. $8$ V
 C. $9$ V
 D. $10$ V
+
+
+</details>
+
+---
+
+## em-l6-closest: How close a moving charge can get
+
+Unit 9 · difficulty 2 · format: number · 6 different remixes in 40 tries
+
+**Figure** (`approach`): A small positive bead q far away moves straight toward a fixed positive charge Q.
+
+A charge $Q = +5\ \mu\text{C}$ is fixed in place. A small bead with charge $q = +2\ \mu\text{C}$ is shot straight at it from very far away with $0.3$ J of kinetic energy, as shown. How close does the bead get? Ignore gravity. ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0.3$ m ✓
+B. $0.548$ m
+C. $0.6$ m
+D. $3.33$ m
+
+**Hint:** What is the bead's speed at the closest point? Where did its energy go?
+
+**The big idea:** A charge heading toward a like charge slows down. It stops where all its energy of motion has become stored energy.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Roll a ball up a hill. It slows and stops. The faster you roll it, the higher it gets. Here the hill is the push from the other charge.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. At the closest point the bead stops, so all its energy of motion is now stored.** Right. All of the kinetic energy becomes potential energy: $K = \frac{kQq}{r}$. So $r = \frac{kQq}{K} = \frac{(9.0 \times 10^9)(5 \times 10^{-6})(2 \times 10^{-6})}{0.3} = 0.3$ m.
+  <details><summary>Explain more</summary>
+
+  After it stops, the push sends it back out. Very far away it has all of its starting energy again.
+
+  </details>
+- **B. This uses one over distance squared, which belongs to force, not to energy.** This solves $K = \frac{kQq}{r^2}$. That bottom belongs to the force. Potential energy has a plain $r$, so no square root is needed: $r = 0.3$ m. *Mistake: Using the force rule for energy.*
+  <details><summary>Explain more</summary>
+
+  Check the units. A force times a distance is an energy, so the energy formula has one less r on the bottom.
+
+  </details>
+- **C. The kinetic energy is already given, so it needs no extra half.** This takes half of $0.3$ J. The half is part of $\frac{1}{2}mv^2$, and that whole thing is already $0.3$ J. So $r = \frac{kQq}{K} = 0.3$ m. *Mistake: Adding an extra half.*
+  <details><summary>Explain more</summary>
+
+  Two charges share one amount of stored energy. Do not halve it or double it.
+
+  </details>
+- **D. This fraction is upside down; more energy should bring it closer.** This is $\frac{K}{kQq}$. Test it: a faster bead should get closer, so $K$ belongs on the bottom. That gives $r = 0.3$ m. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Before you trust a formula, change one thing in your head and see if the answer moves the right way.
+
+  </details>
+
+**Step by step**
+
+1. **Look at the start.** Very far away there is no stored energy. All of it is kinetic: $K = 0.3$ J.
+   *Figure (`approach`):* A small positive bead q far away moves straight toward a fixed positive charge Q.
+2. **Look at the closest point.** The bead stops for a moment, so its kinetic energy is zero. All of the energy is stored: $U = \frac{kQq}{r}$.
+   *Figure (`bar-compare`):* The energy of motion at the start equals the stored energy at the closest point.
+3. **Set them equal.** $r = \frac{kQq}{K} = \frac{(9.0 \times 10^9)(5 \times 10^{-6})(2 \times 10^{-6})}{0.3} = 0.3$ m.
+
+**Common mistakes**
+
+> **Energy has one r.** Only the force has r².
+>
+> **The half is already inside K.** Do not add another.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Acceleration from a force.** *Simply:* Push a shopping cart and a car equally hard. The light cart speeds up much more. Acceleration depends on the push and on the mass. *In physics:* Newton's second law: $a = \frac{F}{m}$. In a field, $F = qE$, so $a = \frac{qE}{m}$.
+
+**Going deeper**
+
+Why not use constant acceleration: the push grows as the bead gets closer, so those formulas do not apply. Energy skips that problem. **Limiting case:** double the kinetic energy and it gets twice as close. **Units check:** (N·m²/C²)(C²)/J = m.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A charge $Q = +5\ \mu\text{C}$ is fixed in place. A small bead with charge $q = +2\ \mu\text{C}$ is shot straight at it from very far away with $0.3$ J of kinetic energy, as shown. How close does the bead get? Ignore gravity. ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0.3$ m ✓
+B. $0.548$ m
+C. $0.6$ m
+D. $3.33$ m
+
+
+**Remix B**
+
+A charge $Q = +5\ \mu\text{C}$ is fixed in place. A small bead with charge $q = +2\ \mu\text{C}$ is shot straight at it from very far away with $0.3$ J of kinetic energy, as shown. How close does the bead get? Ignore gravity. ($k = 9.0 \times 10^9\ \text{N·m}^2/\text{C}^2$)
+
+A. $0.3$ m ✓
+B. $0.548$ m
+C. $0.6$ m
+D. $3.33$ m
+
+
+</details>
+
+---
+
+## em-l6-path: Work along a path with a detour
+
+Unit 9 · difficulty 2 · format: number with sign · 34 different remixes in 40 tries
+
+**Figure** (`path-points`): Three points with their potentials: A at 50 volts, C at 90 volts and B at 20 volts. A path goes from A to C and then to B.
+
+A bead with charge $q = +2\ \mu\text{C}$ is moved from point A to point C, and then from C to point B, as shown. The potentials are $V_A = 50$ V, $V_C = 90$ V and $V_B = 20$ V. How much work does the electric field do on the bead over the whole trip?
+
+A. $-60\ \mu\text{J}$
+B. $+60\ \mu\text{J}$ ✓
+C. $+140\ \mu\text{J}$
+D. $+220\ \mu\text{J}$
+
+**Hint:** Does it matter that the bead went through C?
+
+**The big idea:** The work done by the electric field depends only on the starting point and the ending point, not on the path.
+
+<details><summary>Explain it like I'm 10</summary>
+
+You start on floor five and end on floor two. You may visit floor nine on the way. You still end up three floors lower.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The size is right, but this is the work done by an outside push.** This is $q(V_B - V_A)$, the change in potential energy. The field's own work is the opposite of that: $q(V_A - V_B) = +60\ \mu\text{J}$. *Mistake: Mixing up who does the work.*
+  <details><summary>Explain more</summary>
+
+  When the field does positive work, stored energy goes down. Think of gravity pulling a ball downhill.
+
+  </details>
+- **B. Only the start and the end matter, not the route between them.** Right. $W = q(V_A - V_B) = (2\ \mu\text{C})(50 - 20)$ V, which is $+60\ \mu\text{J}$. The stop at C does not change this.
+  <details><summary>Explain more</summary>
+
+  What you gain going to C, you give back coming from C. It is like climbing a hill on the way to a valley.
+
+  </details>
+- **C. This counts only the last part of the trip, from C to B.** This is the work from C to B alone. The trip starts at A, so the first part counts too. From A to B the total is $+60\ \mu\text{J}$. *Mistake: Counting only part of the trip.*
+  <details><summary>Explain more</summary>
+
+  Add the two parts and C drops out: (A − C) + (C − B) is just A − B.
+
+  </details>
+- **D. This adds the sizes of both parts, but their signs matter.** This adds $|V_A - V_C|$ and $|V_C - V_B|$, as if every change counted as plus. The field can help on one part and fight on the other. With signs, the total is $+60\ \mu\text{J}$. *Mistake: Thinking a longer path means more work.*
+  <details><summary>Explain more</summary>
+
+  A longer route does not cost more here. That is different from friction, which always takes energy away.
+
+  </details>
+
+**Step by step**
+
+1. **Write the work for each part.** A to C: $2(50 - 90) = -80\ \mu\text{J}$. C to B: $2(90 - 20) = 140\ \mu\text{J}$.
+   *Figure (`path-points`):* Three points with their potentials: A at 50 volts, C at 90 volts and B at 20 volts. A path goes from A to C and then to B.
+2. **Add the two parts.** The C terms cancel: $-80 + (140) = 60\ \mu\text{J}$.
+   *Figure (`path-points`):* Three points with their potentials: A at 50 volts, C at 90 volts and B at 20 volts. A path goes from A to C and then to B.
+3. **Check with the shortcut.** Straight from A to B: $W = q(V_A - V_B) = 2(50 - 20) = 60\ \mu\text{J}$. It matches.
+   *Figure (`path-points`):* Three points with their potentials: A at 50 volts, C at 90 volts and B at 20 volts. A path goes from A to C and then to B.
+
+**Common mistakes**
+
+> **The route does not matter.** Use only the two ends.
+>
+> **Field or outside push?** They do opposite amounts of work.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+
+**Going deeper**
+
+Why the route drops out: each point has just one value of potential, so only the difference between the ends is left. **Limiting case:** a round trip back to A takes zero work in total. **Units check:** (μC)(V) = μJ.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A bead with charge $q = +2\ \mu\text{C}$ is moved from point A to point C, and then from C to point B, as shown. The potentials are $V_A = 50$ V, $V_C = 100$ V and $V_B = 70$ V. How much work does the electric field do on the bead over the whole trip?
+
+A. $-40\ \mu\text{J}$ ✓
+B. $+40\ \mu\text{J}$
+C. $+60\ \mu\text{J}$
+D. $+160\ \mu\text{J}$
+
+
+**Remix B**
+
+A bead with charge $q = +2\ \mu\text{C}$ is moved from point A to point C, and then from C to point B, as shown. The potentials are $V_A = 50$ V, $V_C = 90$ V and $V_B = 20$ V. How much work does the electric field do on the bead over the whole trip?
+
+A. $-60\ \mu\text{J}$
+B. $+60\ \mu\text{J}$ ✓
+C. $+140\ \mu\text{J}$
+D. $+220\ \mu\text{J}$
+
+
+</details>
+
+---
+
+## em-l6-zero-v: Where the potential is zero
+
+Unit 9 · difficulty 3 · format: number · 20 different remixes in 40 tries
+
+**Figure** (`charges-shape`): A charge +4q on the left and a charge −q on the right, 30 cm apart.
+
+A charge $+4q$ and a charge $-q$ are fixed $30$ cm apart, as shown. At one point on the line between them, the electric potential is zero. How far is that point from the positive charge? Take the potential as zero far away.
+
+A. $6$ cm
+B. $15$ cm
+C. $20$ cm
+D. $24$ cm ✓
+
+**Hint:** Potential is kq/r, with the sign of the charge. When do two of them add to zero?
+
+**The big idea:** Potential is a number with a sign. Near opposite charges, the plus and minus parts can cancel at a point.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A heater and an ice block sit in a room. Somewhere between them it feels just right. That spot is closer to the weaker one.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the distance from the other charge.** The zero point is 6 cm from the negative charge. The question asks for the distance from the positive charge, which is $30 - 6 = 24$ cm. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check which charge is closer. The point must be nearer to the smaller one.
+
+  </details>
+- **B. Halfway works only when the two charges are the same size.** At the midpoint both distances are 15 cm, so the larger charge wins and the potential is not zero. The point must shift toward the smaller charge, to $x = 24$ cm. *Mistake: Ignoring different distances.*
+  <details><summary>Explain more</summary>
+
+  Put the midpoint into the formula and see. The two parts do not cancel there.
+
+  </details>
+- **C. This uses distance squared, which is for fields, not for potential.** This sets $\frac{4}{x^2} = \frac{1}{(30 - x)^2}$, the rule for field sizes. Potential has a plain $x$ on the bottom, which gives 24 cm. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  The field is not zero at the right point, either. Between opposite charges both fields point the same way.
+
+  </details>
+- **D. The plus and minus parts must be the same size, so charge over distance must match.** Right. The potentials cancel where $\frac{4q}{x} = \frac{q}{30 - x}$. That gives $x = \frac{4}{5}(30) = 24$ cm.
+  <details><summary>Explain more</summary>
+
+  The point sits closer to the smaller charge. Being nearby makes up for being small.
+
+  </details>
+
+**Step by step**
+
+1. **Write the total potential.** At a distance $x$ from the positive charge, $V = \frac{k(4q)}{x} - \frac{k(q)}{30 - x}$.
+   *Figure (`charges-shape`):* A charge +4q on the left and a charge −q on the right, 30 cm apart.
+2. **Set it to zero.** $\frac{4}{x} = \frac{1}{30 - x}$, so $4(30 - x) = x$.
+   *Figure (`charges-shape`):* A charge +4q on the left and a charge −q on the right, 30 cm apart.
+3. **Solve for the distance.** $x = \frac{(4)(30)}{4 + 1} = 24$ cm.
+   *Figure (`charges-shape`):* The point Z where the potential is zero, 24 cm from the positive charge.
+
+**Common mistakes**
+
+> **Potential has r, not r².** Keep the two rules apart.
+>
+> **The middle is not special.** The charges are different sizes.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+
+**Going deeper**
+
+A charge placed at that point has no potential energy, but it still feels a push, because the field there is not zero. **Limiting case:** for equal sizes the point moves to the middle. **Units check:** cm in, cm out.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A charge $+4q$ and a charge $-q$ are fixed $30$ cm apart, as shown. At one point on the line between them, the electric potential is zero. How far is that point from the positive charge? Take the potential as zero far away.
+
+A. $6$ cm
+B. $15$ cm
+C. $20$ cm
+D. $24$ cm ✓
+
+
+**Remix B**
+
+A charge $+4q$ and a charge $-q$ are fixed $30$ cm apart, as shown. At one point on the line between them, the electric potential is zero. How far is that point from the positive charge? Take the potential as zero far away.
+
+A. $6$ cm
+B. $15$ cm
+C. $20$ cm
+D. $24$ cm ✓
+
+
+</details>
+
+---
+
+## em-l6-third: Work to bring in one more charge
+
+Unit 9 · difficulty 3 · format: symbolic with sign · 35 different remixes in 40 tries
+
+**Figure** (`charges-shape`): Charges +2q and +q at the bottom corners of an equilateral triangle with side s, and +3q at the top corner.
+
+Two charges, $+2q$ and $+q$, are held at the bottom corners of an equilateral triangle with sides $s$. A charge $+3q$ is brought slowly from very far away to the top corner, as shown, and held at rest. How much work does the outside push do on it?
+
+A. $-9\frac{kq^2}{s}$
+B. $6\frac{kq^2}{s}$
+C. $9\frac{kq^2}{s}$ ✓
+D. $11\frac{kq^2}{s}$
+
+**Hint:** Which pairs of charges are new?
+
+**The big idea:** To bring in one more charge, you supply only the energy of the new pairs it makes.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two kids are already in a room. A third walks in and shakes hands with each one. That is two new handshakes. The old one does not count.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The size is right, but this is the work done by the electric force.** The outside push and the electric force do opposite amounts of work when the charge starts and ends at rest. The outside work is the change in stored energy: $9\frac{kq^2}{s}$. *Mistake: Mixing up who does the work.*
+  <details><summary>Explain more</summary>
+
+  Like lifting a book: your hand does positive work while gravity does negative work.
+
+  </details>
+- **B. This counts only one of the two charges already there.** This uses only the pair with $+2q$. The charge $+q$ is also a distance $s$ away, so it forms a pair as well. Both together give $9\frac{kq^2}{s}$. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Count the lines you can draw from the new charge to the others. There is one pair for each line.
+
+  </details>
+- **C. The work equals the energy of the new pairs, the ones that include the new charge.** Right. The new charge forms two pairs: $\frac{k(+3q)(+2q)}{s} + \frac{k(+3q)(+q)}{s}$. With signs, that adds to $9\frac{kq^2}{s}$.
+  <details><summary>Explain more</summary>
+
+  The answer is positive, so the hand has to push against the repulsion overall.
+
+  </details>
+- **D. This also counts the pair that was already there before.** This adds $\frac{k(+2q)(+q)}{s}$, the energy between the two bottom charges. They were in place before the move and did not change, so no new work goes into that pair. The work is $9\frac{kq^2}{s}$. *Mistake: Counting a pair that did not change.*
+  <details><summary>Explain more</summary>
+
+  That number is the total energy of all three charges. The question asks only about the last step.
+
+  </details>
+
+**Step by step**
+
+1. **Find the new pairs.** The new charge $+3q$ pairs with $+2q$ and with $+q$. Each pair is a distance $s$ apart.
+   *Figure (`charges-shape`):* Charges +2q and +q at the bottom corners of an equilateral triangle with side s, and +3q at the top corner.
+2. **Add their energies.** $W = \frac{k(+3q)(+2q)}{s} + \frac{k(+3q)(+q)}{s}$.
+   *Figure (`charges-shape`):* Charges +2q and +q at the bottom corners of an equilateral triangle with side s, and +3q at the top corner.
+3. **Keep the signs.** The pairs give $6$ and $3$ in units of $\frac{kq^2}{s}$, so the total is $9\frac{kq^2}{s}$.
+
+**Common mistakes**
+
+> **Leave out the old pair.** It was there before.
+>
+> **Outside push, not electric force.** Their signs are opposite.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+
+**Going deeper**
+
+Another way: find the potential at the empty corner, $V = \frac{k(+2q)}{s} + \frac{k(+q)}{s}$, and multiply it by the new charge. **Limiting case:** if the two old charges were equal and opposite, the work would be zero. **Units check:** (N·m²/C²)(C²)/m = J.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two charges, $+q$ and $+q$, are held at the bottom corners of an equilateral triangle with sides $s$. A charge $-2q$ is brought slowly from very far away to the top corner, as shown, and held at rest. How much work does the outside push do on it?
+
+A. $-4\frac{kq^2}{s}$ ✓
+B. $-3\frac{kq^2}{s}$
+C. $-2\frac{kq^2}{s}$
+D. $4\frac{kq^2}{s}$
+
+
+**Remix B**
+
+Two charges, $+2q$ and $+2q$, are held at the bottom corners of an equilateral triangle with sides $s$. A charge $+2q$ is brought slowly from very far away to the top corner, as shown, and held at rest. How much work does the outside push do on it?
+
+A. $-8\frac{kq^2}{s}$
+B. $4\frac{kq^2}{s}$
+C. $8\frac{kq^2}{s}$ ✓
+D. $12\frac{kq^2}{s}$
+
+
+</details>
+
+---
+
+## em-l6-two-release: Two free charges flying apart
+
+Unit 9 · difficulty 3 · format: symbolic · 8 different remixes in 40 tries
+
+**Figure** (`two-beads`): Two positive beads side by side. The left one has mass m and the right one has mass 3m.
+
+Two positively charged beads with masses $m$ and $3m$ are held at rest close together, as shown. They store electric potential energy $U_0$. Both are released at the same time and fly far apart. What is the final kinetic energy of the lighter bead? Ignore gravity and friction.
+
+A. $\frac{1}{4}U_0$
+B. $\frac{1}{2}U_0$
+C. $\frac{3}{4}U_0$ ✓
+D. $U_0$
+
+**Hint:** The total momentum starts at zero and stays zero.
+
+**The big idea:** Stored energy turns into motion for both beads. Equal momentum means the lighter bead gets the bigger share.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A big kid and a small kid on ice push off each other. Both slide back. The small kid goes much faster and has more energy.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the share of the heavy bead.** The shares are 3 for the light bead and 1 for the heavy one, out of 4. This gives the heavy bead's share. The light bead has $\frac{3}{4}U_0$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Remember the cannon: the heavier thing barely moves, so it holds less energy of motion.
+
+  </details>
+- **B. The forces are equal, but the energy is not shared equally.** The pushes are equal at every moment, so the momenta are equal. But the light bead travels farther during the push, so more work is done on it. The light bead has $\frac{3}{4}U_0$. *Mistake: Splitting the energy equally.*
+  <details><summary>Explain more</summary>
+
+  Equal halves would be right only if the two masses were the same.
+
+  </details>
+- **C. They get equal and opposite momentum, so the lighter bead takes more of the energy.** Right. Their momenta match, so the light bead moves 3 times as fast. With $K = \frac{p^2}{2m}$, the light bead gets 3 shares and the heavy bead gets 1. The light bead has $\frac{3}{4}U_0$.
+  <details><summary>Explain more</summary>
+
+  It is like a cannon and its ball. Both get the same push, but the ball carries away nearly all of the energy.
+
+  </details>
+- **D. This gives one bead all the energy, but both beads are free to move.** All of $U_0$ would go to one bead if the other were held in place. Here both fly off, so they split it. The light bead has $\frac{3}{4}U_0$. *Mistake: Giving all the energy to one object.*
+  <details><summary>Explain more</summary>
+
+  Look for the word fixed. If nothing is fixed, everything that can move takes a share.
+
+  </details>
+
+**Step by step**
+
+1. **Use energy.** All the stored energy becomes motion: $K_1 + K_2 = U_0$.
+   *Figure (`two-beads`):* Two positive beads side by side. The left one has mass m and the right one has mass 3m.
+2. **Use momentum.** The total stays zero, so the two momenta have the same size $p$: $mv_1 = 3mv_2$.
+   *Figure (`two-beads`):* Two positive beads side by side. The left one has mass m and the right one has mass 3m.
+3. **Split the energy.** Since $K = \frac{p^2}{2(\text{mass})}$, $K_1 = 3K_2$. So the light bead gets $\frac{3}{4}U_0$ and the heavy bead gets $\frac{1}{4}U_0$.
+
+**Common mistakes**
+
+> **Equal pushes, not equal energy.** The lighter bead gets more.
+>
+> **Both beads are free.** Each takes a share.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential energy.** *Simply:* Energy that is stored, waiting to be used, like a stretched rubber band. Push two matching charges together and you store energy. Let go and they fly apart. *In physics:* For two point charges, $U_E = \frac{kq_1q_2}{r}$, taking $U_E = 0$ when they are very far apart. Positive for like charges, negative for unlike.
+- **Kinetic energy.** *Simply:* Kinetic energy is the energy of moving. A faster or heavier thing has more of it, which is why a fast baseball hurts more than a slow one. *In physics:* Kinetic energy is $K = \tfrac{1}{2}mv^2$. When only electric forces act, $\Delta K = -\Delta U = -q\Delta V$: what the charge loses in potential energy it gains in kinetic energy.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+- **Force.** *Simply:* A force is a push or a pull. It always points some way. *In physics:* A force has a size (in newtons, N) and a direction, so forces add like arrows.
+- **Work.** *Simply:* Work is energy you put in by pushing something the way it moves. Push against the way it moves and the work is negative: you take energy out. *In physics:* $W = Fd\cos\theta$. When something moves slowly, the work done on it goes into stored energy: $W_{ext} = \Delta U$.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+
+**Going deeper**
+
+The amounts of charge do not matter here, even if they differ, because the two forces are always equal and opposite. **Limiting case:** if the heavy bead were very heavy, it would hardly move and the light one would get nearly all the energy. **Units check:** each answer is a fraction of $U_0$, so it is in joules.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two positively charged beads with masses $m$ and $2m$ are held at rest close together, as shown. They store electric potential energy $U_0$. Both are released at the same time and fly far apart. What is the final kinetic energy of the lighter bead? Ignore gravity and friction.
+
+A. $\frac{1}{3}U_0$
+B. $\frac{1}{2}U_0$
+C. $\frac{2}{3}U_0$ ✓
+D. $U_0$
+
+
+**Remix B**
+
+Two positively charged beads with masses $m$ and $2m$ are held at rest close together, as shown. They store electric potential energy $U_0$. Both are released at the same time and fly far apart. What is the final kinetic energy of the lighter bead? Ignore gravity and friction.
+
+A. $\frac{1}{3}U_0$
+B. $\frac{1}{2}U_0$
+C. $\frac{2}{3}U_0$ ✓
+D. $U_0$
+
+
+</details>
+
+---
+
+## em-l8-unequal: Sharing charge between different spheres
+
+Unit 10 · difficulty 3 · format: symbolic · 8 different remixes in 40 tries
+
+**Figure** (`wired-spheres`): Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. A total charge $Q$ is placed on them. How much charge ends up on the left sphere?
+
+A. $\frac{1}{5}Q$
+B. $\frac{1}{3}Q$ ✓
+C. $\frac{1}{2}Q$
+D. $\frac{2}{3}Q$
+
+**Hint:** What must be the same for two pieces of metal joined by a wire?
+
+**The big idea:** Joined metal objects end up at the same potential. For spheres, that means the charge splits in step with the radius.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Join a thin glass and a wide glass with a straw. Water moves until the levels match. The wide glass ends up with more water.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This spreads the charge evenly over the surfaces, but the potential is what must match.** This shares the charge by surface area, which goes as radius squared. The rule for joined metal is equal potential, $\frac{kQ}{r}$, and that goes as plain radius. The left sphere gets $\frac{1}{3}Q$. *Mistake: Sharing charge by surface area.*
+  <details><summary>Explain more</summary>
+
+  The charge is in fact packed more tightly on the smaller sphere. That is why sharp points spark.
+
+  </details>
+- **B. Charge flows until both spheres are at the same potential, so it splits by radius.** Right. Joined metal has one potential: $\frac{kQ_1}{R} = \frac{kQ_2}{2R}$. So the charge splits like the radii, 1 to 2, and the sphere on the left gets $\frac{1}{3}Q$.
+  <details><summary>Explain more</summary>
+
+  A bigger sphere can hold more charge at the same potential. It has more capacitance.
+
+  </details>
+- **C. Equal halves happen only when the spheres are the same size.** With $\frac{Q}{2}$ on each, the smaller sphere would be at a higher potential, and charge would keep flowing. It stops when the potentials match, with $\frac{1}{3}Q$ on the left sphere. *Mistake: Halving instead of sharing.*
+  <details><summary>Explain more</summary>
+
+  Two tanks joined by a pipe end at the same water level, not with the same amount of water.
+
+  </details>
+- **D. This is the share of the other sphere.** This gives the left sphere the share that belongs to the one of radius $2R$. The larger sphere gets more charge. The left sphere, of radius $R$, gets $\frac{1}{3}Q$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Check with the sizes. If the left one is smaller, its share must be less than half.
+
+  </details>
+
+**Step by step**
+
+1. **Find what must match.** Charge moves through the wire until nothing pushes it any more. Then both spheres are at the same potential.
+   *Figure (`wired-spheres`):* Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+2. **Write both potentials.** $\frac{kQ_1}{R} = \frac{kQ_2}{2R}$, so $\frac{Q_1}{Q_2} = \frac{1}{2}$.
+   *Figure (`wired-spheres`):* Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+3. **Share the total.** $Q_1 + Q_2 = Q$ is split into 3 parts, and the left sphere gets 1: $Q_1 = \frac{1}{3}Q$.
+   *Figure (`bar-compare`):* Bars comparing the shares of charge on the left and right spheres.
+
+**Common mistakes**
+
+> **Equal halves need equal spheres.** These are different.
+>
+> **Match the potential, not the charge per area.** Use the radius.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Capacitor.** *Simply:* Two metal plates close together that hold opposite charges, like a tiny bucket for charge. *In physics:* Capacitance $C = \frac{Q}{V}$: the charge stored per volt. For flat plates, $C = \frac{\varepsilon_0 A}{d}$.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+
+**Going deeper**
+
+Why they must be far apart: then each sphere's charge does not affect the potential of the other. **Limiting case:** joined to something as huge as the Earth, a small sphere keeps almost none of its charge. **Check:** the two shares add to $Q$.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. A total charge $Q$ is placed on them. How much charge ends up on the left sphere?
+
+A. $\frac{1}{5}Q$
+B. $\frac{1}{3}Q$ ✓
+C. $\frac{1}{2}Q$
+D. $\frac{2}{3}Q$
+
+
+**Remix B**
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. A total charge $Q$ is placed on them. How much charge ends up on the left sphere?
+
+A. $\frac{1}{5}Q$
+B. $\frac{1}{3}Q$ ✓
+C. $\frac{1}{2}Q$
+D. $\frac{2}{3}Q$
+
+
+</details>
+
+---
+
+## em-l8-sharp: Where the field is strongest on metal
+
+Unit 10 · difficulty 3 · format: ratio · 8 different remixes in 40 tries
+
+**Figure** (`wired-spheres`): Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. The pair is charged. What is the ratio $\frac{E_1}{E_2}$ of the electric field just outside the left sphere to the field just outside the right sphere?
+
+A. $\frac{1}{2}$
+B. $1$
+C. $2$ ✓
+D. $4$
+
+**Hint:** The wire makes something equal. Write the field using that.
+
+**The big idea:** On joined metal, the potential is the same everywhere. The field is strongest where the surface curves the most.
+
+<details><summary>Explain it like I'm 10</summary>
+
+Two slides start at the same height. One is short and steep. The other is long and gentle. The short one gives the wilder ride.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is upside down; the smaller sphere has the stronger field.** This puts the left radius on top. Since $E = \frac{V}{r}$, the radius goes on the bottom, so the smaller sphere has the stronger field. The ratio is $2$. *Mistake: Flipping a ratio.*
+  <details><summary>Explain more</summary>
+
+  Think of a pin and a ball at the same voltage. The spark jumps from the pin.
+
+  </details>
+- **B. The potentials are equal, but that does not make the fields equal.** The wire makes the potentials the same. The field also depends on how fast the potential drops, and that is faster near a small sphere. With $E = \frac{V}{r}$, the ratio is $2$. *Mistake: Mixing up potential and field.*
+  <details><summary>Explain more</summary>
+
+  Two hills can have the same height, while one is much steeper. Field is the steepness.
+
+  </details>
+- **C. At the same potential, the field at the surface goes as one over the radius.** Right. For a sphere, $V = \frac{kQ}{r}$ and $E = \frac{kQ}{r^2}$, so $E = \frac{V}{r}$. The potentials match, so $\frac{E_1}{E_2} = \frac{r_2}{r_1} = 2$.
+  <details><summary>Explain more</summary>
+
+  A sharp point is like a tiny sphere. Its field can be so strong that the air sparks, which is how a lightning rod works.
+
+  </details>
+- **D. This would be right for equal charges, but the charges are not equal.** This uses $E = \frac{kQ}{r^2}$ with the same $Q$ on both. The larger sphere holds more charge, in step with its radius. That cancels one power of $r$ and leaves $2$. *Mistake: Assuming the charges are equal.*
+  <details><summary>Explain more</summary>
+
+  Always ask what the wire makes equal. It is the potential, never the charge.
+
+  </details>
+
+**Step by step**
+
+1. **Find what is equal.** The wire joins them into one piece of metal, so both spheres have the same potential $V$.
+   *Figure (`wired-spheres`):* Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+2. **Write the field with the potential.** For a sphere, $V = \frac{kQ}{r}$ and $E = \frac{kQ}{r^2}$. Dividing gives $E = \frac{V}{r}$.
+   *Figure (`wired-spheres`):* Two metal spheres far apart, with radii R and 2R, joined by a long thin wire.
+3. **Take the ratio.** $\frac{E_1}{E_2} = \frac{V/(R)}{V/(2R)} = 2$.
+   *Figure (`bar-compare`):* Bars comparing the field at the surface of the left and right spheres.
+
+**Common mistakes**
+
+> **Same potential, not same field.** They are different things.
+>
+> **The charges are not equal.** The larger sphere holds more.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Ratio and factors.** *Simply:* A ratio says how many times bigger one thing is than another. "Times 4" is a factor of 4. *In physics:* When a result depends on $\frac{a}{b}$, changing $a$ by one factor and $b$ by another changes the result by their quotient.
+- **Slope of a graph.** *Simply:* Slope is how steep a line is. A steep hill rises fast as you walk, and a flat road does not rise at all. *In physics:* The slope of a V–x graph is $\frac{\Delta V}{\Delta x}$. The field along x is the negative of that slope, $E_x = -\frac{dV}{dx}$, so a steeper graph means a stronger field.
+
+**Going deeper**
+
+The charge per area follows the same pattern, since the field just outside metal is $\frac{\sigma}{\varepsilon_0}$. **Limiting case:** for equal radii the ratio is 1. **Units check:** a field divided by a field has no units.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. The pair is charged. What is the ratio $\frac{E_1}{E_2}$ of the electric field just outside the left sphere to the field just outside the right sphere?
+
+A. $\frac{1}{2}$
+B. $1$
+C. $2$ ✓
+D. $4$
+
+
+**Remix B**
+
+Two metal spheres with radii $R$ (left) and $2R$ (right) are very far apart and joined by a long thin wire, as shown. The pair is charged. What is the ratio $\frac{E_1}{E_2}$ of the electric field just outside the left sphere to the field just outside the right sphere?
+
+A. $\frac{1}{2}$
+B. $1$
+C. $2$ ✓
+D. $4$
+
+
+</details>
+
+---
+
+## em-l8-cavity: Charge on a metal object with a cavity
+
+Unit 10 · difficulty 2 · format: number with sign · 17 different remixes in 40 tries
+
+**Figure** (`cavity`): A solid piece of metal with a hollow space inside. A small charge of +3 nC sits in the hollow without touching the metal.
+
+A piece of metal with a hollow space inside has a net charge of $+5$ nC. A small bead with charge $+3$ nC hangs in the hollow without touching the metal, as shown. How much charge is on the outer surface of the metal?
+
+A. $-3$ nC
+B. $+2$ nC
+C. $+5$ nC
+D. $+8$ nC ✓
+
+**Hint:** The field inside the metal must be zero. What does that say about the inner wall?
+
+**The big idea:** The field inside metal is zero. So the wall of a hollow holds exactly the opposite of the charge inside it.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A magnet pulls some paper clips to the inside of a box. The box still has the same number of clips. The rest are on the outside.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. This is the charge on the inner wall, not on the outer surface.** $-3$ nC is right for the wall of the hollow. The question asks about the outer surface. It holds the rest of the metal's charge: $+8$ nC. *Mistake: Mixing up the inner and outer surfaces.*
+  <details><summary>Explain more</summary>
+
+  A piece of metal with a hollow has two surfaces. Find the inner one first, then subtract it from the total.
+
+  </details>
+- **B. The charge on the inner wall has the wrong sign here.** This puts $+3$ nC on the inner wall. Opposite charges attract, so the wall gets $-3$ nC. That leaves $+8$ nC for the outer surface. *Mistake: Getting the sign from induction backward.*
+  <details><summary>Explain more</summary>
+
+  Draw a closed surface inside the metal. The field is zero there, so the total charge inside it must be zero.
+
+  </details>
+- **C. This is the total on the metal, but part of it moved to the inner wall.** $+5$ nC is the net charge on the whole piece of metal. The charge in the hollow pulls $-3$ nC onto the inner wall, so the outer surface is left with $+8$ nC. *Mistake: Forgetting the inner wall.*
+  <details><summary>Explain more</summary>
+
+  This would be right for an empty hollow. Then all of the charge sits on the outside.
+
+  </details>
+- **D. The inner wall takes the opposite of the charge inside, and the rest goes outside.** Right. The inner wall must hold $-3$ nC so that the field in the metal is zero. The metal has $+5$ nC in all, so the outer surface has $5 - (-3) = +8$ nC.
+  <details><summary>Explain more</summary>
+
+  From outside, it looks as if the charge in the hollow had simply been added to the metal.
+
+  </details>
+
+**Step by step**
+
+1. **Draw a surface inside the metal.** The field in the metal is zero, so no flux passes through this surface. By Gauss's law, the total charge inside it is zero.
+   *Figure (`cavity`):* A solid piece of metal with a hollow space inside. A small charge of +3 nC sits in the hollow without touching the metal.
+2. **Find the charge on the inner wall.** It must cancel the bead: $-3$ nC.
+   *Figure (`cavity`):* A solid piece of metal with a hollow space inside. A small charge of +3 nC sits in the hollow without touching the metal.
+3. **Find what is left for the outside.** The metal holds $+5$ nC in all: $5 - (-3) = +8$ nC.
+
+**Common mistakes**
+
+> **Count the inner wall.** It takes part of the charge.
+>
+> **Two surfaces.** Check which one the question wants.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+
+**Going deeper**
+
+Moving the bead around in the hollow shifts the charge on the inner wall, but not on the outside. **Limiting case:** with no bead, the inner wall has no charge at all. **Check:** inner plus outer equals the metal's net charge.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A piece of metal with a hollow space inside has a net charge of $+5$ nC. A small bead with charge $+3$ nC hangs in the hollow without touching the metal, as shown. How much charge is on the outer surface of the metal?
+
+A. $-3$ nC
+B. $+2$ nC
+C. $+5$ nC
+D. $+8$ nC ✓
+
+
+**Remix B**
+
+A piece of metal with a hollow space inside has a net charge of $+5$ nC. A small bead with charge $+3$ nC hangs in the hollow without touching the metal, as shown. How much charge is on the outer surface of the metal?
+
+A. $-3$ nC
+B. $+2$ nC
+C. $+5$ nC
+D. $+8$ nC ✓
+
+
+</details>
+
+---
+
+## em-l8-near-metal: Field just outside a metal surface
+
+Unit 10 · difficulty 2 · format: number · 5 different remixes in 40 tries
+
+**Figure** (`metal-surface`): The edge of a thick piece of metal with positive charge along its surface. Field arrows point straight out of the surface, and point P is just outside.
+
+Near point P, the surface of a thick piece of metal holds $+5$ nC on each square meter. The charges are at rest. Point P is just outside the surface, as shown. What is the size of the electric field at P? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/(\text{N·m}^2)$)
+
+A. $0$
+B. $282$ N/C
+C. $565$ N/C ✓
+D. $1130$ N/C
+
+**Hint:** Draw a small box half inside the metal. Which of its faces have field through them?
+
+**The big idea:** There is no field inside metal. So all the field from its surface charge points outward, straight from the surface.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A sprinkler hose lies against a wall. Water cannot go into the wall. So all of it sprays out on your side.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The field is zero inside the metal, not outside it.** The field is zero in the metal itself. Just outside, the charge on the surface makes a strong field, $\frac{\sigma}{\varepsilon_0} = 565$ N/C. *Mistake: Thinking the field near metal is zero.*
+  <details><summary>Explain more</summary>
+
+  The surface is where the field jumps, from zero on one side to its full value on the other.
+
+  </details>
+- **B. This is the rule for a thin sheet, whose field goes out both ways.** $\frac{\sigma}{2\varepsilon_0}$ is for a single thin sheet of charge, where half of the field goes each way. Inside metal there is no field, so all of it goes outward: $565$ N/C. *Mistake: Using the thin sheet rule for metal.*
+  <details><summary>Explain more</summary>
+
+  The charge elsewhere on the metal supplies the other half. It cancels the field inside and doubles it outside.
+
+  </details>
+- **C. All of the field leaves on the outside, because there is none inside the metal.** Right. The field just outside metal is $E = \frac{\sigma}{\varepsilon_0} = \frac{5 \times 10^{-9}}{8.85 \times 10^{-12}} = 565$ N/C. It points straight out from the surface.
+  <details><summary>Explain more</summary>
+
+  This works for metal of any shape, as long as you are close enough that the surface looks flat.
+
+  </details>
+- **D. This doubles the rule that already counts everything.** This uses $\frac{2\sigma}{\varepsilon_0}$. Gauss's law with a small box gives $EA = \frac{\sigma A}{\varepsilon_0}$, with nothing left to double. So $E = 565$ N/C. *Mistake: Doubling when nothing needs it.*
+  <details><summary>Explain more</summary>
+
+  Build the rule from the small box each time, and you will not have to guess whether to double.
+
+  </details>
+
+**Step by step**
+
+1. **Draw a small box.** One end is inside the metal and the other is just outside. Each end has area $A$.
+   *Figure (`metal-surface`):* The edge of a thick piece of metal with positive charge along its surface. Field arrows point straight out of the surface, and point P is just outside.
+2. **Find the flux.** The field in the metal is zero, so the inside end has no flux. The sides have none either. Only the outside end counts: $\Phi = EA$.
+   *Figure (`metal-surface`):* The edge of a thick piece of metal with positive charge along its surface. Field arrows point straight out of the surface, and point P is just outside.
+3. **Use Gauss's law.** The box holds $\sigma A$, so $EA = \frac{\sigma A}{\varepsilon_0}$ and $E = \frac{5 \times 10^{-9}}{8.85 \times 10^{-12}} = 565$ N/C.
+
+**Common mistakes**
+
+> **Metal is not a thin sheet.** No field goes inward.
+>
+> **Zero inside, not outside.** The surface is the border.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Charge density.** *Simply:* Density says how crowded the charge is. Spread the same charge over more space and it gets less crowded. *In physics:* Surface density $\sigma = Q/A$ (C/m²) and volume density $\rho = Q/V$ (C/m³). If $\rho$ changes with $r$, find the charge by adding thin shells: $dq = \rho\,4\pi r^2\,dr$.
+- **Electric flux.** *Simply:* Flux measures how much field passes through a surface, like how much rain falls through an open window. Tilt the window and less rain gets in. *In physics:* For a flat surface in a uniform field, $\Phi = EA\cos\theta$, where $\theta$ is the angle between the field and the surface's normal. Its unit is N·m²/C.
+
+**Going deeper**
+
+Why the field points straight out: any part along the surface would push the charges sideways, and they are at rest. **Limiting case:** with no charge on that spot, the field just outside it is zero. **Units check:** (C/m²) ÷ (C²/(N·m²)) = N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+Near point P, the surface of a thick piece of metal holds $+2$ nC on each square meter. The charges are at rest. Point P is just outside the surface, as shown. What is the size of the electric field at P? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/(\text{N·m}^2)$)
+
+A. $0$
+B. $113$ N/C
+C. $226$ N/C ✓
+D. $452$ N/C
+
+
+**Remix B**
+
+Near point P, the surface of a thick piece of metal holds $+2$ nC on each square meter. The charges are at rest. Point P is just outside the surface, as shown. What is the size of the electric field at P? ($\varepsilon_0 = 8.85 \times 10^{-12}\ \text{C}^2/(\text{N·m}^2)$)
+
+A. $0$
+B. $113$ N/C
+C. $226$ N/C ✓
+D. $452$ N/C
+
+
+</details>
+
+---
+
+## em-l8-shell-ground: A charged sphere inside a metal shell
+
+Unit 10 · difficulty 3 · format: two-part · 12 different remixes in 40 tries
+
+**Figure** (`shell-ground`): A small metal sphere with charge +Q at the center of a metal shell that is connected to the ground. Point P is outside the shell.
+
+A small metal sphere with charge $+Q$ is at the center of a thick metal shell that starts out neutral. The shell is connected to the ground by a wire, as shown. Point P is outside the shell, a distance $r$ from the center. After the charges settle, what are the net charge on the shell and the size of the electric field at P?
+
+A. Shell charge $-Q$; field at P zero ✓
+B. Shell charge zero; field at P $\frac{kQ}{r^2}$
+C. Shell charge $-Q$; field at P $\frac{kQ}{r^2}$
+D. Shell charge zero; field at P zero
+
+**Hint:** Grounded means zero potential. What can flow through the wire?
+
+**The big idea:** A grounded shell picks up the opposite of the charge inside it. Then nothing can be felt outside.
+
+<details><summary>Explain it like I'm 10</summary>
+
+A noisy toy sits in a box. The box is joined to a huge store of quiet. It takes just enough quiet to cancel the noise. Outside you hear nothing.
+
+</details>
+
+**Why each choice** (the plain one-liner shows first; the full reason and "Explain more" open below it)
+
+- **A. The ground supplies exactly enough charge to cancel the field outside.** Right. The inner wall holds $-Q$. Charge flows through the wire until none is left on the outer surface. The sphere and shell together add to zero, so there is no field outside.
+  <details><summary>Explain more</summary>
+
+  This is why sensitive wires are wrapped in grounded metal. Nothing inside can be felt outside.
+
+  </details>
+- **B. Grounding sets the potential to zero, not the charge.** A ground wire lets charge move until the shell is at zero potential. The sphere inside pulls in charge of the opposite sign, so the shell ends with $-Q$, and the field outside is zero. *Mistake: Thinking grounding makes things neutral.*
+  <details><summary>Explain more</summary>
+
+  Ground is a huge supply of charge, not a drain that empties things. Ask what is nearby that attracts charge.
+
+  </details>
+- **C. The shell charge is right, but then the total inside is zero.** The shell does hold $-Q$. A sphere through P then encloses the center charge and the shell's charge, which add to zero. By Gauss's law, the field at P is zero. *Mistake: Counting only one source.*
+  <details><summary>Explain more</summary>
+
+  Use your own first result in the second part. The field outside depends on both objects together.
+
+  </details>
+- **D. The field is zero, but only because the shell picked up charge.** Metal does not block a field just by being there. The field outside is zero because the shell gained $-Q$ from the ground. With zero charge on it, there would be a field at P. *Mistake: Thinking any metal shell blocks a field.*
+  <details><summary>Explain more</summary>
+
+  Take away the ground wire and an uncharged shell lets the field be felt outside.
+
+  </details>
+
+**Step by step**
+
+1. **Find the charge on the inner wall.** The field in the metal is zero. So the inner wall holds $-Q$, the opposite of the center charge.
+   *Figure (`shell-ground`):* A small metal sphere with charge +Q at the center of a metal shell that is connected to the ground. Point P is outside the shell.
+2. **Let the ground do its part.** Like charges on the outer surface push each other away through the wire. They leave until the shell is at zero potential.
+   *Figure (`shell-ground`):* A small metal sphere with charge +Q at the center of a metal shell that is connected to the ground. Point P is outside the shell.
+3. **Find the field at P.** A sphere through P holds $+Q$ and $-Q$, which add to zero. By Gauss's law, the field is zero.
+
+**Common mistakes**
+
+> **Grounded does not mean uncharged.** It means zero potential.
+>
+> **A shell alone does not block a field.** It needs charge from the ground.
+
+<details><summary>Explain more</summary>
+
+**The ideas behind this**
+
+- **Electric charge.** *Simply:* Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart. *In physics:* Charge $q$ is measured in coulombs (C). Like charges repel and unlike charges attract. It can move from one object to another, but it is never created or destroyed.
+- **Conductor (metal).** *Simply:* In a metal, some electrons can roam anywhere, like kids running around a playground. *In physics:* A conductor has free electrons that move through it and through any wire touching it, until the forces on them balance.
+- **Electric field.** *Simply:* An invisible push that fills the space around charges. Put a charge there and it gets shoved. *In physics:* $\vec{E}$ is the force per coulomb on a small positive test charge: $\vec{F} = q\vec{E}$. Units: N/C.
+- **Gauss's law.** *Simply:* Draw a closed bubble around some charges. The field poking out through the bubble depends only on the charge inside it, not on the bubble's shape. *In physics:* $\oint \vec E \cdot d\vec A = \frac{q_{in}}{\varepsilon_0}$. Pick a surface where E is constant and perpendicular to it, and the integral becomes $E \cdot \text{area}$.
+- **Ground (a wire to the Earth).** *Simply:* The Earth is like a giant bank of electrons. A wire to the ground lets electrons come from the bank or go back to it, as many as needed. *In physics:* The Earth is so large that adding or removing charge does not change its potential. A grounded conductor exchanges charge with it until both are at the same potential.
+- **Electric potential (voltage).** *Simply:* Potential is like the height of a hill for charge. It tells how much energy each bit of charge would have at that spot. *In physics:* $V$ is potential energy per coulomb, in volts (1 V = 1 J/C). For a point charge $V = \frac{kq}{r}$, and potentials from several charges just add.
+- **Conservation of energy.** *Simply:* Energy never appears or vanishes. It only changes form, like a sled trading height for speed as it slides down a hill. *In physics:* With only electric forces doing work, $K + U$ stays constant: $K_i + U_i = K_f + U_f$. Write both sides, then solve for the unknown.
+
+**Going deeper**
+
+Take the wire away now and nothing changes: the shell keeps its charge and the field outside stays zero. **Limiting case:** with no charge on the sphere, both answers are zero. **Units check:** (N·m²/C²)(C)/m² = N/C.
+
+</details>
+
+<details><summary>Two remixes (what the Remix button makes)</summary>
+
+**Remix A**
+
+A small metal sphere with charge $+Q$ is at the center of a thick metal shell that starts out neutral. The shell is connected to the ground by a wire, as shown. Point P is outside the shell, a distance $r$ from the center. After the charges settle, what are the net charge on the shell and the size of the electric field at P?
+
+A. Shell charge $-Q$; field at P zero ✓
+B. Shell charge zero; field at P $\frac{kQ}{r^2}$
+C. Shell charge $-Q$; field at P $\frac{kQ}{r^2}$
+D. Shell charge zero; field at P zero
+
+
+**Remix B**
+
+A small metal sphere with charge $+Q$ is at the center of a thick metal shell that starts out neutral. The shell is connected to the ground by a wire, as shown. Point P is outside the shell, a distance $r$ from the center. After the charges settle, what are the net charge on the shell and the size of the electric field at P?
+
+A. Shell charge zero; field at P $\frac{kQ}{r^2}$
+B. Shell charge zero; field at P zero
+C. Shell charge $-Q$; field at P zero ✓
+D. Shell charge $-Q$; field at P $\frac{kQ}{r^2}$
 
 
 </details>

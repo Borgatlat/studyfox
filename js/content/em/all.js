@@ -10,6 +10,7 @@ import { UNIT10_LESSONS } from './unit10-lessons.js';
 import { LESSON1, LESSON7 } from './lessons-1-7.js';
 import { LESSON3, LESSON4, LESSON5 } from './lessons-3-5.js';
 import { LESSON2, LESSON9, LESSON10 } from './lessons-2-9-10.js';
+import { LESSON6, LESSON8 } from './lessons-6-8.js';
 
 // Lesson numbers from docs/courses/AP_PHYSICS_C_EM.md. Templates written for a lesson carry their own `lesson`.
 const LESSON_OF = {
@@ -22,7 +23,7 @@ const LESSON_OF = {
   9: ['em-u10-plate-voltage'],
   10: ['em-gold-6'],
 };
-const ALL = [...GOLD_SIX, ...UNIT8, ...UNIT9_ENERGY, ...UNIT9_POTENTIAL, ...UNIT10, ...UNIT8_LESSONS, ...UNIT10_LESSONS, ...LESSON1, ...LESSON7, ...LESSON3, ...LESSON4, ...LESSON5, ...LESSON2, ...LESSON9, ...LESSON10];
+const ALL = [...GOLD_SIX, ...UNIT8, ...UNIT9_ENERGY, ...UNIT9_POTENTIAL, ...UNIT10, ...UNIT8_LESSONS, ...UNIT10_LESSONS, ...LESSON1, ...LESSON7, ...LESSON3, ...LESSON4, ...LESSON5, ...LESSON2, ...LESSON9, ...LESSON10, ...LESSON6, ...LESSON8];
 for (const [n, ids] of Object.entries(LESSON_OF)) for (const id of ids) { const t = ALL.find((x) => x.id === id); if (t && !t.lesson) t.lesson = +n; }
 export const TEMPLATES = ALL;
 /** The hand-checked version of every template. */

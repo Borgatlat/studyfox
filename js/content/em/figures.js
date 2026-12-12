@@ -253,7 +253,7 @@ function barCompare(p) {
     parts.forEach((v, k) => { const h = v * sc; y -= h; s += `<rect x="${xs[i] - 28}" y="${r1(y)}" width="56" height="${r1(h)}" class="${k ? 'qf-acc2' : 'qf-acc'}" fill="currentColor" opacity=".9"/>${h > 16 ? label(xs[i], y + h / 2 + 4, `${+v.toFixed(2)}`, { size: 11, cls: 'qf-on' }) : ''}`; });
     const tot = parts.reduce((a, b) => a + b, 0);
     return s + label(xs[i], y - 7, `${+tot.toFixed(2)}${p.unit ? ' ' + p.unit : ''}`, { size: 12, weight: 600 }) + caption(xs[i], base + 18, g);
-  }).join('') + (p.legend !== false && (groups.length > 1 || p.stack) ? `${label(300, 30, 'bead 1', { anchor: 'end', size: 11, cls: 'qf-acc' })}${label(300, 45, 'bead 2', { anchor: 'end', size: 11, cls: 'qf-acc2' })}` : '');
+  }).join('') + (p.legend !== false && groups.some(([, parts]) => parts.length > 1) ? `${label(300, 30, 'bead 1', { anchor: 'end', size: 11, cls: 'qf-acc' })}${label(300, 45, 'bead 2', { anchor: 'end', size: 11, cls: 'qf-acc2' })}` : '');
 }
 function platesOne(x, p, w = W) {
   const L = x - 40, R = x + 40, top = 40, bot = 150;
@@ -683,6 +683,59 @@ function metalGap(p) {
   return s + dim(x, 22, x + w, 22, 't') + dim(L, 166, R, 166, 'd');
 }
 
+// A small bead q moving straight toward a fixed charge Q.
+function approach() {
+  return dash(86, 100, 236, 100) + charge(60, 100, '+', 10) + label(60, 78, 'q', { italic: true }) + arrow(76, 100, 124, 100, 'qf-net', 2.6) + charge(255, 100, '+', 18) + label(255, 70, 'Q', { italic: true }) + line(255, 118, 255, 160, 4) + line(230, 161, 280, 161, 2.5);
+}
+// Points A, C and B with their potentials, and a path A → C → B. direct: also the straight route from A to B.
+function pathPoints(p) {
+  const v = p.v || ['V_A', 'V_C', 'V_B'], A = [60, 140], C = [160, 50], B = [262, 130];
+  let s = arrow(A[0] + 8, A[1] - 8, C[0] - 8, C[1] + 7, 'qf-acc', 2.2) + arrow(C[0] + 9, C[1] + 7, B[0] - 9, B[1] - 7, 'qf-acc', 2.2);
+  if (p.direct) s += dash(...A, ...B);
+  return s + [['A', A, v[0], 22], ['C', C, v[1], -26], ['B', B, v[2], 22]].map(([n, [x, y], t, d]) => `<circle cx="${x}" cy="${y}" r="5" fill="currentColor"/>` + label(x, y + d, n, { weight: 700 }) + label(x, y + d + 16, t, { size: 12 })).join('');
+}
+// Two positive beads released together. masses: labels; arrows: their speeds after release.
+function twoBeads(p) {
+  const [a, b] = p.masses || ['m', '3m'];
+  let s = charge(130, 95, '+', 11) + charge(192, 95, '+', 18) + label(130, 132, a, { italic: true }) + label(192, 138, b, { italic: true });
+  if (p.arrows) s += arrow(114, 95, 44, 95, 'qf-net', 2.6) + arrow(215, 95, 242, 95, 'qf-net', 2.6) + label(78, 84, 'v_1', { italic: true }) + label(230, 84, 'v_2', { italic: true });
+  return s;
+}
+// Two metal spheres joined by a long wire. r: their relative radii; labels: radius labels.
+function wiredSpheres(p) {
+  const [a, b] = p.r || [1, 2], [la, lb] = p.labels || ['R', '2R'], k = 46 / Math.max(a, b), xs = [66, 254], y = 96;
+  return line(xs[0] + a * k, y, xs[1] - b * k, y, 1.8) + [[xs[0], a * k, la], [xs[1], b * k, lb]].map(([x, r, t]) => `<circle cx="${x}" cy="${y}" r="${r1(r)}" class="qf-mut" fill="currentColor" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r1(r)}" fill="none" stroke="currentColor" stroke-width="2"/>` + line(x, y, x, y - r, 1.3) + `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>` + label(x, y + r + 20, t, { italic: true })).join('');
+}
+const around = (cx, cy, rx, ry, n, sg) => Array.from({ length: n }, (_, i) => { const t = ((i + 0.5) / n) * 2 * Math.PI; return label(cx + rx * Math.cos(t), cy + ry * Math.sin(t) + 4, sg, { size: 13, weight: 700, cls: sg === '+' ? 'qf-pos' : 'qf-neg' }); }).join('');
+// A solid piece of metal with a hollow space and a small charge q in it. gauss: dashed surface in the metal; inner: sign on the wall.
+function cavityMetal(p) {
+  const neg = /−|-/.test(p.q || '+');
+  let s = `<path fill-rule="evenodd" d="M40,100 A120,78 0 1 1 280,100 A120,78 0 1 1 40,100 Z M102,100 A58,38 0 1 0 218,100 A58,38 0 1 0 102,100 Z" class="qf-mut" fill="currentColor" opacity=".32"/><ellipse cx="160" cy="100" rx="120" ry="78" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="160" cy="100" rx="58" ry="38" fill="none" stroke="currentColor" stroke-width="2"/>`;
+  s += charge(160, 92, neg ? '−' : '+', 10) + label(160, 122, p.q || '+q', { size: 12, weight: 600 });
+  if (p.gauss) s += `<ellipse cx="160" cy="100" rx="88" ry="57" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>`;
+  if (p.inner) s += around(160, 100, 68, 48, 10, p.inner);
+  return s;
+}
+// The edge of a thick piece of metal with charge on its surface and the field just outside. box: a small box across the surface.
+function metalSurface(p) {
+  const x = 130;
+  let s = `<rect x="20" y="20" width="${x - 20}" height="160" class="qf-mut" fill="currentColor" opacity=".32"/>` + line(x, 20, x, 180, 2) + label(62, 104, 'metal', { size: 12 });
+  for (let i = 0; i < 7; i++) s += label(x - 9, 36 + i * 22, '+', { size: 14, weight: 700, cls: 'qf-pos' });
+  for (const y of [42, 72, 130, 160]) s += arrow(x + 6, y, x + 100, y, 'qf-acc', 1.8);
+  if (p.box) s += `<rect x="${x - 32}" y="84" width="64" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/>` + label(x + 38, 116, 'A', { italic: true, anchor: 'start' });
+  return s + `<circle cx="${x + 16}" cy="101" r="4" fill="currentColor"/>` + (p.box ? '' : label(x + 28, 106, 'P', { weight: 700, anchor: 'start' }));
+}
+// A charged sphere at the center of a thick metal shell. ground: a wire to the ground; inner, outer: signs on the shell's two surfaces.
+function shellGround(p) {
+  const cx = 130, cy = 92, a = 46, b = 68, neg = /−|-/.test(p.q || '+');
+  let s = `<circle cx="${cx}" cy="${cy}" r="${(a + b) / 2}" fill="none" class="qf-mut" stroke="currentColor" stroke-width="${b - a}" opacity=".32"/><circle cx="${cx}" cy="${cy}" r="${a}" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="${cx}" cy="${cy}" r="${b}" fill="none" stroke="currentColor" stroke-width="1.8"/>`;
+  s += charge(cx, cy - 6, neg ? '−' : '+', 13) + label(cx, cy + 24, p.q || '+Q', { size: 12, weight: 600 });
+  if (p.ground) s += line(cx, cy + b, cx, 178, 1.8) + line(cx - 14, 178, cx + 14, 178, 2.2) + line(cx - 9, 183, cx + 9, 183, 2.2) + line(cx - 4, 188, cx + 4, 188, 2.2);
+  if (p.inner) s += around(cx, cy, a + 6, a + 6, 8, p.inner);
+  if (p.outer) s += around(cx, cy, b - 6, b - 6, 8, p.outer);
+  return s + `<circle cx="262" cy="${cy}" r="4" fill="currentColor"/>` + label(274, cy + 5, 'P', { weight: 700, anchor: 'start' });
+}
+
 const KINDS = {
   'pendulum-field': pendulumField, 'force-arrows': forceArrows, 'force-components': forceComponents, 'force-triangle': forceTriangle,
   'force-triangle-compare': triangleCompare, 'ratio-bars': ratioBars, 'spheres-stands': spheresStands, dipoles, 'charges-shape': chargesShape,
@@ -690,6 +743,7 @@ const KINDS = {
   'field-lines': fieldLines, arc, graph, electroscope, 'hang-charge': hangCharge, 'bead-pairs': beadPairs, 'graph-grid': graphGrid, equipotentials, 'path-charges': pathCharges, ring, 'rod-point': rodPoint, 'flux-surface': fluxSurface, 'gauss-surface': gaussSurface, cube, sheets, 'sphere-r': sphereR, 'cap-circuit': capCircuit, shells, 'line-charges': lineCharges, orbit, float: floatBead, 'equi-circles': equiCircles,
   'rod-bisector': rodBisector, 'rod-density': rodDensity, 'gap-ring': gapRing, 'flux-box': fluxBox, dome, 'line-cylinder': lineCylinder, coax, 'ball-shell': ballShell, 'slab-field': slabField,
   'corner-charges': cornerCharges, deflect: deflectPath, 'mid-charges': midCharges, drop: dropField, 'qv-graph': qvGraph, 'cable-radii': cableRadii, 'metal-gap': metalGap,
+  approach, 'path-points': pathPoints, 'two-beads': twoBeads, 'wired-spheres': wiredSpheres, cavity: cavityMetal, 'metal-surface': metalSurface, 'shell-ground': shellGround,
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 
