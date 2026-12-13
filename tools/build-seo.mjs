@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { COURSES, SUBJECTS } from '../js/content/courses.js';
 import { BUILTIN_DECKS } from '../js/content/decks.js';
 import { applyContent } from '../js/content/live.js';
+import { icon } from '../js/icons.js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, CREATOR, SITE_URL } from '../js/config.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -66,7 +67,7 @@ const cards = new Map(); // file -> { file, title, sub, kicker }: share images d
 const card = (file, title, sub, kicker = 'StudyFox') => { cards.set(file, { file, title, sub, kicker }); return { file, title, sub }; };
 const imgUrl = (im) => `${SITE}/assets/cards/${im.file}.png`;
 
-function page({ path, title, desc, h1, crumbs = [], body, jsonld = [], priority = 0.6, changefreq = 'monthly', section, appLink, image, showImage = true }) {
+function page({ path, title, desc, h1, crumbs = [], body, hero, jsonld = [], priority = 0.6, changefreq = 'monthly', section, appLink, image, showImage = true }) {
   const url = SITE + path;
   const im = image || card('studyfox', 'StudyFox', 'Free study material for every AP class, SAT and ACT');
   const imAlt = `${im.title}: ${im.sub}`;
@@ -114,7 +115,7 @@ function page({ path, title, desc, h1, crumbs = [], body, jsonld = [], priority 
 <nav><a href="/courses/">Courses</a><a href="/ap/">AP</a><a href="/sat-act/">SAT &amp; ACT</a><a href="/flashcards/">Flashcards</a></nav></div></header>
 <main class="wrap">
 ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">StudyFox</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? ` <span>/</span> <span aria-current="page">${esc(c.name)}</span>` : ` <span>/</span> <a href="${c.path}">${esc(c.name)}</a>`).join('')}</nav>` : ''}
-<h1>${esc(h1 || title)}</h1>
+${hero || `<h1>${esc(h1 || title)}</h1>`}
 ${showImage ? `<figure class="hero-card"><img src="/assets/cards/${im.file}.png" alt="${esc(imAlt)}" width="1200" height="630" fetchpriority="high"></figure>` : ''}
 ${appLink ? `<p class="cta"><a class="btn" href="${appLink}">Open in StudyFox</a> <span>Free, no ads. Practice, track progress and quiz yourself in the app.</span></p>` : ''}
 ${body}
@@ -293,6 +294,7 @@ for (const d of BUILTIN_DECKS) {
 
 // ---------- for teachers ----------
 {
+  const apBio = ap.find((c) => c.id === 'ap-bio' && AP_QS.has(c.id)) || ap.find((c) => AP_QS.has(c.id));
   const apQ = [...AP_QS.values()].reduce((n, l) => n + l.length, 0).toLocaleString("en-US");
   const tFaq = [
     { q: 'Is StudyFox free for teachers and students?', a: 'Yes. Every lesson, practice question, practice test and flashcard deck is free, with no ads and no paywall. There is nothing to buy for a class.' },
@@ -306,43 +308,52 @@ for (const d of BUILTIN_DECKS) {
     image: card('teachers', 'StudyFox for Teachers', 'Free review, practice and flashcards for your class', 'For teachers'),
     crumbs: [{ name: 'For teachers', path: '/teachers/' }],
     desc: clip(`Use StudyFox with your class: ${apQ} AP practice questions by unit, ${totalLessons} lessons, SAT and ACT practice tests and flashcards. Make a class, share sets, and post links in Google Classroom.`),
-    body: `<p class="lede">StudyFox is free study material for high school. Teachers use it for unit review, exam practice and flashcards, without asking students to pay for anything or sit through ads.</p>
-<p class="cta"><a class="btn" href="/#/classes">Make a class</a> <span>Sign in, choose Class, and share the code or invite link with your students.</span></p>
+    showImage: false,
+    hero: `<section class="t-hero">
+<div class="t-copy"><p class="t-kicker">For teachers</p>
+<h1 class="t-h1">Give your class <em>every unit</em>, already done.</h1>
+<p class="t-lede">${apQ} AP practice questions, ${totalLessons} short lessons and SAT and ACT tests, sorted the way you teach. Make a class, post one link, and your students are in.</p>
+<p class="t-actions"><a class="t-btn" href="/#/classes">Make a class</a><a class="t-link" href="#link-sheet">Get the link sheet ${icon('arrow')}</a></p></div>
+<div class="t-stage" aria-hidden="true">
+<div class="t-phone t-back"><img src="/assets/teachers/05-course.jpg" alt="" width="560" height="1190" loading="lazy"></div>
+<div class="t-phone t-front"><img src="/assets/teachers/04-quiz.jpg" alt="" width="560" height="1213" fetchpriority="high"></div>
+<p class="t-note"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M86 8C60 4 30 14 14 46M14 46l-2-14M14 46l13-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>explains every answer</p>
+</div></section>`,
+    body: `<section class="t-band">
+<div class="t-feature"><span class="t-ico">${icon('users')}</span><h2>One code, whole class</h2><p>Make a Class and share its code or invite link. Only you share flashcard sets, and you can make a new code, remove members, or delete the class.</p></div>
+<div class="t-feature"><span class="t-ico">${icon('trophy')}</span><h2>A leaderboard for your subject</h2><p>Students see who has the most correct answers. Set it to your course so it only counts that work.</p></div>
+<div class="t-feature"><span class="t-ico">${icon('cards')}</span><h2>Sets you share once</h2><p>Share a flashcard set with the class. Students study it in Learn, Test and Match, or copy it and make it their own.</p></div>
+</section>
 
-<h2>What you can use with a class</h2>
-<ul class="cards">
-<li><b>Classes with a join code</b><p>Make a class and share its code or invite link. In a Class, only you share flashcard sets; a Study group lets everyone share. You can make a new code, remove members, or delete the class.</p></li>
-<li><b>A class leaderboard</b><p>Students see who has the most correct answers. Limit it to your subject so it only counts work in your course.</p></li>
-<li><b>Shared flashcard sets</b><p>Share any set with the class. Students study it with Learn, Test and Match modes, or copy it and edit their own version.</p></li>
-<li><b>AP practice by unit</b><p>${apQ} multiple-choice AP questions across ${ap.length} courses, sorted by unit, each with the answer and an explanation. The app repeats the questions a student missed.</p></li>
-<li><b>Short lessons</b><p>${totalLessons} lessons across ${COURSES.length} courses. Each explains one idea, works examples, and ends with a check question. Good for warm-ups, absences and review days.</p></li>
-<li><b>SAT and ACT practice</b><p>Numbered full-length and half-length practice tests, a question bank by skill, timed speed drills, formula sheets and a built-in Desmos calculator.</p></li>
-</ul>
+<section class="t-split">
+<div><p class="t-kicker">What's inside</p><h2 class="t-h2">Practice that <em>explains itself</em>.</h2>
+<p>Every AP question is sorted by College Board unit and comes with the answer and an explanation, so homework doesn't wait for you to grade it.</p></div>
+<ul class="t-stats">
+<li><b>${apQ}</b><span>AP questions across ${ap.length} courses</span></li>
+<li><b>${totalLessons}</b><span>short lessons, each with a check question</span></li>
+<li><b>${BUILTIN_DECKS.length}</b><span>ready-made flashcard decks</span></li>
+<li><b>SAT + ACT</b><span>numbered practice tests, drills and Desmos</span></li>
+</ul></section>
 
-<h2>Ways teachers use it</h2>
-<ol class="lessons">
-<li><b>Unit review before a test.</b><p>Post the unit's practice page, for example <a href="${practiceUrl(ap[0])}">${esc(ap[0].title)} practice questions</a>, and have students work it as homework. Answers and explanations are under each question.</p></li>
-<li><b>Catch-up for absent students.</b><p>Send the lesson link for the day they missed. Each lesson takes a few minutes and ends with a check question.</p></li>
-<li><b>AP exam season.</b><p>In April, point students to the practice sets for every unit and set the class leaderboard to your subject for a review push.</p></li>
-<li><b>Vocabulary and key terms.</b><p>Build a flashcard set for your unit and share it with the class, or use one of the <a href="/flashcards/">${BUILTIN_DECKS.length} ready-made decks</a>.</p></li>
-<li><b>SAT and ACT prep periods.</b><p>Assign a numbered practice test so everyone takes the same one, then go over the hardest questions together.</p></li>
-</ol>
+<section><p class="t-kicker">Ways teachers use it</p><h2 class="t-h2">Five moments it <em>saves you</em> time.</h2>
+<ol class="t-uses">
+<li><span class="t-ico">${icon('target')}</span><div><b>Unit review before a test</b><p>Post the unit's practice page, like <a href="${practiceUrl(apBio)}">${esc(apBio.title)} practice questions</a>, as homework.</p></div></li>
+<li><span class="t-ico">${icon('book')}</span><div><b>Catch-up for absent students</b><p>Send the lesson for the day they missed. A few minutes, with a check question at the end.</p></div></li>
+<li><span class="t-ico">${icon('flame')}</span><div><b>AP exam season</b><p>In April, set the leaderboard to your subject and point everyone at the unit practice sets.</p></div></li>
+<li><span class="t-ico">${icon('cards')}</span><div><b>Vocabulary and key terms</b><p>Share your own set, or use one of the <a href="/flashcards/">${BUILTIN_DECKS.length} ready-made decks</a>.</p></div></li>
+<li><span class="t-ico">${icon('timer')}</span><div><b>SAT and ACT prep periods</b><p>Assign one numbered practice test so everyone takes the same one, then go over the hardest questions together.</p></div></li>
+</ol></section>
 
-<h2>Set up a class in two minutes</h2>
-<ol>
-<li>Sign in at <a href="/">studyfox.org</a> and open <a href="/#/classes">Classes</a>.</li>
-<li>Choose <b>Class</b>, name it, and pick your subject so the leaderboard counts only that subject.</li>
-<li>Share the join code or invite link in Google Classroom, Canvas, Schoology or on the board.</li>
-<li>Share flashcard sets with the class from the class page.</li>
-</ol>
+<section class="t-steps"><p class="t-kicker">Setup</p><h2 class="t-h2">Ready <em>before the bell</em>.</h2>
+<ol><li><b>Sign in</b> at studyfox.org and open <a href="/#/classes">Classes</a>.</li><li><b>Choose Class</b>, name it, and pick your subject.</li><li><b>Post the invite link</b> in Google Classroom, Canvas or Schoology.</li><li><b>Share sets</b> from the class page.</li></ol></section>
 
-<h2>Link sheet: AP practice by course</h2>
+<section id="link-sheet"><p class="t-kicker">Link sheet</p><h2 class="t-h2">Every AP course, <em>one click</em> away.</h2>
 <p>Paste any of these into an assignment. Each page lists the units with practice questions and answers.</p>
-<ul class="plain cols">${ap.filter((c) => AP_QS.has(c.id)).map((c) => `<li><a href="${practiceUrl(c)}">${esc(c.title)}</a></li>`).join('')}</ul>
-<p>Other links: <a href="/courses/">all courses</a> · <a href="/ap/">AP review notes</a> · <a href="/sat-act/">SAT and ACT prep</a> · <a href="/flashcards/">flashcards</a>.</p>
+<ul class="t-links">${ap.filter((c) => AP_QS.has(c.id)).map((c) => `<li><a href="${practiceUrl(c)}">${esc(c.title)}</a></li>`).join('')}</ul>
+<p class="meta">Also: <a href="/courses/">all courses</a> · <a href="/ap/">AP review notes</a> · <a href="/sat-act/">SAT and ACT prep</a> · <a href="/flashcards/">flashcards</a></p></section>
 
-<h2>Common questions</h2><dl class="faq">${tFaq.map((f) => `<div><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></div>`).join('')}</dl>
-<p>Questions or a feature your class needs? <a href="/#/contact">Contact StudyFox</a>.</p>`,
+<section><p class="t-kicker">Questions</p><h2 class="t-h2">Before you <em>share it</em>.</h2><dl class="faq">${tFaq.map((f) => `<div><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></div>`).join('')}</dl>
+<p>Need something for your class? <a href="/#/contact">Contact StudyFox</a>.</p></section>`,
     jsonld: [{ '@type': 'FAQPage', mainEntity: tFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       { '@type': 'WebPage', name: 'StudyFox for teachers', audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' }, isAccessibleForFree: true }],
   });
