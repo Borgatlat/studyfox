@@ -33,6 +33,10 @@ export const MECH_CIRCULAR = {
       why: R`$v = \frac{2\pi(2.0)}{4.0} = 3.14$ m/s. Then $a = \frac{v^2}{r} = \frac{3.14^2}{2.0} = 4.9\ \text{m/s}^2$, toward the center.`,
       mistakes: [{ answer: '3.14', why: 'That is the speed, in m/s. Square it and divide by the radius to get the acceleration.' }, { answer: '1.57', why: 'That is v divided by r. The speed has to be squared: v²/r.' }, { answer: '0', why: 'The speed is steady, but the direction keeps changing. A change in direction is an acceleration too.' }, { answer: '0.785', why: 'That divides the speed by the time for a full turn. That formula is for changing speed, not for turning.' }] },
 
+    { type: 'text', html: R`<p><b>A spot on a rolling wheel.</b> From the side of the road, a spot on a tire seems to make a strange, hopping path. But sit on the moving axle and look down: the spot just goes <b>around in a circle</b>. The axle moves at a steady velocity, so both views give the same acceleration. It points from the spot <b>to the axle</b>, wherever the spot is.</p>` },
+    fig('circle', { wheel: true, roll: 'forward', at: 60, R: 66, arrows: [{ dir: 'in', len: 40, label: 'a', cls: 'qf-pos', lx: -10, anchor: 'end' }] }, 'A wheel rolling forward on a road. The acceleration of a spot on the rim points to the axle', 'It is the same for every spot on the rim: the acceleration points to the axle.'),
+    CHECK['mech-l7-wheel'],
+
     { type: 'break', title: 'Circles that go up and down' },
     { type: 'text', html: R`<p>On an upright circle, gravity helps at the top and gets in the way at the bottom. Draw the forces at that spot, and add up the ones toward the center:</p>
 <ul>

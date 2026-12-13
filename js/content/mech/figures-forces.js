@@ -154,10 +154,10 @@ export function forceKinds({ label, arrow, line, dash, r1 }) {
   }
 
   // Something moving in a circle. R: size; at: angle in degrees; item: 'ball' | 'car' | 'sat'; cord: draw the string; center: 'planet' | 'dot' | 'none';
-  // arrows: [{ dir: 'in' | 'out' | 'tan' | 'back' | degrees, len, label, cls }]; rl: radius label; also: [{ R, at, label }] more orbits; name: label of the item; planet: its label.
+  // arrows: [{ dir: 'in' | 'out' | 'tan' | 'back' | degrees, len, label, cls }]; rl: radius label; also: [{ R, at, label }] more orbits; name: label of the item; planet: its label; wheel: a wheel on a road, with roll: the word for its arrow.
   function circle(p) {
     const cx = p.cx || 160, cy = 100, R = p.R || 72, th = p.at ?? 40, at = (d, q) => [cx + q * Math.cos(rad(d)), cy - q * Math.sin(rad(d))], [x, y] = at(th, R);
-    let s = ring(cx, cy, R, p.track ? 14 : 1.6, p.track ? ' opacity=".18"' : ' stroke-dasharray="5 5" opacity=".7"');
+    let s = p.wheel ? ring(cx, cy, R, 7, ' opacity=".35"') + ring(cx, cy, R + 4, 1.4) + [20, 65, 110, 155].map((d) => line(...at(d, R), ...at(d + 180, R), 1, ' opacity=".35"')).join('') + line(24, cy + R + 8, 296, cy + R + 8, 2) + (p.roll ? arrow(236, 60, 292, 60, 'qf-net', 2.4) + label(264, 48, p.roll, { size: 12 }) : '') : ring(cx, cy, R, p.track ? 14 : 1.6, p.track ? ' opacity=".18"' : ' stroke-dasharray="5 5" opacity=".7"');
     for (const o of p.also || []) { const q = at(o.at, o.R); s += ring(cx, cy, o.R, 1.6, ' stroke-dasharray="5 5" opacity=".7"') + dot(...q, 6, 'qf-acc2') + label(q[0] + (o.lx ?? 10), q[1] + (o.ly ?? -8), o.label, { size: 12, anchor: o.anchor || 'start' }); }
     if (p.center === 'planet') s += `<g class="qf-neg">${dot(cx, cy, p.pr || 22)}</g>` + (p.planet ? label(cx, cy + 5, p.planet, { size: 13, weight: 650, cls: 'qf-on' }) : ''); else if (p.center !== 'none') s += dot(cx, cy, 3.5);
     if (p.cord) s += line(cx, cy, x, y, 1.8);

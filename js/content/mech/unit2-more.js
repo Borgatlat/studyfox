@@ -453,6 +453,51 @@ const bend = {
   },
 };
 
+// Something stuck to a rolling wheel. Where it is now, and which way its acceleration points (always to the axle). The bottom counts too:
+// there it is at rest for an instant, but its velocity is still changing.
+const SPOTS = {
+  bottom: { at: 270, where: 'touches the road', in: ['Straight up', 'up'], v: 'forward', out: ['Straight down', 'into the road'], go: ['Forward, the way the wheel rolls', 'm-accel-velocity'] },
+  top: { at: 90, where: 'is at the very top of the wheel', in: ['Straight down', 'down'], v: 'forward', out: ['Straight up', 'away from the axle'], go: ['Forward, the way the wheel rolls', 'm-accel-velocity'] },
+  front: { at: 0, where: 'is at the very front of the wheel', in: ['Straight backward', 'back'], v: 'down along the rim', out: ['Straight forward', 'away from the axle'], go: ['Straight down, along the rim', 'm-accel-velocity'] },
+  back: { at: 180, where: 'is at the very back of the wheel', in: ['Straight forward', 'forward'], v: 'up along the rim', out: ['Straight backward', 'away from the axle'], go: ['Straight up, along the rim', 'm-accel-velocity'] },
+};
+const wheel = {
+  id: 'mech-l7-wheel', ref: 'm82', lesson: 7, unit: 2, topic: '2.10', concept: 'Acceleration of a point on a rolling wheel', difficulty: 2, format: 'direction',
+  gold: { s: 'bottom', o: 0 },
+  params: (r) => ({ s: pick(r, Object.keys(SPOTS)), o: pick(r, [0, 1, 2]) }),
+  solve: () => 'ok',
+  traps: () => ({ 'm-circle-outward': ['m-circle-outward'], 'm-accel-velocity': ['m-accel-velocity'], 'm-steady-no-accel': ['m-steady-no-accel'] }),
+  make(p) {
+    const s = SPOTS[p.s], [who, ride, bit] = [['A student', 'bike', 'dab of white paint'], ['A nurse', 'wheelchair', 'piece of tape'], ['A mail carrier', 'hand cart', 'bit of chewing gum']][p.o], verb = ride === 'bike' ? 'rides a' : 'pushes a';
+    const g = (arrows, alt, more = {}) => F('circle', { wheel: true, at: s.at, R: 66, arrows, name: 'P', nx: s.at === 180 ? -14 : s.at === 0 ? 14 : 13, ny: s.at === 270 ? -12 : s.at === 90 ? -8 : 4, na: s.at === 180 ? 'end' : 'start', ...more }, alt);
+    const inn = { dir: 'in', len: 40, label: 'a', cls: 'qf-pos', ...(s.at % 180 ? { lx: -10, anchor: 'end' } : {}) };
+    return {
+      idea: 'At a steady speed, the acceleration of a point on a wheel points to the axle.',
+      simple: 'Swing a key on a string in a circle. Your hand pulls the key inward the whole time. A spot on a wheel is like the key, and the axle is like your hand.',
+      concepts: ['m-acceleration', 'm-centripetal', 'm-velocity'],
+      figure: g([], `A wheel rolling to the right on a level road. A spot P is on its rim.`, { roll: 'forward' }),
+      stem: `${who} ${verb} ${ride} in a straight line at a steady speed along a level road. A small ${bit}, P, sticks to the outside of one tire. The figure shows the wheel, which rolls forward to the right, at the instant when P ${s.where}. Which way does the acceleration of P point at that instant?`,
+      hint: 'Sit on the moving axle and watch P. What kind of path do you see?',
+      choices: [
+        C(`${s.in[0]}, toward the axle`, 'ok', null, 'P goes around the axle at a steady speed, so it accelerates toward the axle.', `Right. Seen from the axle, P moves in a circle at a steady speed. On a circle like that, the acceleration always points to the center. Here that is ${s.in[1]}.`, 'The axle itself moves at a steady speed in a straight line. So it adds nothing to the acceleration, and you see the same one from the road.'),
+        C(`${s.out[0]}, away from the axle`, 'm-circle-outward', 'm-circle-outward', 'Nothing pulls P outward. The tire holds it in.', `Without the tire, P would fly off in a straight line. The tire keeps bending its path inward, so the acceleration points inward too.`, 'The feeling of being thrown outward in a turning car is your body trying to go straight. The car is what accelerates you, toward the inside of the turn.'),
+        C(s.go[0], 'm-accel-velocity', 'm-accel-velocity', 'This is about the way things move, not the way the velocity changes.', `Acceleration shows how the velocity **changes**. The speed on the circle is steady and only the direction turns, so the change points to the axle.`, 'Velocity and acceleration can point in very different directions. On a circle at a steady speed, they are at a right angle.'),
+        C('It has none, because the speed is steady', 'm-steady-no-accel', 'm-steady-no-accel', 'The bike has no acceleration, but P does. Its direction keeps turning.'.replace('bike', ride), `The ${ride} moves in a straight line at a steady speed, so its acceleration is zero. But P goes around in a circle, and a velocity that turns is a velocity that changes.`, p.s === 'bottom' ? 'P even stops for an instant when it touches the road. But its velocity is changing right then: a moment later, it moves up.' : 'Steady speed is not the same as steady velocity. Velocity includes the direction.'),
+      ], answer: 0,
+      steps: [
+        { title: 'Ride along with the axle.', text: 'From the road, the path of P looks complicated. From the axle, P just goes around in a circle.', why: 'The axle moves at a steady velocity. Watching from something like that never changes an acceleration, so you may pick the easy view.', figure: g([{ dir: 'back', len: 46, label: 'v', cls: 'qf-net' }], 'Seen from the axle, P moves along the rim with velocity v.') },
+        { title: 'Look at the speed.', text: 'The wheel turns steadily. So P goes around the circle at a steady speed.', why: `The ${ride} has a steady speed, so the wheel must turn at a steady rate. No part of the acceleration is needed to speed P up or slow it down.`, figure: F('circle', { wheel: true, at: 60, R: 66, arrows: [{ dir: 'back', len: 40, label: 'v', cls: 'qf-net' }], also: [], marks: [[150, '', 0, 0], [240, '', 0, 0], [330, '', 0, 0]] }, 'P at several places on the rim. Its speed is the same at all of them.') },
+        { title: 'Find which way the velocity changes.', text: 'A moment later, the velocity of P has turned a little toward the axle. The change points to the **center**: $a = \\frac{v^2}{r}$.', why: 'Something that goes straight on would leave the circle. To stay on it, the path has to bend inward at every moment.', figure: g([{ dir: 'back', len: 46, label: 'v', cls: 'qf-net' }, inn], 'The velocity along the rim and the acceleration toward the axle.') },
+        { title: 'Point to the axle.', text: `Here P ${s.where}. The axle is ${{ bottom: 'straight above', top: 'straight below', front: 'straight behind', back: 'straight ahead of' }[p.s]} it. So the acceleration points ${s.in[0].toLowerCase()}.`, why: 'Use the picture, not a formula. Find the center, and draw the arrow from P toward it.', figure: g([inn], 'Only the acceleration, from P toward the axle.') },
+      ],
+      check: 'Try the other side of the wheel. There the arrow flips around, but it still points to the axle. Center, not up or down, is the rule.',
+      see: { kind: 'circular', params: { r: 2, v: 4, m: 1 }, say: 'Watch the two arrows as the object goes around. The velocity follows the circle, and the other arrow always points to the center.' },
+      mistakes: [{ id: 'm-steady-no-accel', text: '**Steady speed can still mean acceleration,** if the direction turns.' }, { id: 'm-circle-outward', text: '**On a circle, the acceleration points in,** never out.' }],
+      more: 'From the road, the top of a rolling wheel moves at twice the speed of the axle. The spot that touches the road is at rest for an instant. Yet both have the same size of acceleration.',
+    };
+  },
+};
+
 const high = {
   id: 'mech-l7-high', ref: null, lesson: 7, unit: 2, topic: '2.6', concept: 'Gravity far above a planet', difficulty: 2, format: 'expression',
   gold: { k: 2, o: 0 },
@@ -526,4 +571,4 @@ const orbit = {
 
 export const MECH_L5 = [tray, buckets, stat, ramp, table, springs].map(withIdeas);
 export const MECH_L6 = [shuttle, graph, part, coast].map(withIdeas);
-export const MECH_L7 = [swing, bend, high, orbit].map(withIdeas);
+export const MECH_L7 = [swing, wheel, bend, high, orbit].map(withIdeas);

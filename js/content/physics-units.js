@@ -34,10 +34,11 @@ const EM = [
     ['Circuits with Resistors and Inductors (LR Circuits)', []], ['Circuits with Capacitors and Inductors (LC Circuits)', []] ] },
 ];
 // `short`: units whose only lesson so far is the older one-page one. MECH_FULL: full course lessons by topic number, as [lesson ids, also].
-const MECH_SHORT = ['', '', 'energy', 'momentum', 'rotation', '', 'oscillations'];
+const MECH_SHORT = ['', '', '', 'momentum', 'rotation', '', 'oscillations'];
 const MECH_FULL = {
   '1.1': [[], 'vectors-projectiles'], '1.2': [['kinematics']], '1.3': [[], 'kinematics'], '1.4': [[], 'vectors-projectiles'], '1.5': [['vectors-projectiles']],
   '2.1': [['center-of-mass']], '2.2': [['dynamics']], '2.3': [[], 'dynamics'], '2.4': [[], 'dynamics'], '2.5': [[], 'dynamics'], '2.6': [[], 'circular-gravity'], '2.7': [['friction-pulleys']], '2.8': [[], 'friction-pulleys'], '2.9': [['drag']], '2.10': [['circular-gravity']],
+  '3.1': [['energy']], '3.2': [[], 'energy'], '3.3': [['potential-energy']], '3.4': [['energy-conservation']], '3.5': [[], 'energy-conservation'],
 };
 const MECH = PHYSICS_C.map(([name, weight, topics], i) => ({ n: i + 1, name, weight: weight.replace(' [CHECK]', ''), short: MECH_SHORT[i], topics: topics.map(([t, sim], k) => [t, MECH_FULL[`${i + 1}.${k + 1}`]?.[0] || [], MECH_FULL[`${i + 1}.${k + 1}`]?.[1] || '', sim]) }));
 

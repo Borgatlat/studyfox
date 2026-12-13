@@ -1,7 +1,8 @@
 // Key ideas and mistakes for AP Physics C: Mechanics questions, in the same shape as js/content/em/concepts.js and
 // mistakes.js, which merge them in. Ids start with m- so they never clash with the E&M ones. DOM-free.
-// Unit 2 (forces) is in concepts-forces.js.
+// Unit 2 (forces) is in concepts-forces.js, Unit 3 (energy) in concepts-energy.js.
 import { FORCE_CONCEPTS, FORCE_MISTAKES } from './concepts-forces.js';
+import { ENERGY_CONCEPTS, ENERGY_MISTAKES } from './concepts-energy.js';
 export const MECH_CONCEPTS = {
   'm-velocity': { term: 'Velocity', word: /\bvelocit(y|ies)\b/i,
     kid: 'Velocity says how fast you are going and which way. Ten steps a minute toward school is not the same as ten steps a minute toward home.',
@@ -40,6 +41,7 @@ export const MECH_CONCEPTS = {
     kid: 'When a bus brakes, loose things seem to slide forward by themselves. Nothing pushed them. The bus slowed down and they did not.',
     real: 'The acceleration seen by a viewer is $\\vec{a}_{object} - \\vec{a}_{viewer}$, both measured from the ground. A viewer at constant velocity changes nothing.' },
   ...FORCE_CONCEPTS,
+  ...ENERGY_CONCEPTS,
 };
 for (const c of Object.values(MECH_CONCEPTS)) c.mech = true;
 
@@ -98,4 +100,5 @@ export const MECH_MISTAKES = {
   'm-frame-total': M('Giving the whole arrow when asked for one part', 'A part of the acceleration is the same as the whole acceleration.', 'The whole slanted arrow is longer than each of its parts. Check whether the question asks for horizontal, vertical or total.', 'vectors', { out: true, arrows: [{ from: [0, 3], to: [0, 0], label: 'down', cls: 'qf-net' }, { from: [0, 0], to: [-2, 0], label: 'across', cls: 'qf-neg' }, { from: [0, 3], to: [-2, 0], label: 'total' }] }),
   'm-frame-none': M('Forgetting that the viewer is accelerating', 'With no sideways force, nobody sees a sideways acceleration.', 'A viewer who is speeding up or braking sees everything else accelerate the other way.', 'cabin', { a: 'a', dir: -1, path: 'inside' }),
   ...FORCE_MISTAKES,
+  ...ENERGY_MISTAKES,
 };

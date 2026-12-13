@@ -7,6 +7,9 @@ import { MECH_NEWTON } from './lessons/mech-newton.js';
 import { MECH_FRICTION } from './lessons/mech-friction.js';
 import { MECH_DRAG } from './lessons/mech-drag.js';
 import { MECH_CIRCULAR } from './lessons/mech-circular.js';
+import { MECH_WORK } from './lessons/mech-work.js';
+import { MECH_POTENTIAL } from './lessons/mech-potential.js';
+import { MECH_ENERGY } from './lessons/mech-energy.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -725,20 +728,9 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       MECH_FRICTION,
       MECH_DRAG,
       MECH_CIRCULAR,
-      {
-        id: 'energy',
-        title: 'Work, energy, and power with variable forces',
-        mins: 8,
-        body: `
-<ul>
-  <li><b>Work by a variable force:</b> $W = \\int \\vec{F} \\cdot d\\vec{r}$, the area under F vs. x.</li>
-  <li><b>Potential energy and force:</b> $F_x = -\\frac{dU}{dx}$. Equilibrium points are where $\\frac{dU}{dx} = 0$: stable at minimums of U, unstable at maximums.</li>
-  <li><b>Gravitational potential energy</b> (general): $U = -\\frac{GMm}{r}$. Escape speed: $v = \\sqrt{\\frac{2GM}{r}}$.</li>
-  <li><b>Power:</b> $P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}$.</li>
-</ul>
-${worked('Example', '<p>A spring with $F = -kx$: $W = \\int_0^x kx\\,dx = \\frac{1}{2}kx^2$, the work to stretch it, stored as potential energy.</p>')}`,
-        check: { q: 'If $U(x) = x^2 - 4x$, where is the equilibrium point?', choices: ['$x = 0$', '$x = 2$', '$x = 4$', '$x = -2$'], answer: 1, why: '$\\frac{dU}{dx} = 2x - 4 = 0$ gives $x = 2$. It\'s a minimum of U, so it\'s stable.' },
-      },
+      MECH_WORK,
+      MECH_POTENTIAL,
+      MECH_ENERGY,
       {
         id: 'momentum',
         title: 'Linear momentum and impulse',

@@ -1,8 +1,9 @@
 // Mechanics drawings for the figure kit (js/content/em/figures.js registers them). DOM-free. mechKinds gets the kit's
 // helpers as an argument instead of importing them, so the two files don't import each other in a circle.
 // Tick numbers and axis names are drawn as symbols ({ symbol: true }), so the question checker doesn't look for them
-// in the question text. `params.tall` makes a drawing taller than the usual 200. Unit 2 (forces) is in figures-forces.js.
+// in the question text. `params.tall` makes a drawing taller than the usual 200. Unit 2 (forces) is in figures-forces.js, Unit 3 in figures-energy.js.
 import { forceKinds } from './figures-forces.js';
+import { energyKinds } from './figures-energy.js';
 
 /** n+1 points of y = f(x) from a to b, rounded, for a plot's curve. */
 export const curve = (f, a, b, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [+x.toFixed(4), +f(x).toFixed(4)]; });
@@ -37,17 +38,17 @@ export function mechKinds(kit) {
   }
 
   // One to three small graphs side by side with no numbers, for "sketch" answers.
-  // panels: [{ y: 'x', pts, pts2 (dashed), top: ['v_0', value], low }]; at: [[t, 'label']] dashed time lines; range per panel if given.
+  // panels: [{ y: 'x', pts, pts2 (dashed), xn: name of the other axis, dots: points instead of a line }]; at: [[t, 'label']] dashed time lines; range per panel if given.
   function sketches(p) {
     const ps = p.panels || [{ y: 'x', pts: [[0, 0], [1, 1], [2, 0]] }], n = ps.length, w = W / n, T = 34, B = 164;
     return ps.map((g, i) => {
       const x0 = i * w + (g.left || 26), x1 = (i + 1) * w - 12, all = [...g.pts, ...(g.pts2 || [])];
       const tmax = Math.max(...all.map((q) => q[0])), [lo, hi] = g.range || [Math.min(0, ...all.map((q) => q[1])), Math.max(0, ...all.map((q) => q[1]))];
       const X = (t) => x0 + (t / tmax) * (x1 - x0 - 4), Y = (y) => B - ((y - lo) / (hi - lo || 1)) * (B - T);
-      let s = arrow(x0, B + 8, x0, T - 14, 'qf-mut', 1.4) + arrow(x0 - 3, Y(0), x1 + 6, Y(0), 'qf-mut', 1.4) + label(x0 + 8, T - 14, g.y, { size: 13, italic: true, anchor: 'start', ...sym }) + label(x1 + 2, Y(0) + (Y(0) > 150 ? 18 : 15), 't', { size: 12, italic: true, ...sym });
+      let s = arrow(x0, B + 8, x0, T - 14, 'qf-mut', 1.4) + arrow(x0 - 3, Y(0), x1 + 6, Y(0), 'qf-mut', 1.4) + label(x0 + 8, T - 14, g.y, { size: 13, italic: true, anchor: 'start', ...sym }) + label(x1 + 2, Y(0) + (Y(0) > 150 ? 18 : 15), g.xn || 't', { size: 12, italic: true, ...sym });
       for (const [t] of p.at || []) s += dash(X(t), T, X(t), B, ' stroke-width="1"');
       for (const [y, t] of g.levels || []) s += label(x0 - 5, Y(y) + 4, t, { size: 11, anchor: 'end', ...sym });
-      s += path(g.pts.map((q) => [X(q[0]), Y(q[1])]), 'qf-acc', 2.6);
+      s += g.dots ? g.pts.map((q) => dot(X(q[0]), Y(q[1]), 3.6)).join('') : path(g.pts.map((q) => [X(q[0]), Y(q[1])]), 'qf-acc', 2.6);
       if (g.pts2) s += path(g.pts2.map((q) => [X(q[0]), Y(q[1])]), 'qf-neg', 2, ' stroke-dasharray="5 4"');
       for (const [t, y, name] of g.tags || []) s += label(X(t), Y(y), name, { size: 12 });
       for (const [t, name] of p.at || []) if (name) s += label(X(t), 186, name, { size: 11, ...sym });
@@ -189,5 +190,5 @@ export function mechKinds(kit) {
     return s;
   }
 
-  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track, ...forceKinds(kit) };
+  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track, ...forceKinds(kit), ...energyKinds(kit) };
 }

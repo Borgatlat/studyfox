@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { getCourse } from '../js/content/courses.js';
 import { validateBlock, gradeInput } from '../js/content/blocks.js';
 import { figure } from '../js/content/em/figures.js';
-import { remix } from '../js/content/em/templates.js';
+import { remix, rng } from '../js/content/em/templates.js';
 import { TEMPLATES, GOLD, MECH_LESSONS } from '../js/content/mech/all.js';
 import { MECH_LOCAL, MECH_COURSE, withLocal, practiceFor } from '../js/content/em/bank.js';
 import { MISTAKES } from '../js/content/em/mistakes.js';
@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-9), `${a} vs ${b}`);
 const course = getCourse(MECH_COURSE), lesson = (id) => course.lessons.find((l) => l.id === id);
-const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity'];
+const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation'];
 const sum = (f, a, b, n = 20000) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
 const slope = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => k !== 'params' && walk(v, fn)); };
@@ -76,7 +76,11 @@ test('numbers in the newer lesson parts', () => {
   order('vectors-projectiles', 'Which one lands first?', 'mech-l2-jets'); order('vectors-projectiles', 'When the viewer speeds up', 'mech-l2-ride');
   order('dynamics', 'First law: balanced forces', 'mech-l4-sign'); order('dynamics', 'Third law: pushes come in pairs', 'mech-l4-tug');
   order('friction-pulleys', 'What do you have to measure?', 'mech-l5-tray'); order('friction-pulleys', 'Pulleys', 'mech-l5-buckets');
-  order('drag', 'Terminal speed', 'mech-l6-shuttle');
+  order('drag', 'Terminal speed', 'mech-l6-shuttle'); order('circular-gravity', 'Turning needs a force', 'mech-l7-wheel');
+  order('energy', 'Energy has no direction', 'mech-l8-total'); order('energy', 'When the force changes', 'mech-l8-integral');
+  order('potential-energy', 'Worked example: a stretchy band', 'mech-l9-strap'); order('potential-energy', 'From a force graph to an energy graph', 'mech-l9-pads');
+  order('potential-energy', 'Reading an energy graph', 'mech-l9-points'); order('energy-conservation', 'Two questions, two tools', 'mech-l10-throw');
+  order('energy-conservation', 'Worked example: average or right now?', 'mech-l10-power'); order('energy-conservation', 'Worked example: the lowest start that works', 'mech-l10-loop');
 });
 
 const input = (id, n = 0) => lesson(id).blocks.filter((b) => b.type === 'input')[n];
@@ -105,6 +109,37 @@ test('Unit 2 lesson numbers: circles and gravity', () => {
   // Gravity halfway down: add up the mass inside and compare.
   typed(input('circular-gravity', 1), (12 * 0.5 ** 3) / 0.5 ** 2, [12 * 4, 12 / 4, 12 / 8, 12]);
   const GM = 6.67e-11 * 5.97e24, r = 6.8e6, s = Math.sqrt(GM / r); near(s, 7.7e3, 0.01); near((2 * Math.PI * r) / s, 5.6e3, 0.01); near((2 * Math.PI * r) / s / 60, 93, 0.01); near((6.37 / 6.8) ** 2, 0.9, 0.03);
+});
+
+test('Unit 3 lesson numbers: work and kinetic energy', () => {
+  near(0.5 * 0.15 * 400, 30); near(0.5 * 0.15 * 1600, 120); typed(input('energy'), 6 * 4 - 2 * 3, [30, 24, Math.hypot(6, 2) * Math.hypot(4, 3)]);
+  // Push the box forward in small steps and compare with the energy answer.
+  let x = 0, v = 0; const dt = 1e-5; while (x < 4) { v += ((30 - 10) / 8) * dt; x += v * dt; } near(v, Math.sqrt(20), 1e-3); near(Math.sqrt(20), 4.5, 0.01);
+  const F = (q) => 12 - 3 * q * q; near(sum(F, 0, 2), 16, 1e-6); x = 0; v = 3; while (x < 2) { v += (F(x) / 2) * dt; x += v * dt; } near(v, 5, 1e-3);
+  near((20 ** 2 - 10 ** 2) / 10 ** 2, 3);
+});
+test('Unit 3 lesson numbers: potential energy', () => {
+  const U = (x) => 200 * x * x; typed(input('potential-energy'), U(0.2) - U(0.1), [U(0.1), U(0.2), 2 * (U(0.2) - U(0.1))]);
+  near(sum((x) => 600 * x * x, 0, 0.1), 0.2, 1e-6); near(0.5 * 0.1 * 600 * 0.01, 0.3); near(sum((x) => x ** 0.25, 0, 2), 0.8 * 2 ** 1.25, 1e-4);
+  const W = (x) => 2 * x * x - 8 * x; near(-slope(W, 1), 4, 1e-6); near(-slope(W, 3), -4, 1e-6); assert.ok(Math.abs(slope(W, 2)) < 1e-6);
+});
+test('Unit 3 lesson numbers: conservation and power', () => {
+  near(Math.sqrt(2 * 9.8 * 20), 19.8, 1e-3); near(90 / (0.3 * 5 * 9.8), 6.1, 0.005); near(sum((t) => 8 * t, 0, 3), 36, 1e-6);
+  typed(input('energy-conservation'), (60 * 9.8 * 3) / 4, [60 * 9.8 * 3, (60 * 3) / 4, 60 * 9.8 * 3 * 4]);
+});
+// The answers to the new questions, worked out a second way: by stepping the motion forward in time or by adding up thin slices.
+test('Unit 3 question answers, worked out a second way', () => {
+  const each = (id, fn) => { const t = TEMPLATES.find((q) => q.id === id); let n = 0; for (let s = 1; s <= 300 && n < 12; s++) { const p = t.params(rng(s)); if (t.valid && !t.valid(p)) continue; n++; fn(p, t.solve(p)); } assert.ok(n >= 3, id); };
+  each('mech-l8-integral', ({ b, c, L }, a) => near(sum((x) => b + c * x * x, 0, L), a, 1e-6));
+  each('mech-l8-graph', ({ f, a: q, b, m, v }, a) => near(Math.sqrt(v * v + (2 * sum((x) => (x < q ? f : (f * (b - x)) / (b - q)), 0, b)) / m), a, 1e-5));
+  each('mech-l9-strap', (p, a) => { const w = [1 / 2, 3 / 2, 5 / 2, 2 / 3, 5 / 3, 1 / 3]; assert.ok(w.some((n) => Math.abs(sum((x) => x ** n, 0, 1.7) - a) < 1e-4)); });
+  each('mech-l9-slope', ({ a: q, b, x }, a) => near(-slope((u) => q * u ** 3 - b * u, x), a, 1e-5));
+  each('mech-l9-raise', ({ k }, a) => near(sum((r) => 1 / r ** 2, 1, k + 1), a, 1e-5));
+  each('mech-l10-power', ({ a: q, b, c, T }, a) => near(slope((t) => q * t ** 3 + b * t + c, T), a, 1e-6));
+  each('mech-l10-spring', ({ m, k, x, mu }, a) => near(sum((u) => k * u, 0, x / 100) / (mu * m * 9.8), a, 1e-5));
+  each('mech-l10-steady', ({ m, P, t }, a) => { let v = 0.01; for (let q = 0; q < t; q += 1e-4) v += (P / (m * v)) * 1e-4; near(v, a, 0.01); });
+  each('mech-l10-loop', ({ k }, a) => { const [R, g] = [2, 9.8], v2 = 2 * g * (k * R - 2 * R); near(v2 / R / g - 1, a, 1e-9); });
+  each('mech-l10-cruise', ({ n }, a) => near((n * n) * n, a)); each('mech-l8-more', ({ k }, a) => near(sum((v) => v, 1, k) / 0.5, a, 1e-6));
 });
 
 // ---- Quizzes and weak points ------------------------------------------------------------------------------------

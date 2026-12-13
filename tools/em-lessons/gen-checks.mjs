@@ -32,7 +32,10 @@ const MECH_PICKS = {
   'mech-l4-diagram': 1, 'mech-l4-sign': 2, 'mech-l4-lift': 2, 'mech-l4-growing': 2, 'mech-l4-tug': 12, 'mech-l4-contact': 1, // 4
   'mech-l5-static': 2, 'mech-l5-ramp': 2, 'mech-l5-tray': 10, 'mech-l5-buckets': 2, 'mech-l5-table': 1, 'mech-l5-springs': 2, // 5
   'mech-l6-shuttle': 8, 'mech-l6-part': 1, 'mech-l6-graph': 1, 'mech-l6-coast': 2, // 6
-  'mech-l7-swing': 2, 'mech-l7-bend': 2, 'mech-l7-high': 2, 'mech-l7-orbit': 8, // 7
+  'mech-l7-swing': 2, 'mech-l7-wheel': 7, 'mech-l7-bend': 2, 'mech-l7-high': 2, 'mech-l7-orbit': 8, // 7
+  'mech-l8-total': 2, 'mech-l8-slant': 2, 'mech-l8-signs': 7, 'mech-l8-more': 2, 'mech-l8-stop': 2, 'mech-l8-graph': 2, 'mech-l8-integral': 2, // 8
+  'mech-l9-strap': 2, 'mech-l9-pads': 7, 'mech-l9-slope': 2, 'mech-l9-valley': 2, 'mech-l9-points': 7, 'mech-l9-raise': 2, // 9
+  'mech-l10-throw': 7, 'mech-l10-friction': 2, 'mech-l10-spring': 2, 'mech-l10-loop': 2, 'mech-l10-power': 2, 'mech-l10-cruise': 2, 'mech-l10-steady': 2, // 10
 };
 
 // The Mechanics file keeps the question, the choices with their reasons, and the seed. The lesson page puts the full explanation

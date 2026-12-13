@@ -36,7 +36,8 @@ function unitSet(cid, u) {
   return main.length ? [...main, ...gaps.map((t) => all.find((q) => topicNo(q) === t))] : all.slice(0, 10);
 }
 const EXAM_STYLE = new Set(['mech-l1-two-times', 'mech-l1-flatspot', 'mech-l1-gap', 'mech-l1-chute', 'mech-l2-minus', 'mech-l2-video', 'mech-l2-drones', 'mech-l2-jets', 'mech-l2-ride',
-  'mech-l3-third', 'mech-l4-tug', 'mech-l4-sign', 'mech-l4-diagram', 'mech-l4-lift', 'mech-l5-tray', 'mech-l5-buckets', 'mech-l5-springs', 'mech-l6-shuttle', 'mech-l6-graph', 'mech-l7-swing', 'mech-l7-high']);
+  'mech-l3-third', 'mech-l4-tug', 'mech-l4-sign', 'mech-l4-diagram', 'mech-l4-lift', 'mech-l5-tray', 'mech-l5-buckets', 'mech-l5-springs', 'mech-l6-shuttle', 'mech-l6-graph', 'mech-l7-swing', 'mech-l7-high', 'mech-l7-wheel',
+  'mech-l8-total', 'mech-l8-signs', 'mech-l8-graph', 'mech-l8-integral', 'mech-l9-pads', 'mech-l9-strap', 'mech-l9-valley', 'mech-l9-points', 'mech-l10-throw', 'mech-l10-power', 'mech-l10-loop', 'mech-l10-cruise']);
 
 const rand = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const mix = (list, r) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
