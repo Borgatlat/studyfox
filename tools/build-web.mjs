@@ -6,7 +6,8 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// tools/share.mjs passes the folder of its own copy.
+const ROOT = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'build');
 rmSync(OUT, { recursive: true, force: true });
 
