@@ -1,7 +1,7 @@
 // Classes and study groups (same as the website's Dashboard > Classes, js/views/classes.js).
 // Join with a 6-letter code, or start a class (only you share sets) or a study group (everyone shares).
 import { useCallback, useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { Alert, Linking, ScrollView, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../../components/AppText';
@@ -10,6 +10,7 @@ import { Button, Field, menu, Row, Section, Segmented } from '../../components/u
 import { contentClient } from '../../lib/cloud';
 import { classTopics, cleanCode, createClass, joinClass, kindLabel, myClasses, store, topicLabel } from '../../lib/shared';
 import { type, useColors } from '../../lib/theme';
+import { SITE_URL } from '../../lib/shared';
 
 type Cls = { id: string; name: string; kind: string; topic: string | null; is_owner: boolean; members: number; sets: number };
 
@@ -67,6 +68,9 @@ export default function Classes() {
                 onPress={() => menu('The leaderboard only counts this subject', [{ title: 'All subjects', onPress: () => setTopic('') }, ...classTopics().map(([id, label]: string[]) => ({ title: label, onPress: () => setTopic(id) }))])} />
             </Section>
             <View style={{ paddingHorizontal: 16, marginTop: 10 }}><Button title="Create" kind="tinted" onPress={make} disabled={busy || !name.trim()} /></View>
+            <Section footer="Ideas for using StudyFox with a class, and a link sheet for every AP course.">
+              <Row icon="globe" iconColor={c.tint} title="StudyFox for teachers" onPress={() => Linking.openURL(`${SITE_URL.replace(/\/$/, '')}/teachers/`)} />
+            </Section>
           </>
         )}
       </ScrollView>

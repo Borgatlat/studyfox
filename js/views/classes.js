@@ -40,7 +40,7 @@ export function classesView(root) {
   if (!u?.cloud) return signedOut(root);
   root.innerHTML = `<div class="page narrow-wide classes-page">
     <div class="page-head"><span class="eyebrow">${icon('users')} Classes</span><h1>Classes and study groups</h1>
-      <p class="muted">Join with a code from your teacher or friends, or start your own.</p></div>
+      <p class="muted">Join with a code from your teacher or friends, or start your own. Teacher? <a href="/teachers/">See how to use StudyFox with a class</a>.</p></div>
     <div class="classes-actions">
       <form class="card stack" id="joinForm"><h2 class="h3">Join with a code</h2>
         <div class="row gap"><input name="code" class="code-input" maxlength="7" placeholder="ABC123" autocapitalize="characters" autocomplete="off" aria-label="Class code">
