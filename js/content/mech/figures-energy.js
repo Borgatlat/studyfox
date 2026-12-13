@@ -1,5 +1,5 @@
 // Drawings for Mechanics Unit 3 (energy): moving things seen from above, a box that is pulled, energy bars, a hill with a loop,
-// a spring on the floor, and throws from a bridge. Added to the figure kit by figures.js. DOM-free. The canvas is 320 x 200.
+// a spring on the floor, throws from a roof, a launcher with a loop, and a stretchy band. Added to the figure kit by figures.js. DOM-free. The canvas is 320 x 200.
 const rad = (d) => (d * Math.PI) / 180;
 
 export function energyKinds({ label, arrow, line, dash, r1 }) {
@@ -92,5 +92,24 @@ export function energyKinds({ label, arrow, line, dash, r1 }) {
     return s;
   }
 
-  return { movers, tow, bars, hill, bumper, bridge };
+  // A spring that shoots a car through a loop, over a rough strip and up a ramp. k, R, P, patch, h: labels.
+  function course(p) {
+    const fl = 160, r = 30, cx = 124, top = 66;
+    let s = line(14, fl, 236, fl, 2.4) + `<path d="M236,${fl} C264,${fl} 268,${fl - 30} 300,${top - 12}" fill="none" stroke="currentColor" stroke-width="2.4"/>` + line(14, fl - 34, 14, fl, 3);
+    let d = `M14,${fl - 9} h4`; for (let i = 0; i < 10; i++) d += ` L${18 + 2.4 * (i + 0.5)},${fl - 9 + (i % 2 ? 6 : -6)}`;
+    s += `<path d="${d} L42,${fl - 9} h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>` + dot(54, fl - 8, 8, 'qf-acc2') + label(30, fl - 24, p.k, { italic: true });
+    s += `<circle cx="${cx}" cy="${fl - r}" r="${r}" fill="none" stroke="currentColor" stroke-width="2.4"/>` + line(cx - r, fl - r, cx, fl - r, 1.4) + dot(cx, fl - r, 2.6) + label(cx - r / 2, fl - r - 6, p.R, { italic: true, size: 12 });
+    s += dot(cx + r, fl - r, 4) + label(cx + r + 8, fl - r + 5, p.P, { anchor: 'start', weight: 600 });
+    s += rough(172, 230, fl) + span(172, 230, fl + 19, p.patch);
+    return s + `<circle cx="279" cy="${top + 6}" r="7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/>` + dash(250, top + 14, 284, top + 14) + tall(254, top + 14, fl, p.h);
+  }
+
+  // A stretchy band that hangs from a hook, with a toy at the top and at its lowest point. L: relaxed length; d: stretch.
+  function cord(p) {
+    const y0 = 26, yL = 112, yB = 164, x = 168;
+    return line(96, y0 - 6, 240, y0 - 6, 4) + line(x, y0 - 6, x, y0, 2) + `<path d="M${x},${y0} V${yB - 9}" fill="none" stroke="currentColor" stroke-width="2.4" class="qf-acc"/>` + `<circle cx="${x + 24}" cy="${y0 + 8}" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>` + label(x + 40, y0 + 13, 'start', { size: 12, anchor: 'start', ...sym })
+      + dot(x, yB, 9, 'qf-acc2') + label(x + 18, yB + 5, 'lowest point', { size: 12, anchor: 'start', ...sym }) + dash(110, yL, x + 12, yL) + dash(110, yB, x - 12, yB) + tall(116, y0, yL, p.L) + tall(116, yL, yB, p.d);
+  }
+
+  return { movers, tow, bars, hill, bumper, bridge, course, cord };
 }

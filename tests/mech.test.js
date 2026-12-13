@@ -10,6 +10,7 @@ import { MECH_LOCAL, MECH_COURSE, withLocal, practiceFor } from '../js/content/e
 import { MISTAKES } from '../js/content/em/mistakes.js';
 import { MECH_FRQS, DROP } from '../js/content/mech/frq.js';
 import { CART, PULL } from '../js/content/mech/frq-forces.js';
+import { WELL, BAND, BAND_X2 } from '../js/content/mech/frq-energy.js';
 import { FRQ_UNITS, loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
 import { unitOf, topicOf } from '../js/content/physics-units.js';
 import { problems } from '../tools/qcheck/checks.mjs';
@@ -261,4 +262,22 @@ test('sled numbers', () => {
   const { k, c } = fit(PULL.F, PULL.a), m = 1 / k; near(k, 0.5, 0.01); near(m, 2, 0.01); near(-c / k, 3, 0.04); near(-c / 9.8, 0.15, 0.04); near(4.5 / 9, 0.5); near(0.5 * 12.8 - 1.47, 4.93);
   near(2 / (2 * 9.8), 0.1, 0.03); near(0.15 * 2 * 9.8, 2.94); const q = Math.PI / 18, flat = (10 - 2.94) / 2, tilt = (10 * Math.cos(q) - 0.15 * (19.6 - 10 * Math.sin(q))) / 2;
   near(flat, 3.53); near(tilt, 3.58, 0.003); assert.ok(tilt > flat); has('mech-frq-sled', '= 3.53', '= 3.58', '= 0.15$', '= 2.0$ kg');
+});
+test('glider numbers', () => {
+  near(WELL(1), -3.5); near(-slope(WELL, 1), 6, 1e-5); near(WELL(2), -8); near(WELL(3), 4.5); near(WELL(Math.sqrt(7)), -3.5);
+  // Step the motion forward from x = 1 m: greatest speed 3.0 m/s at 2.0 m, and it turns around at 2.65 m. From 3 m it gets past zero.
+  const run = (x) => { let v = 0, fast = 0, at = 0, lo = x, hi = x; for (let i = 0; i < 4e5; i++) { v += (8 * x - 2 * x ** 3) * 1e-5; x += v * 1e-5; if (Math.abs(v) > fast) { fast = Math.abs(v); at = x; } lo = Math.min(lo, x); hi = Math.max(hi, x); } return { fast, at, lo, hi }; };
+  const a = run(1); near(a.fast, 3, 1e-3); near(a.at, 2, 0.01); near(a.hi, Math.sqrt(7), 1e-3); near(a.lo, 1, 1e-3); assert.ok(run(3).lo < -2.9);
+  has('mech-frq-well', '= -3.5$ J', 'v = 3.0$ m/s', '= 2.6$ m', '= +4.5$ J');
+});
+test('loop launcher numbers', () => {
+  const g = 9.8; for (const [m, k, R] of [[0.1, 98, 0.2], [0.3, 250, 0.15]]) { const xm = Math.sqrt((5 * m * g * R) / k); near(((k * xm * xm) / m - 4 * g * R) / R, g); for (const x of [xm, 2 * xm]) { const v2 = (k * x * x) / m - 2 * g * R; near((m * v2) / R, (k * x * x) / R - 2 * m * g); } }
+  near(98 / (2 * 0.1 * g), 50); const pts = [[0.01, 0.41], [0.0144, 0.61], [0.0196, 0.89], [0.0225, 1.01], [0.0256, 1.19]], { k, c } = fit(pts.map((q) => q[0]), pts.map((q) => q[1])); near(k, 50, 0.02); near(c, -0.1, 0.15);
+  for (const [x, h] of pts) assert.ok(Math.abs(h - (50 * x - 0.1)) < 0.02); has('mech-frq-launcher', '= 98$ N/m', '5mgR');
+});
+test('stretchy band numbers', () => {
+  const g = 9.8; near(fit(BAND_X2, BAND.F).k, 200, 0.02); for (const [i, x] of BAND_X2.entries()) { near(x, BAND.x[i] ** 2, 1e-9); assert.ok(Math.abs(BAND.F[i] - 200 * x) < 0.25); }
+  near(sum((x) => 200 * x * x, 0, 0.3), 1.8, 1e-6); const m = 1.8 / (g * 0.8); near(m, 0.23, 0.003); near(Math.sqrt((m * g) / 200), 0.106, 0.002);
+  let y = 0, v = 0, top = 0, at = 0; while (v >= 0) { const x = Math.max(0, y - 0.5); v += (g - (200 * x * x) / m) * 1e-6; y += v * 1e-6; if (v > top) { top = v; at = y; } } near(y, 0.8, 1e-3); near(top, 3.3, 0.015); near(at, 0.606, 0.002);
+  near(m * g * 0.606, 1.364, 0.001); near((200 * 0.106 ** 3) / 3, 0.079, 0.01); has('mech-frq-cord', '= 0.23$ kg', 'v = 3.3$ m/s', '= 0.61$ m');
 });

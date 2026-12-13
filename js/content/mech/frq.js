@@ -8,6 +8,7 @@
 // tests/mech-frq.test.js recomputes every number. [CHECK]: a physics teacher should read the guides before launch.
 import { curve } from './figures.js';
 import { FORCE_FRQS } from './frq-forces.js';
+import { ENERGY_FRQS } from './frq-energy.js';
 const R = String.raw;
 const fig = (kind, params, alt) => ({ kind, params, alt });
 
@@ -122,5 +123,6 @@ export const MECH_FRQS = [
         slip: R`Using $\frac{v_1 + v_2}{2}$ whenever an average is needed. It is only true for constant acceleration.` },
     ] },
 
-  ...FORCE_FRQS, // Unit 2
+  ...FORCE_FRQS,
+  ...ENERGY_FRQS, // Unit 2
 ];
