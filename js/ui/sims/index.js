@@ -22,6 +22,12 @@ export const SIMS = {
   'field-map': { title: 'Field lines and equipotentials', about: 'One to four charges you drag, with field lines, equipotential lines and a test point that reads E and V.', params: { set: [['one', 'opposite', 'alike', 'four'], 'opposite'], show: [['lines', 'equi', 'both'], 'both'] }, load: () => import('./electro.js').then((m) => m.fieldMap) },
   'plate-energy': { title: 'A charge between plates', about: 'A proton, electron or alpha particle let go between charged plates; potential energy turns into kinetic energy.', params: { particle: [['proton', 'electron', 'alpha'], 'proton'], V: [50, 500, 200, 'V'], x0: [0, 2, 0, 'cm'] }, load: () => import('./electro.js').then((m) => m.plateEnergy) },
   'capacitor-lab': { title: 'Capacitor lab', about: 'Change the gap, area and dielectric slab with the battery connected or removed; C, V, Q, E and U.', params: { battery: [['connected', 'removed'], 'connected'], slab: [['yes', 'no'], 'yes'], V: [1.5, 12, 6, 'V'], d: [1, 4, 2, 'mm'], A: [50, 200, 100, 'cm²'], kappa: [1, 8, 3, ''], fill: [0, 100, 0, '%'] }, load: () => import('./electro.js').then((m) => m.capacitorLab) },
+  // Interactive diagrams (explore.js): sliders only, nothing plays by itself.
+  'curve-slide': { title: 'Slide along a curve', diagram: true, about: 'Drag along a position graph; the tangent line, velocity and acceleration change.', params: { curve: [['cup', 'hill', 'wave', 'pause'], 'cup'], t: [0, 6, 1, 's'] }, load: () => import('./explore.js').then((m) => m.curveSlide) },
+  'vector-pair': { title: 'Two arrows, added and subtracted', diagram: true, about: 'Turn one arrow and see A + B or B − A change.', params: { show: [['diff', 'sum'], 'diff'], angle: [0, 180, 120, '°'], b: [1, 5, 4, ''] }, load: () => import('./explore.js').then((m) => m.vectorPair) },
+  'two-launches': { title: 'Which one lands first?', diagram: true, about: 'Two launches with their own upward and sideways speeds; height, distance and time in the air.', params: { y1: [4, 20, 18, 'm/s'], x1: [2, 27, 6, 'm/s'], y2: [4, 20, 12, 'm/s'], x2: [2, 27, 14, 'm/s'] }, load: () => import('./explore.js').then((m) => m.twoLaunches) },
+  'gap-graph': { title: 'The gap between two carts', diagram: true, about: 'Two carts, their velocity graph, and a graph of the distance between them.', params: { way: [['steady', 'faster', 'slower'], 'steady'], v1: [-4, 4, 3, 'm/s'], v2: [-4, 4, -3, 'm/s'], t: [0, 4, 1.5, 's'] }, load: () => import('./explore.js').then((m) => m.gapGraph) },
+  'bus-drop': { title: 'Drop a ball on a bus', diagram: true, about: 'A ball dropped in a bus that speeds up or brakes, seen from inside or from the road.', params: { a: [-6, 6, 4, 'm/s²'], view: [['inside', 'outside'], 'inside'] }, load: () => import('./explore.js').then((m) => m.busDrop) },
   wave: { title: 'A traveling wave', about: 'A wave on a string; v = fλ; a point on the string only moves up and down.', params: { f: [0.5, 3, 1, 'Hz'], v: [0.5, 4, 2, 'm/s'], A: [0.1, 0.8, 0.5, 'm'] }, load: () => import('./em.js').then((m) => m.wave) },
 };
 
@@ -30,8 +36,8 @@ export function mountSim(host, b) {
   const def = SIMS[b.kind];
   if (!def) { host.innerHTML = ''; return () => {}; }
   let stop = null, gone = false;
-  host.innerHTML = `<div class="sim-loading">Loading the ${def.title.toLowerCase()} simulation…</div>`;
+  host.innerHTML = `<div class="sim-loading">Loading the ${def.diagram ? 'diagram' : `${def.title.toLowerCase()} simulation`}…</div>`;
   def.load().then((fn) => { if (!gone && host.isConnected) stop = fn(host, { ...(b.params || {}), try: b.try || '' }); })
-    .catch(() => { host.innerHTML = '<div class="sim-loading">This simulation couldn’t load.</div>'; });
+    .catch(() => { host.innerHTML = `<div class="sim-loading">This ${def.diagram ? 'diagram' : 'simulation'} couldn’t load.</div>`; });
   return () => { gone = true; stop?.(); };
 }

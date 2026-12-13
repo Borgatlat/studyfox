@@ -19,6 +19,18 @@ export const figureHTML = (spec, cls = '') => {
 /** Picture above the question. */
 export const stemFigureHTML = (q) => figureHTML(q.extra?.figure, 'qx-stem-fig');
 
+/** One answer choice as the student sees it: a drawing, the cells of a small table, or its text. `text` renders a string. */
+export function choiceBodyHTML(q, i, text) {
+  const c = q.extra?.choices?.[i], heads = q.extra?.heads || [];
+  if (c?.figure) return figureHTML(c.figure, 'ch-fig');
+  if (c?.cells?.length) return `<span class="ch-cells" style="--n:${c.cells.length}">${c.cells.map((t, k) => `<span>${heads[k] ? `<span class="vh">${text(heads[k])}: </span>` : ''}${text(t)}</span>`).join('')}</span>`;
+  return text(q.choices[i]);
+}
+/** Column names above choices that are table rows. Screen readers hear the name inside each row instead. */
+export const choiceHeadsHTML = (q, text) => (q.extra?.heads?.length ? `<div class="ch-heads" style="--n:${q.extra.heads.length}" aria-hidden="true">${q.extra.heads.map((t) => `<b>${text(t)}</b>`).join('')}</div>` : '');
+/** Extra class for a list of choices that are drawings. */
+export const choiceListClass = (q) => (q.extra?.choices?.some((c) => c.figure) ? ' ch-figs' : '');
+
 /** The big idea, with the child-level version behind a button. */
 export function ideaHTML(q, rich) {
   const x = q.extra, r = md(rich);
@@ -43,10 +55,10 @@ const tagHTML = (id) => (id && MISTAKES[id] ? `<span class="qx-tag">Mistake: ${M
 export function choicesXHTML(q, picked, rich) {
   const x = q.extra, r = md(rich);
   if (!x?.choices?.length) return '';
-  return `<details class="choice-why qx-choices"${picked != null ? ' open' : ''}><summary>Why each choice is right or wrong</summary><ol>${q.choices.map((c, i) => {
+  return `<details class="choice-why qx-choices"${picked != null ? ' open' : ''}><summary>Why each choice is right or wrong</summary><ol>${q.choices.map((_, i) => {
     const e = x.choices[i] || {}, ok = i === q.answer, why = q.choiceExpl?.[i];
     return `<li class="${ok ? 'right' : i === picked ? 'picked' : ''}"><span class="letter">${LET[i]}</span><div>
-      <div class="cw-choice">${r(c)} ${ok ? '<span class="tag good">Correct</span>' : i === picked ? '<span class="tag bad">You picked</span>' : ''}</div>
+      <div class="cw-choice">${choiceBodyHTML(q, i, r)} ${ok ? '<span class="tag good">Correct</span>' : i === picked ? '<span class="tag bad">You picked</span>' : ''}</div>
       ${e.short ? `<div class="qx-short">${r(e.short)}</div>` : ''}${why ? `<div class="cw-why">${r(why)}</div>` : ''}${ok ? '' : tagHTML(e.mistake)}
       ${e.more ? `<details class="qx-more"><summary>Explain more</summary><div>${r(e.more)}</div></details>` : ''}</div></li>`;
   }).join('')}</ol></details>`;

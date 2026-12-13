@@ -5,6 +5,7 @@ import { store } from '../store.js';
 import { COURSES, SUBJECTS, getCourse } from '../content/courses.js';
 import { keysFor } from '../gen/index.js';
 import { mountLessonPlayer } from './lesson-player.js';
+import { weakPointsHTML } from './review.js';
 import { blocksFor } from '../content/blocks.js';
 import { withSims } from '../content/physics-sims.js';
 import { saveLessonDone } from '../next-lesson.js';
@@ -187,7 +188,9 @@ export function lessonView(root, { course, lesson }) {
     step.textContent = !steps || total < 2 ? `${l.mins} min` : cur >= total ? 'Done' : `Step ${cur + 1} of ${total}`;
   };
   const stop = mountLessonPlayer($('#player', root), {
-    lesson: l, blocks: withSims(blocksFor(l), c.id, l.id), key, finishHTML, onProgress,
+    lesson: l, blocks: withSims(blocksFor(l), c.id, l.id), key, finishHTML, onProgress, styleSwitch: true,
+    // Mechanics can open a quiz on just the missed skills (js/content/quizzes.js).
+    review: (rows) => weakPointsHTML(rows, (ts) => (c.id === 'ap-physics-c-mech' ? `<a class="go green" href="#/ap/${c.id}?quiz=fix&t=${ts.join(',')}">Practice what you missed</a><small>5 new questions on ${ts.length === 1 ? 'that skill' : 'those skills'}.</small>` : '')),
     onFinish: (score) => saveLessonDone(key, score),
   });
   const onClick = (e) => {

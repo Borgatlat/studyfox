@@ -26,8 +26,8 @@ const PICKS = {
 
 // The same for AP Physics C: Mechanics (docs/courses/AP_PHYSICS_C_MECH.md).
 const MECH_PICKS = {
-  'mech-l1-derive': 3, 'mech-l1-signs': 7, 'mech-l1-turn': 3, 'mech-l1-area': 3, 'mech-l1-integrate': 3, // 1
-  'mech-l2-parts': 3, 'mech-l2-table': 3, 'mech-l2-top': 3, 'mech-l2-range': 3, 'mech-l2-river': 3, // 2
+  'mech-l1-derive': 3, 'mech-l1-signs': 7, 'mech-l1-turn': 3, 'mech-l1-area': 3, 'mech-l1-integrate': 3, 'mech-l1-two-times': 4, 'mech-l1-chute': 3, 'mech-l1-flatspot': 2, 'mech-l1-gap': 1, // 1
+  'mech-l2-parts': 3, 'mech-l2-table': 3, 'mech-l2-top': 3, 'mech-l2-range': 3, 'mech-l2-river': 3, 'mech-l2-minus': 7, 'mech-l2-video': 1, 'mech-l2-jets': 1, 'mech-l2-drones': 4, 'mech-l2-ride': 2, // 2
 };
 
 export function checksSource(picks = PICKS, templates = TEMPLATES, name = 'EM_CHECKS', dir = 'em') {

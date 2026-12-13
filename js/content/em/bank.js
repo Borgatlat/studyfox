@@ -28,7 +28,8 @@ export function toBank(g, seed = null) {
     extra: {
       template: g.template, lesson: g.lesson ?? null, skill: g.concept, seed, ordered: !!g.ordered, figure: g.figure || null,
       steps: g.steps.map((s) => ({ title: s.title || '', figure: s.figure || null })),
-      choices: g.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null })),
+      choices: g.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null, ...(c.figure ? { figure: c.figure } : {}), ...(c.cells ? { cells: c.cells } : {}) })),
+      ...(g.heads ? { heads: g.heads } : {}), ...(g.topic ? { topic: g.topic } : {}),
       mistakes: g.mistakes || [], more: g.more || '', idea: g.idea || '', simple: g.simple || '', concepts: g.concepts || [],
     },
   };
@@ -46,14 +47,17 @@ export function remixOf(q, seed) {
   return t ? toBank(remix(t, seed), seed) : null;
 }
 
+// Some traps only show up with some numbers, so look at a few versions.
+const hasTrap = (q, id) => q.choices.some((c) => c.mistake === id);
+const trapSeed = (t, id, from, tries = 8) => { for (let s = from; s < from + tries; s++) if (hasTrap(remix(t, s), id)) return s; return null; };
 /** Templates whose wrong choices test a given mistake, for "Practice this". */
 export const templatesFor = (mistakeId) => (String(mistakeId).startsWith('m-') ? MECH_TEMPLATES : TEMPLATES).filter((t) => (isMech({ template: t.id }) ? MECH_GOLD : GOLD).find((g) => g.template === t.id).choices.some((c) => c.mistake === mistakeId)
-  || remix(t, 1).choices.some((c) => c.mistake === mistakeId));
+  || trapSeed(t, mistakeId, 1) != null);
 
 /** n fresh questions that test one mistake: remixes of every template with that trap, in turn. */
 export function practiceFor(mistakeId, n = 5, seed = Date.now() % 100000) {
   const ts = templatesFor(mistakeId);
-  return ts.length ? Array.from({ length: n }, (_, i) => toBank(remix(ts[i % ts.length], seed + i), seed + i)) : [];
+  return ts.length ? Array.from({ length: n }, (_, i) => { const t = ts[i % ts.length], s = trapSeed(t, mistakeId, seed + i * 10) ?? seed + i * 10; return toBank(remix(t, s), s); }) : [];
 }
 
 /** Add the built-in questions to a course's pool. A server copy of one (same id, or same extra.template once

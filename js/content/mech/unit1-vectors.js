@@ -5,7 +5,7 @@ import { f3, distinct, F } from './unit1.js';
 
 const rad = (d) => (d * Math.PI) / 180;
 const parts = {
-  id: 'mech-l2-parts', ref: null, lesson: 2, unit: 1, concept: 'Splitting a vector into parts', difficulty: 1, format: 'number with units',
+  id: 'mech-l2-parts', ref: null, lesson: 2, unit: 1, topic: '1.1', concept: 'Splitting a vector into parts', difficulty: 1, format: 'number with units',
   gold: { V: 20, th: 30, from: 'v', o: 0 },
   params: (r) => ({ V: pick(r, [10, 12, 20, 25, 40]), th: pick(r, [20, 25, 30, 35, 40, 55, 60, 65]), from: pick(r, ['h', 'v']), o: pick(r, [0, 1, 2]) }),
   solve: (p) => p.V * (p.from === 'h' ? Math.cos(rad(p.th)) : Math.sin(rad(p.th))),
@@ -42,7 +42,7 @@ const parts = {
 };
 
 const table = {
-  id: 'mech-l2-table', ref: null, lesson: 2, unit: 1, concept: 'Rolling off a table', difficulty: 2, format: 'number with units',
+  id: 'mech-l2-table', ref: null, lesson: 2, unit: 1, topic: '1.5', concept: 'Rolling off a table', difficulty: 2, format: 'number with units',
   gold: { v: 3, h: 1.25, o: 0 },
   params: (r) => ({ v: pick(r, [2, 3, 4, 5, 6]), h: pick(r, [0.45, 0.8, 1.25, 1.8, 3.2]), o: pick(r, [0, 1, 2]) }),
   valid: (p) => { const t = Math.sqrt(p.h / 5); return distinct([p.v * t, p.v * Math.sqrt(p.h / 10), (p.v * p.h) / 5, p.v * t + p.h]); },
@@ -77,7 +77,7 @@ const table = {
 };
 
 const top = {
-  id: 'mech-l2-top', ref: null, lesson: 2, unit: 1, concept: 'Velocity and acceleration at the top of a path', difficulty: 1, format: 'claim',
+  id: 'mech-l2-top', ref: null, lesson: 2, unit: 1, topic: '1.5', concept: 'Velocity and acceleration at the top of a path', difficulty: 1, format: 'claim',
   gold: { o: 0, vx: 5, vy: 7 },
   params: (r) => ({ o: pick(r, [0, 1, 2, 3, 4]), vx: pick(r, [4, 5, 6]), vy: pick(r, [6, 7, 8]) }),
   solve: () => 'h|down',
@@ -112,7 +112,7 @@ const top = {
 
 const LAUNCH = [[15, 20, 25], [20, 15, 25], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]]; // v_x, v_y, speed
 const range = {
-  id: 'mech-l2-range', ref: null, lesson: 2, unit: 1, concept: 'How far a launched object goes', difficulty: 2, format: 'number with units',
+  id: 'mech-l2-range', ref: null, lesson: 2, unit: 1, topic: '1.5', concept: 'How far a launched object goes', difficulty: 2, format: 'number with units',
   gold: { i: 0, o: 0 },
   params: (r) => ({ i: Math.floor(r() * LAUNCH.length), o: pick(r, [0, 1, 2, 3]) }),
   valid: (p) => { const [x, y, s] = LAUNCH[p.i]; return distinct([(2 * x * y) / 10, (x * y) / 10, (2 * s * y) / 10, (y * y) / 20]); },
@@ -148,7 +148,7 @@ const range = {
 
 const RIV = [[4, 3, 5], [8, 6, 10], [12, 5, 13], [3, 4, 5], [6, 8, 10]]; // boat, current, speed over the ground
 const river = {
-  id: 'mech-l2-river', ref: null, lesson: 2, unit: 1, concept: 'Crossing a river with a current', difficulty: 2, format: 'number with units',
+  id: 'mech-l2-river', ref: null, lesson: 2, unit: 1, topic: '1.4', concept: 'Crossing a river with a current', difficulty: 2, format: 'number with units',
   gold: { i: 0, w: 60, o: 0 },
   params: (r) => ({ i: Math.floor(r() * RIV.length), w: pick(r, [60, 120, 180, 240]), o: pick(r, [0, 1, 2]) }),
   valid: (p) => { const [b, c, s] = RIV[p.i]; return distinct([(c * p.w) / b, (c * p.w) / s, (b * p.w) / c, (c * p.w) / (b + c)]); },

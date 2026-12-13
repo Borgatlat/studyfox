@@ -11,7 +11,7 @@ const X = (t) => t ** 3 - 6 * t * t + 9 * t, V = (t) => 3 * t * t - 12 * t + 9; 
 export const MECH_KINEMATICS = {
   id: 'kinematics',
   title: 'Motion with calculus',
-  mins: 20,
+  mins: 30,
   // Short version for anything that shows lessons as plain text (older app versions, search). The lesson itself is `blocks`.
   body: R`
 <p>The exam: 40 multiple-choice questions (80 min, 50%) and 4 free-response questions (100 min, 50%). You should be taking or have taken calculus.</p>
@@ -19,6 +19,9 @@ export const MECH_KINEMATICS = {
   <li><b>Take derivatives to go from position to velocity to acceleration:</b> $v = \frac{dx}{dt}$ and $a = \frac{dv}{dt}$.</li>
   <li><b>Integrate to go back:</b> $x(t) = x_0 + \int_0^t v\,dt$ and $v(t) = v_0 + \int_0^t a\,dt$.</li>
   <li>On a graph, slope is the derivative and area is the integral.</li>
+  <li>A position graph shaped like a cup has positive acceleration. One shaped like a hill has negative acceleration.</li>
+  <li>An object turns around only where its velocity changes sign. Zero velocity alone can be just a pause.</li>
+  <li>The slope of a gap graph is the difference of the two velocities.</li>
   <li>The constant-acceleration equations only work when $a$ is constant. If $a$ depends on time, integrate.</li>
   <li>If $a$ depends on velocity, separate variables: $\frac{dv}{dt} = -bv$ gives $v = v_0e^{-bt}$.</li>
 </ul>`,
@@ -66,6 +69,42 @@ export const MECH_KINEMATICS = {
     fig('sketches', { panels: [{ y: 'x', pts: curve((t) => 2 * t - t * t, 0, 2, 14) }, { y: 'v', pts: [[0, 2], [2, -2]] }, { y: 'a', pts: [[0, -2], [2, -2]], range: [-3, 2] }], at: [[1, 'turn']] }, 'Three graphs of the same motion: position is an upside-down parabola, velocity is a straight line falling through zero, and acceleration is flat and negative', 'The same motion three ways. Position is flat exactly where velocity is zero.'),
     CHECK['mech-l1-area'],
 
+    { type: 'break', title: 'The bend shows the acceleration' },
+    { type: 'text', html: R`<p>The slope of a position graph gives the velocity. The way the graph <b>bends</b> gives the acceleration, with no numbers needed:</p>
+<ul>
+  <li><b>Bends like a cup</b> (concave up): the slope is increasing, so $a$ is positive.</li>
+  <li><b>Bends like a hill</b> (concave down): the slope is decreasing, so $a$ is negative.</li>
+  <li><b>Straight:</b> the slope stays the same, so $a = 0$.</li>
+</ul>
+<p>Slope and bend are two separate questions. A graph can slope up while it bends like a hill. That object moves forward and slows down.</p>` },
+    fig('sketches', { panels: [{ y: 'x', pts: curve((t) => (t - 1.5) ** 2, 0, 3, 20), tags: [[1.5, 1.7, 'a > 0']] }, { y: 'x', pts: curve((t) => 2.25 - (t - 1.5) ** 2, 0, 3, 20), tags: [[1.5, 0.7, 'a < 0']] }] }, 'Two position graphs. One is shaped like a cup and has positive acceleration. The other is shaped like a hill and has negative acceleration.', 'Cup: positive acceleration. Hill: negative acceleration.'),
+    { type: 'sim', kind: 'curve-slide', params: { curve: 'cup', t: 1 }, try: 'Pick "Wave". Find a spot where the graph slopes up but bends like a hill. Is the object speeding up or slowing down there?' },
+    CHECK['mech-l1-two-times'],
+    { type: 'text', html: R`<p>On a <b>speed</b> graph, everything moves over by one. Now the <b>height</b> is the speed and the <b>slope</b> is the acceleration.</p>
+<p>So a speed graph that rises and then levels off means two things at once: the speed is still <b>growing</b>, and the acceleration is <b>shrinking</b>. This is what happens to light things that fall through air.</p>` },
+    CHECK['mech-l1-chute'],
+
+    { type: 'break', title: 'A turn, or only a pause?' },
+    { type: 'reveal', prompt: 'A car stops at a stop sign, then drives on. Its velocity was zero for a moment. Did it turn around?', label: 'Show me', html: R`<p>No. It kept going the same way. Zero velocity means it <b>stopped</b>. To <b>turn around</b>, the velocity also has to change sign.</p>` },
+    { type: 'text', html: R`<p>To count the turns on a position graph:</p>
+<ol>
+  <li>Find every point where the slope is zero.</li>
+  <li>Look at the slope just <b>before</b> and just <b>after</b> each one.</li>
+  <li>Opposite signs: it turned around. Same sign: it only paused.</li>
+</ol>
+<p>Crossing the time axis is not a turn. It only means the object passed the spot you called zero.</p>` },
+    fig('sketches', { panels: [{ y: 'x', pts: curve((t) => 1 - (t - 1.5) ** 2 / 2.25, 0, 3, 20) }, { y: 'x', pts: curve((t) => 0.5 + (t - 1.5) ** 3 / 6.75, 0, 3, 20) }], at: [[1.5, 'v = 0']] }, 'Two position graphs with zero slope in the middle. The first rises and then falls, so it turns. The second rises, levels off, and rises again, so it only pauses.', 'Left: the slope changes from up to down, so it turns around. Right: up before and up after, so it only pauses.'),
+    { type: 'callout', kind: 'tip', title: 'A shortcut that can let you down', html: R`<p>You may hear "it turns around where $v = 0$ and $a$ is not zero." That works most of the time. The test that <b>always</b> works is: $v$ changes sign.</p>` },
+    CHECK['mech-l1-flatspot'],
+
+    { type: 'break', title: 'The gap between two moving things' },
+    { type: 'text', html: R`<p>Some questions give you two moving objects and ask how far apart they are. Call the gap $d = x_2 - x_1$. Take the derivative:</p>
+<p class="lb-eq">$\displaystyle \frac{dd}{dt} = v_2 - v_1$</p>
+<p>So <b>the slope of a gap graph is the difference of the two velocities</b>. When two things move toward each other, the velocities have opposite signs, and the gap closes at the two speeds <b>added together</b>.</p>` },
+    { type: 'sim', kind: 'gap-graph', params: { way: 'steady', v1: 3, v2: -3, t: 1.5 }, try: 'Keep "Stay steady" and set both velocities to 3 m/s. What happens to the gap, and why?' },
+    { type: 'callout', kind: 'tip', title: 'Check the two ends', html: R`<p>To pick the right gap graph, look at the start and the end. Moving fast means a <b>steep</b> gap graph. Hardly moving means a <b>flat</b> one.</p>` },
+    CHECK['mech-l1-gap'],
+
     { type: 'break', title: 'Integrals: going back' },
     { type: 'text', html: R`<p>If you know the acceleration, integrate to get back to velocity, and again to get position. Each time, add the starting value:</p>
 <p class="lb-eq">$\displaystyle v(t) = v_0 + \int_0^t a\,dt' \qquad\qquad x(t) = x_0 + \int_0^t v\,dt'$</p>
@@ -83,7 +122,7 @@ export const MECH_KINEMATICS = {
 
     { type: 'break', title: 'Falling, and slowing down in water' },
     { type: 'text', html: R`<p><b>Free fall</b> is the most common constant acceleration. With no air resistance, everything near Earth's surface has $a = 9.8\ \text{m/s}^2$ <b>downward</b>, going up, at the top, and coming down. If up is positive, $a = -9.8\ \text{m/s}^2$ the whole time.</p>` },
-    { type: 'input', similar: 'mech-l1-turn', q: R`A ball is thrown straight up at $14.7$ m/s. How high above your hand does it go, in meters? (Use $g = 9.8\ \text{m/s}^2$.)`, answers: ['11.0', '11'], numeric: true, tolerance: 0.1, placeholder: 'meters',
+    { type: 'input', similar: 'mech-l1-turn', skill: 'How high a thrown ball goes', topic: '1.2', q: R`A ball is thrown straight up at $14.7$ m/s. How high above your hand does it go, in meters? (Use $g = 9.8\ \text{m/s}^2$.)`, answers: ['11.0', '11'], numeric: true, tolerance: 0.1, placeholder: 'meters',
       hint: 'At the highest point the velocity is zero. Which equation has no time in it?',
       why: R`At the top $v = 0$, so $0 = (14.7)^2 - 2(9.8)h$ and $h = \frac{216}{19.6} = 11.0$ m.`,
       mistakes: [{ answer: '22.05', why: R`That leaves out the 2 in $v^2 = v_0^2 + 2a\Delta x$. You can also see it this way: the average speed on the way up is half of $14.7$ m/s.` }, { answer: '1.5', why: R`That is the time to reach the top, $\frac{14.7}{9.8} = 1.5$ s. Now use it to find the height.` }, { answer: '33', why: 'That adds gravity\'s part instead of subtracting it. Gravity slows the ball on the way up.' }] },
@@ -100,12 +139,14 @@ export const MECH_KINEMATICS = {
     { type: 'flip', cards: [
       { front: 'How do you get from position to acceleration?', back: 'Differentiate twice: $a = \\frac{d^2x}{dt^2}$.' },
       { front: 'When does an object turn around?', back: 'When $v = 0$ and $v$ changes sign. The acceleration is usually not zero there.' },
+      { front: 'A position graph bends like a hill. What is the sign of $a$?', back: 'Negative. A cup means positive.' },
+      { front: 'What is the slope of a gap graph?', back: 'The difference of the two velocities, $v_2 - v_1$.' },
       { front: 'What is the area under a velocity graph?', back: 'The displacement. Area below the axis counts as negative.' },
       { front: 'What is the slope of a velocity graph?', back: 'The acceleration. On a curve, use the tangent line.' },
       { front: 'When can you use $v = v_0 + at$?', back: 'Only when $a$ is constant. Otherwise integrate.' },
       { front: 'Is something with a negative acceleration always slowing down?', back: 'No. It slows down only if $v$ is positive. If both are negative, it speeds up.' },
     ] },
-    { type: 'multi', q: 'Check yourself: select every true statement.', hint: 'Test each one with a ball thrown straight up.',
+    { type: 'multi', skill: 'Putting the ideas of this lesson together', topic: '1.2', q: 'Check yourself: select every true statement.', hint: 'Test each one with a ball thrown straight up.',
       choices: [
         { text: 'An object can have zero velocity and a nonzero acceleration at the same time.', correct: true, why: R`A ball at the top of its path does: $v = 0$ for an instant while $a = -9.8\ \text{m/s}^2$.` },
         { text: 'Distance traveled is always equal to the size of the displacement.', correct: false, why: 'Only if it never turns around. After a round trip the displacement is zero, but the distance is not.' },

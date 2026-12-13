@@ -17,7 +17,7 @@ const plotOf = (f, t, yl, more = {}) => { const pts = curve(f, 0, t, 24), ys = p
 const THINGS = ['toy car', 'robot', 'drone', 'cart', 'model train'];
 
 const derive = {
-  id: 'mech-l1-derive', ref: null, lesson: 1, unit: 1, concept: 'Acceleration from a position function', difficulty: 1, format: 'number with units',
+  id: 'mech-l1-derive', ref: null, lesson: 1, unit: 1, topic: '1.2', concept: 'Acceleration from a position function', difficulty: 1, format: 'number with units',
   gold: { A: 2, B: 3, t: 2, o: 0 },
   params: (r) => ({ A: pick(r, [1, 2, 3, 4]), B: pick(r, [2, 3, 4, 5]), t: pick(r, [2, 3]), o: pick(r, [0, 1, 2, 3, 4]) }),
   valid: (p) => { const { A, B, t } = p; return distinct([6 * A * t - 2 * B, 3 * A * t * t - 2 * B * t, 3 * A * t - 2 * B, 6 * A * t]); },
@@ -53,7 +53,7 @@ const derive = {
 };
 
 const turn = {
-  id: 'mech-l1-turn', ref: null, lesson: 1, unit: 1, concept: 'When an object turns around', difficulty: 2, format: 'number with units',
+  id: 'mech-l1-turn', ref: null, lesson: 1, unit: 1, topic: '1.3', concept: 'When an object turns around', difficulty: 2, format: 'number with units',
   gold: { k: 2, c: 1, o: 1 },
   params: (r) => ({ k: pick(r, [2, 3, 4]), c: pick(r, [1, 2, 0.5]), o: pick(r, [0, 1, 2, 3, 4]) }),
   solve: (p) => p.k,
@@ -90,7 +90,7 @@ const turn = {
 };
 
 const area = {
-  id: 'mech-l1-area', ref: null, lesson: 1, unit: 1, concept: 'Displacement and distance from a velocity graph', difficulty: 2, format: 'number with units',
+  id: 'mech-l1-area', ref: null, lesson: 1, unit: 1, topic: '1.3', concept: 'Displacement and distance from a velocity graph', difficulty: 2, format: 'number with units',
   gold: { v0: 6, d: 2, ask: 'disp', o: 3 },
   params: (r) => ({ v0: pick(r, [4, 6, 8]), d: pick(r, [1, 2, 3]), ask: pick(r, ['disp', 'dist']), o: pick(r, [0, 1, 2, 3, 4]) }),
   valid: (p) => { const u = p.v0 ** 2 / 4, b = p.d ** 2; return distinct([u - b, u + b, p.v0 * (p.v0 / 2 + p.d), -2 * p.d]) && u - b > 0; },
@@ -128,7 +128,7 @@ const area = {
 };
 
 const integrate = {
-  id: 'mech-l1-integrate', ref: null, lesson: 1, unit: 1, concept: 'Velocity from a changing acceleration', difficulty: 2, format: 'number with units',
+  id: 'mech-l1-integrate', ref: null, lesson: 1, unit: 1, topic: '1.2', concept: 'Velocity from a changing acceleration', difficulty: 2, format: 'number with units',
   gold: { k: 3, v0: 4, T: 2, o: 2 },
   params: (r) => ({ k: pick(r, [2, 3, 4, 6]), v0: pick(r, [2, 3, 4, 5, 7]), T: pick(r, [2, 3, 4]), o: pick(r, [0, 1, 2, 3, 4]) }),
   valid: (p) => distinct([p.v0 + p.k * p.T ** 2 / 2, p.v0 + p.k * p.T ** 2, p.k * p.T ** 2 / 2, p.v0 + p.k]),
@@ -163,7 +163,7 @@ const integrate = {
 };
 
 const signs = {
-  id: 'mech-l1-signs', ref: null, lesson: 1, unit: 1, concept: 'What the signs of velocity and acceleration mean', difficulty: 1, format: 'claim',
+  id: 'mech-l1-signs', ref: null, lesson: 1, unit: 1, topic: '1.2', concept: 'What the signs of velocity and acceleration mean', difficulty: 1, format: 'claim',
   gold: { sv: -1, sa: -1, v: 5, a: 2, o: 3 },
   params: (r) => ({ sv: pick(r, [-1, 1]), sa: pick(r, [-1, 1]), v: pick(r, [3, 4, 5, 6, 8]), a: pick(r, [1, 2, 3]), o: pick(r, [0, 1, 2, 3, 4]) }),
   valid: (p) => p.sv < 0 || p.sa < 0,

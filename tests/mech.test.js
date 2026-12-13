@@ -24,13 +24,13 @@ const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof
 const figs = (o, out = []) => { if (o && typeof o === 'object') { if (o.kind && o.alt !== undefined) out.push(o); Object.values(o).forEach((v) => figs(v, out)); } return out; };
 
 // ---- Lessons --------------------------------------------------------------------------------------------------
-test('each full lesson has valid blocks, 4 to 8 scored questions, a sim, a recap, and drawings that draw', () => {
+test('each full lesson has valid blocks, 4 to 13 scored questions, a sim, a recap, and drawings that draw', () => {
   for (const id of LESSONS) {
     const l = lesson(id);
     assert.ok(l?.blocks, id);
     for (const b of l.blocks) assert.deepEqual(validateBlock(b), [], `${id}: ${JSON.stringify(b).slice(0, 120)}`);
     const qs = l.blocks.filter((b) => ['mcq', 'input', 'multi'].includes(b.type));
-    assert.ok(qs.length >= 4 && qs.length <= 8, `${id}: ${qs.length} questions`);
+    assert.ok(qs.length >= 4 && qs.length <= 13, `${id}: ${qs.length} questions`);
     assert.ok(l.blocks.some((b) => b.type === 'sim') && l.blocks.some((b) => b.type === 'steps') && l.blocks.some((b) => b.title === 'Recap'));
     for (const q of qs) for (const c of q.choices || []) assert.ok(c.why, `${id}: choice without a reason`);
     for (const q of qs) for (const t of [q.q, ...(q.choices || []).map((c) => c.text)]) assert.ok(!t.includes('**'), `shows stars: ${t}`);
@@ -60,6 +60,54 @@ test('lesson 2 numbers', () => {
   assert.ok(gradeInput(plane, Math.hypot(80, 18).toFixed(1)).ok); assert.ok(gradeInput(robot, String(Math.hypot(4, 3))).ok);
   for (const w of ['98', '62', '80']) assert.ok(gradeInput(plane, w).why);
   for (const w of ['7', '4', '3.6']) assert.ok(gradeInput(robot, w).why);
+});
+
+test('numbers in the newer lesson parts', () => {
+  near(Math.hypot(6, 8), 10); near(Math.hypot(3, 4), 5); near(Math.atan2(3, 4) * 180 / Math.PI, 37, 0.01);
+  // The table in "Reading motion from a table": equal x steps, and y = 5.0 - 4.9 t² to one decimal.
+  const { params } = figs(lesson('vectors-projectiles').blocks).find((f) => f.kind === 'data-table' && f.params.rows[0][2] === '5.0');
+  params.rows.forEach(([t, x, y], i) => { near(+t, 0.2 * i || 1e-9, i ? 0.001 : 1); near(+x, 0.3 * i || 1e-9, i ? 0.001 : 1); assert.equal((5 - 4.9 * t * t).toFixed(1), y); });
+  // Every idea the exam questions need is taught before its question.
+  const order = (id, title, check) => { const b = lesson(id).blocks, i = b.findIndex((x) => x.title === title), j = b.findIndex((x) => x.template === check); assert.ok(i >= 0 && j > i, `${check} after "${title}"`); };
+  order('kinematics', 'The bend shows the acceleration', 'mech-l1-two-times'); order('kinematics', 'The bend shows the acceleration', 'mech-l1-chute');
+  order('kinematics', 'A turn, or only a pause?', 'mech-l1-flatspot'); order('kinematics', 'The gap between two moving things', 'mech-l1-gap');
+  order('vectors-projectiles', 'Subtracting arrows', 'mech-l2-minus'); order('vectors-projectiles', 'Reading motion from a table', 'mech-l2-video');
+  order('vectors-projectiles', 'Which one lands first?', 'mech-l2-jets'); order('vectors-projectiles', 'When the viewer speeds up', 'mech-l2-ride');
+});
+
+// ---- Quizzes and weak points ------------------------------------------------------------------------------------
+const key = (q) => JSON.stringify([q.stem, q.extra.figure, [...q.choices].sort()]);
+test('quizzes give the number asked for, on the topics picked, with no repeats', async () => {
+  const { quizTopics, readyQuizzes, readyQuiz, makeQuiz, fixQuiz, hasQuizzes, QUIZ_SIZES } = await import('../js/content/quizzes.js');
+  assert.ok(hasQuizzes(MECH_COURSE) && !hasQuizzes('ap-physics-c-em'));
+  const topics = quizTopics(MECH_COURSE).map((t) => t.id);
+  assert.deepEqual(topics.slice(0, 5), ['1.1', '1.2', '1.3', '1.4', '1.5']);
+  for (const q of MECH_LOCAL) assert.ok(topics.includes(q.extra.topic), `${q.id} has no official topic`);
+  for (const z of readyQuizzes(MECH_COURSE)) for (const again of [false, true]) { const qs = readyQuiz(MECH_COURSE, z.id, { again, seed: 3 }).qs; assert.equal(qs.length, z.n, z.id); assert.equal(new Set(qs.map(key)).size, z.n, z.id); }
+  assert.equal(readyQuiz(MECH_COURSE, 'unit-99'), null);
+  for (const pick of [topics, ['1.1'], ['1.3', '1.5']]) for (const n of QUIZ_SIZES) for (const seed of [1, 77]) {
+    const { qs } = makeQuiz(MECH_COURSE, { topics: pick, n, seed });
+    assert.equal(qs.length, n, `${pick} ${n}`); assert.equal(new Set(qs.map(key)).size, n, `repeat in ${pick} ${n}`);
+    assert.ok(qs.every((q) => pick.includes(q.extra.topic))); assert.ok(pick.length > n || pick.every((t) => qs.some((q) => q.extra.topic === t)), `${pick} ${n}: a topic is missing`);
+  }
+  // "All new" never shows a bank question that was already answered.
+  const done = Object.fromEntries(MECH_LOCAL.map((q) => [q.id, { c: 1 }]));
+  assert.ok(makeQuiz(MECH_COURSE, { topics, n: 20, done, seed: 5 }).qs.every((q) => q.extra.seed != null));
+  // "My weak points" starts with what was missed, and says so when there is nothing to fix.
+  const weak = makeQuiz(MECH_COURSE, { topics, n: 10, mode: 'weak', done: { 'mech-l1-gap': { c: 0 } }, seed: 5 });
+  assert.equal(weak.qs.length, 10); assert.equal(weak.weak, 1); assert.equal(weak.qs.filter((q) => q.extra.template === 'mech-l1-gap').length, 4);
+  assert.equal(makeQuiz(MECH_COURSE, { topics, n: 10, mode: 'weak', seed: 5 }).qs.length, 0);
+  assert.deepEqual([...new Set(fixQuiz(MECH_COURSE, ['mech-l2-jets', 'nope', 'mech-l1-gap'], 5, 2).map((q) => q.extra.template))], ['mech-l2-jets', 'mech-l1-gap']);
+  assert.equal(fixQuiz(MECH_COURSE, ['nope'], 5).length, 0);
+});
+test('every lesson question says which skill it tests', () => {
+  for (const id of LESSONS) for (const b of lesson(id).blocks.filter((x) => ['mcq', 'input', 'multi'].includes(x.type))) assert.ok(b.skill && b.topic, `${id}: ${b.q.slice(0, 60)}`);
+});
+test('weak points: missed skills first, the mistake made most, and what to practice', async () => {
+  const { weakPoints } = await import('../js/views/review.js');
+  const w = weakPoints([{ skill: 'A', first: true, template: 't1' }, { skill: 'B', first: false, template: 't2', mistakes: ['m-gap-line'] }, { skill: 'A', first: false, template: 't3', mistakes: ['m-gap-line', 'm-pause-turn'] }, { skill: 'C', first: true }]);
+  assert.deepEqual(w.skills.map((s) => [s.skill, s.ok, s.right, s.n]), [['A', false, 1, 2], ['B', false, 0, 1], ['C', true, 1, 1]]);
+  assert.deepEqual(w.templates, ['t3', 't2']); assert.deepEqual(w.mistake, { id: 'm-gap-line', n: 2 });
 });
 
 // ---- Question templates ---------------------------------------------------------------------------------------

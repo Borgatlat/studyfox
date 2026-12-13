@@ -6,6 +6,7 @@ import { choiceNotes } from './explain.js';
 import { setting } from './content/settings.js';
 import { store } from './store.js';
 import { sfIcon } from './ui/icon.js';
+import { choiceBodyHTML, choiceHeadsHTML, choiceListClass } from './qextra.js';
 
 export const L = (i) => 'ABCDE'[i];
 
@@ -24,8 +25,8 @@ export function choiceNoteHTML(q, i, fmt = tex) {
  * Works anywhere (results, mistake log, reviews) through the document click handler below.
  */
 export function tappableChoicesHTML(q, chosen, fmt = tex) {
-  return `<ol class="choices static tappable">${q.choices.map((c, i) => `<li class="${i === q.answer ? 'correct' : i === chosen ? 'wrong' : ''}">
-    <button type="button" class="choice-tap" data-cpeek aria-expanded="false"><span class="letter">${L(i)}</span><span class="ctext">${fmt(c)}</span>${i === q.answer ? '<span class="ok">Correct</span>' : i === chosen ? '<span class="bad">Your answer</span>' : '<span class="muted small cp-hint">Why not?</span>'}</button>
+  return `${choiceHeadsHTML(q, fmt)}<ol class="choices static tappable${choiceListClass(q)}">${q.choices.map((c, i) => `<li class="${i === q.answer ? 'correct' : i === chosen ? 'wrong' : ''}">
+    <button type="button" class="choice-tap" data-cpeek aria-expanded="false"><span class="letter">${L(i)}</span><span class="ctext">${choiceBodyHTML(q, i, fmt)}</span>${i === q.answer ? '<span class="ok">Correct</span>' : i === chosen ? '<span class="bad">Your answer</span>' : '<span class="muted small cp-hint">Why not?</span>'}</button>
     <div class="choice-note ${i === q.answer ? 'right' : 'wrong'}" hidden>${choiceNoteHTML(q, i, fmt)}</div></li>`).join('')}</ol>
     <p class="small muted tap-hint">Tap any choice to see why it's right or wrong.</p>`;
 }

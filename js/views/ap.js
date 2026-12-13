@@ -19,10 +19,12 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
 import { LOCAL_BANK, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
-import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
+import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
 import { loadFrqs } from '../content/frq.js';
 import { showFrq, frqRows } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
+import { weakPointsHTML } from './review.js';
+import { hasQuizzes, readyQuizzes, readyQuiz, quizTopics, makeQuiz, fixQuiz, QUIZ_SIZES } from '../content/quizzes.js';
 import { UNIT_COURSES, unitOf, unitLabel, topicOf, topicsIn, courseTabs } from '../content/physics-units.js';
 
 const client = () => (cloudEnabled ? db() : null);
@@ -119,7 +121,7 @@ export function apCourseView(main, { course: cid }) {
   const root = main.appendChild(document.createElement('div'));
   const course = cid === HARDEST_ID ? HARDEST : apCourses().find((c) => c.id === cid);
   if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All AP classes</a></div>`; return; }
-  const st = { count: 10, mode: 'smart', open: null, qs: [], session: null };
+  const st = { count: 10, mode: 'smart', open: null, qs: [], session: null, quiz: { topics: null, n: 10, mode: 'new', open: false }, redo: null };
   root.innerHTML = `<div class="cp apc sf-wrap" id="apRoot"><p class="hd-empty">Loading questions...</p></div>`;
   const host = () => $('#apRoot', root);
 
@@ -178,6 +180,7 @@ export function apCourseView(main, { course: cid }) {
         </div>
       </div>
       ${courseTabs(cid, 'practice')}
+      ${quizPanel()}
       <div class="cp-cols">
         <div class="ap-units2">
           <div class="ap-opts2">
@@ -223,6 +226,45 @@ export function apCourseView(main, { course: cid }) {
     host()._units = units;
   }
 
+  // Quizzes (js/content/quizzes.js): ready-made ones, and one the student builds from official topics.
+  function quizPanel() {
+    if (!hasQuizzes(cid)) return '';
+    const ready = readyQuizzes(cid), z = st.quiz, topics = quizTopics(cid), on = (z.topics ||= topics.map((t) => t.id));
+    const seg = (label, attr, list, cur) => `<div class="qz-row"><span>${label}</span><div class="qb-seg sm" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div></div>`;
+    return `<section class="qz" aria-label="Quizzes"><h2 class="qb-h2">Quizzes</h2>
+      <div class="qz-ready">${ready.map((q) => `<button type="button" class="qz-card ${q.kind}" data-quiz="${q.id}"><small>${q.kind === 'unit' ? 'Whole unit' : 'Short quiz'}</small><b>${esc(q.title)}</b><span>${q.n} questions</span></button>`).join('')}</div>
+      <details class="qz-make"${z.open ? ' open' : ''}><summary><b>Make your own quiz</b><span>Pick topics and how many questions.</span>${uiIcon('chevron-down')}</summary>
+        ${[...new Set(topics.map((t) => t.unit))].map((u) => `<fieldset><legend>${esc(unitLabel(official.find((x) => x.n === u)))}</legend><button type="button" class="qz-all" data-zunit="${u}">${topics.filter((t) => t.unit === u).every((t) => on.includes(t.id)) ? 'Clear all' : 'Pick all'}</button>
+          ${topics.filter((t) => t.unit === u).map((t) => `<label class="qz-t"><input type="checkbox" data-ztopic="${t.id}" ${on.includes(t.id) ? 'checked' : ''}><span><b>${t.id}</b> ${esc(t.name)}</span></label>`).join('')}</fieldset>`).join('')}
+        ${seg('How many', 'zn', QUIZ_SIZES.map((n) => [n, n]), z.n)}
+        ${seg('Which questions', 'zmode', [['new', 'All new'], ['weak', 'My weak points']], z.mode)}
+        <div class="qz-go"><button type="button" class="go green" data-zgo ${on.length ? '' : 'disabled'}>Start quiz</button><span role="status">${on.length ? `${z.n} questions on ${on.length} ${on.length === 1 ? 'topic' : 'topics'}` : 'Pick at least one topic'}</span></div>
+      </details></section>`;
+  }
+  function redrawQuiz(focus) {
+    const el = $('.qz', root);
+    if (!el) return;
+    el.outerHTML = quizPanel();
+    if (focus) $(focus, root)?.focus({ preventScroll: true });
+  }
+  function startReady(id, again = false) {
+    const z = readyQuiz(cid, id, { again });
+    if (!z) return false;
+    begin(z.qs, z.title, () => startReady(id, true));
+    return true;
+  }
+  function startOwn() {
+    const z = st.quiz, d = store.data(), { qs, weak } = makeQuiz(cid, { topics: z.topics, n: z.n, mode: z.mode, done: apData(), open: openMistakes(d) });
+    if (!qs.length) return toast(z.mode === 'weak' ? 'No weak points in these topics yet. Try All new first.' : 'No questions here yet.');
+    begin(qs, z.mode === 'weak' ? `Your weak points (${weak} ${weak === 1 ? 'skill' : 'skills'})` : 'Your quiz', startOwn);
+  }
+  function startFix(templates) {
+    const qs = fixQuiz(cid, templates, 5);
+    if (!qs.length) return false;
+    begin(qs, 'Practice what you missed', () => startFix(templates));
+    return true;
+  }
+
   // "Your mistakes": traps this student fell for that this class can drill, with a button to practice each.
   function mistakesBox(id) {
     if (!LOCAL_BANK[id]) return '';
@@ -234,7 +276,9 @@ export function apCourseView(main, { course: cid }) {
       <p class="ap-fast-n">Get 3 in a row right and it's marked fixed.</p></div>`;
   }
 
-  function begin(qs, title) {
+  // redo: what "Another set" does for a quiz. Without it, the button draws again from the same pool.
+  function begin(qs, title, redo = null) {
+    st.redo = redo; st.quiz.open = false;
     st.session = { title, qs: qs.map((q) => ({ ...q })), i: 0, picked: null, right: 0, log: [] };
     st.look = lookOnByDefault(); setLook(st.look ? lookStyle('AP') : null);
     drawQ();
@@ -267,9 +311,9 @@ export function apCourseView(main, { course: cid }) {
         <section class="qp-card" aria-label="Question">
           <div class="qp-top"><b>Question ${s.i + 1}</b><span class="grow"></span>${q.hint && fb.show_hint_button && !shown && !s.hint ? '<button type="button" class="qp-tool" id="apHint">Hint</button>' : ''}</div>
           ${stemFigureHTML(q)}<div class="qp-stem">${rich(q.stem)}</div>
-          <div class="qp-choices" role="radiogroup" aria-label="Answer choices">${q.choices.map((c, i) => {
+          ${choiceHeadsHTML(q, rich)}<div class="qp-choices${choiceListClass(q)}" role="radiogroup" aria-label="Answer choices">${q.choices.map((c, i) => {
             const cls = shown ? (i === q.answer ? 'right' : i === s.picked || i === s.firstWrong ? 'wrong' : '') : i === s.firstWrong ? 'wrong struck' : '';
-            return `<div class="qp-ch-row"><button type="button" class="qp-ch ${cls}" role="radio" aria-checked="${i === s.picked}" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="qp-l">${L(i)}</span><span class="qp-t">${rich(c)}</span></button></div>${shown && s.peek === i ? `<div class="qp-opt ${i === q.answer ? 'right' : ''}"><div class="qp-why">${choiceNoteHTML(q, i, rich)}</div></div>` : ''}`;
+            return `<div class="qp-ch-row"><button type="button" class="qp-ch ${cls}" role="radio" aria-checked="${i === s.picked}" ${shown ? `data-apeek="${i}" aria-expanded="${s.peek === i}"` : `data-pick="${i}"`} ${!shown && i === s.firstWrong ? 'disabled' : ''}><span class="qp-l">${L(i)}</span><span class="qp-t">${choiceBodyHTML(q, i, rich)}</span></button></div>${shown && s.peek === i ? `<div class="qp-opt ${i === q.answer ? 'right' : ''}"><div class="qp-why">${choiceNoteHTML(q, i, rich)}</div></div>` : ''}`;
           }).join('')}</div>
           ${s.hint && !shown ? `<div class="qp-sum"><b>Hint:</b> ${rich(q.hint)}</div>` : ''}
           ${retry ? `<div class="dc-fb no" role="status"><b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
@@ -337,7 +381,8 @@ export function apCourseView(main, { course: cid }) {
         <div class="sr-score"><span class="sr-k">Accuracy</span><b class="sr-big">${pctRight}%</b><p>A miss on the first try counts as a miss, even if you got it on the second.</p></div>
       </div>
       <div class="sr-ctas"><button type="button" class="go green lg" id="apAgain">Another set</button><button type="button" class="go lg" id="apBack3">Back to units</button></div>
-      ${missed.length ? `<h2 class="qb-h2 ap-rev-h">What you missed</h2><div class="sr-list">${missed.map(({ q, a }) => `<details class="sr-item ap-miss"><summary class="sr-row"><span class="dot no"></span><span class="s">${esc(q.concept || q.unit)}<small>${esc(q.unit)}</small></span><span class="why">See why</span>${uiIcon('chevron-down')}</summary>
+      ${weakPointsHTML(s.log.map(({ q, a, ok }) => ({ skill: q.extra?.skill, first: ok, template: q.extra?.template, mistakes: [mistakeAt(q, a)].filter(Boolean) })), (ts) => (hasQuizzes(cid) ? `<button type="button" class="go green" data-fix="${esc(ts.join(','))}">Practice what you missed</button><small>5 new questions on ${ts.length === 1 ? 'that skill' : 'those skills'}.</small>` : ''))}
+      ${missed.length ? `<h2 class="qb-h2 ap-rev-h">What you missed</h2><div class="sr-list">${missed.map(({ q, a }) => `<details class="sr-item ap-miss"><summary class="sr-row"><span class="dot no"></span><span class="s">${esc(q.extra?.skill || q.concept || q.unit)}<small>${esc(q.unit)}</small></span><span class="why">See why</span>${uiIcon('chevron-down')}</summary>
         <div class="sr-body">${stemFigureHTML(q)}<div class="qp-stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
         ${choiceFeedbackHTML(q, a, rich, { open: true })}
         <div class="expl"><b>Explanation.</b> ${rich(q.expl)}</div>${stepsHTML(q)}${whatWentWrongHTML('ap:' + q.id)}</div></details>`).join('')}</div>` : ''}`;
@@ -355,6 +400,19 @@ export function apCourseView(main, { course: cid }) {
       if (!rq) return;
       s.qs.splice(s.i + 1, 0, rq);
       return next();
+    }
+    const z = e.target.closest('[data-quiz],[data-zunit],[data-zn],[data-zmode],[data-zgo],[data-fix]');
+    if (z) {
+      const k = st.quiz;
+      if (z.dataset.quiz) return void startReady(z.dataset.quiz);
+      if (z.dataset.fix) return void startFix(z.dataset.fix.split(','));
+      if ('zgo' in z.dataset) return startOwn();
+      k.open = true;
+      if (z.dataset.zn) { k.n = +z.dataset.zn; return redrawQuiz(`[data-zn="${k.n}"]`); }
+      if (z.dataset.zmode) { k.mode = z.dataset.zmode; return redrawQuiz(`[data-zmode="${k.mode}"]`); }
+      const ids = quizTopics(cid).filter((t) => t.unit === +z.dataset.zunit).map((t) => t.id), all = ids.every((t) => k.topics.includes(t));
+      k.topics = all ? k.topics.filter((t) => !ids.includes(t)) : [...new Set([...k.topics, ...ids])];
+      return redrawQuiz(`[data-zunit="${z.dataset.zunit}"]`);
     }
     const mk = e.target.closest('[data-mistake]');
     if (mk) { const qs = practiceFor(mk.dataset.mistake, 5); if (!qs.length) return toast('No practice for this one yet.'); st.lastPool = null; return begin(qs, `Practice: ${mistakeName(mk.dataset.mistake)}`); }
@@ -387,8 +445,15 @@ export function apCourseView(main, { course: cid }) {
     }
     if (t.dataset.pick) return pick(+t.dataset.pick);
     if (t.id === 'apNext') return next();
-    if (t.id === 'apAgain') return st.lastPool ? start(st.lastPool, st.lastTitle) : drawIndex();
+    if (t.id === 'apAgain') return st.redo ? void st.redo() : st.lastPool ? start(st.lastPool, st.lastTitle) : drawIndex();
     if (['apQuit', 'apBack', 'apBack2', 'apBack3'].includes(t.id)) { st.session = null; return drawIndex(); }
+  });
+  root.addEventListener('change', (e) => {
+    const id = e.target.dataset?.ztopic;
+    if (!id) return;
+    const k = st.quiz; k.open = true;
+    k.topics = e.target.checked ? [...k.topics, id] : k.topics.filter((x) => x !== id);
+    redrawQuiz(`[data-ztopic="${id}"]`);
   });
   const onKey = (e) => {
     if (!st.session || e.target.matches('input,textarea') || e.metaKey || e.ctrlKey) return;
@@ -410,6 +475,9 @@ export function apCourseView(main, { course: cid }) {
     st.qs = qs;
     if (!qs.length && !frqs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
     else {
+      // ?quiz=unit-1 or lesson-2 starts that quiz; ?quiz=fix&t=… (from the end of a lesson) asks new questions on those skills.
+      const quiz = hasQuizzes(cid) && params.get('quiz');
+      if (quiz && (quiz === 'fix' ? startFix((params.get('t') || '').split(',')) : startReady(quiz))) return;
       // ?unit=9 (from a lesson or the Lessons tab) opens that unit.
       const want = official?.find((u) => u.n === +params.get('unit'));
       if (want) st.open = unitLabel(want);

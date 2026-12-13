@@ -41,12 +41,16 @@ export const fmt = (v, d = 2) => (Math.abs(v) < 1e-9 ? '0' : Number(v.toFixed(d)
 /**
  * The card. Returns { stage (svg), slider(), choice(), readouts(), status(), button(), loop(), destroy }.
  * viewBox is the stage's coordinate box, e.g. [0, 0, 640, 300].
+ * label: the small word at the top right. guess: { q, options, right, do, after } asks for a guess first, says what to
+ * drag, and shows the answer once a slider or choice has been used.
  */
-export function card(host, { title, viewBox = [0, 0, 640, 300], tryThis = '', compact = false }) {
+export function card(host, { title, viewBox = [0, 0, 640, 300], tryThis = '', compact = false, label = 'Simulation', guess = null }) {
   host.classList.add('sim');
+  host.classList.toggle('diagram', label !== 'Simulation');
   host.classList.toggle('compact', compact); // sliders two to a row on phones, so the picture stays in view
   host.innerHTML = `
-    ${title ? `<div class="sim-h"><b>${title}</b><span>Simulation</span></div>` : ''}
+    ${title ? `<div class="sim-h"><b>${title}</b><span>${label}</span></div>` : ''}
+    ${guess ? `<div class="sim-guess"><p><b>What do you think?</b> ${guess.q}</p><div role="group" aria-label="Your guess">${guess.options.map((t, i) => `<button type="button" data-g="${i}" aria-pressed="false">${t}</button>`).join('')}</div><p class="sim-guess-a" role="status"></p></div>` : ''}
     <div class="sim-stage"></div>
     <div class="sim-controls"></div>
     <div class="sim-read"></div>
@@ -59,6 +63,19 @@ export function card(host, { title, viewBox = [0, 0, 640, 300], tryThis = '', co
   const statusBox = host.querySelector('.sim-status');
   const btns = host.querySelector('.sim-btns');
   let raf = 0, alive = true;
+  if (guess) {
+    const box = host.querySelector('.sim-guess'), say = box.querySelector('.sim-guess-a');
+    let pick = null;
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      pick = +b.dataset.g; box.className = 'sim-guess';
+      box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      say.innerHTML = `<b>Now check it.</b> ${guess.do}`;
+    });
+    const check = () => { if (pick === null || box.classList.contains('done')) return; box.classList.add('done', pick === guess.right ? 'hit' : 'miss'); say.innerHTML = `<b>${pick === guess.right ? 'You got it.' : 'Not quite.'}</b> ${guess.after}`; };
+    controls.addEventListener('change', check); // when a slider is let go, not while it moves
+    controls.addEventListener('click', (e) => { if (e.target.closest('button')) check(); });
+  }
   const api = {
     stage,
     /** A labeled range input. onInput(value) runs as it moves. Returns { value, set(v) }. */

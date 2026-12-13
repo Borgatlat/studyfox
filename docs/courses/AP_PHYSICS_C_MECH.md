@@ -1,6 +1,7 @@
 # AP Physics C: Mechanics course plan
 
-Status: **Unit 1 is written and waiting for the owner's review** (2 lessons, 10 question templates, 3 free-response questions).
+Status: **Unit 1 is written and waiting for the owner's review** (2 lessons, 19 question templates, 5 slider
+diagrams, quizzes, 3 free-response questions). Unit 2 is next.
 Units 2 to 7 follow one at a time, each with its own review. The older full lessons on Torque and Angular Momentum stay as they are.
 
 ## Sources and the copyright rule
@@ -13,10 +14,14 @@ points, but the situation, numbers, wording and drawings are new. `node tools/me
 private files and prints only percentages. Limits: under 15% shared three-word phrases and under 35% shared words, for the
 question and for the scoring guide.
 
+The owner also sent 19 multiple-choice screenshots from AP Classroom (9 for Unit 1, 5 for Unit 2, 5 for Unit 4).
+The same rule applies: they stay in the private folder, and each gets a twin. `node tools/qcheck/run.mjs js/content/mech/all.js --ref
+<private file>` compares the wording.
+
 ## Lessons
 
-Each one is about 15 to 20 minutes: the idea in plain words, a worked example with every step, a common mistake, a simulation or
-drawing, 4 to 8 questions with a reason for every choice, "Try a similar question", and a recap. Ids in brackets are kept from the
+New lessons are about 15 to 20 minutes (the two in Unit 1 are 30 to 35): the idea in plain words, a worked example with every step, a common mistake, a simulation or
+drawing, 4 to 13 questions with a reason for every choice, "Try a similar question", and a recap. Ids in brackets are kept from the
 older short lessons, so nobody loses progress.
 
 | Unit | New lessons | Status |
@@ -40,6 +45,29 @@ older short lessons, so nobody loses progress.
 | 5 | Uneven rod; Beam held by a cord; Falling rods |
 | 6 | Rolling down, then off an edge; Dropping an object on a turntable; Sliding mass on a spinning platform |
 | 7 | Twisting pendulum; Swinging bar; Block and spring |
+
+## Unit 1: which lesson part teaches each exam-style question
+
+| Question template | Lesson part that teaches it |
+|---|---|
+| `mech-l1-two-times` signs of v and a at two times; `mech-l1-chute` speed graph that levels off | The bend shows the acceleration |
+| `mech-l1-flatspot` how many turns | A turn, or only a pause? |
+| `mech-l1-gap` distance between two carts (choices are graphs) | The gap between two moving things |
+| `mech-l2-minus` size of a vector difference | Subtracting arrows |
+| `mech-l2-video` table of positions | Reading motion from a table |
+| `mech-l2-jets` which lands first | Which one lands first? |
+| `mech-l2-drones` one mover seen from another | Who is watching? |
+| `mech-l2-ride` a drop inside a braking bus | When the viewer speeds up |
+
+Turning around is taught as "v changes sign". "v = 0 and a is not zero" is mentioned only as a shortcut, because it can fail.
+
+## Study style, weak points and quizzes
+
+- Every lesson has a switch: step by step or one page (`settings.lessonStyle`). Place and answers are kept in `lessonState`.
+- The end of a lesson and of a quiz lists each skill as "Got it" or "Needs work" (`js/views/review.js`) and links to 5 new questions.
+- Quizzes (`js/content/quizzes.js`): one per unit, a short one per lesson, and "Make your own quiz" by official topic. No AI needed.
+  Links: `#/ap/ap-physics-c-mech?quiz=unit-1`, `?quiz=lesson-2`, `?quiz=fix&t=<template ids>`.
+- Slider diagrams: `js/ui/sims/explore.js`.
 
 ## How the scoring guides work
 

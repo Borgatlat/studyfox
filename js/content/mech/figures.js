@@ -47,9 +47,47 @@ export function mechKinds({ label, arrow, line, dash, r1 }) {
       for (const [y, t] of g.levels || []) s += label(x0 - 5, Y(y) + 4, t, { size: 11, anchor: 'end', ...sym });
       s += path(g.pts.map((q) => [X(q[0]), Y(q[1])]), 'qf-acc', 2.6);
       if (g.pts2) s += path(g.pts2.map((q) => [X(q[0]), Y(q[1])]), 'qf-neg', 2, ' stroke-dasharray="5 4"');
+      for (const [t, y, name] of g.tags || []) s += label(X(t), Y(y), name, { size: 12 });
       for (const [t, name] of p.at || []) if (name) s += label(X(t), 186, name, { size: 11, ...sym });
       return s;
     }).join('');
+  }
+
+  // A small data table. heads: column names; rows: [[cell, …]]; tall: 34 + 22 per row.
+  function dataTable(p) {
+    const hs = p.heads || ['t', 'x'], rows = p.rows || [['0', '0']], w = 280 / hs.length, X = (i) => 20 + w * (i + 0.5), H = 22;
+    let s = hs.map((h, i) => label(X(i), 21, h, { size: 13, weight: 650, ...sym })).join('') + line(20, 30, 300, 30, 1.6);
+    rows.forEach((r, k) => { const y = 30 + H * (k + 1); s += r.map((c, i) => label(X(i), y - 6, String(c).replace('-', '−'), { size: 13, ...sym })).join('') + line(20, y, 300, y, 0.8, ' opacity=".35"'); });
+    for (let i = 1; i < hs.length; i++) s += line(20 + w * i, 8, 20 + w * i, 30 + H * rows.length, 0.8, ' opacity=".35"');
+    return s;
+  }
+
+  // Several launches from one spot on level ground. paths: [{ vx, vy, name, at }]; tops: mark each highest point; water: draw solid streams.
+  function arcs(p) {
+    const ps = p.paths || [{ vx: 3, vy: 8, name: '1' }, { vx: 8, vy: 5, name: '2' }], g = 10, fl = 172, x0 = 34;
+    const k = Math.min(252 / Math.max(...ps.map((q) => (2 * q.vx * q.vy) / g)), 128 / Math.max(...ps.map((q) => (q.vy * q.vy) / (2 * g))));
+    let s = line(14, fl, 306, fl, 2);
+    ps.forEach((q, i) => {
+      const T = (2 * q.vy) / g, cls = i ? 'qf-acc2' : 'qf-neg', P = (t) => [x0 + k * q.vx * t, fl - k * (q.vy * t - (g * t * t) / 2)], top = P(T / 2), tag = P((q.at ?? 0.5) * T);
+      s += path(Array.from({ length: 29 }, (_, j) => P((T * j) / 28)), cls, 2.8, p.water ? '' : ' stroke-dasharray="7 5"');
+      if (q.name) s += label(tag[0] + (q.dx || 0), tag[1] - 10 + (q.dy || 0), q.name, { size: 12, weight: 600 });
+      if (p.tops) s += dash(top[0], top[1] + 4, top[0], fl) + dot(...top, 4);
+    });
+    return s + `<path d="M${x0 - 7},${fl} l3,-11 h8 l3,11 Z" class="qf-metal" fill="currentColor"/>`;
+  }
+
+  // Inside a train car or bus. a: label of its acceleration arrow; dir: 1 speeding up, -1 braking (it always moves right); item: what falls;
+  // path: 'inside' (slanted, as a passenger sees it) or 'outside' (straight down at a steady sideways speed); arrows: [{ dx, dy, label, cls }] from the item.
+  function cabin(p) {
+    const x = 150, y = 72, d = p.dir || 1, fl = 148;
+    let s = `<rect x="40" y="34" width="226" height="${fl - 34}" rx="14" fill="none" stroke="currentColor" stroke-width="2.4"/>` + [[52, 46], [212, 46]].map(([a, b]) => `<rect x="${a}" y="${b}" width="42" height="30" rx="5" class="qf-neg" fill="currentColor" opacity=".2"/>`).join('')
+      + [84, 222].map((a) => `<circle cx="${a}" cy="${fl + 8}" r="10" fill="none" stroke="currentColor" stroke-width="3"/>`).join('') + line(10, fl + 19, 310, fl + 19, 1.6);
+    if (p.path === 'inside') s += dash(x, y, x - d * 34, fl - 6) + dot(x - d * 34, fl - 6, 5, 'qf-acc2');
+    if (p.path === 'down') s += dash(x, y, x, fl - 6) + dot(x, fl - 6, 5, 'qf-acc2');
+    for (const a of p.arrows || []) s += arrow(x, y, x + a.dx, y + a.dy, a.cls || 'qf-acc', 3) + label(x + a.dx + (a.lx ?? (a.dx ? Math.sign(a.dx) * 8 : 10)), y + a.dy + (a.ly ?? 5), a.label, { size: 12, anchor: a.anchor || (a.dx < 0 ? 'end' : 'start') });
+    s += dot(x, y, 7, 'qf-acc2') + (p.item ? label(x, y - 13, p.item, { size: 12, ...sym }) : '');
+    if (p.a) s += d > 0 ? arrow(124, 20, 184, 20, 'qf-pos', 3) + label(192, 24, p.a, { size: 12, anchor: 'start' }) : arrow(184, 20, 124, 20, 'qf-pos', 3) + label(116, 24, p.a, { size: 12, anchor: 'end' });
+    return s + label(40, 194, p.note || '', { size: 11, anchor: 'start', ...sym });
   }
 
   // A slope with something on it. at: 0..1 along the slope; go: 'up' | 'down'; v, theta, L: labels; end: name of the mark at the top; axis: draw +x up the slope.
@@ -77,18 +115,21 @@ export function mechKinds({ label, arrow, line, dash, r1 }) {
   }
 
   // Arrows drawn to scale in their own units: arrows: [{ from, to, label, cls, dash, off: [dx, dy] }]; dots: [[x, y, label]];
-  // angle: { at, a, b, r, label } in degrees; axes: draw +x and +y from the first arrow's start.
+  // angle: { at, a, b, r, label } in degrees; axes: draw +x and +y from the first arrow's start. out: put every label on the outside of the shape.
   function vectors(p) {
     const as = p.arrows || [{ from: [0, 0], to: [4, 3], label: 'v' }], pts = [...as.flatMap((a) => [a.from, a.to]), ...(p.dots || [])];
     const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), [ax, bx, ay, by] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const k = Math.min(210 / (bx - ax || 1), 118 / (by - ay || 1)), ox = 160 - (k * (ax + bx)) / 2, oy = 100 + (k * (ay + by)) / 2;
+    const k = Math.min((p.out ? 168 : 210) / (bx - ax || 1), 118 / (by - ay || 1)), ox = 160 - (k * (ax + bx)) / 2, oy = 100 + (k * (ay + by)) / 2;
     const P = (q) => [ox + k * q[0], oy - k * q[1]];
     let s = '';
     if (p.axes) { const o = P(as[0].from); s += arrow(o[0], o[1], Math.min(300, o[0] + k * (bx - as[0].from[0]) + 34), o[1], 'qf-mut', 1.2) + arrow(o[0], o[1], o[0], Math.max(16, o[1] - k * (by - as[0].from[1]) - 26), 'qf-mut', 1.2); }
     for (const a of as) {
       const f = P(a.from), t = P(a.to), d = Math.hypot(t[0] - f[0], t[1] - f[1]) || 1, nx = (t[1] - f[1]) / d, ny = -(t[0] - f[0]) / d, o = a.off || [0, 0];
       s += a.dash ? `<g class="${a.cls || 'qf-mut'}">${dash(...f, ...t)}</g>` : arrow(...f, ...t, a.cls || 'qf-acc', 3);
-      if (a.label) s += label((f[0] + t[0]) / 2 - nx * 15 + o[0], (f[1] + t[1]) / 2 - ny * 15 + 4 + o[1], a.label, { size: 13 });
+      if (a.label && p.out) {
+        const mid = P([pts.reduce((m, q) => m + q[0], 0) / pts.length, pts.reduce((m, q) => m + q[1], 0) / pts.length]), m = [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2], g = (m[0] - mid[0]) * nx + (m[1] - mid[1]) * ny < 0 ? -1 : 1, side = Math.abs(nx) > 0.35;
+        s += label(m[0] + g * nx * 11 + o[0], m[1] + g * ny * (side ? 11 : 15) + 4 + o[1], a.label, { size: 13, anchor: side ? (g * nx > 0 ? 'start' : 'end') : 'middle' });
+      } else if (a.label) s += label((f[0] + t[0]) / 2 - nx * 15 + o[0], (f[1] + t[1]) / 2 - ny * 15 + 4 + o[1], a.label, { size: 13 });
     }
     for (const q of p.dots || []) s += dot(...P(q), 4) + (q[2] ? label(P(q)[0], P(q)[1] + 18, q[2], { size: 12, weight: 600 }) : '');
     if (p.angle) { const g = p.angle, c = P(g.at || [0, 0]), r = g.r || 30, e = (d, m = r) => [c[0] + m * Math.cos((d * Math.PI) / 180), c[1] - m * Math.sin((d * Math.PI) / 180)], [u, v] = [e(g.a), e(g.b)];
@@ -146,5 +187,5 @@ export function mechKinds({ label, arrow, line, dash, r1 }) {
     return s;
   }
 
-  return { plot, sketches, slope, 'fall-timer': fallTimer, vectors, launch, river, track };
+  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track };
 }

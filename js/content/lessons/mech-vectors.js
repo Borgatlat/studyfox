@@ -9,15 +9,17 @@ const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt }
 export const MECH_VECTORS = {
   id: 'vectors-projectiles',
   title: 'Vectors, projectiles and relative motion',
-  mins: 20,
+  mins: 35,
   // Short version for anything that shows lessons as plain text (older app versions, search). The lesson itself is `blocks`.
   body: R`
 <ul>
   <li>A vector has a size and a direction. For an angle measured from the $x$-axis, $V_x = V\cos\theta$ and $V_y = V\sin\theta$.</li>
   <li><b>Add vectors by parts:</b> add the $x$ parts, add the $y$ parts, then combine.</li>
+  <li><b>Subtract vectors tip to tip:</b> draw both from one point. $\vec{B} - \vec{A}$ goes from the tip of $\vec{A}$ to the tip of $\vec{B}$.</li>
   <li><b>Projectiles:</b> $a_x = 0$ and $a_y = -g$. The two directions share only the time.</li>
   <li>At the top of the path, $v_y = 0$ but $v_x$ is unchanged and the acceleration is still $g$ downward.</li>
-  <li><b>Relative motion:</b> $\vec{v}_{AC} = \vec{v}_{AB} + \vec{v}_{BC}$.</li>
+  <li>The highest point alone sets the time in the air. Distance across does not.</li>
+  <li><b>Relative motion:</b> $\vec{v}_{AC} = \vec{v}_{AB} + \vec{v}_{BC}$. To see A from B, subtract: $\vec{v}_A - \vec{v}_B$.</li>
 </ul>`,
   blocks: [
     { type: 'break', title: 'Arrows with a size and a direction' },
@@ -35,6 +37,23 @@ export const MECH_VECTORS = {
       R`<b>Add the parts.</b> East: $200 + 75 = 275$ m. North: $0 + 130 = 130$ m.`,
       step(R`<b>Combine them.</b> Distance: $\sqrt{275^2 + 130^2} = 304$ m. Direction: $\tan\theta = \frac{130}{275}$, so $\theta = 25°$ north of east.`, 'vectors', { arrows: [{ from: [0, 0], to: [200, 0], label: '200 m', cls: 'qf-neg', off: [0, 4] }, { from: [200, 0], to: [275, 130], label: '150 m', cls: 'qf-neg', off: [12, 4] }, { from: [0, 0], to: [275, 130], label: '304 m', off: [-34, -22] }], angle: { a: 0, b: 25.3, r: 58, label: '25°' } }, 'Two flight arrows placed tip to tail, and a longer arrow from the start to the end, 304 m at 25 degrees'),
     ] },
+
+    { type: 'break', title: 'Subtracting arrows' },
+    { type: 'reveal', prompt: 'A car goes around a corner at a steady 10 m/s. Did its velocity change?', label: 'Show me', html: R`<p><b>Yes.</b> Its speed stayed the same, but its <b>direction</b> changed, and velocity includes direction. To find out by how much, we have to subtract two arrows.</p>` },
+    { type: 'text', html: R`<p>The change in velocity is $\Delta\vec{v} = \vec{v}_2 - \vec{v}_1$. There are two ways to find it, and they always agree:</p>
+<ul>
+  <li><b>Draw it.</b> Start both arrows at the same point. The difference runs from the <b>tip of the first</b> to the <b>tip of the second</b>. It is what you add to $\vec{v}_1$ to get $\vec{v}_2$.</li>
+  <li><b>Use parts.</b> Subtract the $x$ parts, subtract the $y$ parts, then combine with the Pythagorean theorem.</li>
+</ul>` },
+    { type: 'sim', kind: 'vector-pair', params: { show: 'diff', angle: 30, b: 4 }, try: 'Keep both arrows 4 long. At what angle is B − A exactly 4 long too? Then switch to A + B: what angle makes the sum 4 long?' },
+    { type: 'steps', title: 'Worked example: a kick to the side', steps: [
+      step(R`A ball rolls east at $6$ m/s. A player kicks it, and it leaves going north at $8$ m/s. How big is its change in velocity?`, 'vectors', { out: true, arrows: [{ from: [0, 0], to: [6, 0], label: '6 m/s', cls: 'qf-neg' }, { from: [0, 0], to: [0, 8], label: '8 m/s', cls: 'qf-pos' }] }, 'Two velocity arrows from one point, 6 m/s east and 8 m/s north'),
+      R`<b>Write the parts.</b> $\vec{v}_1 = 6\,\hat{i}$ and $\vec{v}_2 = 8\,\hat{j}$, in m/s.`,
+      R`<b>Subtract, second minus first.</b> $\Delta\vec{v} = 8\,\hat{j} - 6\,\hat{i} = -6\,\hat{i} + 8\,\hat{j}$. It points west and north.`,
+      step(R`<b>Find the size.</b> $\sqrt{6^2 + 8^2} = 10$ m/s. That is bigger than either velocity, and that is fine.`, 'vectors', { out: true, arrows: [{ from: [0, 0], to: [6, 0], label: '6 m/s', cls: 'qf-neg' }, { from: [0, 0], to: [0, 8], label: '8 m/s', cls: 'qf-pos' }, { from: [6, 0], to: [0, 8], label: '10 m/s', cls: 'qf-net' }] }, 'The change is the arrow from the tip of the first velocity to the tip of the second, 10 m/s long'),
+    ] },
+    { type: 'callout', kind: 'warning', title: 'Right vs. wrong', html: R`<p><b>Wrong:</b> "Subtracting always gives something smaller."</p><p><b>Right:</b> subtracting an arrow means <b>flipping it and adding it</b>. If the two arrows point very different ways, the difference is longer than both.</p>` },
+    CHECK['mech-l2-minus'],
 
     { type: 'break', title: 'Two motions at once' },
     { type: 'reveal', prompt: 'One ball is dropped. At the same moment, another is shot sideways from the same height. Which hits the floor first?', label: 'Show me', html: R`<p>They land <b>together</b>. Gravity pulls both down in exactly the same way. Moving sideways doesn't change how something falls.</p>` },
@@ -54,6 +73,16 @@ export const MECH_VECTORS = {
     { type: 'callout', kind: 'warning', title: 'Right vs. wrong', html: R`<p><b>Wrong:</b> putting $6.0$ m/s into $\Delta y = v_0t - \frac{1}{2}gt^2$.</p><p><b>Right:</b> $6.0$ m/s points sideways, so it never goes into an up-and-down equation. Keep two columns, one for $x$ and one for $y$, and only share $t$.</p>` },
     CHECK['mech-l2-table'],
     CHECK['mech-l2-top'],
+
+    { type: 'break', title: 'Reading motion from a table' },
+    { type: 'text', html: R`<p>In a lab you often get numbers, not a formula. Here is how to read them. If the rows are <b>equally spaced in time</b>, subtract each position from the next one:</p>
+<ul>
+  <li><b>Equal steps:</b> the velocity is constant, so the acceleration is zero.</li>
+  <li><b>Unequal steps:</b> the velocity is changing, so there is an acceleration.</li>
+</ul>
+<p>Do this for the $x$ column and the $y$ column <b>separately</b>. Real measurements are a little off, so steps like $0.9$, $1.1$ and $1.0$ count as equal.</p>` },
+    fig('data-table', { heads: ['t (s)', 'x (m)', 'y (m)'], rows: [['0.0', '0.0', '5.0'], ['0.2', '0.3', '4.8'], ['0.4', '0.6', '4.2'], ['0.6', '0.9', '3.2'], ['0.8', '1.2', '1.9']], tall: 150 }, 'A table of time, x and y. The x values are 0, 0.3, 0.6, 0.9 and 1.2 m. The y values are 5.0, 4.8, 4.2, 3.2 and 1.9 m.', 'A ball rolling off a table. The x steps are all 0.3 m. The y steps grow: 0.2, 0.6, 1.0, then 1.3 m.'),
+    CHECK['mech-l2-video'],
 
     { type: 'break', title: 'See it change' },
     { type: 'text', html: R`<p>Change the launch angle and watch the two arrows. Which one changes during the flight, and which one never does?</p>` },
@@ -75,6 +104,13 @@ export const MECH_VECTORS = {
     { type: 'callout', kind: 'warning', title: 'Don\'t memorize a range formula', html: R`<p>You may see $R = \frac{v_0^2\sin 2\theta}{g}$. It only works when the object lands at its starting height. Cliffs, ramps and tables break it, so use the two-column plan.</p>` },
     CHECK['mech-l2-range'],
 
+    { type: 'break', title: 'Which one lands first?' },
+    { type: 'text', html: R`<p>Suppose two balls are launched from the same spot and you only see their paths. Which one is in the air longer? Look at <b>one thing: the highest point</b>.</p>
+<p class="lb-eq">$\displaystyle h = \frac{v_{0y}^2}{2g} \qquad\qquad t = \frac{2v_{0y}}{g}$</p>
+<p>Both depend only on the <b>upward</b> part of the launch velocity. A higher top means a bigger $v_{0y}$, and that means more time. Total speed and distance across don't decide it.</p>` },
+    { type: 'sim', kind: 'two-launches', params: { y1: 18, x1: 6, y2: 12, x2: 14 }, try: 'Make the two balls land at the same time, but as far apart as you can. Which sliders did you have to match?' },
+    CHECK['mech-l2-jets'],
+
     { type: 'break', title: 'Who is watching?' },
     { type: 'text', html: R`<p>Velocity depends on who measures it. Walk forward at $1$ m/s on a train moving at $20$ m/s. A person sitting on the train sees $1$ m/s. A person standing outside sees $21$ m/s. Both are right.</p>
 <p>To switch viewers, add the velocities as vectors. Read the letters as "A relative to B":</p>
@@ -82,16 +118,38 @@ export const MECH_VECTORS = {
 <p>The middle letter, B, matches and drops out. For example, walker relative to ground = walker relative to train + train relative to ground.</p>` },
     { type: 'callout', kind: 'tip', title: 'Everyone agrees on the acceleration', html: R`<p>If the two viewers move at a steady velocity compared with each other, they measure different velocities but the <b>same acceleration</b>. A steady velocity adds a constant, and the derivative of a constant is zero.</p>` },
     CHECK['mech-l2-river'],
-    { type: 'input', similar: 'mech-l2-river', q: R`A plane points north and flies at $80$ m/s relative to the air. A wind blows toward the east at $18$ m/s. How fast does the plane move relative to the ground, in m/s?`, answers: ['82'], numeric: true, tolerance: 0.6, placeholder: 'm/s',
+    { type: 'text', html: R`<p><b>Two moving objects.</b> To find how A looks to someone riding on B, use the same rule with the ground in the middle. The ground moves at $-\vec{v}_B$ relative to B, so it becomes a subtraction:</p>
+<p class="lb-eq">$\displaystyle \vec{v}_{A\text{ seen from }B} = \vec{v}_A - \vec{v}_B$</p>
+<p>In words: <b>subtract the viewer</b>. That is why trees seem to go backward when you look out of a moving car.</p>` },
+    { type: 'steps', title: 'Worked example: two skaters', steps: [
+      R`Skater A glides north at $3$ m/s. Skater B glides west at $4$ m/s. What velocity does B see for A?`,
+      R`<b>Subtract the viewer.</b> $\vec{v}_A - \vec{v}_B$. Minus $4$ m/s west is the same as $4$ m/s <b>east</b>.`,
+      step(R`<b>Add the arrows.</b> $3$ m/s north and $4$ m/s east give $\sqrt{3^2 + 4^2} = 5$ m/s.`, 'vectors', { out: true, arrows: [{ from: [0, 0], to: [0, 3], label: '3 m/s', cls: 'qf-net' }, { from: [0, 3], to: [4, 3], label: '4 m/s', cls: 'qf-neg' }, { from: [0, 0], to: [4, 3], label: '5 m/s' }] }, 'An arrow 3 m/s north, then an arrow 4 m/s east. Together they make 5 m/s.'),
+      R`<b>Find the direction.</b> The angle from east is $\tan^{-1}\left(\frac{3}{4}\right) = 37°$. So B sees A move at $5$ m/s, $37°$ north of east.`,
+    ] },
+    CHECK['mech-l2-drones'],
+    { type: 'input', similar: 'mech-l2-river', skill: 'Adding two velocities at a right angle', topic: '1.4', q: R`A plane points north and flies at $80$ m/s relative to the air. A wind blows toward the east at $18$ m/s. How fast does the plane move relative to the ground, in m/s?`, answers: ['82'], numeric: true, tolerance: 0.6, placeholder: 'm/s',
       hint: 'Draw the two arrows tip to tail. What angle do they make?',
       why: R`The two velocities are at a right angle, so $\sqrt{80^2 + 18^2} = 82$ m/s. The wind pushes the plane a little off to the east.`,
       mistakes: [{ answer: '98', why: 'That adds the speeds as if the wind blew straight from behind. The wind blows sideways, so use the Pythagorean theorem.' }, { answer: '62', why: 'That would be right if the wind blew straight at the plane. Here it blows sideways.' }, { answer: '80', why: 'That is its speed through the air. The wind carries the plane along too, so someone on the ground sees it move faster.' }] },
+
+    { type: 'break', title: 'When the viewer speeds up' },
+    { type: 'reveal', prompt: 'You stand on a bus and drop your phone. Just then, the driver brakes. Where does the phone land: at your feet, in front of you, or behind you?', label: 'Show me', html: R`<p><b>In front of you.</b> Nothing pushes the phone forward. The bus slows down, and you slow down with it. The phone keeps the speed it had, so it gets ahead of you while it falls.</p>` },
+    { type: 'text', html: R`<p>If the viewer is <b>accelerating</b>, subtract accelerations the same way you subtract velocities:</p>
+<p class="lb-eq">$\displaystyle \vec{a}_{\text{seen}} = \vec{a}_{\text{object}} - \vec{a}_{\text{viewer}}$</p>
+<p>The phone has only gravity: $9.8\ \text{m/s}^2$ down. The bus accelerates only along the road. So:</p>
+<ul>
+  <li><b>Up and down:</b> nothing to subtract. You still see $9.8\ \text{m/s}^2$ downward, and it takes the same time to fall.</li>
+  <li><b>Along the road:</b> you see an extra acceleration, as big as that of the bus but pointing the <b>other way</b>.</li>
+</ul>` },
+    { type: 'sim', kind: 'bus-drop', params: { a: 4, view: 'inside' }, try: 'Set the acceleration to 0. Then make the bus brake as hard as it can. Which number never changes? Now watch the same drop as someone standing on the road.' },
+    CHECK['mech-l2-ride'],
 
     { type: 'break', title: 'Calculus in two directions' },
     { type: 'text', html: R`<p>Derivatives and integrals work on each part separately. If $\vec{r}(t) = x(t)\,\hat{i} + y(t)\,\hat{j}$, then</p>
 <p class="lb-eq">$\displaystyle \vec{v} = \frac{dx}{dt}\,\hat{i} + \frac{dy}{dt}\,\hat{j} \qquad\qquad \vec{a} = \frac{dv_x}{dt}\,\hat{i} + \frac{dv_y}{dt}\,\hat{j}$</p>
 <p>The $x$ part never mixes with the $y$ part until the very end, when you combine them to get a size or an angle.</p>` },
-    { type: 'input', similar: 'mech-l2-parts', q: R`A robot moves on a flat floor with $\vec{r}(t) = (2t^2)\,\hat{i} + (3t)\,\hat{j}$, in meters and seconds. What is its <b>speed</b> at $t = 1$ s, in m/s?`, answers: ['5'], numeric: true, tolerance: 0.02, placeholder: 'm/s',
+    { type: 'input', similar: 'mech-l2-parts', skill: 'Speed from two derivatives', topic: '1.5', q: R`A robot moves on a flat floor with $\vec{r}(t) = (2t^2)\,\hat{i} + (3t)\,\hat{j}$, in meters and seconds. What is its <b>speed</b> at $t = 1$ s, in m/s?`, answers: ['5'], numeric: true, tolerance: 0.02, placeholder: 'm/s',
       hint: 'Differentiate each part, put in the time, then combine the two parts into one speed.',
       why: R`$v_x = 4t = 4$ m/s and $v_y = 3$ m/s, so the speed is $\sqrt{4^2 + 3^2} = 5$ m/s.`,
       mistakes: [{ answer: '7', why: R`That adds $4 + 3$. The two parts are at a right angle, so use $\sqrt{4^2 + 3^2}$.` }, { answer: '3.6', why: R`That uses the position, $\sqrt{2^2 + 3^2}$. Differentiate first to get the velocity.` }, { answer: '4', why: R`That is only the $x$ part. The robot is also moving at $3$ m/s in the $y$ direction.` }] },
@@ -103,9 +161,12 @@ export const MECH_VECTORS = {
       { front: 'What is zero at the top of the path?', back: 'Only $v_y$. The sideways part $v_x$ is the same as at launch.' },
       { front: 'What do the x and y motions share?', back: 'Only the time $t$.' },
       { front: 'When can you double the time to the top?', back: 'Only when it lands at the height it was launched from.' },
+      { front: 'How do you draw $\\vec{B} - \\vec{A}$?', back: 'Start both at one point. Go from the tip of $\\vec{A}$ to the tip of $\\vec{B}$.' },
+      { front: 'What decides how long a ball is in the air?', back: 'Only how high it goes, which comes from the upward part of its launch velocity.' },
+      { front: 'How does A look to someone riding on B?', back: 'Subtract the viewer: $\\vec{v}_A - \\vec{v}_B$.' },
       { front: 'How do you switch viewers?', back: '$\\vec{v}_{AC} = \\vec{v}_{AB} + \\vec{v}_{BC}$, added as vectors.' },
     ] },
-    { type: 'multi', q: 'Check yourself: select every true statement. Ignore air resistance.', hint: 'Keep the sideways motion and the up-and-down motion apart.',
+    { type: 'multi', skill: 'Putting the ideas of this lesson together', topic: '1.5', q: 'Check yourself: select every true statement. Ignore air resistance.', hint: 'Keep the sideways motion and the up-and-down motion apart.',
       choices: [
         { text: 'A bullet fired level and one dropped from the same height reach level ground at the same time.', correct: true, why: 'Both start with no up-and-down velocity and have the same downward acceleration, so they fall for the same time.' },
         { text: 'A ball is slowest at the top of its path.', correct: true, why: R`The speed is $\sqrt{v_x^2 + v_y^2}$. $v_x$ never changes and $v_y = 0$ at the top, so this is as small as it gets.` },

@@ -109,6 +109,9 @@ export function figures(q) {
   if (!q.figure) { out.push(points ? 'stem points to a figure but there is none' : 'missing figure'); return out; }
   if (!FIGURE_KINDS.includes(q.figure.kind)) out.push(`unknown figure kind ${q.figure.kind}`);
   if (!q.figure.alt) out.push('figure has no alt text');
+  // Choices that are drawings or table rows: every choice has one, it draws, and the text says the same thing in words.
+  if (q.choices.some((c) => c.figure) && !q.choices.every((c) => FIGURE_KINDS.includes(c.figure?.kind) && c.figure.alt === c.text)) out.push('every choice needs its own drawing, with the choice text as its alt text');
+  if (q.heads || q.choices.some((c) => c.cells)) { const n = q.heads?.length; if (!n || !q.choices.every((c) => c.cells?.length === n && c.cells.every((t) => c.text.toLowerCase().includes(t.toLowerCase())))) out.push('table choices need one cell for each heading, all said in the choice text'); }
   const stem = norm(q.stem), flat = stem.replace(/\s+/g, '');
   const math = (q.stem.match(/\$[^$]*\$/g) || []).map(norm), text = q.stem.replace(/\$[^$]*\$/g, ' ');
   for (const lab of new Set(figureLabels(q.figure))) {

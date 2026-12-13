@@ -400,7 +400,7 @@ const dielectric = {
 
 export const TEMPLATES = [pendulum, grounding, signs, coulomb, potential, dielectric];
 
-export const finish = (t, p, id) => ({ id, template: t.id, ref: t.ref, unit: t.unit, lesson: t.lesson, concept: t.concept, difficulty: t.difficulty, format: t.format, params: p, ...t.make(p) });
+export const finish = (t, p, id) => ({ id, template: t.id, ref: t.ref, unit: t.unit, lesson: t.lesson, concept: t.concept, ...(t.topic ? { topic: t.topic } : {}), difficulty: t.difficulty, format: t.format, params: p, ...t.make(p) });
 
 /** The hand-reviewed gold version of each template. */
 export const GOLD = TEMPLATES.map((t) => finish(t, t.gold, t.id));
