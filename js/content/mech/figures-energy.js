@@ -101,7 +101,7 @@ export function energyKinds({ label, arrow, line, dash, r1 }) {
     s += `<circle cx="${cx}" cy="${fl - r}" r="${r}" fill="none" stroke="currentColor" stroke-width="2.4"/>` + line(cx - r, fl - r, cx, fl - r, 1.4) + dot(cx, fl - r, 2.6) + label(cx - r / 2, fl - r - 6, p.R, { italic: true, size: 12 });
     s += dot(cx + r, fl - r, 4) + label(cx + r + 8, fl - r + 5, p.P, { anchor: 'start', weight: 600 });
     s += rough(172, 230, fl) + span(172, 230, fl + 19, p.patch);
-    return s + `<circle cx="279" cy="${top + 6}" r="7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/>` + dash(250, top + 14, 284, top + 14) + tall(254, top + 14, fl, p.h);
+    return s + `<circle cx="274" cy="${top + 7}" r="7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 4"/>` + dash(250, top + 14, 284, top + 14) + tall(254, top + 14, fl, p.h);
   }
 
   // A stretchy band that hangs from a hook, with a toy at the top and at its lowest point. L: relaxed length; d: stretch.

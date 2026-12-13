@@ -149,6 +149,7 @@
 .fq { color: var(--ink); } .fq h3 { margin: 0; font-size: 24px; line-height: 1.25; text-wrap: balance; }
 .fq-meta { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .fq-stem { margin-top: 16px; font-size: 18px; line-height: 1.6; } .fq-stem p { margin: 0 0 12px; }
+@media (max-width: 560px) { .fq .fq-stem table { display: table; width: 100%; } .fq .fq-stem th, .fq .fq-stem td { padding: 8px 2px; text-align: center; font-size: 14px; } }
 .fq table { border-collapse: collapse; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
 .fq th, .fq td { padding: 7px 14px; border: 1px solid var(--line); text-align: right; font-size: 16px; }
 .fq-part { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }

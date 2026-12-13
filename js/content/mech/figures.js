@@ -17,7 +17,7 @@ export function mechKinds(kit) {
   const sym = { symbol: true };
 
   // A real graph with numbers: x, y: [min, max, step]; xl, yl: axis names; curves: [{ pts, cls, dash }]; dots: [[x, y]];
-  // marks: [[x, y, label, anchor]]; shade: [pts] down to y = 0; guides: [[x, y]] dashed lines to both axes; blank: grid only.
+  // marks: [[x, y, label, anchor, label above the zero line]]; shade: [pts] down to y = 0; guides: [[x, y]] dashed lines to both axes; blank: grid only.
   function plot(p) {
     const H = p.tall || 200, [x0, x1, xs] = p.x || [0, 4, 1], [y0, y1, ys] = p.y || [0, 4, 1];
     const L = 48, R = 300, T = 26, B = H - 36;
@@ -33,7 +33,7 @@ export function mechKinds(kit) {
     for (const g of p.guides || []) s += dash(X(g[0]), zero, X(g[0]), Y(g[1])) + dash(L, Y(g[1]), X(g[0]), Y(g[1]));
     for (const c of p.curves || (p.x ? [] : [{ pts: [[0, 1], [4, 3]] }])) s += path(c.pts.map((q) => [X(q[0]), Y(q[1])]), c.cls || 'qf-acc', 2.6, c.dash ? ' stroke-dasharray="6 5"' : '');
     for (const d of p.dots || []) s += dot(X(d[0]), Y(d[1]), 3.8);
-    for (const m of p.marks || []) s += dot(X(m[0]), Y(m[1]), 3.8) + label(X(m[0]) + (m[3] === 'start' ? 8 : m[3] === 'end' ? -8 : 0), Y(m[1]) - 9, m[2], { size: 12, weight: 600, anchor: m[3] || 'middle' });
+    for (const m of p.marks || []) s += dot(X(m[0]), Y(m[1]), 3.8) + label(X(m[0]) + (m[3] === 'start' ? 8 : m[3] === 'end' ? -8 : 0), Y(m[4] ? 0 : m[1]) - 9, m[2], { size: 12, weight: 600, anchor: m[3] || 'middle' });
     return s + label(L - 34, 14, p.yl || 'y', { size: 12, anchor: 'start', weight: 600, ...sym }) + label(R, H - 6, p.xl || 'x', { size: 12, anchor: 'end', weight: 600, ...sym });
   }
 
