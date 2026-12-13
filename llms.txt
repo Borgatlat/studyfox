@@ -1,0 +1,93 @@
+# StudyFox
+
+> StudyFox (https://studyfox.org) is free study material for high school by Daniel Johnson: 55 courses and 349 lessons covering math, science, English, history, every AP subject, and SAT and ACT prep, plus AP practice questions with explanations and 21 flashcard decks. No paywall. There is also an iPhone app: https://apps.apple.com/us/app/studyfox/id6818336079
+
+Every page below is plain HTML with the full lesson or question text. Full list: https://studyfox.org/sitemap.xml
+
+## Hubs
+- [All courses](https://studyfox.org/courses/): every StudyFox course by subject
+- [AP classes](https://studyfox.org/ap/): unit-by-unit review for 30 AP courses
+- [SAT and ACT prep](https://studyfox.org/sat-act/): lessons, practice tests and a question bank
+- [Flashcards](https://studyfox.org/flashcards/): free decks for AP, SAT and ACT
+
+## AP courses
+- [Calculus](https://studyfox.org/courses/calculus/): Limits, derivatives, and integrals explained step by step, with graphs you can play with. Covers the core of AP Calculus AB. Practice questions: https://studyfox.org/courses/calculus/practice/
+- [Statistics & Probability](https://studyfox.org/courses/statistics/): Describe data, calculate probabilities, use the normal distribution, and tell a good study from a misleading one. Practice questions: https://studyfox.org/courses/statistics/practice/
+- [AP Precalculus](https://studyfox.org/courses/ap-precalc/): Polynomial, rational, exponential, logarithmic, trigonometric, and polar functions, modeled with real data the way the AP exam asks. Practice questions: https://studyfox.org/courses/ap-precalc/practice/
+- [AP Calculus: Exam Guide and BC Topics](https://studyfox.org/courses/ap-calc-bc/): How the AP Calculus AB and BC exams work, plus the BC-only topics: integration techniques, parametric and polar calculus, and infinite… Practice questions: https://studyfox.org/courses/ap-calc-bc/practice/
+- [AP Biology](https://studyfox.org/courses/ap-bio/): All eight units: biochemistry, cells, energy, cell signaling, heredity, gene expression, evolution, and ecology, plus the math and FRQ… Practice questions: https://studyfox.org/courses/ap-bio/practice/
+- [AP Chemistry](https://studyfox.org/courses/ap-chem/): Atomic structure, bonding, intermolecular forces, reactions, kinetics, thermochemistry, equilibrium, acids and bases, and electrochemistry… Practice questions: https://studyfox.org/courses/ap-chem/practice/
+- [AP Environmental Science](https://studyfox.org/courses/ap-enviro/): Ecosystems, biodiversity, populations, Earth systems, land and water use, energy, pollution, and global change, with the calculations APES… Practice questions: https://studyfox.org/courses/ap-enviro/practice/
+- [AP Physics 1](https://studyfox.org/courses/ap-physics-1/): Algebra-based mechanics: kinematics, forces, energy, momentum, rotation, oscillations, and fluids, with worked problems. Practice questions: https://studyfox.org/courses/ap-physics-1/practice/
+- [AP Physics 2](https://studyfox.org/courses/ap-physics-2/): Algebra-based thermodynamics, electricity, circuits, magnetism, optics, waves, and modern physics. Practice questions: https://studyfox.org/courses/ap-physics-2/practice/
+- [AP Physics C: Mechanics](https://studyfox.org/courses/ap-physics-c-mech/): Calculus-based mechanics: motion with derivatives and integrals, variable forces, work, momentum, rotation, and oscillations. Practice questions: https://studyfox.org/courses/ap-physics-c-mech/practice/
+- [AP Physics C: Electricity and Magnetism](https://studyfox.org/courses/ap-physics-c-em/): Calculus-based E&M: Gauss's law, potential, capacitors, RC circuits, Ampère's law, induction, and inductors. Practice questions: https://studyfox.org/courses/ap-physics-c-em/practice/
+- [AP English Language and Composition](https://studyfox.org/courses/ap-lang/): Rhetorical analysis, argument, and synthesis: how writers persuade, and how to write all three AP Lang essays. Practice questions: https://studyfox.org/courses/ap-lang/practice/
+- [AP English Literature and Composition](https://studyfox.org/courses/ap-lit/): Read fiction, poetry, and drama closely, and write the poetry analysis, prose analysis, and literary argument essays. Practice questions: https://studyfox.org/courses/ap-lit/practice/
+- [AP Seminar and AP Research](https://studyfox.org/courses/ap-seminar/): The AP Capstone courses: investigate real-world issues, evaluate sources, collaborate, write research papers, and present your findings. Practice questions: https://studyfox.org/courses/ap-seminar/practice/
+- [AP U.S. History](https://studyfox.org/courses/apush/): All nine APUSH periods, from 1491 to the present, with the causes, turning points, and themes the exam asks about, plus how the SAQ, DBQ… Practice questions: https://studyfox.org/courses/apush/practice/
+- [AP World History: Modern](https://studyfox.org/courses/ap-world/): Global history from 1200 to the present: empires, trade networks, revolutions, industrialization, world wars, decolonization, and… Practice questions: https://studyfox.org/courses/ap-world/practice/
+- [AP European History](https://studyfox.org/courses/ap-euro/): Europe from the Renaissance to today: the Reformation, absolutism, the Enlightenment, revolutions, industrialization, the world wars, and… Practice questions: https://studyfox.org/courses/ap-euro/practice/
+- [AP African American Studies](https://studyfox.org/courses/ap-afam/): African American history and culture from early African kingdoms through enslavement, resistance, the freedom struggle, and today's debates. Practice questions: https://studyfox.org/courses/ap-afam/practice/
+- [AP U.S. Government and Politics](https://studyfox.org/courses/ap-gov/): The Constitution, the three branches, civil liberties and rights, political beliefs, and participation, with every required Supreme Court… Practice questions: https://studyfox.org/courses/ap-gov/practice/
+- [AP Comparative Government](https://studyfox.org/courses/ap-comp-gov/): How six countries govern: the UK, Mexico, Nigeria, Russia, China, and Iran, compared across regimes, institutions, elections, and political… Practice questions: https://studyfox.org/courses/ap-comp-gov/practice/
+- [AP Macroeconomics](https://studyfox.org/courses/ap-macro/): The economy as a whole: GDP, unemployment, inflation, aggregate demand and supply, money and banking, fiscal and monetary policy, and trade. Practice questions: https://studyfox.org/courses/ap-macro/practice/
+- [AP Microeconomics](https://studyfox.org/courses/ap-micro/): How individuals and firms decide: supply and demand, elasticity, costs, perfect competition, monopoly, oligopoly, factor markets, and… Practice questions: https://studyfox.org/courses/ap-micro/practice/
+- [AP Psychology](https://studyfox.org/courses/ap-psych/): The brain, sensation and perception, memory and thinking, development and learning, social psychology, personality, and mental health. Practice questions: https://studyfox.org/courses/ap-psych/practice/
+- [AP Human Geography](https://studyfox.org/courses/ap-hug/): How people shape the world: population and migration, culture, political geography, agriculture, cities, and economic development. Practice questions: https://studyfox.org/courses/ap-hug/practice/
+- [AP Computer Science A](https://studyfox.org/courses/ap-csa/): Java programming from the ground up: objects and methods, conditionals and loops, writing classes, arrays, ArrayLists, 2D arrays, and… Practice questions: https://studyfox.org/courses/ap-csa/practice/
+- [AP Computer Science Principles](https://studyfox.org/courses/ap-csp/): The big ideas of computing: creative development, data, algorithms and programming, the internet, and computing's impact on society. Practice questions: https://studyfox.org/courses/ap-csp/practice/
+- [AP Art History](https://studyfox.org/courses/ap-art-history/): Art and architecture from prehistory to today across ten world regions, and how to analyze any work by form, function, content, and context. Practice questions: https://studyfox.org/courses/ap-art-history/practice/
+- [AP Music Theory](https://studyfox.org/courses/ap-music-theory/): Read and write music: scales, intervals, chords, voice leading, cadences, and the ear-training and sight-singing skills the exam tests. Practice questions: https://studyfox.org/courses/ap-music-theory/practice/
+- [AP Art and Design](https://studyfox.org/courses/ap-art-design/): How the 2-D, 3-D, and Drawing portfolios work: building a sustained investigation, selecting your best works, and writing about your… Practice questions: https://studyfox.org/courses/ap-art-design/practice/
+- [AP World Languages: Exam Skills](https://studyfox.org/courses/ap-world-languages/): Strategies for AP Spanish, French, German, Italian, Chinese, and Japanese: reading and listening, the email reply, the argumentative essay… Practice questions: https://studyfox.org/courses/ap-world-languages/practice/
+
+## Other courses
+- [Algebra 1](https://studyfox.org/courses/algebra-1/): All of Algebra 1 in eight units: expressions, equations, inequalities, functions, slope, systems, exponents, and quadratics. Every unit has…
+- [Geometry](https://studyfox.org/courses/geometry/): All of Geometry in eight units: logic and proof, angles, triangles, congruence and similarity, right triangle trig, transformations, area…
+- [Algebra 2 and Precalculus](https://studyfox.org/courses/precalc/): Quadratics and complex numbers, radicals, functions, polynomials, exponentials and logs, sequences, probability, and trig, with practice…
+- [Biology](https://studyfox.org/courses/biology/): A full year of high school biology in eight units, from the chemistry of life to body systems, with practice questions and a unit test for…
+- [Chemistry](https://studyfox.org/courses/chemistry/): A full year of high school chemistry in eight units, from atoms to acids and bases, with practice questions and a unit test for each.
+- [Physics](https://studyfox.org/courses/physics/): A full year of high school physics in eight units, from motion to circuits and waves, with practice questions and a unit test for each.
+- [Writing Strong Essays](https://studyfox.org/courses/essay-writing/): Write clear thesis statements, build body paragraphs with evidence and analysis, and revise until your essay says exactly what you mean.
+- [How to Study History](https://studyfox.org/courses/history/): Understand cause and effect, analyze primary sources, write document-based essays, and remember what matters instead of memorizing…
+- [How to Learn Any Subject](https://studyfox.org/courses/how-to-learn/): Study methods backed by research: how to take notes, study math, English, science, and history, prepare for tests, and stop procrastinating.
+- [Civics & Economics Essentials](https://studyfox.org/courses/civics-econ/): How government works, your rights and responsibilities as a citizen, and the economics behind prices, jobs, money, and trade.
+- [Desmos for the SAT](https://studyfox.org/courses/desmos/): Use the built-in graphing calculator to solve equations, systems, quadratics, and data questions faster and with fewer mistakes.
+- [SAT Grammar Rules](https://studyfox.org/courses/grammar/): Every rule tested in Standard English Conventions, one lesson at a time: sentence boundaries, commas, semicolons, colons, agreement, verbs…
+- [SAT & ACT Study Strategy](https://studyfox.org/courses/test-strategy/): How to study for each section of the SAT and ACT, learn from your mistakes, and build a plan that turns practice into points.
+- [SAT Reading and Writing](https://studyfox.org/courses/sat-rw/): Every question type in the Reading and Writing section, with a method for each and the traps the wrong answers set.
+- [SAT Math: Algebra and Advanced Math](https://studyfox.org/courses/sat-math-algebra/): Linear equations, systems, inequalities, quadratics, and exponential functions, the two domains that make up about 70% of SAT Math.
+- [SAT Math: Data, Geometry, and Trig](https://studyfox.org/courses/sat-math-data-geo/): Percentages, rates, statistics, probability, area and volume, triangles, trigonometry, and circles.
+- [ACT English](https://studyfox.org/courses/act-english/): Punctuation, grammar, concise writing, transitions, and the "should the writer add this?" questions, with the rules the ACT tests most.
+- [ACT Math](https://studyfox.org/courses/act-math/): Pacing, the topics the ACT tests that the SAT doesn't (matrices, logs, complex numbers, counting), and the formulas you must memorize.
+- [ACT Reading](https://studyfox.org/courses/act-reading/): A plan for long passages, how to answer detail, inference, and main idea questions quickly, and how to handle paired passages.
+- [ACT Science](https://studyfox.org/courses/act-science/): ACT Science is a reading-graphs test more than a science test. Learn the three passage types and how to find answers in the data fast.
+- [CNA Exam Prep](https://studyfox.org/courses/cna-prep/): Review for the Certified Nursing Assistant written exam: resident rights, infection control, safety, vital signs, and daily care.
+- [EMT-Basic Exam Prep](https://studyfox.org/courses/emt-basic/): Review for EMT-Basic coursework: scene safety, patient assessment, airway, CPR basics, shock, and trauma. Practice only; follow your course…
+- [Health Science Foundations](https://studyfox.org/courses/health-science/): The basics for health science classes and HOSA: medical terminology, healthcare careers, ethics and law, and communication.
+- [Anatomy & Physiology](https://studyfox.org/courses/anatomy-physiology/): How the human body is built and how it works: organization, directional terms, and the major organ systems.
+- [DECA Exam Prep](https://studyfox.org/courses/deca-prep/): Review the business ideas on DECA cluster exams: marketing, economics, finance, business law, and customer relations.
+
+## Flashcard decks
+- [SAT Words in Context: Core 60](https://studyfox.org/flashcards/sat-vocab-1/): 60 cards
+- [SAT & ACT Math Formulas](https://studyfox.org/flashcards/math-formulas/): 36 cards
+- [Grammar & Punctuation Rules](https://studyfox.org/flashcards/grammar/): 20 cards
+- [Transition Words by Function](https://studyfox.org/flashcards/transitions/): 18 cards
+- [ACT Science Essentials](https://studyfox.org/flashcards/act-science/): 22 cards
+- [AP Biology Cram Set](https://studyfox.org/flashcards/ap-bio-cram/): 25 cards
+- [AP Chemistry Cram Set](https://studyfox.org/flashcards/ap-chem-cram/): 24 cards
+- [AP Physics 1 Cram Set](https://studyfox.org/flashcards/ap-physics1-cram/): 23 cards
+- [AP Calculus AB/BC Cram Set](https://studyfox.org/flashcards/ap-calc-cram/): 24 cards
+- [AP Statistics Cram Set](https://studyfox.org/flashcards/ap-stats-cram/): 24 cards
+- [AP U.S. History Cram Set](https://studyfox.org/flashcards/apush-cram/): 20 cards
+- [AP World History Cram Set](https://studyfox.org/flashcards/ap-world-cram/): 16 cards
+- [AP U.S. Government Cram Set](https://studyfox.org/flashcards/ap-gov-cram/): 18 cards
+- [AP Psychology Cram Set](https://studyfox.org/flashcards/ap-psych-cram/): 20 cards
+- [AP Macroeconomics Cram Set](https://studyfox.org/flashcards/ap-macro-cram/): 16 cards
+- [AP Microeconomics Cram Set](https://studyfox.org/flashcards/ap-micro-cram/): 16 cards
+- [AP English Language Cram Set](https://studyfox.org/flashcards/ap-lang-cram/): 16 cards
+- [AP English Literature Cram Set](https://studyfox.org/flashcards/ap-lit-cram/): 16 cards
+- [AP Environmental Science Cram Set](https://studyfox.org/flashcards/apes-cram/): 15 cards
+- [AP Human Geography Cram Set](https://studyfox.org/flashcards/ap-hug-cram/): 14 cards
+- [AP Computer Science Principles Cram Set](https://studyfox.org/flashcards/ap-csp-cram/): 16 cards
