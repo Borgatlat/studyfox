@@ -1871,3 +1871,9 @@ a.app-banner { text-decoration: none; color: inherit; }
 .st-two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; } @media (max-width: 760px) { .st-two { grid-template-columns: 1fr; } }
 .st-goat { border-left: 4px solid var(--brand); } .st-goat p { margin: 0; }
 @media print { .stats { max-width: none; } .st-tile b { font-size: 1.4rem; } }
+
+/* Onboarding: optional questions folded away so the required ones fit on one screen. */
+.more-opts { border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 12px; padding: .6rem .85rem; }
+.more-opts > summary { cursor: pointer; font-weight: 600; }
+.more-opts[open] > summary { margin-bottom: .75rem; }
+.more-opts > :not(summary) + :not(summary) { margin-top: .85rem; }

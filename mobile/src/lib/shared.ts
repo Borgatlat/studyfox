@@ -14,6 +14,7 @@ export { checkSpr, rng, newSeed, uid, fmtTime, timeAgo, DIFF_LABEL, esc, tex, pa
 export { icon, courseIcon } from '../../../js/icons.js';
 export { COURSE_ICONS } from '../../../js/course-icons.js';
 export { LANGS, PROFICIENCY } from '../../../js/i18n.js';
+export { checkName, publicName, NAME_MAX } from '../../../js/name-filter.js';
 export { TERMS_VERSION, privacyView, termsView } from '../../../js/views/legal.js';
 export { CREATOR, INSTAGRAM, SITE_URL, CONTACT_EMAIL, SUPPORT_EMAIL, SUPPORT_FORM_URL, REVIEW_URL, SUPABASE_URL, SUPABASE_ANON_KEY, STUDYFOX_INSTAGRAM, BETTERU_URL, CREATOR_SITE } from '../../../js/config.js';
 export { blocksFor, screens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, youtubeId } from '../../../js/content/blocks.js';

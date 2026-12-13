@@ -4,7 +4,7 @@
 //
 // Run:  npm run seo        (pulls the latest content from Supabase; falls back to the built-in copy in js/content/)
 // Re-run it after adding or editing lessons, then deploy.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COURSES, SUBJECTS } from '../js/content/courses.js';
@@ -15,6 +15,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, CREATOR, SITE_URL } from '../js/config
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = SITE_URL.replace(/\/$/, '');
 const TODAY = new Date().toISOString().slice(0, 10);
+const APP_ID = '6818336079'; // StudyFox on the App Store: the iPhone Safari banner offers to open or get the app.
 
 // ---------- content ----------
 async function loadLive() {
@@ -90,7 +91,11 @@ function page({ path, title, desc, h1, crumbs = [], body, jsonld = [], priority 
 <meta property="og:image:alt" content="${esc(imAlt)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="apple-itunes-app" content="app-id=${APP_ID}">
 <meta name="twitter:image" content="${imgUrl(im)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -200,6 +205,13 @@ for (const c of COURSES) {
   const mins = c.lessons.reduce((n, l) => n + (l.mins || 0), 0);
   const pUnits = c.ap ? practiceUnits(c) : [];
   const pTotal = pUnits.reduce((n, u) => n + u.total, 0);
+  const related = COURSES.filter((r) => r !== c && r.subject === c.subject && !!r.ap === !!c.ap).slice(0, 8);
+  const faq = [
+    { q: `Is this ${c.title} ${c.ap ? 'review' : 'course'} free?`, a: `Yes. All ${c.lessons.length} lessons${pTotal ? `, ${pTotal} practice questions` : ''}${deck ? ' and the flashcards' : ''} are free on StudyFox, with no paywall.` },
+    { q: `What does ${c.title} cover?`, a: `${esc(c.lessons.slice(0, 6).map((l) => l.title).join(', '))}${c.lessons.length > 6 ? `, and ${c.lessons.length - 6} more lessons` : ''}.` },
+    { q: `How long does it take?`, a: `About ${mins || c.lessons.length * 5} minutes of reading across ${c.lessons.length} short lessons. Each lesson ends with a check question.` },
+    ...(pTotal ? [{ q: `Where can I find ${c.title} practice questions?`, a: `There are <a href="${practiceUrl(c)}">${pTotal} ${esc(c.title)} practice questions</a> sorted by unit, each with the answer and an explanation.` }] : []),
+  ];
   const cImg = card(`course-${c.id}`, c.title, c.ap ? `Free review notes for every unit · ${c.lessons.length} lessons` : `Free course · ${c.lessons.length} lessons`, c.ap ? 'AP review' : (c.subject || 'Course'));
   page({
     path: courseUrl(c), title: c.ap ? `${c.title} Review: Free Notes for Every Unit` : `${c.title}: Free Course`, h1: c.title, crumbs: crumbsC,
@@ -208,10 +220,11 @@ for (const c of COURSES) {
     body: `<p class="lede">${esc(c.blurb)}</p><p class="meta">${esc(c.level || c.subject)} · ${c.lessons.length} lessons · about ${mins} minutes</p>
 <h2>Lessons</h2><ol class="lessons">${c.lessons.map((l) => `<li><a href="${lessonUrl(c, l)}">${esc(l.title)}</a><span class="meta">${l.mins ? l.mins + ' min' : ''}</span><p>${esc(clip(strip(l.body), 160))}</p></li>`).join('')}</ol>
 ${pUnits.length ? `<h2>Practice questions</h2><p>${pTotal} ${esc(c.title)} practice questions with answers and explanations. <a href="${practiceUrl(c)}">See all practice questions</a>.</p><ul class="plain cols">${pUnits.map((u) => `<li><a href="${practiceUrl(c, u.unit)}">${esc(u.unit)}</a></li>`).join('')}</ul>` : ''}
-${deck ? `<h2>Flashcards</h2><p><a href="${deckUrl(deck)}">${esc(deck.title)}</a>: ${deck.cards.length} cards.</p>` : ''}`,
-    jsonld: [{ '@type': 'Course', name: c.title, description: c.blurb, url: SITE + courseUrl(c), inLanguage: 'en', isAccessibleForFree: true, educationalLevel: c.level || 'High school',
-      provider: { '@type': 'Organization', name: 'StudyFox', sameAs: SITE, logo: SITE + '/assets/logo-512.png' }, image: imgUrl(cImg), offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'USD' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
+${deck ? `<h2>Flashcards</h2><p><a href="${deckUrl(deck)}">${esc(deck.title)}</a>: ${deck.cards.length} cards.</p>` : ''}
+<h2>Common questions</h2><dl class="faq">${faq.map((f) => `<div><dt>${esc(f.q)}</dt><dd>${f.a}</dd></div>`).join('')}</dl>
+${related.length ? `<h2>Related courses</h2><ul class="plain cols">${related.map((r) => `<li><a href="${courseUrl(r)}">${esc(r.title)}</a></li>`).join('')}</ul>` : ''}`,
+    jsonld: [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })) }, { '@type': 'Course', name: c.title, description: c.blurb, url: SITE + courseUrl(c), inLanguage: 'en', isAccessibleForFree: true, educationalLevel: c.level || 'High school',
+      provider: { '@type': 'Organization', name: 'StudyFox', sameAs: SITE, logo: SITE + '/assets/logo-512.png' }, image: imgUrl(cImg), offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
       hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: `PT${mins || 30}M` },
       syllabusSections: c.lessons.map((l) => ({ '@type': 'Syllabus', name: l.title })) }],
   });
@@ -336,4 +349,33 @@ ${sections.map((s) => {
 writeFileSync(join(ROOT, 'sitemap.xml'), xml);
 mkdirSync(join(ROOT, 'assets/cards'), { recursive: true });
 writeFileSync(join(ROOT, 'assets/cards/cards.json'), JSON.stringify([...cards.values()], null, 1));
+const llms = `# StudyFox
+
+> StudyFox (${SITE}) is free study material for high school by ${CREATOR}: ${COURSES.length} courses and ${totalLessons} lessons covering math, science, English, history, every AP subject, and SAT and ACT prep, plus AP practice questions with explanations and ${BUILTIN_DECKS.length} flashcard decks. No paywall. There is also an iPhone app: https://apps.apple.com/us/app/studyfox/id${APP_ID}
+
+Every page below is plain HTML with the full lesson or question text. Full list: ${SITE}/sitemap.xml
+
+## Hubs
+- [All courses](${SITE}/courses/): every StudyFox course by subject
+- [AP classes](${SITE}/ap/): unit-by-unit review for ${ap.length} AP courses
+- [SAT and ACT prep](${SITE}/sat-act/): lessons, practice tests and a question bank
+- [Flashcards](${SITE}/flashcards/): free decks for AP, SAT and ACT
+
+## AP courses
+${ap.map((c) => `- [${c.title}](${SITE}${courseUrl(c)}): ${clip(c.blurb, 140)}${AP_QS.has(c.id) ? ` Practice questions: ${SITE}${practiceUrl(c)}` : ''}`).join('\n')}
+
+## Other courses
+${COURSES.filter((c) => !c.ap).map((c) => `- [${c.title}](${SITE}${courseUrl(c)}): ${clip(c.blurb, 140)}`).join('\n')}
+
+## Flashcard decks
+${BUILTIN_DECKS.map((d) => `- [${d.title}](${SITE}${deckUrl(d)}): ${d.cards.length} cards`).join('\n')}
+`;
+writeFileSync(join(ROOT, 'llms.txt'), llms);
+// The home page is the app, so crawlers see few links. Its <noscript> lists every course page (still a real link for crawlers).
+{
+  const home = join(ROOT, 'index.html');
+  const links = `<noscript><p>StudyFox needs JavaScript to run. Browse the plain pages instead:</p><ul><li><a href="/courses/">All courses</a></li><li><a href="/ap/">AP classes</a></li><li><a href="/sat-act/">SAT and ACT prep</a></li><li><a href="/flashcards/">Flashcards</a></li>${COURSES.map((c) => `<li><a href="${courseUrl(c)}">${esc(c.title)}</a></li>`).join('')}</ul></noscript>`;
+  writeFileSync(home, readFileSync(home, 'utf8').replace(/<noscript>[\s\S]*?<\/noscript>/, links));
+}
+writeFileSync(join(ROOT, 'tools/.indexnow-urls.json'), JSON.stringify([SITE + '/', ...urls.map((u) => u.loc)]));
 console.log(`Wrote ${cards.size} image specs (run: python3 tools/build-card-images.py), ${pages.length} pages and sitemap.xml with ${urls.length + 1} URLs.`);

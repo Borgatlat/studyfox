@@ -30,7 +30,7 @@ export function applyContent(c) {
   const byCourse = {};
   for (const l of c.lessons || []) if (!l.hidden) (byCourse[l.course_id] ||= []).push(l);
   const courses = c.courses.filter((x) => !x.hidden).sort((a, b) => a.sort - b.sort).map((x) => ({
-    id: x.id, subject: x.subject, icon: x.icon, title: x.title, blurb: x.blurb, level: x.level, ...(x.ap ? { ap: true } : {}),
+    id: x.id, subject: x.subject, icon: x.icon, title: x.title, blurb: x.blurb, level: x.level, ...(x.ap ? { ap: true } : {}), ...(x.notice ? { notice: x.notice } : {}),
     lessons: (byCourse[x.id] || []).sort((a, b) => a.sort - b.sort).map(lessonFrom),
   })).filter((x) => x.lessons.length);
   COURSES.splice(0, COURSES.length, ...courses);

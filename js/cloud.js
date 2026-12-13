@@ -151,6 +151,23 @@ async function logActivity(id) {
   try { if (localStorage.getItem(key) === today) return; localStorage.setItem(key, today); } catch {}
   const country = await fetch('/api/geo').then((r) => (r.ok ? r.json() : {})).then((g) => g.country || null, () => null);
   sb.from('user_activity').upsert({ user_id: id, platform: 'web', country }, { onConflict: 'user_id,day', ignoreDuplicates: true }).then(({ error }) => error && console.warn(error));
+  // Which platforms this account uses; the first one ever recorded is where it signed up (user_platforms).
+  sb.rpc('track_platform', { p: 'web' }).then(({ error }) => error && console.warn(error));
+}
+
+// Mark today as a real study day (answered a question, finished a lesson, or studied flashcards) once per day,
+// so stats can tell students who studied from accounts that only opened the site (supabase/studied_activity.sql).
+const sameDay = (t) => t && new Date(t).toISOString().slice(0, 10) === new Date().toISOString().slice(0, 10);
+export function studiedToday(d) {
+  const day = new Date().toISOString().slice(0, 10);
+  return (d.activity?.[day] || 0) > 0 || Object.values(d.learned || {}).some(sameDay) || Object.values(d.setProgress || {}).some((p) => sameDay(p?.last));
+}
+function markStudied(u) {
+  const key = 'sf_studied_' + u.id, day = new Date().toISOString().slice(0, 10);
+  try { if (localStorage.getItem(key) === day) return; } catch {}
+  if (!studiedToday(store.data())) return;
+  try { localStorage.setItem(key, day); } catch {}
+  sb.rpc('mark_studied', { p: 'web' }).then(({ error }) => error && console.warn(error));
 }
 
 async function push() {
@@ -159,7 +176,7 @@ async function push() {
   const json = JSON.stringify(store.data());
   if (json === lastPushed) return;
   const { error } = await sb.from('progress').upsert({ user_id: u.id, data: store.data(), updated_at: new Date().toISOString() });
-  if (!error) lastPushed = json;
+  if (!error) { lastPushed = json; markStudied(u); }
   // Offline or a server hiccup: try again shortly so no progress is left only on this device.
   if (error) { console.warn('Sync failed', error); clearTimeout(pushTimer); pushTimer = setTimeout(push, 30000); }
 }

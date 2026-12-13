@@ -11,7 +11,7 @@ import Backdrop from '../components/Backdrop';
 import Icon from '../components/Icon';
 import { Button, Field, Logo, Section, tap } from '../components/ui';
 import { appleAvailable, cloudEnabled, contentClient, emailSignIn, emailSignupOn, emailSignUp, signInWithApple, signInWithGoogle } from '../lib/cloud';
-import { COURSES, lessonCount, SITE_URL, store, passwordProblem, PASSWORD_HINT } from '../lib/shared';
+import { checkName, COURSES, lessonCount, SITE_URL, store, passwordProblem, PASSWORD_HINT } from '../lib/shared';
 import { openWeb } from '../lib/links';
 import { fonts, type, useColors, useScheme } from '../lib/theme';
 
@@ -44,7 +44,9 @@ export default function Login() {
   const submitEmail = () => run('email', async () => {
     if (!/^\S+@\S+\.\S+$/.test(form.email)) throw new Error('Enter a valid email address.');
     if (mode === 'signup') {
-      if (!form.name.trim()) throw new Error('Enter your name.');
+      const nm = checkName(form.name);
+      if (!nm.ok) throw new Error(nm.error);
+      form.name = nm.name;
       if (passwordProblem(form.password)) throw new Error(passwordProblem(form.password));
     } else if (!form.password) throw new Error('Enter your password.');
     if (!cloudEnabled) { if (mode === 'signup') await store.signup(form); else await store.login(form.email, form.password); return; }

@@ -1,7 +1,7 @@
 import { icon } from '../icons.js';
 import { esc, fmtTime, DIFF_LABEL } from '../util.js';
 import { store } from '../store.js';
-import { regen, SECTIONS } from '../gen/index.js';
+import { regen, SECTIONS, keysFor } from '../gen/index.js';
 import { isCorrect } from '../exams.js';
 import { reviewHTML, answerText, correctText } from '../qview.js';
 import { launchPractice } from './practice.js';
@@ -27,6 +27,9 @@ export function resultsView(root, { id }) {
   rows.forEach(({ q, ok }) => { const k = q.section + '|' + q.domain; const d = (byDomain[k] ||= { sec: q.section, dom: q.domain, c: 0, t: 0 }); d.t++; if (ok) d.c++; });
   const byDiff = [1, 2, 3].map((d) => { const r = rows.filter((x) => x.q.difficulty === d); return { d, c: r.filter((x) => x.ok).length, t: r.length }; });
 
+  // The very first set a student finishes (usually the warm-up right after sign-up): point to a next step.
+  const firstRun = a.kind !== 'exam' && store.data().attempts.length <= 1;
+
   function draw() {
     const list = rows.filter((r) => st.filter === 'all' || (st.filter === 'wrong' && !r.ok) || (st.filter === 'marked' && r.marked));
     root.innerHTML = `
@@ -34,6 +37,11 @@ export function resultsView(root, { id }) {
       <div class="row between wrap gap"><div><a class="small" href="#/dashboard">← Dashboard</a><h1>${esc(a.title)}</h1><p class="muted">${new Date(a.date).toLocaleString()} · ${fmtTime(a.timeSpent)} spent${a.seed ? ` · Test code <span class="mono">${codeFor(a.examKey, a.seed)}</span>` : ''}</p></div>
       <div class="row gap">${rows.some((r) => !r.ok) ? '<button class="btn primary" id="retryWrong">Retry missed questions</button>' : ''}</div></div>
       ${head}
+      ${firstRun ? `<div class="card stack next-step">
+        <h2 class="h3">${icon('flame')} Nice start. Your streak begins today.</h2>
+        <p class="muted">Students who come back the next day improve the most. Answer at least one question tomorrow to keep your streak going.</p>
+        <div class="row wrap gap"><button class="btn primary" id="nextSet">Do 10 more ${esc(a.test)} questions</button><a class="btn" href="#/learn">Browse lessons</a><a class="btn" href="#/dashboard">Go to my dashboard</a></div>
+      </div>` : ''}
       <div class="grid2">
         <div class="card"><h2 class="h3">By domain</h2>${Object.values(byDomain).map((d) => `<div class="mastery"><div class="m-top"><span>${esc(d.dom)} <span class="muted small">(${secNames[d.sec] || d.sec})</span></span><span class="small">${d.c}/${d.t}</span></div><div class="bar"><i class="${d.c / d.t >= 0.8 ? 'good' : d.c / d.t >= 0.6 ? 'mid' : 'low'}" style="width:${(100 * d.c) / d.t}%"></i></div></div>`).join('')}</div>
         <div class="card"><h2 class="h3">By difficulty</h2>${byDiff.filter((d) => d.t).map((d) => `<div class="mastery"><div class="m-top"><span>${DIFF_LABEL[d.d]}</span><span class="small">${d.c}/${d.t}</span></div><div class="bar"><i class="${d.c / d.t >= 0.8 ? 'good' : d.c / d.t >= 0.6 ? 'mid' : 'low'}" style="width:${(100 * d.c) / d.t}%"></i></div></div>`).join('')}
@@ -48,6 +56,10 @@ export function resultsView(root, { id }) {
   }
   root.addEventListener('click', (e) => {
     if (e.target.dataset.f) { st.filter = e.target.dataset.f; return draw(); }
+    if (e.target.closest('#nextSet')) {
+      const sec = rows[0]?.q.section || 'math';
+      return launchPractice({ test: a.test, section: sec, keys: keysFor(a.test, sec), count: 10, difficulty: 'mixed', feedback: true, title: `${a.test} practice` });
+    }
     if (e.target.id === 'retryWrong') {
       const qs = rows.filter((r) => !r.ok).map((r) => r.q);
       return launchPractice({ test: a.test, section: qs.every((q) => q.section === qs[0].section) ? qs[0].section : 'mixed', questions: qs, title: `Retry: ${a.title}` });

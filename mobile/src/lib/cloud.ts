@@ -72,13 +72,24 @@ async function logActivity(id: string) {
   sb!.rpc('track_platform', { p: Platform.OS }).then(({ error }) => { if (error) console.warn(error); });
 }
 
+// Mark today as a real study day once a day (answered, finished a lesson, or studied flashcards); see the
+// website's js/cloud.js and supabase/studied_activity.sql.
+const dayOf = (t?: number) => (t ? new Date(t).toISOString().slice(0, 10) : '');
+async function markStudied(id: string) {
+  const d: any = store.data(), day = new Date().toISOString().slice(0, 10), key = 'sf_studied_' + id;
+  const studied = (d.activity?.[day] || 0) > 0 || Object.values(d.learned || {}).some((t: any) => dayOf(t) === day) || Object.values(d.setProgress || {}).some((p: any) => dayOf(p?.last) === day);
+  if (!studied) return;
+  try { if ((await AsyncStorage.getItem(key)) === day) return; await AsyncStorage.setItem(key, day); } catch {}
+  sb!.rpc('mark_studied', { p: Platform.OS }).then(({ error }) => { if (error) console.warn(error); });
+}
+
 async function push() {
   const u = store.user();
   if (!sb || !u?.cloud || pulledFor !== u.id) return;
   const json = JSON.stringify(store.data());
   if (json === lastPushed) { syncError = false; lastSync = Date.now(); return; }
   const { error } = await sb.from('progress').upsert({ user_id: u.id, data: store.data(), updated_at: new Date().toISOString() });
-  if (!error) lastPushed = json;
+  if (!error) { lastPushed = json; markStudied(u.id); }
   if (error) { console.warn('Sync failed', error); if (pushTimer) clearTimeout(pushTimer); pushTimer = setTimeout(push, 30000); }
   syncError = !!error;
   if (!error) lastSync = Date.now();

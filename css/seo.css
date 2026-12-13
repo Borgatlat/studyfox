@@ -65,3 +65,4 @@ table.data th, table.data td { border: 1px solid var(--line); padding: .35rem .7
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; padding: 1rem 0 2rem; }
 @media (max-width: 640px) { .ex, .deck div { display: block; } .lesson { padding: 1rem; } }
 .hero-card { margin: 0 0 1.2rem; } .hero-card img { width: 100%; max-width: 720px; height: auto; border-radius: 14px; display: block; }
+.faq { margin: 1rem 0; } .faq div { padding: .8rem 0; border-top: 1px solid var(--line); } .faq dt { font-weight: 700; } .faq dd { margin: .3rem 0 0; color: var(--ink-2); }

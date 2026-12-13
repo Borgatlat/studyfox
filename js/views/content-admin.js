@@ -71,7 +71,7 @@ async function coursesPane(host) {
 async function courseEditor(host, id) {
   const c = await db();
   const isNew = !id;
-  const course = isNew ? { id: '', subject: SUBJECTS[0], icon: 'book', title: '', blurb: '', level: '', ap: false, sort: 999, hidden: false } : (await c.from('courses').select('*').eq('id', id).single()).data;
+  const course = isNew ? { id: '', subject: SUBJECTS[0], icon: 'book', title: '', blurb: '', notice: '', level: '', ap: false, sort: 999, hidden: false } : (await c.from('courses').select('*').eq('id', id).single()).data;
   if (!course) { host.innerHTML = '<p class="muted">Course not found.</p>'; return; }
   const lessons = isNew ? [] : (await c.from('lessons').select('id,title,sort,mins,hidden').eq('course_id', id).order('sort')).data;
   host.innerHTML = `<a class="small" href="#/admin/content">${icon('left')} All courses</a>
@@ -86,6 +86,7 @@ async function courseEditor(host, id) {
         <label>Order<input id="sort" type="number" value="${course.sort}"></label>
       </div>
       <label>Short description<textarea id="blurb" rows="2">${esc(course.blurb)}</textarea></label>
+      <label>Notice (always shown on the course and every lesson, e.g. "Not medical advice")<textarea id="notice" rows="2">${esc(course.notice || '')}</textarea></label>
       <label class="consent"><input type="checkbox" id="ap" ${course.ap ? 'checked' : ''}> <span>AP course (shows under the AP filter)</span></label>
       <label class="consent"><input type="checkbox" id="hidden" ${course.hidden ? 'checked' : ''}> <span>Hidden (students don't see it)</span></label>
       <div class="row gap wrap"><button class="btn primary" id="save">${isNew ? 'Create course' : 'Save course'}</button>${isNew ? '' : '<button class="btn ghost danger-text" id="del">Delete course and its lessons</button>'}</div>
@@ -98,7 +99,7 @@ async function courseEditor(host, id) {
 
   $('#title', host).addEventListener('input', (e) => { if (isNew) $('#cid', host).value = slug(e.target.value); });
   $('#save', host).onclick = async () => {
-    const row = { id: slug(val(host, '#cid')), title: val(host, '#title').trim(), subject: val(host, '#subject'), icon: val(host, '#icon'), level: val(host, '#level').trim(), sort: +val(host, '#sort') || 0, blurb: val(host, '#blurb').trim(), ap: $('#ap', host).checked, hidden: $('#hidden', host).checked };
+    const row = { id: slug(val(host, '#cid')), title: val(host, '#title').trim(), subject: val(host, '#subject'), icon: val(host, '#icon'), level: val(host, '#level').trim(), sort: +val(host, '#sort') || 0, blurb: val(host, '#blurb').trim(), notice: val(host, '#notice').trim(), ap: $('#ap', host).checked, hidden: $('#hidden', host).checked };
     if (!row.title || !row.id) return toast('Add a title.', 'bad');
     await run(isNew ? c.from('courses').insert(row) : c.from('courses').update(row).eq('id', id), isNew ? 'Course created.' : 'Saved.');
     if (isNew) location.hash = `#/admin/content?course=${row.id}`;
