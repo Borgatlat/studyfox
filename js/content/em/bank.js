@@ -27,7 +27,7 @@ export function toBank(g, seed = null) {
     hint: g.hint || '', expl: '', steps: g.steps.map((s) => s.text),
     extra: {
       template: g.template, lesson: g.lesson ?? null, skill: g.concept, seed, ordered: !!g.ordered, figure: g.figure || null,
-      steps: g.steps.map((s) => ({ title: s.title || '', figure: s.figure || null })),
+      steps: g.steps.map((s) => ({ title: s.title || '', figure: s.figure || null, ...(s.why ? { why: s.why } : {}) })), ...(g.check ? { check: g.check } : {}), ...(g.see ? { see: g.see } : {}),
       choices: g.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null, ...(c.figure ? { figure: c.figure } : {}), ...(c.cells ? { cells: c.cells } : {}) })),
       ...(g.heads ? { heads: g.heads } : {}), ...(g.topic ? { topic: g.topic } : {}),
       mistakes: g.mistakes || [], more: g.more || '', idea: g.idea || '', simple: g.simple || '', concepts: g.concepts || [],

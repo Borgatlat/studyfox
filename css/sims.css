@@ -83,6 +83,20 @@
 .qx-short { font-weight: 600; margin-top: 4px; }
 .qx-tag { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--bad-soft); color: var(--bad); }
 .qx-more { margin-top: 6px; } .qx-more > div { margin-top: 6px; font-size: 15px; line-height: 1.55; }
+/* Full explanations: plain text on the page, one step at a time. */
+.qx-plain { margin: 20px 0; } .qx-plain h4, .qx-h { margin: 24px 0 6px; font-size: 18px; font-weight: 650; } .qx-plain h4 { margin-top: 0; }
+.qx-plain p { margin: 0 0 10px; font-size: 17px; line-height: 1.6; max-width: 62ch; }
+.qx-walk .qp-steps { margin-top: 12px; } .qx-walk li:focus { outline: none; } .qx-walk li > div, .qx-walk li > p { max-width: 62ch; }
+.qx-walk li[hidden] { display: none; }
+.qx-why { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); } .qx-why b { color: var(--ink); }
+.qx-walk-b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 20px 34px; } .qx-walk-b[hidden] { display: none; }
+.qx-all { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; border: 0; background: none; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.qx-check { margin: 0 0 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; max-width: 66ch; } .qx-check b { display: block; }
+.qx-see > p { margin: 4px 0 12px; line-height: 1.55; }
+.lp-must { margin: 0 0 14px; font-weight: 600; color: var(--bad); } .lp-final { margin: 8px 0 0; font-size: 19px; }
+.np { max-width: 560px; margin: 28px auto 0; text-align: left; } .np h3 { margin: 0; font-size: 20px; } .np > p { margin: 4px 0 12px; color: var(--muted); }
+.np-b, .qz-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; } .np .qz-card { text-decoration: none; }
+.qz-two { margin-bottom: 28px; }
 .qx-steps .qx-fig { justify-content: flex-start; } .qx-steps .qx-fig .qf { max-width: 320px; }
 .qx-mist { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .qx-mist h4, .qx-deep h4 { margin: 0 0 10px; font-size: 17px; }

@@ -15,7 +15,7 @@ export const S = (title, text, figure = null) => ({ title, text, figure });
 export const aN = (n) => (/^(8|11$|18$)/.test(String(n)) ? 'An' : 'A');
 /** Adds every key idea whose word the question uses, after the ones listed by hand. */
 export const withIdeas = (t) => ({ ...t, make(p) {
-  const q = t.make(p), said = [q.stem, ...q.steps.map((s) => s.text), ...q.choices.flatMap((c) => [c.text, c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)].join(' ').replace(/\$[^$]*\$/g, 'X').replace(/\*\*/g, '');
+  const q = t.make(p), said = [q.stem, q.check || '', ...q.steps.flatMap((s) => [s.text, s.why || '']), ...q.choices.flatMap((c) => [c.text, c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)].join(' ').replace(/\$[^$]*\$/g, 'X').replace(/\*\*/g, '');
   return { ...q, concepts: [...new Set([...q.concepts, ...Object.entries(MECH_CONCEPTS).filter(([, c]) => c.word.test(said)).map(([id]) => id)])] };
 } });
 

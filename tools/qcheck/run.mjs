@@ -20,7 +20,7 @@ const out = opt('--out', resolve(ROOT, 'tools/qcheck/report.md'));
 const refs = existsSync(refPath) ? JSON.parse(readFileSync(refPath, 'utf8')).questions : null;
 
 const { TEMPLATES } = await import(pathToFileURL(resolve(file)).href);
-const gold = (t) => ({ id: t.id, params: t.gold, ...t.make(t.gold) });
+const gold = (t) => ({ id: t.id, short: t.short, params: t.gold, ...t.make(t.gold) });
 
 /** Check one template: gold + n remixes. Returns { ok, gold: [problems], remixes: [{ seed, problems }], ov, distinct, positions }. */
 export function checkTemplate(t, n = N, refStem = null) {

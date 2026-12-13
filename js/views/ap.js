@@ -19,12 +19,13 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
 import { LOCAL_BANK, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
-import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
+import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName, isFull, fullExplHTML } from '../qextra.js';
+import { watchExplain } from '../ui/explain.js';
 import { loadFrqs } from '../content/frq.js';
 import { showFrq, frqRows } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
 import { weakPointsHTML } from './review.js';
-import { hasQuizzes, readyQuizzes, readyQuiz, quizTopics, makeQuiz, fixQuiz, QUIZ_SIZES } from '../content/quizzes.js';
+import { hasQuizzes, readyQuizzes, readyQuiz, quizTopics, makeQuiz, fixQuiz, mixedQuiz, QUIZ_SIZES } from '../content/quizzes.js';
 import { UNIT_COURSES, unitOf, unitLabel, topicOf, topicsIn, courseTabs } from '../content/physics-units.js';
 
 const client = () => (cloudEnabled ? db() : null);
@@ -231,7 +232,11 @@ export function apCourseView(main, { course: cid }) {
     if (!hasQuizzes(cid)) return '';
     const ready = readyQuizzes(cid), z = st.quiz, topics = quizTopics(cid), on = (z.topics ||= topics.map((t) => t.id));
     const seg = (label, attr, list, cur) => `<div class="qz-row"><span>${label}</span><div class="qb-seg sm" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div></div>`;
-    return `<section class="qz" aria-label="Quizzes"><h2 class="qb-h2">Quizzes</h2>
+    const { weak } = weakSet();
+    return `<section class="qz" aria-label="Practice and quizzes"><h2 class="qb-h2">Pick your practice</h2>
+      <div class="qz-two"><button type="button" class="qz-card" data-zweak><b>Practice my weak points</b><span>${weak ? `10 new questions, starting with the ${weak === 1 ? 'skill' : `${weak} skills`} you missed` : 'Nothing missed yet. Do a lesson or a quiz first.'}</span></button>
+        <button type="button" class="qz-card" data-zmixed><b>Mixed practice</b><span>10 questions from every unit that has questions</span></button></div>
+      <h2 class="qb-h2">Quizzes</h2>
       <div class="qz-ready">${ready.map((q) => `<button type="button" class="qz-card ${q.kind}" data-quiz="${q.id}"><small>${q.kind === 'unit' ? 'Whole unit' : 'Short quiz'}</small><b>${esc(q.title)}</b><span>${q.n} questions</span></button>`).join('')}</div>
       <details class="qz-make"${z.open ? ' open' : ''}><summary><b>Make your own quiz</b><span>Pick topics and how many questions.</span>${uiIcon('chevron-down')}</summary>
         ${[...new Set(topics.map((t) => t.unit))].map((u) => `<fieldset><legend>${esc(unitLabel(official.find((x) => x.n === u)))}</legend><button type="button" class="qz-all" data-zunit="${u}">${topics.filter((t) => t.unit === u).every((t) => on.includes(t.id)) ? 'Clear all' : 'Pick all'}</button>
@@ -257,6 +262,18 @@ export function apCourseView(main, { course: cid }) {
     const z = st.quiz, d = store.data(), { qs, weak } = makeQuiz(cid, { topics: z.topics, n: z.n, mode: z.mode, done: apData(), open: openMistakes(d) });
     if (!qs.length) return toast(z.mode === 'weak' ? 'No weak points in these topics yet. Try All new first.' : 'No questions here yet.');
     begin(qs, z.mode === 'weak' ? `Your weak points (${weak} ${weak === 1 ? 'skill' : 'skills'})` : 'Your quiz', startOwn);
+  }
+  const weakSet = () => makeQuiz(cid, { topics: quizTopics(cid).map((t) => t.id), n: 10, mode: 'weak', done: apData(), open: openMistakes(store.data()) });
+  function startWeak() {
+    const { qs } = weakSet();
+    if (!qs.length) return toast('No weak points yet. Do a lesson or a quiz first.');
+    begin(qs, 'My weak points', startWeak);
+  }
+  function startMixed(unit) {
+    const qs = mixedQuiz(cid, unit, 10, { done: apData() });
+    if (!qs.length) return false;
+    begin(qs, unit > 1 ? `Mixed practice, Units 1 to ${unit}` : unit ? 'Mixed practice, Unit 1' : 'Mixed practice', () => startMixed(unit));
+    return true;
   }
   function startFix(templates) {
     const qs = fixQuiz(cid, templates, 5);
@@ -318,15 +335,16 @@ export function apCourseView(main, { course: cid }) {
           ${s.hint && !shown ? `<div class="qp-sum"><b>Hint:</b> ${rich(q.hint)}</div>` : ''}
           ${retry ? `<div class="dc-fb no" role="status"><b>Not quite.</b> ${choiceNotes(q)[s.firstWrong].why ? rich(choiceNotes(q)[s.firstWrong].why) : 'Rule that one out and try once more.'}</div>` : ''}
           ${!shown ? `<p class="qp-note">Pick an answer. Keys A to ${L(q.choices.length - 1)} work too.</p>` : `<div class="qp-expl">
-            <div class="qp-expl-h"><h3>Step-by-step explanation</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? `Right${s.firstWrong != null ? ' on the second try' : ''}.` : `The answer is ${L(q.answer)}.`}</span></div>
+            <div class="qp-expl-h"><h3>${isFull(q) ? 'How to solve it' : 'Step-by-step explanation'}</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? `Right${s.firstWrong != null ? ' on the second try' : ''}.` : `The answer is ${L(q.answer)}.`}</span></div>
             <p class="qp-note">Tap any choice above to see why it's right or wrong.</p>
+            ${isFull(q) ? fullExplHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich) : `
             ${ideaHTML(q, rich)}
             ${q.extra?.choices ? choicesXHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich) : choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
             ${stepsXHTML(q, rich) ?? (() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
             ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${rich(q.expl)}</div>` : ''}
             ${mistakesHTML(q, rich, mistakeAt(q, s.picked === q.answer ? s.firstWrong : s.picked))}
-            ${moreHTML(q, rich)}
-            ${q.extra?.template ? `<div class="qx-remix"><span><b>Want another like this?</b> Same idea, new numbers.</span><button type="button" class="go line" data-remix>Try a remix</button></div>` : ''}
+            ${moreHTML(q, rich)}`}
+            ${q.extra?.template ? `<div class="qx-remix"><span><b>Want another like this?</b> Same idea, new numbers.</span><button type="button" class="go line" data-remix>${isFull(q) ? 'Try a similar question' : 'Try a remix'}</button></div>` : ''}
             <p class="qp-end">End of explanation</p>
             ${s.picked !== q.answer || s.firstWrong != null ? whatWentWrongHTML('ap:' + q.id) : ''}
           </div>`}
@@ -401,12 +419,14 @@ export function apCourseView(main, { course: cid }) {
       s.qs.splice(s.i + 1, 0, rq);
       return next();
     }
-    const z = e.target.closest('[data-quiz],[data-zunit],[data-zn],[data-zmode],[data-zgo],[data-fix]');
+    const z = e.target.closest('[data-quiz],[data-zunit],[data-zn],[data-zmode],[data-zgo],[data-fix],[data-zweak],[data-zmixed]');
     if (z) {
       const k = st.quiz;
       if (z.dataset.quiz) return void startReady(z.dataset.quiz);
       if (z.dataset.fix) return void startFix(z.dataset.fix.split(','));
       if ('zgo' in z.dataset) return startOwn();
+      if ('zweak' in z.dataset) return startWeak();
+      if ('zmixed' in z.dataset) return void startMixed();
       k.open = true;
       if (z.dataset.zn) { k.n = +z.dataset.zn; return redrawQuiz(`[data-zn="${k.n}"]`); }
       if (z.dataset.zmode) { k.mode = z.dataset.zmode; return redrawQuiz(`[data-zmode="${k.mode}"]`); }
@@ -475,9 +495,10 @@ export function apCourseView(main, { course: cid }) {
     st.qs = qs;
     if (!qs.length && !frqs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
     else {
-      // ?quiz=unit-1 or lesson-2 starts that quiz; ?quiz=fix&t=… (from the end of a lesson) asks new questions on those skills.
+      // ?quiz=unit-1 or lesson-2 starts that quiz. From the end of a lesson: ?quiz=fix&t=… asks new questions on those skills,
+      // and ?quiz=mixed&to=3 asks questions from Units 1 to 3.
       const quiz = hasQuizzes(cid) && params.get('quiz');
-      if (quiz && (quiz === 'fix' ? startFix((params.get('t') || '').split(',')) : startReady(quiz))) return;
+      if (quiz && (quiz === 'fix' ? startFix((params.get('t') || '').split(',')) : quiz === 'mixed' ? startMixed(+params.get('to') || 0) : startReady(quiz))) return;
       // ?unit=9 (from a lesson or the Lessons tab) opens that unit.
       const want = official?.find((u) => u.n === +params.get('unit'));
       if (want) st.open = unitLabel(want);
@@ -485,7 +506,8 @@ export function apCourseView(main, { course: cid }) {
       if (want) root.querySelectorAll('.ap-units2 > .ap-u')[official.indexOf(want)]?.scrollIntoView({ block: 'center' });
     }
   });
-  return () => { closeFrq(); setLook(null); removeEventListener('keydown', onKey); };
+  const stopExplain = watchExplain(root);
+  return () => { stopExplain(); closeFrq(); setLook(null); removeEventListener('keydown', onKey); };
 }
 
 // The class's 2027 exam date(s), with a countdown. Hidden once they've passed.

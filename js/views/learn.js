@@ -5,7 +5,7 @@ import { store } from '../store.js';
 import { COURSES, SUBJECTS, getCourse } from '../content/courses.js';
 import { keysFor } from '../gen/index.js';
 import { mountLessonPlayer } from './lesson-player.js';
-import { weakPointsHTML } from './review.js';
+import { weakPoints, weakPointsHTML } from './review.js';
 import { blocksFor } from '../content/blocks.js';
 import { withSims } from '../content/physics-sims.js';
 import { saveLessonDone } from '../next-lesson.js';
@@ -188,17 +188,32 @@ export function lessonView(root, { course, lesson }) {
     bar.innerHTML = Array.from({ length: total }, (_, k) => `<i class="${k <= cur ? 'on' : ''}"></i>`).join('');
     step.textContent = !steps || total < 2 ? `${l.mins} min` : cur >= total ? 'Done' : `Step ${cur + 1} of ${total}`;
   };
-  const stop = mountLessonPlayer($('#player', root), {
-    lesson: l, blocks: withSims(blocksFor(l), c.id, l.id), key, finishHTML, onProgress, styleSwitch: true,
-    // Mechanics can open a quiz on just the missed skills (js/content/quizzes.js).
-    review: (rows) => weakPointsHTML(rows, (ts) => (c.id === 'ap-physics-c-mech' ? `<a class="go green" href="#/ap/${c.id}?quiz=fix&t=${ts.join(',')}">Practice what you missed</a><small>5 new questions on ${ts.length === 1 ? 'that skill' : 'those skills'}.</small>` : '')),
-    onFinish: (score) => saveLessonDone(key, score),
-  });
+  const mech = c.id === 'ap-physics-c-mech', blocks = withSims(blocksFor(l), c.id, l.id);
+  // Optional practice after a Mechanics lesson: just the missed skills, or everything up to this unit (js/content/quizzes.js).
+  const pickNext = (ts) => `<div class="np"><h3>Want more practice?</h3><p>This part is optional. Pick one.</p><div class="np-b">
+    ${ts.length ? `<a class="qz-card" href="#/ap/${c.id}?quiz=fix&t=${ts.join(',')}"><b>Practice my weak points</b><span>5 new questions on ${ts.length === 1 ? 'the skill' : `the ${ts.length} skills`} you missed</span></a>` : ''}
+    <a class="qz-card" href="#/ap/${c.id}?quiz=mixed&to=${unit?.n || 1}"><b>Mixed practice</b><span>10 questions from ${unit?.n > 1 ? `Units 1 to ${unit.n}` : 'Unit 1'}</span></a></div></div>`;
+  let stop = () => {}, gone = false;
+  const mount = (check = null, full = blocks) => {
+    stop = mountLessonPlayer($('#player', root), {
+      lesson: l, blocks: full, key, finishHTML, onProgress, styleSwitch: true, check,
+      review: (rows) => weakPointsHTML(rows, () => '') + (mech ? pickNext(weakPoints(rows).templates) : ''),
+      onFinish: (score) => saveLessonDone(key, score),
+      onReplay: () => { stop(); delete store.data().lessonState?.[key]; store.save(); start(); scrollTo(0, 0); },
+    });
+  };
+  // Mechanics lessons end with a final check. Its questions come from the question bank, which loads only here.
+  const start = () => (!mech ? mount() : import('../content/em/similar.js').then((m) => {
+    if (gone) return;
+    const seed = store.data().lessonState?.[key]?.seed ?? Math.floor(Math.random() * 1e6);
+    mount({ seed, blocks: m.finalCheck(blocks, seed) }, m.fullBlocks(blocks));
+  }, (e) => { console.warn(e); if (!gone) mount(); }));
+  start();
   const onClick = (e) => {
     if (!e.target.closest('[data-practice]')) return;
     const p = l.practice;
     launchPractice({ test: p.test, section: p.section, keys: keysFor(p.test, p.section, null, p.skills), count: 10, title: l.title });
   };
   root.addEventListener('click', onClick);
-  return () => { stop(); root.removeEventListener('click', onClick); document.body.classList.remove('focus-page'); };
+  return () => { gone = true; stop(); root.removeEventListener('click', onClick); document.body.classList.remove('focus-page'); };
 }

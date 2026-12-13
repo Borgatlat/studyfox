@@ -31,10 +31,14 @@ export const choiceHeadsHTML = (q, text) => (q.extra?.heads?.length ? `<div clas
 /** Extra class for a list of choices that are drawings. */
 export const choiceListClass = (q) => (q.extra?.choices?.some((c) => c.figure) ? ' ch-figs' : '');
 
-/** The big idea, with the child-level version behind a button. */
+/** The newer, fuller explanation (Mechanics): a reason on every step, a quick check at the end, and often a slider to try. */
+export const isFull = (q) => !!q.extra?.check;
+
+/** The big idea, with the child-level version behind a button. Full explanations start with the child-level version. */
 export function ideaHTML(q, rich) {
   const x = q.extra, r = md(rich);
   if (!x?.idea && !x?.simple) return '';
+  if (isFull(q)) return `<section class="qx-plain"><h4>In everyday words</h4><p>${r(x.simple)}</p><p><b>The rule to remember:</b> ${r(x.idea)}</p></section>`;
   return `<div class="qx-idea">${x.idea ? `<span class="qx-k">The big idea</span><p>${r(x.idea)}</p>` : ''}
     ${x.simple ? `<details class="qx-kid"><summary>Explain it like I'm 10</summary><p>${r(x.simple)}</p></details>` : ''}</div>`;
 }
@@ -43,11 +47,55 @@ export function ideaHTML(q, rich) {
 export function stepsXHTML(q, rich) {
   const x = q.extra, r = md(rich);
   if (!x?.steps?.length || !Array.isArray(q.steps)) return null;
+  if (isFull(q)) return fullStepsHTML(q, r);
   return `<ol class="qp-steps qx-steps">${q.steps.map((t, k) => {
     const s = x.steps[k] || {};
     return `<li><span class="dot${k === q.steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${s.title ? `: ${r(s.title)}` : ''}</b><div>${r(t)}</div>${figureHTML(s.figure)}</li>`;
   }).join('')}</ol>`;
 }
+
+// How many steps of each explanation the student has opened, so a redraw doesn't close them again.
+const opened = new Map();
+export const openSteps = (key, n) => opened.set(key, n);
+export const stepKey = (q) => { let h = 5381; for (const c of `${q.id || ''}${q.steps.join('')}`) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+
+// One step at a time: what we do, why we can do it, and a picture. The quick check comes after the last one.
+// js/ui/explain.js makes the buttons work.
+function fullStepsHTML(q, r) {
+  const x = q.extra, key = stepKey(q), n = q.steps.length, on = Math.min(n, opened.get(key) || 1);
+  return `<div class="qx-walk" data-walk="${key}"><ol class="qp-steps qx-steps">${q.steps.map((t, k) => {
+    const s = x.steps[k] || {};
+    return `<li${k < on ? '' : ' hidden'} tabindex="-1"><span class="dot${k === n - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${s.title ? `: ${r(s.title)}` : ''}</b><div>${r(t)}</div>${figureHTML(s.figure)}${s.why ? `<p class="qx-why"><b>Why?</b> ${r(s.why)}</p>` : ''}</li>`;
+  }).join('')}</ol>
+    <div class="qx-walk-b"${on < n ? '' : ' hidden'}><button type="button" class="go" data-step-next>Next step</button><button type="button" class="qx-all" data-step-all>Show all ${n} steps</button></div>
+    <div class="qx-check"${on < n ? ' hidden' : ''}><b>Does the answer make sense?</b> ${r(x.check)}</div></div>`;
+}
+
+/** A slider set to this question's numbers. It loads when opened (js/ui/explain.js). */
+export function seeHTML(q, rich) {
+  const x = q.extra?.see;
+  if (!x) return '';
+  return `<details class="lx-fold qx-see" data-see="${encodeURIComponent(JSON.stringify(x))}"><summary>See it move</summary><p>${md(rich)(x.say || '')}</p><div class="qx-see-host"></div></details>`;
+}
+
+/** "Where your answer went wrong": the choice the student picked, the slip in one line, then why, then what to remember. */
+export function yourAnswerHTML(q, picked, rich) {
+  const e = q.extra?.choices?.[picked], r = md(rich);
+  if (picked == null || picked === q.answer || !e) return '';
+  return `<div class="lx-miss"><div class="lx-h"><b>Where your answer went wrong</b></div><div class="lx-you"><span>You picked ${LET[picked]}</span> ${choiceBodyHTML(q, picked, r)}</div>
+    ${e.short ? `<p class="lx-short">${r(e.short)}</p>` : ''}${q.choiceExpl?.[picked] ? `<p>${r(q.choiceExpl[picked])}</p>` : ''}${e.mistake ? fixHTML(e.mistake, rich) : ''}</div>`;
+}
+
+/** A closed section, or '' when there is nothing in it. */
+export const foldHTML = (title, html, open = false) => (html ? `<details class="lx-fold"${open ? ' open' : ''}><summary>${title}</summary>${html}</details>` : '');
+
+/** Everything after the question for a full explanation, in the order a student needs it. */
+export function fullExplHTML(q, picked, rich) {
+  return `${yourAnswerHTML(q, picked, rich)}${ideaHTML(q, rich)}<h4 class="qx-h">Step by step</h4>${stepsXHTML(q, rich)}${seeHTML(q, rich)}${restHTML(q, picked, rich)}`;
+}
+/** The folded parts: the other choices, common mistakes, and the deeper reasoning. */
+export const restHTML = (q, picked, rich) => foldHTML('Why each choice is right or wrong', choicesXHTML(q, null, rich).replace(/^<details[^>]*><summary>.*?<\/summary>/, '<div class="choice-why qx-choices">').replace(/<\/details>$/, '</div>'))
+  + foldHTML('Common mistakes', mistakesHTML(q, rich, mistakeAt(q, picked))) + moreHTML(q, rich);
 
 const tagHTML = (id) => (id && MISTAKES[id] ? `<span class="qx-tag">Mistake: ${MISTAKES[id].name}</span>` : '');
 

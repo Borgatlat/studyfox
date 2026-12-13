@@ -61,9 +61,15 @@ export function explanation(q) {
     if (i === q.answer && c.mistake) out.push('the right choice has a mistake id');
   });
   if (q.steps.length < 3) out.push('fewer than 3 steps');
+  // Mechanics questions have the full explanation: more steps, a reason on each one, and a check of the answer.
+  if (String(q.id).startsWith('mech-')) {
+    if (q.steps.length < 4 && !q.short) out.push('fewer than 4 steps (mark a one-idea question with short: true)');
+    q.steps.forEach((s, i) => { if (plainText(s.why).length < 40) out.push(`step ${i + 1} has no reason`); });
+    if (plainText(q.check).length < 40) out.push('no quick check of the answer');
+  }
   if (q.steps.filter((s) => !s.figure).length > 1) out.push('more than one step without a figure');
   q.steps.forEach((s, i) => { if (s.figure && !s.figure.alt) out.push(`step ${i + 1} figure has no alt text`); });
-  [...q.steps.map((s) => s.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)]
+  [q.check, ...q.steps.flatMap((s) => [s.text, s.why]), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)]
     .forEach((s) => { if (BANNED.test(s)) out.push(`leans on another part: "${String(s).match(BANNED)[0]}"`); });
   // Choices get shuffled (unless ordered), so no text may point at a choice by its letter or place.
   if (!q.ordered) [...q.steps.map((s) => s.text), ...q.choices.flatMap((c) => [c.short, c.why, c.more]), q.more, q.hint]
@@ -88,7 +94,7 @@ export function clarity(q) {
   (q.concepts || []).forEach((c) => { if (!CONCEPTS[c]) out.push(`unknown key idea ${c}`); });
   q.steps.forEach((st, i) => { if (!st.title || /\$/.test(st.title) || words(st.title) > 10) out.push(`step ${i + 1} needs a plain title of 10 words or fewer`); });
   q.choices.forEach((c, i) => { if (!c.short || /\$/.test(c.short) || words(c.short) > 22) out.push(`choice ${L(i)} needs a plain one-line reason (no math, 22 words or fewer)`); });
-  const prose = [...q.steps.map((st) => st.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)];
+  const prose = [q.check, ...q.steps.flatMap((st) => [st.text, st.why]), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)];
   prose.flatMap(sentences).forEach((x) => { if (words(x) > 30) out.push(`long sentence (${words(x)} words): "${x.slice(0, 60)}…"`); });
   const everything = [q.stem, ...prose, ...q.choices.map((c) => c.text)].map(plainText).join(' ');
   // Mechanics and E&M questions each have their own list of hard words.

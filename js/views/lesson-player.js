@@ -8,7 +8,8 @@ import { store } from '../store.js';
 import { setting } from '../content/settings.js';
 import { blocksFor, screens as splitScreens, isQuestion, gradeInput, gradeMulti, gradeOrder, gradeMatch, videoSrc, youtubeId, stepParts } from '../content/blocks.js';
 import { choiceNotes } from '../explain.js';
-import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt, fixHTML, md as mdRich } from '../qextra.js';
+import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt, fixHTML, isFull, seeHTML, restHTML, md as mdRich } from '../qextra.js';
+import { watchExplain } from '../ui/explain.js';
 import { noteMistake, noteRight } from '../misconceptions.js';
 import { mountCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
@@ -26,20 +27,23 @@ const scramble = (n) => { const id = [...Array(n).keys()]; if (n < 2) return id;
 /**
  * Mount the player.
  * opts: { blocks?, lesson?, key, onFinish(score), finishHTML?, preview?, styleSwitch?, review?(answers) }
+ * opts.check: { seed, blocks } is the final check (js/content/em/similar.js), added after the lesson. With it, every question has to be
+ * answered before the lesson counts as finished, and `onReplay` starts over with a new check.
  * `styleSwitch` shows "Step by step / One page". `review` returns the weak-points HTML for the finish screen (js/views/review.js).
  * `preview` (admin editor) keeps nothing in the student's progress.
  * Returns a cleanup function.
  */
 export function mountLessonPlayer(host, opts) {
   const cfg = setting('lesson_player');
-  const blocks = opts.blocks || blocksFor(opts.lesson);
+  const base = opts.blocks || blocksFor(opts.lesson), must = !!opts.check?.blocks.length;
+  const blocks = must ? [...base, ...opts.check.blocks] : base;
   const scr = splitScreens(blocks);
   const flat = scr.flatMap((s, si) => s.blocks.map((b) => ({ b, si })));
   const st = flat.map(({ b }) => init(b));
   const saved = !opts.preview && opts.key ? (store.data().lessonState || {})[opts.key] : null;
   // Answers are saved with the place, so a lesson picked up later still counts them. `sig` drops them if the lesson has changed.
-  const sig = sigOf(flat);
-  if (saved?.sig === sig) for (const [i, a] of Object.entries(saved.a || {})) if (st[i]) Object.assign(st[i], JSON.parse(JSON.stringify(a)));
+  const inCheck = (i) => !!flat[i].b.check5, sig = sigOf(flat.filter((x) => !x.b.check5));
+  if (saved?.sig === sig) for (const [i, a] of Object.entries(saved.a || {})) if (st[i] && (!inCheck(+i) || saved.seed === opts.check.seed)) Object.assign(st[i], JSON.parse(JSON.stringify(a)));
   let cur = Math.min(saved?.screen || 0, scr.length - 1), finished = false, alive = true;
   const calcs = new Map();
   const sims = new Map(); // block index -> cleanup
@@ -100,9 +104,9 @@ export function mountLessonPlayer(host, opts) {
       ${s.done ? `<div class="lx-right">${s.ok ? '' : `<div class="lx-h">${sfIcon('correct', 24)} <b>How to get it right</b></div><p class="lx-you ok"><span>The answer is ${L(b.answer)}</span> ${tex(right.text)}</p>`}
         ${right.short || (notes[b.answer].why && notes[b.answer].why !== b.why) ? `<p>${md(rich(right.short || notes[b.answer].why))}</p>` : ''}</div>` : ''}
       ${s.done && b.why ? `<div class="lb-why">${tex(b.why)}</div>` : ''}
-      ${s.done && x.extra ? `${fold('Solve it step by step', stepsXHTML(x, rich), !s.ok)}${s.ok && s.tries === 1 ? '' : ideaHTML(x, rich)}` : ''}
+      ${s.done && isFull(x) ? `${ideaHTML(x, rich)}${fold('Solve it step by step', stepsXHTML(x, rich), !s.ok)}${seeHTML(x, rich)}` : s.done && x.extra ? `${fold('Solve it step by step', stepsXHTML(x, rich), !s.ok)}${s.ok && s.tries === 1 ? '' : ideaHTML(x, rich)}` : ''}
       ${parent ? (s.done ? `<div class="lx-more"><span><b>${s.ok ? 'Nice work.' : 'Give it another go.'}</b> You can do as many as you like.</span><button type="button" class="btn ghost sm" data-act="similar">Another one</button></div>` : '') : similarHTML(b, s)}
-      ${s.done && x.extra ? `${s.ok && s.tries === 1 ? fold('The big idea', ideaHTML(x, rich)) : ''}${fold('Why each choice is right or wrong', choicesXHTML(x, null, rich).replace(/^<details[^>]*><summary>.*?<\/summary>/, '<div class="choice-why qx-choices">').replace(/<\/details>$/, '</div>'))}${fold('Common mistakes', mistakesHTML(x, rich, mistakeAt(x, s.wrong[0])))}${moreHTML(x, rich)}` : ''}
+      ${s.done && isFull(x) ? restHTML(x, s.wrong[0], rich) : s.done && x.extra ? `${s.ok && s.tries === 1 ? fold('The big idea', ideaHTML(x, rich)) : ''}${fold('Why each choice is right or wrong', choicesXHTML(x, null, rich).replace(/^<details[^>]*><summary>.*?<\/summary>/, '<div class="choice-why qx-choices">').replace(/<\/details>$/, '</div>'))}${fold('Common mistakes', mistakesHTML(x, rich, mistakeAt(x, s.wrong[0])))}${moreHTML(x, rich)}` : ''}
       ${s.done && !x.extra && cfg.explain_every_choice && notes.some((n) => n.why) ? `<details class="choice-why"><summary>${icon('clipboard')} Why each choice is right or wrong</summary><ol>${b.choices.map((c, i) => `<li class="${i === b.answer ? 'right' : s.wrong.includes(i) ? 'picked' : ''}"><span class="letter">${L(i)}</span><div><div class="cw-choice">${tex(c.text)} ${i === b.answer ? '<span class="tag good">Correct</span>' : s.wrong.includes(i) ? '<span class="tag bad">You picked</span>' : ''}</div><div class="cw-why">${notes[i].why ? tex(notes[i].why) : ''}</div></div></li>`).join('')}</ol></details>` : ''}`;
   }
 
@@ -112,7 +116,7 @@ export function mountLessonPlayer(host, opts) {
     const rich = b.figure || b.idea || b.simple || b.more || b.mistakes?.length || b.steps?.length || b.choices.some((c) => c.short || c.more || c.mistake);
     return { choices: b.choices.map((c) => c.text), answer: b.answer, choiceExpl: b.choices.map((c) => c.why || ''), steps: b.steps?.map((t) => t.text) || null,
       extra: rich ? { figure: b.figure || null, idea: b.idea || '', simple: b.simple || '', more: b.more || '', concepts: b.concepts || [], mistakes: b.mistakes || [], heads: b.heads || null,
-        steps: (b.steps || []).map((t) => ({ title: t.title || '', figure: t.figure || null })), choices: b.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null, figure: c.figure || null, cells: c.cells || null })) } : null };
+        steps: (b.steps || []).map((t) => ({ title: t.title || '', figure: t.figure || null, why: t.why || '' })), check: b.check || '', see: b.see || null, choices: b.choices.map((c) => ({ short: c.short || '', more: c.more || '', mistake: c.mistake || null, figure: c.figure || null, cells: c.cells || null })) } : null };
   }
 
   function multiHTML(b, s) {
@@ -217,7 +221,8 @@ export function mountLessonPlayer(host, opts) {
     return `<div class="card center stack lp-done">
       ${cfg.celebrate ? `<div class="lp-burst" aria-hidden="true">${sfIcon('correct', 64)}</div>` : ''}
       <h2>Lesson complete</h2>
-      ${s.total ? `<p class="muted">${s.first} of ${s.total} questions right on the first try${s.right > s.first ? `, ${s.right - s.first} more after a retry` : ''}.</p>` : ''}
+      ${must ? `<p class="lp-final"><b>Final check: ${flat.filter((x, i) => inCheck(i) && st[i].ok && st[i].tries === 1).length} of ${opts.check.blocks.filter((b) => b.check5).length}</b> right on the first try</p>` : ''}
+      ${s.total ? `<p class="muted">${must ? 'In the whole lesson, ' : ''}${s.first} of ${s.total} questions right on the first try${s.right > s.first ? `, ${s.right - s.first} more after a retry` : ''}.</p>` : ''}
       ${left ? `<p class="muted">You skipped ${left} ${left === 1 ? 'question' : 'questions'}. <button type="button" class="lp-reopen" data-act="reopen">Go back and answer</button></p>` : ''}
       ${opts.review?.(answers()) || ''}${opts.finishHTML || ''}
       <button class="btn ghost sm" data-act="restart">${icon('shuffle')} Replay lesson</button></div>`;
@@ -338,7 +343,7 @@ export function mountLessonPlayer(host, opts) {
   }
   function remember() {
     if (opts.preview || !opts.key || finished) return;
-    (store.data().lessonState ||= {})[opts.key] = { screen: cur, ts: Date.now(), sig, a: packed() };
+    (store.data().lessonState ||= {})[opts.key] = { screen: cur, ts: Date.now(), sig, a: packed(), ...(must ? { seed: opts.check.seed } : {}) };
     store.save();
   }
 
@@ -389,6 +394,18 @@ export function mountLessonPlayer(host, opts) {
     if (a === 'calc-reset') { calcs.get(i)?.destroy?.(); calcs.delete(i); host.querySelector(`[data-calc="${i}"]`).innerHTML = ''; return mountCalcs(); }
   }
 
+  // Required questions: "Finish lesson" goes to the first one that was skipped.
+  function mustGo() {
+    const i = must ? flat.findIndex((x, k) => isQuestion(x.b) && !st[k].done) : -1;
+    if (i < 0) return false;
+    if (steps && flat[i].si !== cur) { cur = flat[i].si; remember(); draw(); }
+    const n = flat.filter((x, k) => isQuestion(x.b) && !st[k].done).length, el = host.querySelector(`[data-b="${i}"]`);
+    host.querySelectorAll('.lp-must').forEach((x) => x.remove());
+    el.insertAdjacentHTML('afterbegin', `<p class="lp-must" role="status">Answer this one to finish the lesson. ${n === 1 ? 'It’s the last one.' : `${n} questions left.`} It’s fine to get it wrong.</p>`);
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return true;
+  }
+
   const onClick = (e) => {
     const t = e.target.closest('[data-act]');
     if (!t || !host.contains(t)) return;
@@ -398,11 +415,13 @@ export function mountLessonPlayer(host, opts) {
     if (a === 'next') {
       if (!screenReady(cur)) return;
       if (cur < scr.length - 1) { cur++; remember(); draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+      if (mustGo()) return;
       finished = true; draw(); opts.onFinish?.(score()); return;
     }
     if (a === 'back') { cur = Math.max(0, cur - 1); remember(); draw(); return; }
-    if (a === 'finish') { finished = true; draw(); host.scrollIntoView({ block: 'start' }); opts.onFinish?.(score()); return; }
+    if (a === 'finish') { if (mustGo()) return; finished = true; draw(); host.scrollIntoView({ block: 'start' }); opts.onFinish?.(score()); return; }
     if (a === 'reopen') { const i = flat.findIndex((x, k) => isQuestion(x.b) && !st[k].done); cur = flat[i].si; finished = false; remember(); draw(); host.querySelector(`[data-b="${i}"]`)?.scrollIntoView({ block: 'center' }); return; }
+    if (a === 'restart' && must && opts.onReplay) return opts.onReplay();
     if (a === 'restart') { st.splice(0, st.length, ...flat.map(({ b }) => init(b))); cur = 0; finished = false; remember(); draw(); return; }
     const blk = t.closest('[data-b]');
     if (blk) act(t, +blk.dataset.b);
@@ -431,6 +450,7 @@ export function mountLessonPlayer(host, opts) {
   host.addEventListener('click', onClick);
   host.addEventListener('submit', onSubmit);
   host.addEventListener('change', onChange);
+  const stopExplain = watchExplain(host);
   draw();
   // Back in a one-page lesson: go to the part they were on, once the page itself has settled at the top.
   if (resume) setTimeout(() => {
@@ -439,5 +459,5 @@ export function mountLessonPlayer(host, opts) {
     stay(host.querySelector(`[data-part="${cur}"]`));
     watchParts();
   }, 60);
-  return () => { alive = false; setLook(null); watch?.disconnect(); calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
+  return () => { alive = false; stopExplain(); setLook(null); watch?.disconnect(); calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
 }
