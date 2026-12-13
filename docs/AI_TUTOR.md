@@ -14,7 +14,7 @@ The student's own fox is their tutor. Full page at `#/ask` (canvas: Tutor), a si
    server, so it shows a labeled demo answer to preview the layout.
 
 Pieces: `netlify/functions/fox.mjs` (server: teaching rules, limits, OpenAI call), `js/fox/api.js` (requests,
-chats saved on the device), `js/fox/chat.js` (the chat), `js/fox/render.js` (draws answers),
+chats saved on the device), `js/fox/chat.js` (the chat), `js/fox/render.js` (draws answers), `js/fox/write.js` (writes them out word by word, and shortens chat titles),
 `js/views/fox.js` (page), `js/ui/fox-panel.js` (panel and corner button), `css/tutor.css`.
 
 ## What an answer can contain

@@ -4,6 +4,7 @@ import { foxSVG } from '../avatar.js';
 import { data } from '../data/index.js';
 import { askFox, leftToday, saveChat, DAILY } from './api.js';
 import { renderAnswer, followupsHTML, md } from './render.js';
+import { writeOut } from './write.js';
 
 // The prompts students reach for most. Hints come first on purpose: trying first is how learning sticks.
 export const QUICK = ['Give me a small hint', 'Check my work', 'Why is my answer wrong?', 'Explain the idea', 'Make a similar problem'];
@@ -18,6 +19,7 @@ export function mountChat(el, opts = {}) {
   const chat = opts.chat || { id: Date.now().toString(36), title: '', msgs: [] };
   let busy = false;
   const stops = [];
+  let finish = () => {};
   el.classList.add('ft-chat');
   el.innerHTML = `
     <div class="ft-intro">${opts.intro || ''}</div>
@@ -55,6 +57,7 @@ export function mountChat(el, opts = {}) {
     }
   }
   function draw() {
+    finish();
     stops.splice(0).forEach((s) => s());
     log.innerHTML = '';
     chat.msgs.forEach(bubble);
@@ -67,7 +70,7 @@ export function mountChat(el, opts = {}) {
     if (!text || busy) return;
     busy = true;
     chat.msgs.push({ role: 'user', content: text });
-    if (!chat.title) chat.title = text.slice(0, 60);
+    if (!chat.title) chat.title = text.slice(0, 120);
     ta.value = '';
     draw();
     const wait = document.createElement('div');
@@ -87,7 +90,20 @@ export function mountChat(el, opts = {}) {
     saveChat(chat);
     opts.onChange?.(chat);
     draw();
-    log.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Write the new answer out. The page follows along until the start of the answer reaches the top, so long answers are
+    // read from the beginning. It stops following if the student scrolls up.
+    const body = [...log.querySelectorAll('.ft-fox .ft-body')].pop(), follow = log.querySelector('.ft-follow');
+    const panel = el.closest('.ft-panel-b'), box = panel || document.scrollingElement;
+    let top = box.scrollTop, following = true;
+    const keepUp = () => {
+      if (box.scrollTop < top - 4) following = false;
+      const a = body.getBoundingClientRect(), v = panel ? panel.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+      const by = Math.min(a.bottom + 64 - v.bottom, a.top - v.top - (panel ? 60 : 130));
+      if (following && by > 0) box.scrollTo({ top: box.scrollTop + by, behavior: 'instant' });
+      top = box.scrollTop;
+    };
+    if (follow) follow.hidden = true;
+    finish = writeOut(body, { onStep: keepUp, onDone: () => { if (follow) follow.hidden = false; keepUp(); } });
   }
 
   form.addEventListener('submit', (e) => { e.preventDefault(); send(ta.value); });
@@ -95,5 +111,5 @@ export function mountChat(el, opts = {}) {
   ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = `${Math.min(160, ta.scrollHeight)}px`; });
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-follow]'); if (b) send(b.dataset.follow); });
   draw();
-  return { send, focus: () => ta.focus(), destroy: () => stops.forEach((s) => s()) };
+  return { send, focus: () => ta.focus(), destroy: () => { finish(); stops.forEach((s) => s()); } };
 }

@@ -3,10 +3,17 @@ import assert from 'node:assert/strict';
 import { calc, matches, recompute } from '../netlify/lib/calc.mjs';
 import { take } from '../netlify/lib/limits.mjs';
 import { handle } from '../netlify/functions/fox.mjs';
+import { shortTitle } from '../js/fox/write.js';
 
 console.error = () => {}; // the function logs problems; keep test output short
 const fails = [];
 async function test(name, fn) { try { await fn(); console.log(`  ok   ${name}`); } catch (e) { fails.push(name); console.log(`  FAIL ${name}: ${e.message.split('\n')[0]}`); } }
+
+await test('chat titles are cut between words, at 40 letters', () => {
+  assert.equal(shortTitle('What are some common mistakes I should avoid in this unit?'), 'What are some common mistakes I should…');
+  assert.equal(shortTitle('Explain the idea'), 'Explain the idea');
+  assert.equal(shortTitle('a'.repeat(90)).length, 41);
+});
 
 // Counters that behave like Netlify Blobs: a write fails if the value changed since it was read.
 function fakeStore({ broken = false } = {}) {

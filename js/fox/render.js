@@ -11,11 +11,12 @@ function math(src, display) {
   try { return k.renderToString(texDots(src), { throwOnError: false, displayMode: display }); } catch { return esc(src); }
 }
 function inline(s) {
-  return String(s ?? '').split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g).map((part) => {
-    if (part.startsWith('$$') && part.endsWith('$$') && part.length > 4) return math(part.slice(2, -2), true);
-    if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return math(part.slice(1, -1), false);
-    return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>');
-  }).join('');
+  // Math is set aside first, so bold or italic can wrap around it: **Why not just $I_{cm}$?**
+  const maths = [];
+  const keep = (src, display) => `\u0001${maths.push(math(src, display)) - 1}\u0001`;
+  const text = String(s ?? '').replace(/\u0001/g, '').replace(/\$\$([^$]+)\$\$|\$([^$\n]+)\$/g, (_, d, m) => keep(d ?? m, d != null));
+  return esc(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>')
+    .replace(/\u0001(\d+)\u0001/g, (_, n) => maths[n]);
 }
 export function md(s) {
   return String(s ?? '').trim().split(/\n{2,}/).map((p) => {

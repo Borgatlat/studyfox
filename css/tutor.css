@@ -8,11 +8,11 @@
 .ft-nav { flex: 0 1 260px; min-width: 0; }
 .ft-new { width: 100%; min-height: 48px; justify-content: center; }
 .ft-k { margin-top: 22px; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--gray, #5b635e); }
-.ft-list { margin-top: 8px; display: grid; gap: 2px; }
+.ft-list { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .ft-ci { display: flex; align-items: center; border-radius: 14px; }
 .ft-ci.on, .ft-ci:hover { background: #f3f7f4; }
 .ft-ci > button:first-child { flex: 1 1 auto; min-width: 0; font: inherit; min-height: 48px; display: flex; flex-direction: column; justify-content: center; padding: 6px 12px; border: 0; background: none; cursor: pointer; text-align: left; }
-.ft-ci b { display: block; font-size: 15px; font-weight: 600; color: var(--ink, #111613); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ft-ci b { display: block; font-size: 15px; font-weight: 600; color: var(--ink, #111613); line-height: 1.35; overflow-wrap: anywhere; }
 .ft-ci span { font-size: 13px; color: var(--gray, #5b635e); }
 .ft-del { flex: none; width: 32px; height: 32px; margin-right: 6px; border: 0; border-radius: 16px; background: none; color: var(--gray, #5b635e); font-size: 20px; cursor: pointer; opacity: 0; }
 .ft-ci:hover .ft-del, .ft-del:focus-visible { opacity: 1; }
@@ -39,6 +39,8 @@
 .ft-me p { margin: 0; max-width: 82%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: #111613; color: #fff; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
 .ft-fox { margin-top: 16px; display: flex; align-items: flex-start; gap: 10px; }
 .ft-body { flex: 1 1 auto; min-width: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2, #2b322e); }
+.ft-later { display: none !important; }
+.ft-fig.ft-later { display: block !important; height: 0; margin: 0; overflow: hidden; visibility: hidden; } /* keeps its width, so graphs and simulations size themselves right */
 .ft-lead { margin: 6px 0 0; font-size: 16px; font-weight: 650; color: var(--ink, #111613); line-height: 1.4; }
 .ft-md p { margin: 6px 0 0; } .ft-md ul, .ft-md ol { margin: 6px 0 0; padding-left: 20px; }
 .ft-md .katex-display, .ft-hint .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
@@ -72,7 +74,7 @@
 @keyframes ftdot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .ft-dots i { animation: none; opacity: .7; } }
 .ft-follow, .ft-quick { display: flex; flex-wrap: wrap; gap: 8px; }
-.ft-follow { margin-top: 14px; padding-left: 46px; }
+.ft-follow { margin-top: 14px; padding-left: 46px; } .ft-follow[hidden] { display: none; }
 .ft-quick { margin-top: 18px; }
 .ft-chip { font: inherit; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #d6e5db; background: #f3f7f4; color: var(--green, #1f6b47); font-size: 14px; font-weight: 600; cursor: pointer; }
 .ft-chip:hover { background: #e6f2eb; }

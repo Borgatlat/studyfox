@@ -4,6 +4,7 @@ import { esc, timeAgo } from '../util.js';
 import { sfIcon } from '../ui/icon.js';
 import { chats, deleteChat, foxName, setFoxName, weakSkills } from '../fox/api.js';
 import { mountChat, foxFace } from '../fox/chat.js';
+import { shortTitle, typeInto } from '../fox/write.js';
 
 export function foxView(root, params = {}) {
   let cur = null, chat = null;
@@ -19,6 +20,8 @@ export function foxView(root, params = {}) {
     ];
   }
 
+  const rowHTML = (c) => `<div class="ft-ci${chat && c.id === chat.id ? ' on' : ''}"><button type="button" data-open="${esc(c.id)}" title="${esc(c.title || 'New chat')}" ${chat && c.id === chat.id ? 'aria-current="true"' : ''}><b>${esc(shortTitle(c.title) || 'New chat')}</b><span>${esc(timeAgo(c.ts))}</span></button><button type="button" class="ft-del" data-del="${esc(c.id)}" aria-label="Delete this chat">×</button></div>`;
+
   function draw() {
     const list = chats();
     const name = foxName();
@@ -27,7 +30,7 @@ export function foxView(root, params = {}) {
       <nav class="ft-nav" aria-label="Your chats">
         <button type="button" class="go green ft-new" id="ftNew">New chat</button>
         <div class="ft-k">YOUR CHATS</div>
-        <div class="ft-list">${list.length ? list.map((c) => `<div class="ft-ci${chat && c.id === chat.id ? ' on' : ''}"><button type="button" data-open="${esc(c.id)}" ${chat && c.id === chat.id ? 'aria-current="true"' : ''}><b>${esc(c.title || 'New chat')}</b><span>${esc(timeAgo(c.ts))}</span></button><button type="button" class="ft-del" data-del="${esc(c.id)}" aria-label="Delete this chat">×</button></div>`).join('') : '<p class="ft-none">Your chats show up here.</p>'}</div>
+        <div class="ft-list">${list.length ? list.map(rowHTML).join('') : '<p class="ft-none">Your chats show up here.</p>'}</div>
         <div class="ft-see"><b>What your fox sees:</b> your messages, the page and question you ask from, the skills you miss most, and your fox’s name. StudyFox sends these to OpenAI, the AI company that writes the answers. Don’t share your name, school or anything private. Your chat list is saved on this device.</div>
       </nav>
       <section class="ft-main" aria-label="Chat">
@@ -50,7 +53,10 @@ export function foxView(root, params = {}) {
     const nav = root.querySelector('.ft-list');
     if (!nav) return;
     const list = chats();
-    nav.innerHTML = list.map((c) => `<div class="ft-ci${chat && c.id === chat.id ? ' on' : ''}"><button type="button" data-open="${esc(c.id)}"><b>${esc(c.title || 'New chat')}</b><span>${esc(timeAgo(c.ts))}</span></button><button type="button" class="ft-del" data-del="${esc(c.id)}" aria-label="Delete this chat">×</button></div>`).join('');
+    const isNew = chat && !nav.querySelector(`[data-open="${CSS.escape(chat.id)}"]`);
+    nav.innerHTML = list.map(rowHTML).join('');
+    const t = isNew && nav.querySelector('.ft-ci.on b');
+    if (t) typeInto(t, t.textContent);
   }
 
   root.addEventListener('click', (e) => {
