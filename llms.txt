@@ -9,6 +9,7 @@ Every page below is plain HTML with the full lesson or question text. Full list:
 - [AP classes](https://studyfox.org/ap/): unit-by-unit review for 30 AP courses
 - [SAT and ACT prep](https://studyfox.org/sat-act/): lessons, practice tests and a question bank
 - [Flashcards](https://studyfox.org/flashcards/): free decks for AP, SAT and ACT
+- [For teachers](https://studyfox.org/teachers/): how to use StudyFox with a class
 
 ## AP courses
 - [Calculus](https://studyfox.org/courses/calculus/): Limits, derivatives, and integrals explained step by step, with graphs you can play with. Covers the core of AP Calculus AB. Practice questions: https://studyfox.org/courses/calculus/practice/

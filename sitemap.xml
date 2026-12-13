@@ -10,7 +10,7 @@
   with the full text of its content and a link into the app.
 
   Sections:
-    Home and hubs ....... 6 pages: home, all courses, AP classes, SAT and ACT prep, flashcards, site map
+    Home and hubs ....... 7 pages: home, all courses, AP classes, SAT and ACT prep, flashcards, site map
     Courses ............. 55 pages: one overview per course with its lesson list
     Practice ............ 205 pages: AP practice questions by unit, with answers and explanations
     Lessons ............. 349 pages: full lesson text, worked examples and a check question with the answer
@@ -57,6 +57,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://studyfox.org/assets/cards/flashcards.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://studyfox.org/teachers/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://studyfox.org/assets/cards/teachers.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://studyfox.org/sitemap/</loc>

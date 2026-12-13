@@ -120,7 +120,7 @@ ${appLink ? `<p class="cta"><a class="btn" href="${appLink}">Open in StudyFox</a
 ${body}
 </main>
 <footer class="foot"><div class="wrap"><p>StudyFox is free study material for school, made by ${esc(CREATOR)}. No ads, no paywalls.</p>
-<p><a href="/courses/">All courses</a> · <a href="/ap/">AP classes</a> · <a href="/sat-act/">SAT &amp; ACT prep</a> · <a href="/flashcards/">Flashcards</a> · <a href="/sitemap/">Site map</a> · <a href="/#/about">About</a> · <a href="/#/privacy">Privacy</a></p>
+<p><a href="/courses/">All courses</a> · <a href="/ap/">AP classes</a> · <a href="/sat-act/">SAT &amp; ACT prep</a> · <a href="/flashcards/">Flashcards</a> · <a href="/teachers/">For teachers</a> · <a href="/sitemap/">Site map</a> · <a href="/#/about">About</a> · <a href="/#/privacy">Privacy</a></p>
 <p class="netlify-badge"><a href="https://www.netlify.com" target="_blank" rel="noopener"><img src="https://www.netlify.com/assets/badges/netlify-badge-color-accent.svg" alt="Deploys by Netlify" width="114" height="51"></a></p></div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
@@ -291,6 +291,63 @@ for (const d of BUILTIN_DECKS) {
   });
 }
 
+// ---------- for teachers ----------
+{
+  const apQ = [...AP_QS.values()].reduce((n, l) => n + l.length, 0).toLocaleString("en-US");
+  const tFaq = [
+    { q: 'Is StudyFox free for teachers and students?', a: 'Yes. Every lesson, practice question, practice test and flashcard deck is free, with no ads and no paywall. There is nothing to buy for a class.' },
+    { q: 'Do students need an account?', a: 'No, to read lessons and practice questions: every page on this site is open, so a link works for anyone. An account is needed to join a class, keep progress, and use the app\'s practice tests. Accounts are for students 13 and older.' },
+    { q: 'Can I see how my students are doing?', a: 'A class shows a leaderboard of correct answers, and you can limit it to one subject so it tracks your course. It does not show you each student\'s individual answers or scores.' },
+    { q: 'Does it work with Google Classroom, Canvas or Schoology?', a: 'Yes, by link. Every course, lesson, unit practice set and flashcard deck has its own address you can paste into an assignment or announcement, and the class invite link can be posted the same way.' },
+    { q: 'Are the AP materials aligned to the College Board units?', a: 'Each AP course is organized by the College Board course framework units, and practice questions are sorted by those units. StudyFox is independent and is not affiliated with the College Board.' },
+  ];
+  page({
+    path: '/teachers/', title: 'StudyFox for Teachers: Free AP, SAT and ACT Practice for Your Class', h1: 'StudyFox for teachers', priority: 0.8, changefreq: 'monthly', section: 'Hubs',
+    image: card('teachers', 'StudyFox for Teachers', 'Free review, practice and flashcards for your class', 'For teachers'),
+    crumbs: [{ name: 'For teachers', path: '/teachers/' }],
+    desc: clip(`Use StudyFox with your class: ${apQ} AP practice questions by unit, ${totalLessons} lessons, SAT and ACT practice tests and flashcards. Make a class, share sets, and post links in Google Classroom.`),
+    body: `<p class="lede">StudyFox is free study material for high school. Teachers use it for unit review, exam practice and flashcards, without asking students to pay for anything or sit through ads.</p>
+<p class="cta"><a class="btn" href="/#/classes">Make a class</a> <span>Sign in, choose Class, and share the code or invite link with your students.</span></p>
+
+<h2>What you can use with a class</h2>
+<ul class="cards">
+<li><b>Classes with a join code</b><p>Make a class and share its code or invite link. In a Class, only you share flashcard sets; a Study group lets everyone share. You can make a new code, remove members, or delete the class.</p></li>
+<li><b>A class leaderboard</b><p>Students see who has the most correct answers. Limit it to your subject so it only counts work in your course.</p></li>
+<li><b>Shared flashcard sets</b><p>Share any set with the class. Students study it with Learn, Test and Match modes, or copy it and edit their own version.</p></li>
+<li><b>AP practice by unit</b><p>${apQ} multiple-choice AP questions across ${ap.length} courses, sorted by unit, each with the answer and an explanation. The app repeats the questions a student missed.</p></li>
+<li><b>Short lessons</b><p>${totalLessons} lessons across ${COURSES.length} courses. Each explains one idea, works examples, and ends with a check question. Good for warm-ups, absences and review days.</p></li>
+<li><b>SAT and ACT practice</b><p>Numbered full-length and half-length practice tests, a question bank by skill, timed speed drills, formula sheets and a built-in Desmos calculator.</p></li>
+</ul>
+
+<h2>Ways teachers use it</h2>
+<ol class="lessons">
+<li><b>Unit review before a test.</b><p>Post the unit's practice page, for example <a href="${practiceUrl(ap[0])}">${esc(ap[0].title)} practice questions</a>, and have students work it as homework. Answers and explanations are under each question.</p></li>
+<li><b>Catch-up for absent students.</b><p>Send the lesson link for the day they missed. Each lesson takes a few minutes and ends with a check question.</p></li>
+<li><b>AP exam season.</b><p>In April, point students to the practice sets for every unit and set the class leaderboard to your subject for a review push.</p></li>
+<li><b>Vocabulary and key terms.</b><p>Build a flashcard set for your unit and share it with the class, or use one of the <a href="/flashcards/">${BUILTIN_DECKS.length} ready-made decks</a>.</p></li>
+<li><b>SAT and ACT prep periods.</b><p>Assign a numbered practice test so everyone takes the same one, then go over the hardest questions together.</p></li>
+</ol>
+
+<h2>Set up a class in two minutes</h2>
+<ol>
+<li>Sign in at <a href="/">studyfox.org</a> and open <a href="/#/classes">Classes</a>.</li>
+<li>Choose <b>Class</b>, name it, and pick your subject so the leaderboard counts only that subject.</li>
+<li>Share the join code or invite link in Google Classroom, Canvas, Schoology or on the board.</li>
+<li>Share flashcard sets with the class from the class page.</li>
+</ol>
+
+<h2>Link sheet: AP practice by course</h2>
+<p>Paste any of these into an assignment. Each page lists the units with practice questions and answers.</p>
+<ul class="plain cols">${ap.filter((c) => AP_QS.has(c.id)).map((c) => `<li><a href="${practiceUrl(c)}">${esc(c.title)}</a></li>`).join('')}</ul>
+<p>Other links: <a href="/courses/">all courses</a> · <a href="/ap/">AP review notes</a> · <a href="/sat-act/">SAT and ACT prep</a> · <a href="/flashcards/">flashcards</a>.</p>
+
+<h2>Common questions</h2><dl class="faq">${tFaq.map((f) => `<div><dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd></div>`).join('')}</dl>
+<p>Questions or a feature your class needs? <a href="/#/contact">Contact StudyFox</a>.</p>`,
+    jsonld: [{ '@type': 'FAQPage', mainEntity: tFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+      { '@type': 'WebPage', name: 'StudyFox for teachers', audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' }, isAccessibleForFree: true }],
+  });
+}
+
 // ---------- HTML site map ----------
 const sections = ['Hubs', 'Courses', 'Practice', 'Lessons', 'Flashcards'];
 page({
@@ -298,14 +355,14 @@ page({
   desc: `Every page on StudyFox: ${COURSES.length} courses, ${totalLessons} lessons and ${BUILTIN_DECKS.length} flashcard decks for high school, AP, SAT and ACT.`,
   crumbs: [{ name: 'Site map', path: '/sitemap/' }],
   body: `<p class="lede">Every page on StudyFox, grouped by course.</p>
-<h2>Main pages</h2><ul class="plain"><li><a href="/">Home</a></li><li><a href="/courses/">All courses</a></li><li><a href="/ap/">AP classes</a></li><li><a href="/sat-act/">SAT and ACT prep</a></li><li><a href="/flashcards/">Flashcards</a></li></ul>
+<h2>Main pages</h2><ul class="plain"><li><a href="/">Home</a></li><li><a href="/courses/">All courses</a></li><li><a href="/ap/">AP classes</a></li><li><a href="/sat-act/">SAT and ACT prep</a></li><li><a href="/flashcards/">Flashcards</a></li><li><a href="/teachers/">For teachers</a></li></ul>
 ${SUBJECTS.filter((s) => coursesIn(s).length).map((s) => `<h2>${esc(s)}</h2>${coursesIn(s).map((c) => `<h3><a href="${courseUrl(c)}">${esc(c.title)}</a></h3><ul class="plain cols">${c.lessons.map((l) => `<li><a href="${lessonUrl(c, l)}">${esc(l.title)}</a></li>`).join('')}</ul>`).join('')}`).join('')}
 <h2>AP practice questions</h2><ul class="plain cols">${ap.filter((c) => AP_QS.has(c.id)).map((c) => `<li><a href="${practiceUrl(c)}">${esc(c.title)} practice questions</a></li>`).join('')}</ul>
 <h2>Flashcard decks</h2><ul class="plain cols">${BUILTIN_DECKS.map((d) => `<li><a href="${deckUrl(d)}">${esc(d.title)}</a></li>`).join('')}</ul>`,
 });
 
 // ---------- write ----------
-for (const dir of ['courses', 'ap', 'sat-act', 'flashcards', 'sitemap']) rmSync(join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ['courses', 'ap', 'sat-act', 'flashcards', 'sitemap', 'teachers']) rmSync(join(ROOT, dir), { recursive: true, force: true });
 for (const p of pages) { const f = join(ROOT, p.path, 'index.html'); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, p.html); }
 
 const xmlEsc = (s) => esc(s).replace(/--/g, '- -');
@@ -360,6 +417,7 @@ Every page below is plain HTML with the full lesson or question text. Full list:
 - [AP classes](${SITE}/ap/): unit-by-unit review for ${ap.length} AP courses
 - [SAT and ACT prep](${SITE}/sat-act/): lessons, practice tests and a question bank
 - [Flashcards](${SITE}/flashcards/): free decks for AP, SAT and ACT
+- [For teachers](${SITE}/teachers/): how to use StudyFox with a class
 
 ## AP courses
 ${ap.map((c) => `- [${c.title}](${SITE}${courseUrl(c)}): ${clip(c.blurb, 140)}${AP_QS.has(c.id) ? ` Practice questions: ${SITE}${practiceUrl(c)}` : ''}`).join('\n')}
