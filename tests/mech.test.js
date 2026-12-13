@@ -9,7 +9,8 @@ import { TEMPLATES, GOLD, MECH_LESSONS } from '../js/content/mech/all.js';
 import { MECH_LOCAL, MECH_COURSE, withLocal, practiceFor } from '../js/content/em/bank.js';
 import { MISTAKES } from '../js/content/em/mistakes.js';
 import { MECH_FRQS, DROP } from '../js/content/mech/frq.js';
-import { loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
+import { CART, PULL } from '../js/content/mech/frq-forces.js';
+import { FRQ_UNITS, loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
 import { unitOf, topicOf } from '../js/content/physics-units.js';
 import { problems } from '../tools/qcheck/checks.mjs';
 import { mechChecksSource } from '../tools/em-lessons/gen-checks.mjs';
@@ -17,7 +18,7 @@ import { readFileSync } from 'node:fs';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-9), `${a} vs ${b}`);
 const course = getCourse(MECH_COURSE), lesson = (id) => course.lessons.find((l) => l.id === id);
-const LESSONS = ['kinematics', 'vectors-projectiles'];
+const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity'];
 const sum = (f, a, b, n = 20000) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
 const slope = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => k !== 'params' && walk(v, fn)); };
@@ -73,6 +74,37 @@ test('numbers in the newer lesson parts', () => {
   order('kinematics', 'A turn, or only a pause?', 'mech-l1-flatspot'); order('kinematics', 'The gap between two moving things', 'mech-l1-gap');
   order('vectors-projectiles', 'Subtracting arrows', 'mech-l2-minus'); order('vectors-projectiles', 'Reading motion from a table', 'mech-l2-video');
   order('vectors-projectiles', 'Which one lands first?', 'mech-l2-jets'); order('vectors-projectiles', 'When the viewer speeds up', 'mech-l2-ride');
+  order('dynamics', 'First law: balanced forces', 'mech-l4-sign'); order('dynamics', 'Third law: pushes come in pairs', 'mech-l4-tug');
+  order('friction-pulleys', 'What do you have to measure?', 'mech-l5-tray'); order('friction-pulleys', 'Pulleys', 'mech-l5-buckets');
+  order('drag', 'Terminal speed', 'mech-l6-shuttle');
+});
+
+const input = (id, n = 0) => lesson(id).blocks.filter((b) => b.type === 'input')[n];
+/** The typed answer is right, and each listed wrong number gets its own explanation. */
+const typed = (b, right, wrong) => { assert.ok(gradeInput(b, String(right)).ok, `${right}: ${b.q}`); for (const w of wrong) { const g = gradeInput(b, w.toFixed(2)); assert.ok(!g.ok && b.mistakes.some((m) => m.why === g.why), `${w}: ${b.q}`); } };
+test('Unit 2 lesson numbers: center of mass and Newton', () => {
+  near((3 * 1 + 2 * 6) / 5, 3); near((10 + 30 + 50 * 3) / 5, 38); near((10 + 30 * 3 + 50 + 30 - 30) / 5, 30);
+  const lam = (x) => 3 + 2 * x, M = sum(lam, 0, 2), X = sum((x) => x * lam(x), 0, 2); near(M, 10); near(X, 11.3); near(X / M, 1.13);
+  typed(input('center-of-mass'), (60 * 3) / 100, [1.5, 3, 180, (40 * 3) / 100]);
+  near(100 / (2 * Math.sin(Math.PI / 6)), 100); near((10 * 9.8 - 50 * 0.6), 68); near((50 * 0.8) / 10, 4);
+  typed(input('dynamics'), Math.hypot(6, 8) / 2, [14 / 2, 10, 20, (8 - 6) / 2]);
+  near(sum((t) => (6 * t * t) / 3, 0, 3), 18, 1e-4);
+});
+test('Unit 2 lesson numbers: friction, pulleys, springs and drag', () => {
+  const N = 5 * 9.8; near(0.6 * N, 29.4); near(0.4 * N, 19.6); near((35 - 19.6) / 5, 3.1);
+  near((1 * 9.8) / 9, 1.1, 0.02); near(9.8 / 5, 1.96); near(2 * (9.8 + 1.96), 23.5, 0.002); near(3 * (9.8 - 1.96), 23.5, 0.002);
+  typed(input('friction-pulleys'), (0.5 * 9.8) / 0.04, [0.5 / 0.04, (0.5 * 9.8) / 4]); assert.ok(gradeInput(input('friction-pulleys'), '120').ok);
+  near(Math.sqrt((80 * 9.8) / 0.25), 56, 1e-3);
+  // Step the fall forward in time and compare with the formula in the lesson.
+  const [m, b] = [3, 1.5]; let v = 0; for (let t = 0; t < 2 - 1e-9; t += 1e-4) v += (9.8 - (b * v) / m) * 1e-4;
+  typed(input('drag'), +v.toFixed(2), [19.6, 19.6 / Math.E, 19.6 * (1 + Math.E) - 19.6]); near(1 - 1 / Math.E, 0.63, 0.005); near(1 / Math.E, 0.37, 0.01);
+});
+test('Unit 2 lesson numbers: circles and gravity', () => {
+  const v = (2 * Math.PI * 2) / 4; typed(input('circular-gravity'), (v * v) / 2, [v, v / 2, v / 4, 0]);
+  near(Math.sqrt(9.8 * 10), 9.9, 1e-3); near(Math.sqrt(0.5 * 9.8 * Math.tan(Math.PI / 6)), 1.7, 0.02);
+  // Gravity halfway down: add up the mass inside and compare.
+  typed(input('circular-gravity', 1), (12 * 0.5 ** 3) / 0.5 ** 2, [12 * 4, 12 / 4, 12 / 8, 12]);
+  const GM = 6.67e-11 * 5.97e24, r = 6.8e6, s = Math.sqrt(GM / r); near(s, 7.7e3, 0.01); near((2 * Math.PI * r) / s, 5.6e3, 0.01); near((2 * Math.PI * r) / s / 60, 93, 0.01); near((6.37 / 6.8) ** 2, 0.9, 0.03);
 });
 
 // ---- Quizzes and weak points ------------------------------------------------------------------------------------
@@ -118,7 +150,7 @@ test('templates pass every question check, gold and remixes', () => {
   }
 });
 test('the bank lists them under the right unit and lesson, for Mechanics only', () => {
-  for (const q of MECH_LOCAL) { assert.equal(unitOf(MECH_COURSE, q).n, 1, q.id); assert.ok(Object.values(MECH_LESSONS).includes(topicOf(MECH_COURSE, q)), q.id); }
+  for (const q of MECH_LOCAL) { assert.equal(unitOf(MECH_COURSE, q).n, +q.extra.topic.split('.')[0], q.id); assert.ok(Object.values(MECH_LESSONS).includes(topicOf(MECH_COURSE, q)), q.id); }
   for (const t of Object.values(MECH_LESSONS)) assert.ok(course.lessons.some((l) => l.title === t), t);
   assert.equal(withLocal(MECH_COURSE, []).length, MECH_LOCAL.length);
   assert.ok(!withLocal('ap-physics-c-em', []).some((q) => q.id.startsWith('mech-')));
@@ -140,6 +172,7 @@ test('"Try a similar question" works for every lesson question', async () => {
 test('every free-response question has 15 points, a full guide and drawings', async () => {
   assert.equal((await loadFrqs(MECH_COURSE)).length, MECH_FRQS.length); assert.deepEqual(await loadFrqs('ap-physics-c-em'), []); assert.deepEqual(await loadFrqs('ap-bio'), []);
   assert.equal(await getFrq('nope'), null);
+  assert.deepEqual([...new Set(MECH_FRQS.map((f) => f.unit))], FRQ_UNITS[MECH_COURSE]);
   for (const f of MECH_FRQS) {
     assert.match(f.id, /^mech-frq-[a-z-]+$/); assert.equal((await getFrq(f.id)).id, f.id);
     assert.equal(frqPoints(f), 15, f.id); assert.equal(frqMinutes(f), 20); assert.ok(f.kind && f.title && f.stem && f.figure, f.id);
@@ -178,4 +211,19 @@ test('boat numbers', () => {
   near(x(40), 4.8, 1e-3); near(x(2), 3.03, 0.002); near(x(2) / 2, 1.52, 0.003); near((v(0) + v(2)) / 2, 1.64, 0.002);
   for (const t of [0.3, 1.7, 4]) { near(slope(v, t), -0.5 * v(t), 1e-4); near(x(t), (2.4 / 0.5) * (1 - Math.exp(-0.5 * t)), 1e-4); }
   has('mech-frq-boat', '= 4.80$ m', '= 3.03$ m', '= 1.52$ m/s', '= 1.64$ m/s', '0.73');
+});
+const fit = (X, Y) => { const n = X.length, mx = X.reduce((a, b) => a + b) / n, my = Y.reduce((a, b) => a + b) / n, k = X.reduce((a, x, i) => a + (x - mx) * (Y[i] - my), 0) / X.reduce((a, x) => a + (x - mx) ** 2, 0); return { k, c: my - k * mx }; };
+test('washers numbers', () => {
+  const { k, c } = fit(CART.m, CART.a); near(k, 19.6, 0.02); assert.ok(Math.abs(c) < 0.03); near(k * 0.5, 9.8, 0.02); near(2.352 / 0.12, 19.6); near(0.01 * 9.8, 0.098);
+  const off = CART.m.map((m, i) => CART.a[i] - 19.6 * m); assert.ok(off.some((d) => d > 0) && off.some((d) => d < 0) && off.every((d) => Math.abs(d) < 0.04));
+  has('mech-frq-washers', '= 19.6$ m/s² per kg', '= 0.098$ N');
+});
+test('lantern numbers', () => {
+  // Any m and β: the given formula has to fit the differential equation, and the distance has to stay below v_T t.
+  for (const [m, b] of [[0.02, 0.05], [0.3, 0.2]]) { const vt = (m * 9.8) / b, v = (t) => vt * (1 - Math.exp((-b * t) / m)); for (const t of [0.1, 0.7, 2]) near(m * slope(v, t), m * 9.8 - b * v(t), 1e-3); near(slope(v, 1e-5), 9.8, 1e-3); const T = (6 * m) / b; assert.ok(sum(v, 0, T) < vt * T); }
+});
+test('sled numbers', () => {
+  const { k, c } = fit(PULL.F, PULL.a), m = 1 / k; near(k, 0.5, 0.01); near(m, 2, 0.01); near(-c / k, 3, 0.04); near(-c / 9.8, 0.15, 0.04); near(4.5 / 9, 0.5); near(0.5 * 12.8 - 1.47, 4.93);
+  near(2 / (2 * 9.8), 0.1, 0.03); near(0.15 * 2 * 9.8, 2.94); const q = Math.PI / 18, flat = (10 - 2.94) / 2, tilt = (10 * Math.cos(q) - 0.15 * (19.6 - 10 * Math.sin(q))) / 2;
+  near(flat, 3.53); near(tilt, 3.58, 0.003); assert.ok(tilt > flat); has('mech-frq-sled', '= 3.53', '= 3.58', '= 0.15$', '= 2.0$ kg');
 });

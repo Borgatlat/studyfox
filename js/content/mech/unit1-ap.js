@@ -175,7 +175,7 @@ const chute = {
     return {
       idea: 'On a speed graph, the height is the speed and the steepness is the acceleration.',
       simple: 'Look at the line like a hill. How high you are is how fast it goes. How steep the hill is tells you how quickly it is getting faster.',
-      concepts: ['m-velocity', 'm-acceleration', 'm-slope'],
+      concepts: ['m-weight', 'm-velocity', 'm-acceleration', 'm-slope'],
       figure: g({}, lev ? 'A graph of speed against time that rises steeply at first and then levels off.' : 'A graph of speed against time that rises slowly at first and then gets steeper.'),
       stem: lev ? `A ${o} ${how}, and a camera tracks it all the way down. The graph shows its speed $v$ against time $t$. What happens to its speed, and to the size of its acceleration, on the way down?`
         : `A small rocket sled starts from rest and burns its fuel on a level track. The graph shows its speed $v$ against time $t$. What happens to its speed, and to the size of its acceleration, as the fuel burns?`,

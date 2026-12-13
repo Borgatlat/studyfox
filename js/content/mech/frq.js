@@ -7,6 +7,7 @@
 //   note: how graders treat borderline answers; other: another method that earns the same points; slip: a common mistake
 // tests/mech-frq.test.js recomputes every number. [CHECK]: a physics teacher should read the guides before launch.
 import { curve } from './figures.js';
+import { FORCE_FRQS } from './frq-forces.js';
 const R = String.raw;
 const fig = (kind, params, alt) => ({ kind, params, alt });
 
@@ -120,4 +121,6 @@ export const MECH_FRQS = [
         pts: [{ t: 'For using displacement divided by time with the result of part (b)(i)', a: R`$x(2.0) = 4.80\left(1 - e^{-1.00}\right) = 3.03$ m, so $v_{avg} = \frac{3.03}{2.0} = 1.52$ m/s.` }, { t: 'For saying the classmate\'s value is greater', a: R`The classmate gets $\frac{2.40 + 0.883}{2} = 1.64$ m/s, which is greater.` }, { t: 'For a correct justification', a: R`Averaging the two ends works only when the velocity changes at a steady rate. This curve sags below the straight line joining its ends, so the area under it, the real displacement, is smaller.` }],
         slip: R`Using $\frac{v_1 + v_2}{2}$ whenever an average is needed. It is only true for constant acceleration.` },
     ] },
+
+  ...FORCE_FRQS, // Unit 2
 ];

@@ -1,12 +1,14 @@
 // Mechanics drawings for the figure kit (js/content/em/figures.js registers them). DOM-free. mechKinds gets the kit's
 // helpers as an argument instead of importing them, so the two files don't import each other in a circle.
 // Tick numbers and axis names are drawn as symbols ({ symbol: true }), so the question checker doesn't look for them
-// in the question text. `params.tall` makes a drawing taller than the usual 200.
+// in the question text. `params.tall` makes a drawing taller than the usual 200. Unit 2 (forces) is in figures-forces.js.
+import { forceKinds } from './figures-forces.js';
 
 /** n+1 points of y = f(x) from a to b, rounded, for a plot's curve. */
 export const curve = (f, a, b, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [+x.toFixed(4), +f(x).toFixed(4)]; });
 
-export function mechKinds({ label, arrow, line, dash, r1 }) {
+export function mechKinds(kit) {
+  const { label, arrow, line, dash, r1 } = kit;
   const W = 320;
   const path = (pts, cls, w, extra = '') => `<path d="${pts.map((q, i) => `${i ? 'L' : 'M'}${r1(q[0])},${r1(q[1])}`).join(' ')}" fill="none"${cls ? ` class="${cls}"` : ''} stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
   const dot = (x, y, r = 3.5, cls = '') => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}"${cls ? ` class="${cls}"` : ''} fill="currentColor"/>`;
@@ -187,5 +189,5 @@ export function mechKinds({ label, arrow, line, dash, r1 }) {
     return s;
   }
 
-  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track };
+  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track, ...forceKinds(kit) };
 }

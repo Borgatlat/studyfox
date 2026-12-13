@@ -2,6 +2,11 @@
 import { rule, tip, worked } from './lesson-kit.js';
 import { MECH_KINEMATICS } from './lessons/mech-kinematics.js';
 import { MECH_VECTORS } from './lessons/mech-vectors.js';
+import { MECH_CENTER_OF_MASS } from './lessons/mech-center-of-mass.js';
+import { MECH_NEWTON } from './lessons/mech-newton.js';
+import { MECH_FRICTION } from './lessons/mech-friction.js';
+import { MECH_DRAG } from './lessons/mech-drag.js';
+import { MECH_CIRCULAR } from './lessons/mech-circular.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -715,20 +720,11 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       // Unit 1: lessons 1-2 of docs/courses/AP_PHYSICS_C_MECH.md (interactive; `kinematics` keeps the old short lesson's id)
       MECH_KINEMATICS,
       MECH_VECTORS,
-      {
-        id: 'dynamics',
-        title: 'Forces, drag, and translational dynamics',
-        mins: 9,
-        body: `
-<ul>
-  <li>$\\Sigma F = ma = m\\frac{dv}{dt}$. More generally, $\\Sigma F = \\frac{dp}{dt}$.</li>
-  <li><b>Drag (resistive) forces</b> like $F = -bv$ lead to differential equations. A falling object approaches <b>terminal velocity</b> when drag equals weight: $v_T = \\frac{mg}{b}$.</li>
-  <li>For $mg - bv = m\\frac{dv}{dt}$: $v(t) = \\frac{mg}{b}(1 - e^{-bt/m})$.</li>
-  <li><b>Circular motion</b> and <b>gravitation</b> as in Physics 1, plus orbital speed $v = \\sqrt{\\frac{GM}{r}}$.</li>
-  <li><b>Center of mass</b> of a continuous object: $x_{cm} = \\frac{1}{M}\\int x\\,dm$.</li>
-</ul>`,
-        check: { q: 'For an object falling with drag force $bv$, what is its terminal velocity?', choices: ['$mg$', '$\\frac{mg}{b}$', '$\\frac{b}{mg}$', '$\\sqrt{mg}$'], answer: 1, why: 'At terminal velocity, acceleration is zero, so $mg = bv_T$ and $v_T = mg/b$.' },
-      },
+      MECH_CENTER_OF_MASS,
+      MECH_NEWTON,
+      MECH_FRICTION,
+      MECH_DRAG,
+      MECH_CIRCULAR,
       {
         id: 'energy',
         title: 'Work, energy, and power with variable forces',

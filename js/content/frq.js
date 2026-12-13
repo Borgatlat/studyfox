@@ -4,6 +4,8 @@ const SETS = {
   'ap-physics-c-mech': { prefix: 'mech-frq-', load: () => import('./mech/frq.js').then((m) => m.MECH_FRQS) },
   'ap-physics-c-em': { prefix: 'em-frq-', load: () => import('./em/frq.js').then((m) => m.FRQS.map((f) => ({ ...f, kind: m.FRQ_TYPES[f.type].name }))), on: () => import('./em/frq.js').then((m) => m.FRQ_ON) },
 };
+/** Units with free-response questions, so a lesson can mention them without loading the files. A test keeps this in step. */
+export const FRQ_UNITS = { 'ap-physics-c-mech': [1, 2] };
 /** The questions a course shows, in unit order. Empty for courses without any. */
 export async function loadFrqs(cid) {
   const s = SETS[cid];

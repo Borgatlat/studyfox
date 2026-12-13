@@ -34,9 +34,10 @@ const EM = [
     ['Circuits with Resistors and Inductors (LR Circuits)', []], ['Circuits with Capacitors and Inductors (LC Circuits)', []] ] },
 ];
 // `short`: units whose only lesson so far is the older one-page one. MECH_FULL: full course lessons by topic number, as [lesson ids, also].
-const MECH_SHORT = ['', 'dynamics', 'energy', 'momentum', 'rotation', '', 'oscillations'];
+const MECH_SHORT = ['', '', 'energy', 'momentum', 'rotation', '', 'oscillations'];
 const MECH_FULL = {
   '1.1': [[], 'vectors-projectiles'], '1.2': [['kinematics']], '1.3': [[], 'kinematics'], '1.4': [[], 'vectors-projectiles'], '1.5': [['vectors-projectiles']],
+  '2.1': [['center-of-mass']], '2.2': [['dynamics']], '2.3': [[], 'dynamics'], '2.4': [[], 'dynamics'], '2.5': [[], 'dynamics'], '2.6': [[], 'circular-gravity'], '2.7': [['friction-pulleys']], '2.8': [[], 'friction-pulleys'], '2.9': [['drag']], '2.10': [['circular-gravity']],
 };
 const MECH = PHYSICS_C.map(([name, weight, topics], i) => ({ n: i + 1, name, weight: weight.replace(' [CHECK]', ''), short: MECH_SHORT[i], topics: topics.map(([t, sim], k) => [t, MECH_FULL[`${i + 1}.${k + 1}`]?.[0] || [], MECH_FULL[`${i + 1}.${k + 1}`]?.[1] || '', sim]) }));
 
@@ -46,7 +47,7 @@ export const unitLabel = (u) => `Unit ${u.n}: ${u.name}`;
 // Questions carry several kinds of unit name ("Unit 5: …", or a lesson's title), so match on the words in them.
 // Rotation questions say which half they are in their concept. Checked in order.
 const WORDS = {
-  'ap-physics-c-mech': [[6, /rotating systems|angular momentum|rolling|rotational kinetic|satellite/i], [5, /rotation|torque/i], [7, /oscillat|harmonic/i], [4, /momentum|impulse|collision/i], [3, /energy|work|power/i], [2, /force|dynamics|drag/i], [1, /kinematics|motion with calculus|projectile/i]],
+  'ap-physics-c-mech': [[6, /rotating systems|angular momentum|rolling|rotational kinetic|satellite/i], [5, /rotation|torque/i], [7, /oscillat|harmonic/i], [4, /momentum|impulse|collision/i], [3, /energy|work|power/i], [2, /force|dynamics|drag|center of mass|friction|circular motion/i], [1, /kinematics|motion with calculus|projectile/i]],
   'ap-physics-c-em': [[13, /induct/i], [12, /magnet/i], [11, /circuit/i], [10, /conductor|capacitor|dielectric/i], [9, /potential/i], [8, /charge|field|gauss/i]],
 };
 /** The exam unit a practice question belongs to, or null. */

@@ -14,6 +14,7 @@ import { classesBar, myStudying } from '../studying.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
 import { UNIT_COURSES, unitOfLesson } from '../content/physics-units.js';
+import { FRQ_UNITS } from '../content/frq.js';
 
 const learned = () => store.data().learned;
 const doneCount = (c) => c.lessons.filter((l) => learned()[`${c.id}/${l.id}`]).length;
@@ -156,7 +157,7 @@ export function lessonView(root, { course, lesson }) {
   const interactive = Array.isArray(l.blocks) && l.blocks.length;
   const practice = l.practice ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice this skill</b><span>${esc(l.practice.skills ? l.practice.skills.join(', ') : 'Mixed questions from this section')} · ${l.practice.test}</span></span></span><button type="button" class="go" data-practice>Start 10 questions</button></div>` : '';
   const unit = unitOfLesson(c.id, l.id);
-  const unitPractice = unit ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice Unit ${unit.n}</b><span>AP-style questions, every answer explained</span></span></span><a class="go" href="#/ap/${c.id}?unit=${unit.n}">Open practice</a></div>` : '';
+  const unitPractice = unit ? `<div class="ls-practice"><span>${sfIcon('bank', 32)}<span><b>Practice Unit ${unit.n}</b><span>AP-style questions, every answer explained${FRQ_UNITS[c.id]?.includes(unit.n) ? '. Optional: free-response questions too.' : ''}</span></span></span><a class="go" href="#/ap/${c.id}?unit=${unit.n}">Open practice</a></div>` : '';
   const finishHTML = `<p class="ls-done-sub">That's <b>${doneCount(c) + (learned()[key] ? 0 : 1)} of ${c.lessons.length}</b> in ${esc(c.title)}.${next ? ` Up next: lesson ${idx + 2}, ${esc(next.title)}.` : ' You finished the course.'}</p>
     <div class="ls-done-b">${next ? `<a class="go green lg" href="#/learn/${c.id}/${next.id}">Start lesson ${idx + 2}</a>` : `<a class="go green lg" href="#/learn">Find your next course</a>`}<a class="go ghost lg" href="#/learn/${c.id}">Back to ${esc(c.title)}</a></div>${unitPractice}${practice}`;
 

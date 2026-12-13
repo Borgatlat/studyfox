@@ -1,8 +1,8 @@
 # AP Physics C: Mechanics course plan
 
-Status: **Unit 1 is written and waiting for the owner's review** (2 lessons, 19 question templates, 5 slider
-diagrams, quizzes, 3 free-response questions). Unit 2 is next.
-Units 2 to 7 follow one at a time, each with its own review. The older full lessons on Torque and Angular Momentum stay as they are.
+Status: **Units 1 and 2 are written and waiting for the owner's review.** Unit 1: 2 lessons, 19 question templates, 5 slider
+diagrams, 3 free-response questions. Unit 2: 5 lessons, 25 question templates, 5 slider diagrams, 3 free-response questions.
+Unit 3 is next. Units 3 to 7 follow one at a time, each with its own review. The older full lessons on Torque and Angular Momentum stay as they are.
 
 ## Sources and the copyright rule
 
@@ -27,7 +27,7 @@ older short lessons, so nobody loses progress.
 | Unit | New lessons | Status |
 |---|---|---|
 | 1 Kinematics | Motion with calculus [`kinematics`]; Vectors, projectiles and relative motion [`vectors-projectiles`] | Written |
-| 2 Forces | Center of mass; Newton's laws and force diagrams [`dynamics`]; Friction, springs and pulleys; Drag and terminal speed; Circular motion and gravity | |
+| 2 Forces | Center of mass; Newton's laws and force diagrams [`dynamics`]; Friction, springs and pulleys; Drag and terminal speed; Circular motion and gravity [new ids `center-of-mass`, `friction-pulleys`, `drag`, `circular-gravity`] | Written |
 | 3 Energy | Work and kinetic energy [`energy`]; Potential energy and its graphs; Conservation of energy and power | |
 | 4 Momentum | Momentum and impulse [`momentum`]; Conservation and collisions | |
 | 5 Rotation | Rotational motion, and linking it to straight-line motion [`rotation`] | |
@@ -39,7 +39,7 @@ older short lessons, so nobody loses progress.
 | Unit | Questions |
 |---|---|
 | 1 | A puck shot up an icy hill (derive and sketch); Timing a fall with a phone (experiment and data); A model boat coasting to a stop (read and model motion) |
-| 2 | Connected blocks, with data; Drag; Mass and friction from a graph |
+| 2 | Washers that pull a cart (connected objects and data); A paper lantern in still air (differential equation); Pulling a block of unknown mass (mass and friction from a graph) |
 | 3 | Motion from a potential energy function; Track, loop and spring; Stretchy cord |
 | 4 | Impulse from a force graph; Swing, hit, then fly off a table; Stopped by a fixed block, then a free one |
 | 5 | Uneven rod; Beam held by a cord; Falling rods |
@@ -61,13 +61,23 @@ older short lessons, so nobody loses progress.
 
 Turning around is taught as "v changes sign". "v = 0 and a is not zero" is mentioned only as a shortcut, because it can fail.
 
+## Unit 2: which lesson part teaches each exam-style question
+
+| Question template | Lesson and part that teaches it |
+|---|---|
+| `mech-l4-sign` a sign on two cables (two-column table) | Newton's laws: First law: balanced forces |
+| `mech-l4-tug` two barges and the third law | Newton's laws: Third law: pushes come in pairs |
+| `mech-l5-tray` what to measure to find friction | Friction, springs and pulleys: What do you have to measure? |
+| `mech-l5-buckets` two masses over a pulley | Friction, springs and pulleys: Pulleys |
+| `mech-l6-shuttle` terminal speed from a drag formula | Drag and terminal speed: Terminal speed |
+
 ## Study style, weak points and quizzes
 
 - Every lesson has a switch: step by step or one page (`settings.lessonStyle`). Place and answers are kept in `lessonState`.
 - The end of a lesson and of a quiz lists each skill as "Got it" or "Needs work" (`js/views/review.js`) and links to 5 new questions.
 - Quizzes (`js/content/quizzes.js`): one per unit, a short one per lesson, and "Make your own quiz" by official topic. No AI needed.
   Links: `#/ap/ap-physics-c-mech?quiz=unit-1`, `?quiz=lesson-2`, `?quiz=fix&t=<template ids>`.
-- Slider diagrams: `js/ui/sims/explore.js`.
+- Slider diagrams: `js/ui/sims/explore.js` (Unit 1) and `explore-forces.js` (Unit 2).
 
 ## How the scoring guides work
 
@@ -82,11 +92,11 @@ Turning around is taught as "v changes sign". "v = 0 and a is not zero" is menti
 
 ## Where things are
 
-- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js` through
+- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js` and `unit2*.js` through
   `node tools/em-lessons/gen-checks.mjs`, which writes `mech-checks.js`. Don't edit that file by hand.
 - The same templates feed the practice bank (`js/content/em/bank.js`) and "Try a similar question" (`js/content/em/similar.js`).
-- Hard words and mistakes: `js/content/mech/concepts.js`. Drawings: `js/content/mech/figures.js`.
-- Free response: `js/content/mech/frq.js`, loaded by `js/content/frq.js`, drawn by `js/ui/frq.js`.
+- Hard words and mistakes: `js/content/mech/concepts.js` and `concepts-forces.js`. Drawings: `js/content/mech/figures.js` and `figures-forces.js`.
+- Free response: `js/content/mech/frq.js` and `frq-forces.js`, loaded by `js/content/frq.js`, drawn by `js/ui/frq.js`.
 - Checks: `node tools/qcheck/run.mjs js/content/mech/all.js`, `node tests/mech.test.js`, `node tools/mech-frq-check.mjs`.
 
 ## [CHECK] before launch

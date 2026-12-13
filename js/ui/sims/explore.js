@@ -2,10 +2,10 @@
 // it change together. Each one first asks "What do you think will happen?" (card's `guess`). Built on kit.js.
 import { C, s, set, arrow, fmt, card } from './kit.js';
 
-const txt = (parent, x, y, text, o = {}) => { const t = s('text', { x, y, 'font-size': o.size || 14, fill: o.fill || C.muted, 'text-anchor': o.anchor || 'middle', 'font-weight': o.weight || null }, parent); t.textContent = text; return t; };
-const poly = (f, a, b, X, Y, n = 60) => Array.from({ length: n + 1 }, (_, i) => { const t = a + ((b - a) * i) / n; return `${i ? 'L' : 'M'}${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }).join(' ');
+export const txt = (parent, x, y, text, o = {}) => { const t = s('text', { x, y, 'font-size': o.size || 14, fill: o.fill || C.muted, 'text-anchor': o.anchor || 'middle', 'font-weight': o.weight || null }, parent); t.textContent = text; return t; };
+export const poly = (f, a, b, X, Y, n = 60) => Array.from({ length: n + 1 }, (_, i) => { const t = a + ((b - a) * i) / n; return `${i ? 'L' : 'M'}${X(t).toFixed(1)},${Y(f(t)).toFixed(1)}`; }).join(' ');
 /** Axes with names. Returns { X, Y } to turn values into places on the stage. */
-function axes(parent, { x, y, w, h, t = [0, 6], v = [0, 10], xl = 't', yl = 'x' }) {
+export function axes(parent, { x, y, w, h, t = [0, 6], v = [0, 10], xl = 't', yl = 'x' }) {
   const X = (a) => x + ((a - t[0]) / (t[1] - t[0])) * w, Y = (b) => y + h - ((b - v[0]) / (v[1] - v[0])) * h, zero = v[0] < 0 && v[1] > 0 ? Y(0) : y + h;
   s('line', { x1: x, y1: y - 6, x2: x, y2: y + h, stroke: C.line, 'stroke-width': 1.5 }, parent);
   s('line', { x1: x, y1: zero, x2: x + w + 8, y2: zero, stroke: C.line, 'stroke-width': 1.5 }, parent);

@@ -28,6 +28,11 @@ const PICKS = {
 const MECH_PICKS = {
   'mech-l1-derive': 3, 'mech-l1-signs': 7, 'mech-l1-turn': 3, 'mech-l1-area': 3, 'mech-l1-integrate': 3, 'mech-l1-two-times': 4, 'mech-l1-chute': 3, 'mech-l1-flatspot': 2, 'mech-l1-gap': 1, // 1
   'mech-l2-parts': 3, 'mech-l2-table': 3, 'mech-l2-top': 3, 'mech-l2-range': 3, 'mech-l2-river': 3, 'mech-l2-minus': 7, 'mech-l2-video': 1, 'mech-l2-jets': 1, 'mech-l2-drones': 4, 'mech-l2-ride': 2, // 2
+  'mech-l3-rod': 2, 'mech-l3-third': 2, 'mech-l3-plate': 3, 'mech-l3-density': 3, 'mech-l3-walk': 2, // 3
+  'mech-l4-diagram': 1, 'mech-l4-sign': 2, 'mech-l4-lift': 2, 'mech-l4-growing': 2, 'mech-l4-tug': 12, 'mech-l4-contact': 1, // 4
+  'mech-l5-static': 2, 'mech-l5-ramp': 2, 'mech-l5-tray': 10, 'mech-l5-buckets': 2, 'mech-l5-table': 1, 'mech-l5-springs': 2, // 5
+  'mech-l6-shuttle': 8, 'mech-l6-part': 1, 'mech-l6-graph': 1, 'mech-l6-coast': 2, // 6
+  'mech-l7-swing': 2, 'mech-l7-bend': 2, 'mech-l7-high': 2, 'mech-l7-orbit': 8, // 7
 };
 
 export function checksSource(picks = PICKS, templates = TEMPLATES, name = 'EM_CHECKS', dir = 'em') {
