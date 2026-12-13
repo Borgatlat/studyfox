@@ -1,6 +1,8 @@
 // Key ideas, each explained twice: `kid` (so a 10-year-old gets it, no formulas) and `real` (the physics version).
 // A question lists the ideas it uses; the app shows them under "The ideas behind this". The checker flags any hard
 // word (`word`) used in a question whose idea is not listed, so no term is ever left unexplained.
+import { MECH_CONCEPTS } from '../mech/concepts.js';
+
 export const CONCEPTS = {
   charge: { term: 'Electric charge', word: /\bcharges?\b|\bcharged\b/i,
     kid: 'Tiny bits of matter carry a "charge" that is either plus or minus. Opposites pull toward each other. Matching ones push apart.',
@@ -101,4 +103,5 @@ export const CONCEPTS = {
   combining: { term: 'Capacitors in series and parallel', word: /in series|in parallel|equivalent capacitance/i,
     kid: 'Side by side, two buckets hold more water together. One after another, they act like one smaller bucket.',
     real: 'Parallel: same voltage, $C = C_1 + C_2$. Series: same charge, $\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$. This is the opposite of resistors.' },
+  ...MECH_CONCEPTS, // AP Physics C: Mechanics
 };

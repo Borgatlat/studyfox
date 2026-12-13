@@ -18,23 +18,26 @@ import { sfIcon, uiIcon } from '../ui/icon.js';
 import { BUILTIN_DECKS } from '../content/decks.js';
 import { DATA_MODE } from '../data/index.js';
 import { MOCK_AP, mockApCounts } from '../data/mock-ap.js';
-import { EM_COURSE, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
+import { LOCAL_BANK, withLocal, remixOf, practiceFor, templatesFor } from '../content/em/bank.js';
 import { stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeIds, mistakeAt, mistakeName } from '../qextra.js';
-import { FRQ_ON, FRQS, FRQ_TYPES, frqPoints, frqMinutes } from '../content/em/frq.js';
-import { mountFrq, frqStatus } from '../ui/frq.js';
+import { loadFrqs } from '../content/frq.js';
+import { showFrq, frqRows } from '../ui/frq.js';
 import { noteMistake, noteRight, openMistakes } from '../misconceptions.js';
 import { UNIT_COURSES, unitOf, unitLabel, topicOf, topicsIn, courseTabs } from '../content/physics-units.js';
 
 const client = () => (cloudEnabled ? db() : null);
 // Mock mode (localhost) uses a small sample bank; the real bank lives in StudyFox's Supabase.
 export const apCounts = () => (DATA_MODE === 'mock' ? Promise.resolve(mockApCounts()) : bankCounts(client())).then((c) => {
-  const out = { ...c }, em = { ...(out[EM_COURSE] || {}) };
-  for (const q of withLocal(EM_COURSE, [])) em[q.unit] = (em[q.unit] || 0) + 1;
-  out[EM_COURSE] = em;
+  const out = { ...c };
+  for (const cid of Object.keys(LOCAL_BANK)) {
+    const n = { ...(out[cid] || {}) };
+    for (const q of LOCAL_BANK[cid]) n[q.unit] = (n[q.unit] || 0) + 1;
+    out[cid] = n;
+  }
   return out;
 });
-// E&M also has built-in questions (js/content/em/bank.js), shown in both modes.
-export const apQuestions = (cid) => (DATA_MODE === 'mock' && (MOCK_AP[cid] || cid === EM_COURSE) ? Promise.resolve((MOCK_AP[cid] || []).map((x) => ({ ...x }))) : bankQuestions(client(), cid)).then((qs) => withLocal(cid, qs));
+// AP Physics C also has built-in questions (js/content/em/bank.js), shown in both modes.
+export const apQuestions = (cid) => (DATA_MODE === 'mock' && (MOCK_AP[cid] || LOCAL_BANK[cid]) ? Promise.resolve((MOCK_AP[cid] || []).map((x) => ({ ...x }))) : bankQuestions(client(), cid)).then((qs) => withLocal(cid, qs));
 export { pickAP, recordAP };
 
 // Plain-text question fields: escape, write \$ for a literal dollar sign, and $...$ for math.
@@ -127,36 +130,19 @@ export function apCourseView(main, { course: cid }) {
   const topic = (q) => (official ? topicOf(cid, q) : q.concept);
   const unitNames = () => (official ? [...new Set([...official.map(unitLabel), ...st.qs.map(groupOf)])] : unitOrder(course, st.qs));
 
-  // Free-response questions (E&M only so far), in a list that opens like a unit.
-  const frqs = FRQ_ON && cid === EM_COURSE ? FRQS : [];
-  let stopFrq = null;
+  // Free-response questions, listed inside their unit. Each has its own address (?frq=id), so links and Back work.
+  let frqs = [], stopFrq = null;
   const closeFrq = () => { stopFrq?.(); stopFrq = null; };
-  function frqListHTML() {
-    if (!frqs.length) return '';
-    const all = frqs.map((f) => [f, frqStatus(f)]), done = all.filter(([, x]) => x.done), open = st.open === 'frq';
-    const got = done.reduce((n, [, x]) => n + x.got, 0), max = done.reduce((n, [, x]) => n + x.max, 0);
-    return `<section class="ap-u fq-list${open ? ' open' : ''}">
-      <div class="ap-u-h">
-        <button type="button" class="ap-u-btn" data-frq-open aria-expanded="${open}">
-          <span class="ap-u-n">${sfIcon('test', 24)}</span>
-          <span class="ap-u-t"><b>Free-response questions</b><span>${done.length}/${frqs.length} done${max ? `, ${got} of ${max} points` : ''} · with scoring guides</span><span class="hd-bar"><i style="width:${(100 * done.length) / frqs.length}%"></i></span></span>
-          ${uiIcon('chevron-down')}
-        </button>
-        <button type="button" class="go line sm" data-frq-go="${(all.find(([, x]) => !x.done) || all[0])[0].id}">${done.length || all.some(([, x]) => x.started) ? 'Continue' : 'Start one'}</button>
-      </div>
-      ${open ? `<div class="ap-u-open fq-rows">${all.map(([f, x]) => `<button type="button" class="cp-row" data-frq-go="${f.id}"><span class="cp-l"><b>${esc(f.title)}</b><span>Unit ${f.unit} · ${esc(FRQ_TYPES[f.type].name)} · ${frqPoints(f)} points, about ${frqMinutes(f)} min</span></span><em class="${x.done ? '' : 'on'}">${x.done ? `${x.got} of ${x.max}` : x.started ? 'Continue' : 'Start'}</em></button>`).join('')}</div>` : ''}
-    </section>`;
-  }
-  function drawFrq(id) {
-    closeFrq();
-    st.session = null;
-    if (!lookOn() && lookOnByDefault()) setLook(lookStyle('AP'));
-    const i = frqs.findIndex((f) => f.id === id), nx = frqs[i + 1];
+  const frqsOf = (u) => frqs.filter((f) => official && unitLabel(official.find((x) => x.n === f.unit) || {}) === u);
+  const frqRowsHTML = (list) => (list.length ? `<div class="fq-rows"><h3>Free response</h3>${frqRows(cid, list)}</div>` : '');
+  function drawFrq(f) {
+    if (lookOnByDefault()) setLook(lookStyle('AP'));
+    const same = frqs.filter((x) => x.unit === f.unit), nx = frqs[frqs.indexOf(f) + 1], back = `#/ap/${cid}?unit=${f.unit}`;
     host().innerHTML = `<div class="qp ap-qp">
-      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><button type="button" class="qp-crumb" data-frq-back>${esc(course.title)}</button><span aria-hidden="true">/</span><span aria-current="page">Free response ${i + 1} of ${frqs.length}</span></nav>
+      <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><a href="#/ap/${cid}">${esc(course.title)}</a><span aria-hidden="true">/</span><a href="${back}">Unit ${f.unit}</a><span aria-hidden="true">/</span><span aria-current="page">Free response ${same.indexOf(f) + 1} of ${same.length}</span></nav>
       <div class="qp-card" id="apFrq"></div>
-      <div class="qp-foot"><button type="button" class="go line" data-frq-back>Back to the list</button>${nx ? `<button type="button" class="go" data-frq-go="${nx.id}">Next question</button>` : ''}</div></div>`;
-    stopFrq = mountFrq($('#apFrq', root), id);
+      <div class="qp-foot"><a class="go line" href="${back}">Back to Unit ${f.unit}</a>${nx ? `<a class="go" href="#/ap/${cid}?frq=${nx.id}">Next question</a>` : ''}</div></div>`;
+    stopFrq = showFrq($('#apFrq', root), f);
     scrollTo(0, 0);
   }
 
@@ -198,23 +184,23 @@ export function apCourseView(main, { course: cid }) {
             <div class="qb-seg sm" role="group" aria-label="How many">${[10, 20, 40].map((n) => `<button type="button" data-count="${n}" aria-pressed="${st.count === n}">${n} questions</button>`).join('')}</div>
             <div class="qb-seg sm" role="group" aria-label="Which questions">${[['smart', 'New first'], ['new', 'Only new'], ['missed', 'Only missed']].map(([k, t]) => `<button type="button" data-mode="${k}" aria-pressed="${st.mode === k}">${t}</button>`).join('')}</div>
           </div>
-          ${frqListHTML()}
           ${units.map((u, i) => {
             const pool = st.qs.filter((q) => groupOf(q) === u);
             const s = unitStats[i];
             const concepts = official ? topicsIn(cid, pool) : [...new Set(pool.map((q) => q.concept).filter(Boolean))];
-            if (!pool.length) return `<section class="ap-u"><div class="ap-u-h ap-u-none"><span class="ap-u-n">${unitN(i)}</span><span class="ap-u-t"><b>${esc(u)}</b><span>Questions are coming.</span></span></div></section>`;
+            const fr = frqsOf(u);
+            if (!pool.length && !fr.length) return `<section class="ap-u"><div class="ap-u-h ap-u-none"><span class="ap-u-n">${unitN(i)}</span><span class="ap-u-t"><b>${esc(u)}</b><span>Questions are coming.</span></span></div></section>`;
             const open = st.open === u;
             return `<section class="ap-u${open ? ' open' : ''}">
               <div class="ap-u-h">
                 <button type="button" class="ap-u-btn" data-open="${i}" aria-expanded="${open}">
                   <span class="ap-u-n">${unitN(i)}</span>
-                  <span class="ap-u-t"><b>${esc(u)}</b><span>${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${concepts.length ? ` · ${concepts.length} ${official ? 'topic' : 'concept'}${concepts.length === 1 ? '' : 's'}` : ''}</span><span class="hd-bar"><i style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></span></span>
+                  <span class="ap-u-t"><b>${esc(u)}</b><span>${!s.n ? '' : `${s.did}/${s.n} done`}${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${concepts.length ? ` · ${concepts.length} ${official ? 'topic' : 'concept'}${concepts.length === 1 ? '' : 's'}` : ''}${fr.length ? `${s.n ? ' · ' : ''}${fr.length} free response` : ''}</span><span class="hd-bar"><i style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></span></span>
                   ${uiIcon('chevron-down')}
                 </button>
-                <button type="button" class="go line sm" data-start="${i}">Practice this unit</button>
+                ${s.n ? `<button type="button" class="go line sm" data-start="${i}">Practice this unit</button>` : ''}
               </div>
-              ${open && official ? `<div class="ap-u-open ap-topics">${concepts.map((c) => { const cs = stats(pool.filter((q) => topic(q) === c)); return `<button type="button" class="cp-row" data-concept="${i}|${esc(c)}"><span class="cp-l"><b>${esc(c)}</b><span>${cs.did} of ${cs.n} done${cs.did ? `, ${cs.right} right` : ''}</span></span><em class="${cs.did < cs.n ? 'on' : ''}">${!cs.did ? 'Start' : cs.did < cs.n ? 'Continue' : 'Again'}</em></button>`; }).join('')}</div>` : open ? `<div class="ap-u-open">
+              ${open && official ? `<div class="ap-u-open ap-topics">${concepts.map((c) => { const cs = stats(pool.filter((q) => topic(q) === c)); return `<button type="button" class="cp-row" data-concept="${i}|${esc(c)}"><span class="cp-l"><b>${esc(c)}</b><span>${cs.did} of ${cs.n} done${cs.did ? `, ${cs.right} right` : ''}</span></span><em class="${cs.did < cs.n ? 'on' : ''}">${!cs.did ? 'Start' : cs.did < cs.n ? 'Continue' : 'Again'}</em></button>`; }).join('')}${frqRowsHTML(fr)}</div>` : open ? `<div class="ap-u-open">
                 ${concepts.length ? `<div class="ap-chips"><span>Or one concept:</span>${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button type="button" class="qb-chip" data-concept="${i}|${esc(c)}">${esc(c)} <small>${cs.did}/${cs.n}</small></button>`; }).join('')}</div>` : ''}
                 <div class="ap-u-cta">${sfIcon('bank', 32)}<span><b>${s.n} questions</b> for this unit, every answer explained.</span><button type="button" class="go green" data-start="${i}">Practice this unit</button></div>
               </div>` : ''}
@@ -239,8 +225,9 @@ export function apCourseView(main, { course: cid }) {
 
   // "Your mistakes": traps this student fell for that this class can drill, with a button to practice each.
   function mistakesBox(id) {
-    if (id !== EM_COURSE) return '';
-    const list = openMistakes(store.data()).filter((m) => templatesFor(m.id).length).slice(0, 4);
+    if (!LOCAL_BANK[id]) return '';
+    const mech = id === 'ap-physics-c-mech';
+    const list = openMistakes(store.data()).filter((m) => String(m.id).startsWith('m-') === mech && templatesFor(m.id).length).slice(0, 4);
     if (!list.length) return '';
     return `<div class="cp-box qx-yours"><span class="ap-side-h">${sfIcon('mistakes', 32)}<b>Your mistakes</b></span>
       ${list.map((m) => `<div class="qx-yours-i"><span><b>${esc(mistakeName(m.id))}</b><span>${m.n} time${m.n === 1 ? '' : 's'}${m.streak ? ` · ${m.streak} of 3 right since` : ''}</span></span><button type="button" class="go line sm" data-mistake="${esc(m.id)}">Practice this</button></div>`).join('')}
@@ -358,10 +345,6 @@ export function apCourseView(main, { course: cid }) {
   }
 
   root.addEventListener('click', (e) => {
-    const fg = e.target.closest('[data-frq-go]');
-    if (fg) return drawFrq(fg.dataset.frqGo);
-    if (e.target.closest('[data-frq-open]')) { st.open = st.open === 'frq' ? null : 'frq'; return drawIndex(); }
-    if (e.target.closest('[data-frq-back]')) { st.open = 'frq'; drawIndex(); return scrollTo(0, 0); }
     if (e.target.closest('[data-act="look"]')) { st.look = !st.look; setLook(st.look ? lookStyle('AP') : null); return drawQ(); }
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
     if (e.target.closest('[data-remix]')) {
@@ -415,13 +398,20 @@ export function apCourseView(main, { course: cid }) {
   };
   addEventListener('keydown', onKey);
 
-  apQuestions(cid).then((qs) => {
+  const params = new URLSearchParams(location.hash.split('?')[1]);
+  const loaded = loadFrqs(cid).catch((e) => { console.warn(e); return []; }).then((l) => {
+    frqs = l;
+    const f = params.get('frq') && l.find((x) => x.id === params.get('frq'));
+    if (f && host()) drawFrq(f);
+    return !!f;
+  });
+  loaded.then((shown) => (shown ? null : apQuestions(cid))).then((qs) => {
+    if (!qs || !host()) return; // a free-response question is on screen, or the student left
     st.qs = qs;
-    if (!host()) return;
-    if (!qs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
+    if (!qs.length && !frqs.length) host().innerHTML = `<a class="small" href="#/ap">${icon('left')} All AP classes</a><h1>${esc(course.title)}</h1><div class="card empty-note"><p class="muted">No questions for this class yet.</p></div>`;
     else {
       // ?unit=9 (from a lesson or the Lessons tab) opens that unit.
-      const want = official?.find((u) => u.n === +new URLSearchParams(location.hash.split('?')[1]).get('unit'));
+      const want = official?.find((u) => u.n === +params.get('unit'));
       if (want) st.open = unitLabel(want);
       drawIndex();
       if (want) root.querySelectorAll('.ap-units2 > .ap-u')[official.indexOf(want)]?.scrollIntoView({ block: 'center' });

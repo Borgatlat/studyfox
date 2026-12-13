@@ -1,7 +1,7 @@
 // How the two AP Physics C courses are organized: the exam's own units, used by the Lessons tab (js/views/physics.js) and the
 // Practice tab (js/views/ap.js), so a unit has the same number and name in both. DOM-free.
 import { PHYSICS_C } from './physics-courses.js';
-import { EM_LESSONS } from './em/bank.js';
+import { EM_LESSONS, MECH_LESSONS } from './em/bank.js';
 
 // Each topic: [name, lesson ids, also]. `also` is a lesson that covers the topic but is listed under another unit.
 // `short`: the older one-page lesson of a unit that has no full lessons yet.
@@ -33,8 +33,12 @@ const EM = [
     ['Magnetic Flux', []], ['Electromagnetic Induction', []], ['Induced Currents and Magnetic Forces', []], ['Inductance', []],
     ['Circuits with Resistors and Inductors (LR Circuits)', []], ['Circuits with Capacitors and Inductors (LC Circuits)', []] ] },
 ];
-const MECH_SHORT = ['kinematics', 'dynamics', 'energy', 'momentum', 'rotation', '', 'oscillations'];
-const MECH = PHYSICS_C.map(([name, weight, topics], i) => ({ n: i + 1, name, weight: weight.replace(' [CHECK]', ''), short: MECH_SHORT[i], topics: topics.map(([t, sim]) => [t, [], '', sim]) }));
+// `short`: units whose only lesson so far is the older one-page one. MECH_FULL: full course lessons by topic number, as [lesson ids, also].
+const MECH_SHORT = ['', 'dynamics', 'energy', 'momentum', 'rotation', '', 'oscillations'];
+const MECH_FULL = {
+  '1.1': [[], 'vectors-projectiles'], '1.2': [['kinematics']], '1.3': [[], 'kinematics'], '1.4': [[], 'vectors-projectiles'], '1.5': [['vectors-projectiles']],
+};
+const MECH = PHYSICS_C.map(([name, weight, topics], i) => ({ n: i + 1, name, weight: weight.replace(' [CHECK]', ''), short: MECH_SHORT[i], topics: topics.map(([t, sim], k) => [t, MECH_FULL[`${i + 1}.${k + 1}`]?.[0] || [], MECH_FULL[`${i + 1}.${k + 1}`]?.[1] || '', sim]) }));
 
 export const UNIT_COURSES = { 'ap-physics-c-mech': { units: MECH, lessons: '#/physics-c' }, 'ap-physics-c-em': { units: EM, lessons: '#/learn/ap-physics-c-em' } };
 export const unitLabel = (u) => `Unit ${u.n}: ${u.name}`;
@@ -42,7 +46,7 @@ export const unitLabel = (u) => `Unit ${u.n}: ${u.name}`;
 // Questions carry several kinds of unit name ("Unit 5: …", or a lesson's title), so match on the words in them.
 // Rotation questions say which half they are in their concept. Checked in order.
 const WORDS = {
-  'ap-physics-c-mech': [[6, /rotating systems|angular momentum|rolling|rotational kinetic|satellite/i], [5, /rotation|torque/i], [7, /oscillat|harmonic/i], [4, /momentum|impulse|collision/i], [3, /energy|work|power/i], [2, /force|dynamics|drag/i], [1, /kinematics/i]],
+  'ap-physics-c-mech': [[6, /rotating systems|angular momentum|rolling|rotational kinetic|satellite/i], [5, /rotation|torque/i], [7, /oscillat|harmonic/i], [4, /momentum|impulse|collision/i], [3, /energy|work|power/i], [2, /force|dynamics|drag/i], [1, /kinematics|motion with calculus|projectile/i]],
   'ap-physics-c-em': [[13, /induct/i], [12, /magnet/i], [11, /circuit/i], [10, /conductor|capacitor|dielectric/i], [9, /potential/i], [8, /charge|field|gauss/i]],
 };
 /** The exam unit a practice question belongs to, or null. */
@@ -57,13 +61,14 @@ export function unitOf(cid, q) {
   return hit ? C.units.find((u) => u.n === hit[0]) : null;
 }
 
-const EM_TOPICS = Object.values(EM_LESSONS);
+const EM_TOPICS = Object.values(EM_LESSONS), MECH_TOPICS = Object.values(MECH_LESSONS);
 /** The topic a question is listed under inside its unit. E&M uses its lessons; older questions there share one row. */
 export const MORE = 'More from this unit';
 export const topicOf = (cid, q) => (cid === 'ap-physics-c-em' ? (EM_TOPICS.includes(q.concept) ? q.concept : MORE) : q.concept || MORE);
 /** Topics of a set of questions, in lesson order, with "More from this unit" last. */
 export function topicsIn(cid, qs) {
-  const rank = (t) => (t === MORE ? 1e3 : EM_TOPICS.indexOf(t) + 1 || 500);
+  const order = cid === 'ap-physics-c-em' ? EM_TOPICS : MECH_TOPICS;
+  const rank = (t) => (t === MORE ? 1e3 : order.indexOf(t) + 1 || 500);
   return [...new Set(qs.map((q) => topicOf(cid, q)))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 /** The unit a lesson is listed under. */

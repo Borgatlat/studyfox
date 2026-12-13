@@ -10,6 +10,8 @@ import { examBox } from './ap.js';
 import { SIMS, mountSim } from '../ui/sims/index.js';
 import { getCourse } from '../content/courses.js';
 import { UNIT_COURSES, unitLabel, courseTabs } from '../content/physics-units.js';
+import { loadFrqs } from '../content/frq.js';
+import { frqRows } from '../ui/frq.js';
 
 // Built lessons: key -> where it sits in the courses. `topics` are "unit.topic" numbers it covers.
 export const PHYSICS_LESSONS = {
@@ -109,6 +111,7 @@ function unitCoursePage(main, cid) {
   const left = (u) => lessonsOf(u).some((r) => !r.done);
   const open = new Set([units.find((u) => left(u)) || units[0]].map((u) => u.n));
 
+  let frqs = [];
   const word = em ? 'done' : 'opened'; // Mechanics' engine lessons only record that they were opened
   function draw() {
     const all = unique([...units.flatMap(lessonsOf), ...extra]), done = all.filter((r) => r.done).length;
@@ -146,6 +149,7 @@ function unitCoursePage(main, cid) {
                   if (t.also) return `<a class="ph-row" href="${t.also.href}">${dot(t.also.done)}<span class="ph-t">${name}<small>Part of: ${esc(t.also.title)}</small></span><span class="ph-tags"><span class="ready">${t.also.done ? 'Done' : 'Ready'}</span></span></a>`;
                   return `<div class="ph-row off">${dot(false)}<span class="ph-t">${name}</span><span class="ph-tags">${sim}<span class="soon">Coming soon</span></span></div>`;
                 }).join('')}
+                ${frqs.some((f) => f.unit === u.n) ? `<div class="fq-rows"><h3>Free response</h3>${frqRows(cid, frqs.filter((f) => f.unit === u.n))}</div>` : ''}
                 <div class="ph-u-foot"><a class="go line sm" href="#/ap/${cid}?unit=${u.n}">Practice Unit ${u.n}</a></div>
               </div>` : ''}
             </section>`;
@@ -171,6 +175,7 @@ function unitCoursePage(main, cid) {
     (b.id ? root.querySelector('#phAll') : root.querySelector(`[data-u="${b.dataset.u}"]`))?.focus({ preventScroll: true });
   });
   draw();
+  loadFrqs(cid).then((l) => { if (l.length && root.isConnected) { frqs = l; draw(); } }).catch((e) => console.warn(e));
 }
 const dot = (done) => `<span class="ph-dot${done ? ' done' : ''}" aria-hidden="true"></span>`;
 

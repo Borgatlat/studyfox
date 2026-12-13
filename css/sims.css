@@ -121,21 +121,24 @@
 .fq { color: var(--ink); } .fq h3 { margin: 0; font-size: 24px; line-height: 1.25; text-wrap: balance; }
 .fq-meta { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .fq-stem { margin-top: 16px; font-size: 18px; line-height: 1.6; } .fq-stem p { margin: 0 0 12px; }
-.fq-stem table { border-collapse: collapse; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
-.fq-stem th, .fq-stem td { padding: 7px 14px; border: 1px solid var(--line); text-align: right; font-size: 16px; }
+.fq table { border-collapse: collapse; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+.fq th, .fq td { padding: 7px 14px; border: 1px solid var(--line); text-align: right; font-size: 16px; }
 .fq-part { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .fq-q { display: flex; gap: 12px; font-size: 18px; line-height: 1.55; } .fq-q > div { min-width: 0; }
-.fq-l { flex: none; } .fq-n { white-space: nowrap; font-size: 14px; color: var(--muted); }
+.fq-l { flex: none; min-width: 1.1em; } .fq-lead { margin: 0 0 14px; } .fq-lead table, .fq-a table { display: block; max-width: 100%; overflow-x: auto; width: fit-content; }
+.fq td:empty, .fq th:empty { min-width: 40px; height: 34px; } .fq-n { white-space: nowrap; font-size: 14px; color: var(--muted); }
 .fq textarea { display: block; width: 100%; box-sizing: border-box; margin: 12px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
 .fq-guide { padding: 16px 18px; border-radius: 14px; background: var(--panel); } .fq-guide p { margin: 0; line-height: 1.5; }
 .fq-guide ul { list-style: none; margin: 12px 0; padding: 0; }
 .fq-guide li { border-top: 1px solid var(--line); }
 .fq-guide label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; margin: 0; cursor: pointer; font-weight: 400; }
 .fq-guide label > span { min-width: 0; } .fq-guide input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--green); }
-.fq-a { display: block; font-size: 17px; line-height: 1.6; color: var(--ink); } .fq-t { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.fq-t { display: block; font-size: 16px; line-height: 1.5; color: var(--ink); } .fq-a { display: block; margin-top: 4px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.fq-guide .fq-slip + .fq-slip, .fq-guide .fq-other { margin-top: 10px; } .fq-other summary { cursor: pointer; font-weight: 650; padding: 6px 0; min-height: 32px; } .fq-guide .fq-other p { margin: 4px 0 8px; }
 .fq-guide .fq-slip { padding-top: 12px; border-top: 1px solid var(--line); } .fq-guide .fq-sub { margin-top: 12px; font-weight: 650; }
 .fq-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--line); font-size: 17px; line-height: 1.5; }
 .fq .katex-display, .fq-a, .fq-q > div { overflow-x: auto; overflow-y: hidden; }
-.fq-rows .cp-row { width: 100%; font: inherit; text-align: left; background: none; border: 0; border-top: 1px solid var(--line-3); cursor: pointer; }
+.fq-rows { border-top: 1px solid var(--line-3); } .fq-rows h3 { margin: 0; padding: 16px 24px 8px; font-size: 16px; font-weight: 650; }
+.fq-rows .cp-row { width: 100%; box-sizing: border-box; font: inherit; text-align: left; background: none; border: 0; border-top: 1px solid var(--line-3); cursor: pointer; }
 body.look-digital .lb-q, body.look-digital .fq-stem, body.look-digital .fq-q, body.look-digital .qp-stem { font-family: 'Noto Serif', Georgia, 'Times New Roman', serif; font-weight: 400; }
 body.look-digital .fq textarea, body.look-act .fq textarea { border: 1px solid #1a1a1a; border-radius: 4px; }

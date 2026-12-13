@@ -3,6 +3,8 @@
 // theme; colored parts use the qf-* classes in css/sims.css (red = positive, blue = negative, amber = forces).
 // Every figure carries its alt text as role="img" + <title>. Unknown kinds return ''.
 
+import { mechKinds } from '../mech/figures.js';
+
 const W = 320, H = 200;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -765,6 +767,7 @@ const KINDS = {
   'rod-bisector': rodBisector, 'rod-density': rodDensity, 'gap-ring': gapRing, 'flux-box': fluxBox, dome, 'line-cylinder': lineCylinder, coax, 'ball-shell': ballShell, 'slab-field': slabField,
   'corner-charges': cornerCharges, deflect: deflectPath, 'mid-charges': midCharges, drop: dropField, 'qv-graph': qvGraph, 'cable-radii': cableRadii, 'metal-gap': metalGap,
   approach, 'path-points': pathPoints, 'two-beads': twoBeads, 'wired-spheres': wiredSpheres, cavity: cavityMetal, 'metal-surface': metalSurface, 'shell-ground': shellGround,
+  ...mechKinds({ label, arrow, line, dash, r1 }),
 };
 export const FIGURE_KINDS = Object.keys(KINDS);
 
@@ -794,7 +797,7 @@ export function figure(spec) {
   const fn = spec && KINDS[spec.kind];
   if (!fn) return '';
   const alt = esc(spec.alt || '');
-  return `<svg class="qf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><title>${alt}</title>${fn(spec.params || {})}</svg>`;
+  return `<svg class="qf" viewBox="0 0 ${W} ${spec.params?.tall || H}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><title>${alt}</title>${fn(spec.params || {})}</svg>`;
 }
 
 /** Every text label a figure draws, for checking that the question text uses the same names. */

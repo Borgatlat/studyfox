@@ -4,6 +4,8 @@
 //   idea: the wrong belief, in one sentence
 //   fix: the right idea to practice
 //   figure: a picture spec that shows the right idea (drawn by the figure kit in Prompt 10)
+import { MECH_MISTAKES } from '../mech/concepts.js';
+
 export const MISTAKES = {
   'ground-neutral': { name: 'Thinking grounding makes things neutral', idea: 'A wire to the ground always leaves an object with zero charge.', fix: 'A ground wire lets charge flow until the object balances the charges near it. Next to a charged rod, that means ending up with the opposite charge.', figure: { kind: 'spheres-stands', params: { rod: '+', ground: true, arrows: 'electrons up the wire' } } },
   'insulator-conducts': { name: 'Treating insulators like metals', idea: 'Charge can flow through plastic or glass the way it flows through metal.', fix: 'In an insulator, electrons stay with their own molecules. The material can polarize, but charge can\'t travel across it to a wire.', figure: { kind: 'dipoles', params: { material: 'insulator' } } },
@@ -119,4 +121,5 @@ export const MISTAKES = {
   // Unit 10
   'share-halve': { name: 'Halving instead of sharing', idea: 'When two spheres touch, each just ends up with half of one sphere\'s charge.', fix: 'Identical metal spheres that touch share their total: each ends with (q₁ + q₂) ÷ 2. Add the two charges first, then halve.', figure: { kind: 'spheres-stands', params: { rod: null, spheres: [{ label: 'A', text: '+6' }, { label: 'B', text: '−2' }] } } },
   'positive-moves': { name: 'Thinking positive charge flows in metal', idea: 'A metal turns positive because positive charges flow into it.', fix: 'In metals only electrons move. A metal becomes positive by losing electrons, and negative by gaining them.', figure: { kind: 'spheres-stands', params: { spheres: [{ label: '' }], rod: '+', ground: true, arrows: 'electrons up the wire' } } },
+  ...MECH_MISTAKES, // AP Physics C: Mechanics
 };

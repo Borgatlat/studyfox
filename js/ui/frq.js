@@ -1,14 +1,13 @@
-// A free-response question (js/content/em/frq.js): write an answer for each part, check it against the scoring guide,
+// A free-response question (js/content/frq.js): write an answer for each part, check it against the scoring guide,
 // and tick the points you earned. No AI needed. Used in lessons (js/views/lesson-player.js) and AP practice (js/views/ap.js).
 // Answers and points are kept in lessonState['frq/<id>'], so they sync the same way lesson progress does (newest wins).
 import { esc, tex } from '../util.js';
 import { store } from '../store.js';
 import { figureHTML } from '../qextra.js';
-import { FRQ_TYPES, getFrq, frqPoints, frqMinutes } from '../content/em/frq.js';
+import { getFrq, frqPoints, frqMinutes, partName } from '../content/frq.js';
 import { lookSwitchHTML, lookOn, toggleLook } from '../test-look.js';
 import { sfIcon } from './icon.js';
 
-const L = (i) => 'ABCDEFGH'[i];
 const MAX_TEXT = 2000; // per part, so saved answers stay small
 const keyOf = (id) => `frq/${id}`;
 const blank = (f) => ({ text: f.parts.map(() => ''), open: f.parts.map(() => false), got: f.parts.map((p) => p.pts.map(() => false)) });
@@ -27,10 +26,21 @@ export function frqStatus(f) {
   return { started: s.open.some(Boolean) || s.text.some(Boolean), done: s.open.every(Boolean), got: count(s.got), max: frqPoints(f) };
 }
 
-/** Mount a question by id. Returns a cleanup function. preview: save nothing. */
-export function mountFrq(host, id, { preview = false } = {}) {
-  const f = getFrq(id);
+/** Load a question by id and show it. Resolves to a cleanup function. preview: save nothing. */
+export async function mountFrq(host, id, opts = {}) {
+  const f = await getFrq(id);
   if (!f) { host.innerHTML = '<p class="muted">This question isn’t available.</p>'; return () => {}; }
+  return showFrq(host, f, opts);
+}
+
+/** Rows that link to each question, with the student's score so far. Used in the Lessons and Practice tabs of a course. */
+export const frqRows = (cid, list) => list.map((f) => {
+  const x = frqStatus(f);
+  return `<a class="cp-row" href="#/ap/${cid}?frq=${f.id}"><span class="cp-l"><b>${esc(f.title)}</b><span>${esc(f.kind)} · ${x.max} points · about ${frqMinutes(f)} min</span></span><em class="${x.done ? '' : 'on'}">${x.done ? `${x.got} of ${x.max}` : x.started ? 'Continue' : 'Start'}</em></a>`;
+}).join('');
+
+/** Show a question that is already loaded. Returns a cleanup function. */
+export function showFrq(host, f, { preview = false } = {}) {
   let s = preview ? blank(f) : load(f), timer = 0;
   const max = frqPoints(f);
   const write = () => {
@@ -39,24 +49,29 @@ export function mountFrq(host, id, { preview = false } = {}) {
     (store.data().lessonState ||= {})[keyOf(f.id)] = { ...s, ts: Date.now() };
     store.save();
   };
+  const P = (i) => partName(f, i);
   const partPts = (n) => `${n} point${n === 1 ? '' : 's'}`;
 
   const guideHTML = (p, i) => `<div class="fq-guide">
-      <p class="fq-tell"><b>Scoring guide.</b> Tick each point your answer earned. Different words are fine if the idea is there.</p>
+      <p class="fq-tell"><b>Scoring guide, part ${P(i)}: ${partPts(p.pts.length)}.</b> Tick each point your answer earned. Different words are fine if the idea is there.</p>
       ${p.figure ? figureHTML(p.figure) : ''}
-      <ul>${p.pts.map((x, k) => `<li><label><input type="checkbox" data-fq-pt="${i}|${k}" ${s.got[i][k] ? 'checked' : ''}><span><span class="fq-a">${tex(x.a)}</span><span class="fq-t"><b>1 point:</b> ${tex(x.t)}</span></span></label></li>`).join('')}</ul>
+      <ul>${p.pts.map((x, k) => `<li><label><input type="checkbox" data-fq-pt="${i}|${k}" ${s.got[i][k] ? 'checked' : ''}><span><span class="fq-t"><b>1 point:</b> ${tex(x.t)}</span><span class="fq-a">${tex(x.a)}</span></span></label></li>`).join('')}</ul>
+      ${p.note ? `<p class="fq-slip"><b>Scoring note:</b> ${tex(p.note)}</p>` : ''}
+      ${p.other ? `<details class="fq-other"><summary>Another way to earn these points</summary><p>${tex(p.other)}</p></details>` : ''}
       ${p.slip ? `<p class="fq-slip"><b>Common mistake:</b> ${tex(p.slip)}</p>` : ''}
       <p class="fq-sub" data-fq-sub="${i}" role="status"></p></div>`;
-  const partHTML = (p, i) => `<section class="fq-part" data-fq-part="${i}" aria-label="Part ${L(i)}">
-      <div class="fq-q"><b class="fq-l">${L(i)}</b><div>${tex(p.q)} <span class="fq-n">${partPts(p.pts.length)}</span></div></div>
-      <textarea data-fq-text="${i}" rows="${p.draw ? 2 : 4}" maxlength="${MAX_TEXT}" aria-label="Your answer to part ${L(i)}" placeholder="${p.draw ? 'Draw this on paper. You can describe it here.' : 'Type your answer, or work on paper.'}">${esc(s.text[i])}</textarea>
-      ${s.open[i] ? guideHTML(p, i) : `<button type="button" class="btn primary sm" data-fq-check="${i}">Check part ${L(i)}</button>`}</section>`;
+  const partHTML = (p, i) => `<section class="fq-part" data-fq-part="${i}" aria-label="Part ${P(i)}">
+      ${p.lead ? `<div class="fq-stem fq-lead">${tex(p.lead)}</div>` : ''}
+      <div class="fq-q"><b class="fq-l">${P(i)}</b><div>${tex(p.q)} <span class="fq-n">${partPts(p.pts.length)}</span></div></div>
+      ${p.grid ? figureHTML(p.grid) : ''}
+      <textarea data-fq-text="${i}" rows="${p.draw ? 2 : 4}" maxlength="${MAX_TEXT}" aria-label="Your answer to part ${P(i)}" placeholder="${p.draw ? 'Draw this on paper. You can describe it here.' : 'Type your answer, or work on paper.'}">${esc(s.text[i])}</textarea>
+      ${s.open[i] ? guideHTML(p, i) : `<button type="button" class="btn primary sm" data-fq-check="${i}">Check part ${P(i)}</button>`}</section>`;
 
   function totals() {
-    f.parts.forEach((p, i) => { const el = host.querySelector(`[data-fq-sub="${i}"]`); if (el) el.textContent = `${s.got[i].filter(Boolean).length} of ${partPts(p.pts.length)} on part ${L(i)}`; });
+    f.parts.forEach((p, i) => { const el = host.querySelector(`[data-fq-sub="${i}"]`); if (el) el.textContent = `${s.got[i].filter(Boolean).length} of ${partPts(p.pts.length)} on part ${P(i)}`; });
     const el = host.querySelector('.fq-total'), left = s.open.filter((x) => !x).length;
     el.innerHTML = left
-      ? `<span>${left === f.parts.length ? 'Answer each part, then check it.' : `${left} part${left === 1 ? '' : 's'} left to check.`}</span>`
+      ? `<span>${left === f.parts.length ? 'Answer each part, then check it.' : `${count(s.got)} point${count(s.got) === 1 ? '' : 's'} so far. ${left} part${left === 1 ? '' : 's'} left to check.`}</span>`
       : `<span><b>You scored ${count(s.got)} of ${max}.</b> ${count(s.got) === max ? 'Every point. Nice work.' : 'The unticked points show what to add next time.'}</span><button type="button" class="btn ghost sm" data-fq-reset>Clear and redo</button>`;
   }
 
@@ -64,7 +79,7 @@ export function mountFrq(host, id, { preview = false } = {}) {
     host.innerHTML = `<article class="fq">
       <div class="fq-top"><span class="lx-kind">AP-style free response</span>${lookSwitchHTML(lookOn(), 'AP')}</div>
       <h3>${esc(f.title)}</h3>
-      <p class="fq-meta">${max} points · about ${frqMinutes(f)} minutes · ${esc(FRQ_TYPES[f.type].name)}. ${esc(FRQ_TYPES[f.type].about)}</p>
+      <p class="fq-meta">${max} points · about ${frqMinutes(f)} minutes · ${esc(f.kind)}. Work on paper or type, then score yourself with the guide.</p>
       <div class="fq-stem">${tex(f.stem)}${f.figure ? figureHTML(f.figure, 'qx-stem-fig') : ''}</div>
       ${f.parts.map(partHTML).join('')}
       <div class="fq-total">${sfIcon('correct', 24)}</div></article>`;

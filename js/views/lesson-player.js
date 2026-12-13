@@ -240,7 +240,9 @@ export function mountLessonPlayer(host, opts) {
       const i = +el.dataset.frq;
       try {
         const { mountFrq } = await import('../ui/frq.js');
-        if (alive && el.isConnected) sims.set(i, mountFrq(el, flat[i].b.id, { preview: opts.preview }));
+        if (!alive || !el.isConnected) return;
+        const stop = await mountFrq(el, flat[i].b.id, { preview: opts.preview });
+        if (alive && el.isConnected) sims.set(i, stop); else stop();
       } catch (e) { console.warn(e); el.innerHTML = '<p class="muted">This question didn’t load. Check your connection, then go back and open it again.</p>'; }
     });
   }

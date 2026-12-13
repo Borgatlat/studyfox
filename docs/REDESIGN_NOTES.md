@@ -827,3 +827,14 @@ is built to be safe for them.
 - [CHECK] College Board's outline couldn't be opened, so compare the topic names with it. The exam weights of Units 12 and 13 aren't
   confirmed, so they aren't shown. Mechanics weights were already marked [CHECK].
 - Not checked: the live question bank (real questions per unit), and the iOS app, which doesn't have these tabs.
+
+## AP Physics C: Mechanics Unit 1 (Dec 13)
+
+- **Two full lessons:** Motion with calculus (replaces the short Kinematics lesson, same id) and Vectors, projectiles and relative motion.
+- **Ten question templates** in `js/content/mech/`, used in the lessons, the practice bank and "Try a similar question".
+- **Three free-response questions**, 15 points each, at the end of Unit 1 on the Lessons page and inside Unit 1 on the Practice page.
+  `#/ap/ap-physics-c-mech?frq=<id>` opens one. Students write, check, and tick the points they earned. E&M's stay off (`FRQ_ON`).
+- Plan, copyright rule and scoring style: `docs/courses/AP_PHYSICS_C_MECH.md`. `node tools/mech-frq-check.mjs` is the copy check.
+- The "Ask your fox" button no longer covers Next or Continue on windows under 1340 px, and its text is readable in dark mode.
+- The live site needs the course's SQL file before it shows the new lessons. That file comes after Unit 7, or sooner if the owner wants it.
+- Not checked: a real phone, printing, the iOS app, and a teacher's review of the scoring guides.

@@ -91,7 +91,9 @@ export function clarity(q) {
   const prose = [...q.steps.map((st) => st.text), ...q.choices.flatMap((c) => [c.why, c.more]), q.more, ...q.mistakes.map((m) => m.text)];
   prose.flatMap(sentences).forEach((x) => { if (words(x) > 30) out.push(`long sentence (${words(x)} words): "${x.slice(0, 60)}…"`); });
   const everything = [q.stem, ...prose, ...q.choices.map((c) => c.text)].map(plainText).join(' ');
-  for (const [id, c] of Object.entries(CONCEPTS)) if (c.word.test(everything) && !(q.concepts || []).includes(id)) out.push(`uses "${everything.match(c.word)[0]}" without explaining it (add key idea ${id})`);
+  // Mechanics and E&M questions each have their own list of hard words.
+  const mech = String(q.id).startsWith('mech-');
+  for (const [id, c] of Object.entries(CONCEPTS)) if (!!c.mech === mech && c.word.test(everything) && !(q.concepts || []).includes(id)) out.push(`uses "${everything.match(c.word)[0]}" without explaining it (add key idea ${id})`);
   return out;
 }
 

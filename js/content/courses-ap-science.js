@@ -1,5 +1,7 @@
 // AP science courses: Biology, Chemistry, Environmental Science, and the four Physics courses.
 import { rule, tip, worked } from './lesson-kit.js';
+import { MECH_KINEMATICS } from './lessons/mech-kinematics.js';
+import { MECH_VECTORS } from './lessons/mech-vectors.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -710,21 +712,9 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
     blurb: 'Calculus-based mechanics: motion with derivatives and integrals, variable forces, work, momentum, rotation, and oscillations.',
     level: 'AP · Grades 11 to 12 · Calculus',
     lessons: [
-      {
-        id: 'kinematics',
-        title: 'Kinematics with calculus',
-        mins: 8,
-        body: `
-<p>The exam: 40 multiple-choice questions (80 min, 50%) and 4 free-response questions (100 min, 50%). You should be taking or have taken calculus.</p>
-<ul>
-  <li>$v = \\frac{dx}{dt}$ and $a = \\frac{dv}{dt} = \\frac{d^2x}{dt^2}$.</li>
-  <li>Going backward: $x(t) = x_0 + \\int_0^t v\\,dt$ and $v(t) = v_0 + \\int_0^t a\\,dt$.</li>
-  <li>The constant-acceleration equations only work when $a$ is constant. If $a$ depends on time, integrate.</li>
-  <li>If $a$ depends on velocity, separate variables: $\\frac{dv}{dt} = -bv$ gives $v = v_0e^{-bt}$.</li>
-</ul>
-${worked('Example', '<p>$x(t) = 2t^3 - 4t$. Then $v = 6t^2 - 4$ and $a = 12t$. At $t = 1$ s: $v = 2$ m/s and $a = 12$ m/s².</p>')}`,
-        check: { q: 'If $x(t) = 3t^2 + 2t$, what is the acceleration?', choices: ['$6t + 2$', '$6$', '$3$', '$2$'], answer: 1, why: '$v = 6t + 2$ and $a = \\frac{dv}{dt} = 6$, a constant.' },
-      },
+      // Unit 1: lessons 1-2 of docs/courses/AP_PHYSICS_C_MECH.md (interactive; `kinematics` keeps the old short lesson's id)
+      MECH_KINEMATICS,
+      MECH_VECTORS,
       {
         id: 'dynamics',
         title: 'Forces, drag, and translational dynamics',
