@@ -64,10 +64,19 @@ const deckUrl = (d) => `/flashcards/${slug(d.id)}/`;
 const urls = []; // { loc, priority, changefreq, section, title, desc }
 const pages = []; // { path, html }
 const cards = new Map(); // file -> { file, title, sub, kicker }: share images drawn by tools/build-card-images.py
-const card = (file, title, sub, kicker = 'StudyFox') => { cards.set(file, { file, title, sub, kicker }); return { file, title, sub }; };
-const imgUrl = (im) => `${SITE}/assets/cards/${im.file}.png`;
+const card = (file, title, sub, kicker = 'StudyFox', screen = '01-today') => { cards.set(file, { file, title, sub, kicker, screen }); return { file, title, sub, kicker }; };
+const imgUrl = (im) => `${SITE}/assets/cards/${im.file}.jpg`;
 
-function page({ path, title, desc, h1, crumbs = [], body, hero, jsonld = [], priority = 0.6, changefreq = 'monthly', section, appLink, image, showImage = true }) {
+const SCREEN_ALT = { '01-today': 'the Today screen', '03-set': 'a flashcard set', '04-quiz': 'a practice question with its explanation', '05-course': 'a course and its lessons', '06-lesson': 'a lesson', '07-study': 'flashcard study mode', '08-practice': 'practice by skill', '09-speed': 'speed practice', '10-progress': 'progress tracking' };
+// The page's subject words in brand green (DESIGN.md: one loud headline, a word or two in green).
+function greenTail(t) {
+  const w = String(t).split(' '); const n = w.length <= 3 ? 1 : 2;
+  return `${esc(w.slice(0, -n).join(' '))} <em>${esc(w.slice(-n).join(' '))}</em>`.trim();
+}
+// Two real app screens in tilted phones, the back one softer (as on the For teachers page).
+const phoneStage = ([front, back], topic) => `<div class="t-stage p-stage">${back ? `<div class="t-phone t-back"><img src="/assets/screens/${back}.jpg" alt="${esc(`${topic} in the StudyFox app: ${SCREEN_ALT[back] || 'the app'}`)}" width="480" height="1040" loading="lazy"></div>` : ''}<div class="t-phone t-front"><img src="/assets/screens/${front}.jpg" alt="${esc(`${topic} in the StudyFox app: ${SCREEN_ALT[front] || 'the app'}`)}" width="480" height="1040" fetchpriority="high"></div></div>`;
+
+function page({ path, title, desc, h1, crumbs = [], body, hero, phones, jsonld = [], priority = 0.6, changefreq = 'monthly', section, appLink, image, showImage = true }) {
   const url = SITE + path;
   const im = image || card('studyfox', 'StudyFox', 'Free study material for every AP class, SAT and ACT');
   const imAlt = `${im.title}: ${im.sub}`;
@@ -115,10 +124,10 @@ function page({ path, title, desc, h1, crumbs = [], body, hero, jsonld = [], pri
 <nav><a href="/courses/">Courses</a><a href="/ap/">AP</a><a href="/sat-act/">SAT &amp; ACT</a><a href="/flashcards/">Flashcards</a></nav></div></header>
 <main class="wrap">
 ${crumbs.length ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">StudyFox</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? ` <span>/</span> <span aria-current="page">${esc(c.name)}</span>` : ` <span>/</span> <a href="${c.path}">${esc(c.name)}</a>`).join('')}</nav>` : ''}
-${hero || `<h1>${esc(h1 || title)}</h1>`}
-${showImage ? `<figure class="hero-card"><img src="/assets/cards/${im.file}.png" alt="${esc(imAlt)}" width="1200" height="630" fetchpriority="high"></figure>` : ''}
+${hero || `<section class="p-hero${phones ? ' has-phones' : ''}"><div><p class="t-kicker">${esc(im.kicker || 'StudyFox')}</p><h1 class="t-h1">${greenTail(h1 || title)}</h1></div>${phones ? phoneStage(phones, h1 || title) : ''}</section>`}
 ${appLink ? `<p class="cta"><a class="btn" href="${appLink}">Open in StudyFox</a> <span>Free, no ads. Practice, track progress and quiz yourself in the app.</span></p>` : ''}
 ${body}
+${showImage ? `<figure class="share-card"><img src="/assets/cards/${im.file}.jpg" alt="${esc(imAlt)}" width="1200" height="630" loading="lazy"><figcaption>${esc(im.title)} on StudyFox</figcaption></figure>` : ''}
 </main>
 <footer class="foot"><div class="wrap"><p>StudyFox is free study material for school, made by ${esc(CREATOR)}. No ads, no paywalls.</p>
 <p><a href="/courses/">All courses</a> · <a href="/ap/">AP classes</a> · <a href="/sat-act/">SAT &amp; ACT prep</a> · <a href="/flashcards/">Flashcards</a> · <a href="/teachers/">For teachers</a> · <a href="/sitemap/">Site map</a> · <a href="/#/about">About</a> · <a href="/#/privacy">Privacy</a></p>
@@ -139,7 +148,7 @@ const prep = COURSES.filter((c) => c.subject === 'SAT & ACT');
 
 // ---------- hubs ----------
 page({
-  path: '/courses/', title: 'Free Online Courses for High School', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/learn', image: card('courses', 'Free Courses', `${COURSES.length} classes, ${totalLessons} lessons, all free`, 'StudyFox courses'),
+  path: '/courses/', phones: ['05-course', '06-lesson'], title: 'Free Online Courses for High School', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/learn', image: card('courses', 'Free Courses', `${COURSES.length} classes, ${totalLessons} lessons, all free`, 'StudyFox courses', '05-course'),
   desc: clip(`${COURSES.length} free courses and ${totalLessons} short lessons for high school: math, science, English, history, every AP subject, and SAT and ACT prep. Each lesson has worked examples and a quick check.`),
   crumbs: [{ name: 'Courses', path: '/courses/' }],
   body: `<p class="lede">${COURSES.length} free courses with ${totalLessons} short lessons. Each lesson explains the idea, works through examples, and ends with a quick check question.</p>
@@ -148,7 +157,7 @@ ${SUBJECTS.filter((s) => coursesIn(s).length).map((s) => `<section><h2 id="${SUB
 });
 
 page({
-  path: '/ap/', title: 'Free AP Review for Every AP Class', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/ap', image: card('ap', 'AP Review', `Notes for all ${ap.length} AP classes, unit by unit`, 'StudyFox AP'),
+  path: '/ap/', phones: ['04-quiz', '05-course'], title: 'Free AP Review for Every AP Class', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/ap', image: card('ap', 'AP Review', `Notes for all ${ap.length} AP classes, unit by unit`, 'StudyFox AP', '10-progress'),
   desc: clip(`Free AP review for ${ap.length} AP courses, including AP Biology, AP Chemistry, AP U.S. History, AP World, AP Psychology and AP Calculus: unit-by-unit lessons, practice questions and cram flashcards.`),
   crumbs: [{ name: 'AP classes', path: '/ap/' }],
   body: `<p class="lede">Unit-by-unit review for ${ap.length} AP courses, written to match the College Board course frameworks. Each unit is a short lesson with the key ideas, exam tips and a check question. Practice questions and cram flashcards are in the app.</p>
@@ -157,7 +166,7 @@ ${SUBJECTS.filter((s) => ap.some((c) => c.subject === s)).map((s) => `<section><
 });
 
 page({
-  path: '/sat-act/', title: 'Free SAT and ACT Prep', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/practice', image: card('sat-act', 'SAT & ACT Prep', 'Lessons, practice tests and a question bank', 'StudyFox test prep'),
+  path: '/sat-act/', phones: ['09-speed', '08-practice'], title: 'Free SAT and ACT Prep', priority: 0.9, changefreq: 'weekly', section: 'Hubs', appLink: '/#/practice', image: card('sat-act', 'SAT & ACT Prep', 'Lessons, practice tests and a question bank', 'StudyFox test prep', '09-speed'),
   desc: 'Free SAT and ACT prep: Desmos tricks, grammar rules, reading and math lessons, numbered practice tests, speed practice, formula sheets and a question bank. No ads, no paywalls.',
   crumbs: [{ name: 'SAT & ACT prep', path: '/sat-act/' }],
   body: `<p class="lede">Everything for the digital SAT and the ACT, free. Learn each section with the lessons below, then use the app for unlimited practice questions, numbered full-length and half-length practice tests, speed practice and score tracking.</p>
@@ -171,7 +180,7 @@ page({
 });
 
 page({
-  path: '/flashcards/', title: 'Free Flashcards for AP, SAT and ACT', priority: 0.8, changefreq: 'weekly', section: 'Hubs', appLink: '/#/flashcards', image: card('flashcards', 'Flashcards', `${BUILTIN_DECKS.length} free decks for AP, SAT and ACT`, 'StudyFox flashcards'),
+  path: '/flashcards/', phones: ['07-study', '03-set'], title: 'Free Flashcards for AP, SAT and ACT', priority: 0.8, changefreq: 'weekly', section: 'Hubs', appLink: '/#/flashcards', image: card('flashcards', 'Flashcards', `${BUILTIN_DECKS.length} free decks for AP, SAT and ACT`, 'StudyFox flashcards', '07-study'),
   desc: clip(`${BUILTIN_DECKS.length} free flashcard decks: SAT vocabulary, math formulas, grammar rules, and cram sets for AP Biology, Chemistry, U.S. History, World History, Psychology and more.`),
   crumbs: [{ name: 'Flashcards', path: '/flashcards/' }],
   body: `<p class="lede">Free flashcard decks you can study in the app with Learn, Test and Match modes, or copy and edit as your own.</p><ul class="cards">${BUILTIN_DECKS.map((d) => `<li><a href="${deckUrl(d)}"><b>${esc(d.title)}</b></a><span class="meta">${esc(d.tag)} · ${d.cards.length} cards</span><p>${esc(d.desc)}</p></li>`).join('')}</ul>`,
@@ -213,10 +222,10 @@ for (const c of COURSES) {
     { q: `How long does it take?`, a: `About ${mins || c.lessons.length * 5} minutes of reading across ${c.lessons.length} short lessons. Each lesson ends with a check question.` },
     ...(pTotal ? [{ q: `Where can I find ${c.title} practice questions?`, a: `There are <a href="${practiceUrl(c)}">${pTotal} ${esc(c.title)} practice questions</a> sorted by unit, each with the answer and an explanation.` }] : []),
   ];
-  const cImg = card(`course-${c.id}`, c.title, c.ap ? `Free review notes for every unit · ${c.lessons.length} lessons` : `Free course · ${c.lessons.length} lessons`, c.ap ? 'AP review' : (c.subject || 'Course'));
+  const cImg = card(`course-${c.id}`, c.title, c.ap ? `Free review notes for every unit · ${c.lessons.length} lessons` : `Free course · ${c.lessons.length} lessons`, c.ap ? 'AP review' : (c.subject || 'Course'), '05-course');
   page({
     path: courseUrl(c), title: c.ap ? `${c.title} Review: Free Notes for Every Unit` : `${c.title}: Free Course`, h1: c.title, crumbs: crumbsC,
-    priority: c.ap || c.subject === 'SAT & ACT' ? 0.8 : 0.7, section: 'Courses', appLink: `/#/learn/${c.id}`, image: cImg,
+    priority: c.ap || c.subject === 'SAT & ACT' ? 0.8 : 0.7, section: 'Courses', phones: ['05-course', c.ap ? '04-quiz' : '06-lesson'], appLink: `/#/learn/${c.id}`, image: cImg,
     desc: clip(`Free ${c.title} ${c.ap ? 'review' : 'course'}: ${c.blurb}`),
     body: `<p class="lede">${esc(c.blurb)}</p><p class="meta">${esc(c.level || c.subject)} · ${c.lessons.length} lessons · about ${mins} minutes</p>
 <h2>Lessons</h2><ol class="lessons">${c.lessons.map((l) => `<li><a href="${lessonUrl(c, l)}">${esc(l.title)}</a><span class="meta">${l.mins ? l.mins + ' min' : ''}</span><p>${esc(clip(strip(l.body), 160))}</p></li>`).join('')}</ol>
@@ -238,13 +247,13 @@ ${related.length ? `<h2>Related courses</h2><ul class="plain cols">${related.map
     const text = strip(l.body);
     page({
       path: lessonUrl(c, l), title: `${l.title} · ${c.title}`, h1: l.title, crumbs: [...crumbsC, { name: l.title, path: lessonUrl(c, l) }],
-      priority: 0.6, section: 'Lessons', image: cImg, showImage: false, appLink: `/#/learn/${c.id}/${l.id}`,
+      priority: 0.6, section: 'Lessons', image: card(`lesson-${c.id}-${slug(l.id)}`, l.title, `${c.title} · lesson ${i + 1} of ${c.lessons.length}`, c.ap ? `${c.title} review` : c.title, '06-lesson'), appLink: `/#/learn/${c.id}/${l.id}`,
       desc: clip(`${c.title}, ${l.title}: ${text}`),
       body: `<p class="meta">${esc(c.title)} · Lesson ${i + 1} of ${c.lessons.length}${l.mins ? ` · ${l.mins} min read` : ''}</p>
 <article class="lesson">${l.body}</article>${checkHtml}${(() => { const pu = pUnits.find((u) => u.lesson === l); return pu ? `<p class="cta"><a class="btn" href="${practiceUrl(c, pu.unit)}">Practice ${esc(pu.unit)}</a> <span>${pu.total} questions with answers and explanations.</span></p>` : ''; })()}
 <nav class="pager">${prev ? `<a href="${lessonUrl(c, prev)}">Previous: ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${lessonUrl(c, next)}">Next: ${esc(next.title)}</a>` : `<a href="${courseUrl(c)}">Back to ${esc(c.title)}</a>`}</nav>`,
       jsonld: [
-        { '@type': 'LearningResource', name: l.title, description: clip(text, 300), url: SITE + lessonUrl(c, l), learningResourceType: 'Lesson', isAccessibleForFree: true, image: imgUrl(cImg), inLanguage: 'en', educationalLevel: c.level || 'High school', timeRequired: l.mins ? `PT${l.mins}M` : undefined, isPartOf: { '@type': 'Course', name: c.title, url: SITE + courseUrl(c) }, author: { '@type': 'Person', name: CREATOR } },
+        { '@type': 'LearningResource', name: l.title, description: clip(text, 300), url: SITE + lessonUrl(c, l), learningResourceType: 'Lesson', isAccessibleForFree: true, image: `${SITE}/assets/cards/lesson-${c.id}-${slug(l.id)}.jpg`, inLanguage: 'en', educationalLevel: c.level || 'High school', timeRequired: l.mins ? `PT${l.mins}M` : undefined, isPartOf: { '@type': 'Course', name: c.title, url: SITE + courseUrl(c) }, author: { '@type': 'Person', name: CREATOR } },
         ...(ch ? [{ '@type': 'Quiz', name: `${l.title} check`, about: l.title, hasPart: [{ '@type': 'Question', eduQuestionType: 'Multiple choice', text: strip(ch.q), acceptedAnswer: { '@type': 'Answer', text: strip(ch.choices[ch.answer]) }, suggestedAnswer: ch.choices.filter((_, j) => j !== ch.answer).map((x) => ({ '@type': 'Answer', text: strip(x) })) }] }] : []),
       ],
     });
@@ -254,7 +263,7 @@ ${related.length ? `<h2>Related courses</h2><ul class="plain cols">${related.map
     const crumbsP = [...crumbsC, { name: 'Practice questions', path: practiceUrl(c) }];
     page({
       path: practiceUrl(c), title: `${c.title} Practice Questions by Unit`, h1: `${c.title} Practice Questions`, crumbs: crumbsP,
-      priority: 0.8, section: 'Practice', appLink: `/#/ap/${c.id}`, image: cImg, showImage: false,
+      priority: 0.8, section: 'Practice', appLink: `/#/ap/${c.id}`, image: card(`practice-${c.id}`, `${c.title} Practice Questions`, `${pTotal} questions by unit, with answers and explanations`, 'AP practice', '08-practice'),
       desc: clip(`${pTotal} free ${c.title} practice questions sorted by unit, each with the answer and an explanation. Multiple choice in the style of the AP exam.`),
       body: `<p class="lede">${pTotal} multiple-choice ${esc(c.title)} practice questions, written to match the AP course units. Every question has the answer and an explanation. Pick a unit to start.</p>
 <ol class="lessons">${pUnits.map((u) => `<li><a href="${practiceUrl(c, u.unit)}">${esc(u.unit)}</a><span class="meta">${u.total} questions</span></li>`).join('')}</ol>`,
@@ -266,7 +275,7 @@ ${related.length ? `<h2>Related courses</h2><ul class="plain cols">${related.map
 <details><summary>Show answer</summary><p><b>Answer: ${String.fromCharCode(65 + q.answer)}.</b> ${fmtQ(q.expl || '')}</p></details></section>`).join('\n');
       page({
         path: practiceUrl(c, u.unit), title: `${head} Practice Questions`, h1: `${head} Practice Questions`, crumbs: [...crumbsP, { name: u.unit, path: practiceUrl(c, u.unit) }],
-        priority: 0.7, section: 'Practice', appLink: `/#/ap/${c.id}`, image: cImg, showImage: false,
+        priority: 0.7, section: 'Practice', appLink: `/#/ap/${c.id}`, image: card(`practice-${c.id}-${slug(u.unit)}`, `${head} Practice Questions`, `${u.total} questions with answers and explanations`, 'AP practice', '04-quiz'),
         desc: clip(`Free ${head} practice questions with answers and explanations. ${strip(u.shown[0]?.stem || '')}`),
         body: `<p class="meta">${esc(c.title)} · ${u.shown.length} of ${u.total} questions shown · answers and explanations included</p>
 ${u.lesson ? `<p>Review first: <a href="${lessonUrl(c, u.lesson)}">${esc(u.lesson.title)} lesson</a>.</p>` : ''}
@@ -284,7 +293,7 @@ ${qsHtml}
 for (const d of BUILTIN_DECKS) {
   page({
     path: deckUrl(d), title: `${d.title} Flashcards`, h1: d.title, crumbs: [{ name: 'Flashcards', path: '/flashcards/' }, { name: d.title, path: deckUrl(d) }],
-    priority: 0.6, section: 'Flashcards', appLink: `/#/flashcards/${d.id}`, image: card(`deck-${slug(d.id)}`, d.title, `${d.cards.length} free flashcards`, 'Flashcards'),
+    priority: 0.6, section: 'Flashcards', appLink: `/#/flashcards/${d.id}`, image: card(`deck-${slug(d.id)}`, d.title, `${d.cards.length} free flashcards`, 'Flashcards', '03-set'),
     desc: clip(`${d.cards.length} free ${d.title} flashcards. ${d.desc}`),
     body: `<p class="lede">${esc(d.desc)}</p><p class="meta">${esc(d.tag)} · ${d.cards.length} cards</p>
 <dl class="deck">${d.cards.map((x) => `<div><dt>${x.t}</dt><dd>${x.d}</dd></div>`).join('')}</dl>`,
@@ -305,18 +314,17 @@ for (const d of BUILTIN_DECKS) {
   ];
   page({
     path: '/teachers/', title: 'StudyFox for Teachers: Free AP, SAT and ACT Practice for Your Class', h1: 'StudyFox for teachers', priority: 0.8, changefreq: 'monthly', section: 'Hubs',
-    image: card('teachers', 'StudyFox for Teachers', 'Free review, practice and flashcards for your class', 'For teachers'),
+    image: card('teachers', 'StudyFox for Teachers', 'Free review, practice and flashcards for your class', 'For teachers', '04-quiz'),
     crumbs: [{ name: 'For teachers', path: '/teachers/' }],
     desc: clip(`Use StudyFox with your class: ${apQ} AP practice questions by unit, ${totalLessons} lessons, SAT and ACT practice tests and flashcards. Make a class, share sets, and post links in Google Classroom.`),
-    showImage: false,
     hero: `<section class="t-hero">
 <div class="t-copy"><p class="t-kicker">For teachers</p>
 <h1 class="t-h1">Give your class <em>every unit</em>, already done.</h1>
 <p class="t-lede">${apQ} AP practice questions, ${totalLessons} short lessons and SAT and ACT tests, sorted the way you teach. Make a class, post one link, and your students are in.</p>
 <p class="t-actions"><a class="t-btn" href="/#/classes">Make a class</a><a class="t-link" href="#link-sheet">Get the link sheet ${icon('arrow')}</a></p></div>
 <div class="t-stage" aria-hidden="true">
-<div class="t-phone t-back"><img src="/assets/teachers/05-course.jpg" alt="" width="560" height="1190" loading="lazy"></div>
-<div class="t-phone t-front"><img src="/assets/teachers/04-quiz.jpg" alt="" width="560" height="1213" fetchpriority="high"></div>
+<div class="t-phone t-back"><img src="/assets/screens/05-course.jpg" alt="" width="480" height="1040" loading="lazy"></div>
+<div class="t-phone t-front"><img src="/assets/screens/04-quiz.jpg" alt="" width="480" height="1040" fetchpriority="high"></div>
 <p class="t-note"><svg viewBox="0 0 90 60" aria-hidden="true"><path d="M86 8C60 4 30 14 14 46M14 46l-2-14M14 46l13-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>explains every answer</p>
 </div></section>`,
     body: `<section class="t-band">
