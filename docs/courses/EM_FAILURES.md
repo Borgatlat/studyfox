@@ -21,6 +21,10 @@ turning each into a check, is the core of the eval loop (see `docs/AI_PLAYBOOK.m
 | 10 | Mechanics Unit 5 | copy check | Three first drafts shared 18 to 19% of their phrases with a private question, although the story was new. | `copying()`, now also run against the practice-exam questions |
 | 11 | Mechanics Unit 5 | browser check | Labels on top of other parts of a drawing (an angle on a lamp, two weights close together). Worst in remixes, where the numbers move things closer. | Looking at several remixes of every drawing, not only the first version |
 | 12 | Mechanics Unit 5 | reading the tests | One new "second way" test checked nothing: it passed for any answer. | Rule: a new test has to read the numbers from the question and fail for a wrong answer |
+| 13 | Mechanics Unit 6 | reading the lessons | Steps showed their number twice ("2. 1. Pick a direction"), in Units 4, 5 and 6: the page adds numbers, and so did the text. | Test: no step in a numbered list starts with its own number |
+| 14 | Mechanics Unit 6 | `run.mjs` | The figure check did not know that `\omega_0` in a stem and ω₀ in a drawing are the same label. | `norm()` in `checks.mjs` turns one into the other |
+| 15 | Mechanics Unit 6 | slow tests | Practicing one mistake rebuilt every question 8 times, about half a second for each click. | `bank.js` works it out once and keeps it |
+| 16 | Mechanics Unit 6 | phone check | Labels inside slider diagrams are only about 7 pixels high on a phone, in every unit. | Open: needs a phone layout for the diagrams |
 
 Not failures, but changes to the checker:
 - The free-response copy check used to glue all private questions together when a question had no listed model. The longer that list

@@ -44,6 +44,9 @@ test('each full lesson has valid blocks, 4 to 13 scored questions, a sim, a reca
     walk(l, (s) => { assert.equal((s.match(/\$/g) || []).length % 2, 0, s); assert.ok(!/undefined|NaN|—|[\x00-\x09\x0b-\x1f]/.test(s), s); });
   }
 });
+test('numbered steps do not show their number twice', () => {
+  for (const id of LESSONS) for (const b of lesson(id).blocks.filter((x) => x.type === 'steps')) walk(b, (s) => assert.ok(!/^(<b>)?\d+\. [A-Z]/.test(s), `${id}: ${s.slice(0, 60)}`));
+});
 test('the checks file is up to date', () => {
   assert.equal(readFileSync(new URL('../js/content/lessons/mech-checks.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), mechChecksSource());
 });
