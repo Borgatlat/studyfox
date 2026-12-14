@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-9), `${a} vs ${b}`);
 const course = getCourse(MECH_COURSE), lesson = (id) => course.lessons.find((l) => l.id === id);
-const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation', 'momentum', 'collisions'];
+const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation', 'momentum', 'collisions', 'rotation', 'torque', 'balance', 'two-step'];
 const sum = (f, a, b, n = 20000) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
 const slope = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => k !== 'params' && walk(v, fn)); };

@@ -263,7 +263,7 @@ const seesaw = {
     const man = { x: X(-1.75), label: `${m1} kg`, w: 46, h: 34 }, box = (d) => ({ x: X(d), label: `${m2} kg`, w: 44, h: 26 });
     const g = (more, alt) => F('beam', { sup: [{ x: X(0), kind: 'pivot' }], y: 92, dy: 176, ...more }, alt), span = (a, b) => (side > 0 ? { a: X(a), b: X(b) } : { a: X(b), b: X(a) });
     const off = { anchor: 'end', lx: -8 };
-    const fs = [{ x: X(-2), deg: -90, len: 50, label: 'm_{1}g', cls: 'qf-neg' }, { x: X(1), deg: -90, len: 26, label: 'm_{b}g', cls: 'qf-acc2', ...(side > 0 ? off : {}) }, { x: X(x), deg: -90, len: 40, label: 'm_{2}g', cls: 'qf-acc', ...(side > 0 ? {} : off) }];
+    const fs = [{ x: X(-2), deg: -90, len: 50, label: 'm_{1}g', cls: 'qf-neg' }, { x: X(1), deg: -90, len: 26, label: 'm_{b}g', cls: 'qf-acc2', anchor: 'middle', lx: 0, ly: 17 }, { x: X(x), deg: -90, len: 40, label: 'm_{2}g', cls: 'qf-acc', ...(side > 0 ? {} : off) }];
     return {
       idea: 'A plank balances when the torques on both sides of the support are equally big.',
       simple: 'A heavy child sits close to the middle of a seesaw. A light child sits far out. They can still balance. But if the board itself is longer on one side, that side has extra weight too.',

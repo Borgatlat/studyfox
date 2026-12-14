@@ -38,6 +38,10 @@ const MECH_PICKS = {
   'mech-l10-throw': 7, 'mech-l10-friction': 2, 'mech-l10-spring': 2, 'mech-l10-loop': 2, 'mech-l10-power': 2, 'mech-l10-cruise': 2, 'mech-l10-steady': 2, // 10
   'mech-l11-center': 3, 'mech-l11-energy': 2, 'mech-l11-triangle': 3, 'mech-l11-compare': 3, 'mech-l11-integral': 3, 'mech-l11-slope': 3, 'mech-l11-bounce': 2, 'mech-l11-slant': 2, 'mech-l11-landing': 2, // 11
   'mech-l12-apart': 3, 'mech-l12-right': 8, 'mech-l12-kind': 2, 'mech-l12-stick': 3, 'mech-l12-angle': 3, 'mech-l12-replace': 8, 'mech-l12-carts': 8, 'mech-l12-graphs': 3, 'mech-l12-slide': 3, // 12
+  'mech-l13-rest': 3, 'mech-l13-theta': 2, 'mech-l13-average': 3, 'mech-l13-grow': 2, 'mech-l13-graphs': 2, 'mech-l13-belt': 3, 'mech-l13-wheels': 2, 'mech-l13-roll': 2, 'mech-l13-arrow': 2, // 13
+  'mech-l14-net': 3, 'mech-l14-rank': 2, 'mech-l14-length': 3, 'mech-l14-shift': 2, 'mech-l14-spokes': 3, 'mech-l14-integral': 2, // 14
+  'mech-l15-seesaw': 2, 'mech-l15-cord': 3, 'mech-l15-wedge': 3, // 15
+  'mech-l16-pull': 2, 'mech-l16-one': 2, 'mech-l16-tensions': 2, 'mech-l16-table': 2, 'mech-l16-cut': 3, 'mech-l16-friction': 2, // 16
 };
 
 // The Mechanics file keeps the question, the choices with their reasons, and the seed. The lesson page puts the full explanation

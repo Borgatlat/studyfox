@@ -12,6 +12,10 @@ import { MECH_POTENTIAL } from './lessons/mech-potential.js';
 import { MECH_ENERGY } from './lessons/mech-energy.js';
 import { MECH_MOMENTUM } from './lessons/mech-momentum.js';
 import { MECH_COLLISIONS } from './lessons/mech-collisions.js';
+import { MECH_ROTATION } from './lessons/mech-rotation.js';
+import { MECH_TORQUE } from './lessons/mech-torque.js';
+import { MECH_BALANCE } from './lessons/mech-balance.js';
+import { MECH_TWO_STEP } from './lessons/mech-two-step.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -735,19 +739,22 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       MECH_ENERGY,
       MECH_MOMENTUM,
       MECH_COLLISIONS,
+      // Unit 5: lessons 13-16 (`rotation` keeps the old short lesson's id)
+      MECH_ROTATION,
+      MECH_TORQUE,
+      MECH_BALANCE,
+      MECH_TWO_STEP,
+      // Unit 6, the short version for now: what the old one-page rotation lesson said about rolling and angular momentum
       {
-        id: 'rotation',
-        title: 'Rotation: torque and rotational inertia',
-        mins: 9,
+        id: 'rotating-systems',
+        title: 'Energy and momentum of rotating systems',
+        mins: 5,
         body: `
 <ul>
-  <li><b>Rotational inertia:</b> $I = \\int r^2\\,dm$. Common results: rod about center $\\frac{1}{12}ML^2$, rod about end $\\frac{1}{3}ML^2$, solid disk $\\frac{1}{2}MR^2$, hoop $MR^2$, solid sphere $\\frac{2}{5}MR^2$.</li>
-  <li><b>Parallel axis theorem:</b> $I = I_{cm} + Md^2$.</li>
-  <li><b>Torque:</b> $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$ and $\\Sigma\\tau = I\\alpha$.</li>
   <li><b>Rolling without slipping:</b> $v_{cm} = R\\omega$. Total kinetic energy = $\\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2$.</li>
   <li><b>Angular momentum:</b> $L = I\\omega$ for a rigid body, and $\\vec{L} = \\vec{r} \\times \\vec{p}$ for a particle. $\\Sigma\\tau = \\frac{dL}{dt}$.</li>
 </ul>`,
-        check: { q: 'Using the parallel axis theorem, what is the rotational inertia of a rod (mass M, length L) about one end?', choices: ['$\\frac{1}{12}ML^2$', '$\\frac{1}{3}ML^2$', '$\\frac{1}{2}ML^2$', '$ML^2$'], answer: 1, why: '$I = \\frac{1}{12}ML^2 + M(\\frac{L}{2})^2 = \\frac{1}{12}ML^2 + \\frac{1}{4}ML^2 = \\frac{1}{3}ML^2$.' },
+        check: { q: 'A solid disk ($I = \\frac{1}{2}MR^2$) rolls without slipping. What share of its kinetic energy is in the spinning?', choices: ['$\\frac{1}{4}$', '$\\frac{1}{3}$', '$\\frac{1}{2}$', '$\\frac{2}{3}$'], answer: 1, why: 'The spin has $\\frac{1}{2}\\left(\\frac{1}{2}MR^2\\right)\\omega^2 = \\frac{1}{4}Mv^2$, and the center has $\\frac{1}{2}Mv^2$. So the spin has $\\frac{1}{4}$ out of $\\frac{3}{4}$, which is one third.' },
       },
       {
         id: 'oscillations',
