@@ -13,6 +13,8 @@ import { CART, PULL } from '../js/content/mech/frq-forces.js';
 import { WELL, BAND, BAND_X2 } from '../js/content/mech/frq-energy.js';
 import { PUSH, CART_V } from '../js/content/mech/frq-momentum.js';
 import { gateArm } from '../js/content/mech/frq-rotation.js';
+import { DISH } from '../js/content/mech/frq-systems.js';
+import { ROUND } from '../js/content/mech/unit6-rolling.js';
 import { FRQ_UNITS, loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
 import { unitOf, topicOf } from '../js/content/physics-units.js';
 import { problems } from '../tools/qcheck/checks.mjs';
@@ -249,6 +251,69 @@ test('Unit 5 lesson numbers', () => {
   near(fall([2], [4]).a, 5, 1e-4); typed(input('two-step'), fall([3], [4]).a, [10, 30 / 7]); const two = fall([4, -2], [4]); near(two.a, 2.5, 1e-4); near(2 * (10 + two.a), 25, 1e-4); near(4 * (10 - two.a), 30, 1e-4);
 });
 
+/** Rotational inertia of a round shape (M = R = 1), added up from pieces. The hollow ball is cut into rings. */
+const frac6 = (s) => { const m = s.match(/\\frac\{(\d+)\}\{(\d+)\}/); return m ? +m[1] / +m[2] : 1; };
+const roundI = (shape) => (shape === 'hoop' ? 1 : shape === 'shell' ? sum((u) => (1 - u * u) / 2, -1, 1) : spread(shape === 'ball' ? 'ball' : 'disk', 0));
+/** Acceleration down a ramp of something with I = c (m = R = 1): look for the friction force that makes the edge keep up with the center. Returns [a, friction], up the ramp is plus for friction. */
+const rollDown = (c, pull) => { let lo = -20, hi = 20; for (let i = 0; i < 80; i++) { const f = (lo + hi) / 2; if (pull - f > f / c) lo = f; else hi = f; } return [pull - lo, lo]; };
+const eachMade = (id, fn) => { const t = TEMPLATES.find((q) => q.id === id); let n = 0; for (let s = 1; s <= 300 && n < 12; s++) { const p = t.params(rng(s)); if (t.valid && !t.valid(p)) continue; n++; fn(p, t.solve(p), t.make(p)); } assert.ok(n >= 2, id); };
+const rightOf = (q) => q.choices[q.answer].text;
+test('Unit 6 question answers, worked out a second way', () => {
+  const g = 10, each = eachMade, ringK = (R, w) => sum((r) => 0.5 * (r * w) ** 2 * ((2 * r) / (R * R)), 0, R, 4000);
+  // Energy and work: pieces of a disk, the power of the torque over time, and motions in small time steps.
+  each('mech-l17-spin', ({ r, w }, v) => near(ringK(0.3 * r, 2 * w) / ringK(0.3, 2), v, 1e-4));
+  each('mech-l17-graph', ({ t, a, b, T }, v, q) => { near(sum((u) => T * (a + ((b - a) * u) / t), 0, t, 400), v, 1e-6); assert.match(rightOf(q), /area.*multiply it by the torque/); });
+  each('mech-l17-stop', ({ I, n }, v) => { const dt = 1e-5, tau = -I * 20; let w = 2 * Math.PI * n, W = 0; while (w > 0) { W += tau * (w + (tau / I) * dt / 2) * dt; w += (tau / I) * dt; } near(W, v, 2e-3); });
+  each('mech-l17-motor', (p, v, q) => {
+    const pts = q.figure.params.curves[0].pts, F = (t) => { const i = pts.findIndex((c) => c[0] >= t), [a, b] = [pts[Math.max(0, i - 1)], pts[Math.max(1, i)]]; return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]); }, K = []; let w = 50;
+    for (let i = 0; i < 2000; i++) { w += (F(i / 200 + 0.0025) / p.n - p.f) * 0.005; K.push(0.5 * w * w); }
+    const peak = K.findIndex((k, i) => i > 0 && i < K.length - 1 && k > K[i - 1] && k >= K[i + 1]) / 200, span = (t) => t.match(/\$([\d.]+)\$ s to \$([\d.]+)\$/).slice(1).map(Number);
+    q.choices.forEach((c, i) => { if (!/ to /.test(c.text)) return; const [a, b] = span(c.text); assert.equal(a < peak && peak < b, i === q.answer, `${c.text} ${peak}`); }); });
+  each('mech-l17-drop', ({ m, M, h }, v) => { const a = rollDown(0.5 * (M / m), g)[0]; let y = 0, u = 0; const dt = 1e-5; while (y < h) { u += a * dt; y += u * dt; } near(u, v, 1e-3); });
+  each('mech-l17-swing', ({ k, e }, v) => { let th = ([0, -30, -89.99][k] * Math.PI) / 180, w = 0; const dt = 2e-5, I = sum((x) => x * x, 0, 1); while (th < Math.PI / 2) { w += ((0.5 * Math.cos(th)) / I) * dt; th += w * dt; } near(w * (e ? 0.5 : 1), v, 1e-3); });
+  // Angular momentum: cross products at two places, areas, and things that rub or push until they move together.
+  each('mech-l18-line', ({ m, v: u, t }, v) => { for (const x of [-3, t[1], 20]) near(Math.abs(m * (x * 0 - t[0] * u)), v, 1e-9); near(Math.hypot(t[0], t[1]), t[2], 1e-9); });
+  each('mech-l18-push', ({ I }, v, q) => { const c = q.figure.params.curves[0].pts; near(c.slice(1).reduce((s, [x, y], i) => s + ((y + c[i][1]) / 2) * (x - c[i][0]), 0) / I, v, 1e-6); });
+  each('mech-l18-skater', ({ n }, v, q) => { const L = 4, m = 2, I0 = 0.4, I1 = 1.2, I2 = I1 / n, [r1, r2] = [I1, I2].map((I) => Math.sqrt(Math.max(0, I - I0) / m)); if (I2 >= I0) { const pull = sum((r) => m * (L / (I0 + m * r * r)) ** 2 * r, r2, r1); near(0.5 * L * L * (1 / I2 - 1 / I1), pull, 1e-4); } assert.ok(0.5 * I2 * (L / I2) ** 2 > 0.5 * I1 * (L / I1) ** 2); assert.match(rightOf(q), /momentum stays the same.*energy increases/); });
+  each('mech-l18-star', ({ T, n }, v) => { const I = (R) => spread('ball', 0) * R * R, L = I(1) * ((2 * Math.PI) / T); near((2 * Math.PI) / (L / I(1 / n)), v, 1e-9); });
+  each('mech-l18-drop', ({ I, m, r, w }, v) => { let a = w, b = 0; const dt = 1e-4, tau = 0.01; while (a > b) { a -= (tau / I) * dt; b += (tau / (m * r * r)) * dt; } near(a, v, 2e-3); });
+  each('mech-l18-rodhit', ({ k }, v) => { const I = k * sum((x) => x * x, 0, 1); let w = 0, u = 1; const dt = 1e-5; while (u > w) { w += (1 / I) * dt; u -= dt; } near(w, v, 1e-3); });
+  each('mech-l18-kept', ({ s }, v, q) => { const I = 5 / 3; let w = 0, u = 1, dt = 1e-5; while (u > w * s) { w += (s / I) * dt; u -= dt; } const L = [s, u * s + I * w], px = [1, u + 5 * 0.5 * w], K = [0.5, 0.5 * u * u + 0.5 * I * w * w]; near(L[0], L[1], 1e-6); assert.ok(Math.abs(px[0] - px[1]) > 0.05 && K[1] < 0.9 * K[0]); assert.match(rightOf(q), /^Only the angular momentum/); });
+  // Rolling: look for the friction that keeps it from slipping, and then step the motion.
+  const climb = (c, v) => { const a = rollDown(c, 4)[0]; return ((v * v) / (2 * a)) * 0.4; };
+  each('mech-l19-ramp', ({ a, b }, v, q) => { const hi = climb(roundI(ROUND[a].shape), 3) > climb(roundI(ROUND[b].shape), 3) ? a : b; assert.match(rightOf(q), new RegExp(`^The ${ROUND[hi].it}, because at the same speed it has more`)); });
+  each('mech-l19-race', ({ s }, v, q) => { const time = s.map((k) => Math.sqrt(2 / rollDown(roundI(ROUND[k].shape), 4)[0])); assert.equal(time.indexOf(Math.min(...time)), v); assert.match(rightOf(q), new RegExp(`^The ${ROUND[s[v]].it},`)); });
+  each('mech-l19-speed', ({ s, h }, v) => { const a = rollDown(roundI(ROUND[s].shape), g * 0.5)[0]; let x = 0, u = 0; const dt = 1e-5; while (x < h / 0.5) { u += a * dt; x += u * dt; } near(u, v, 2e-3); });
+  each('mech-l19-accel', (p, v, q) => near(rollDown(frac6(q.stem.match(/center is \$([^$]+)\$/)[1]), 1)[0], v, 1e-6));
+  // Friction on a ramp: first let it go on ice and see which way the touching point slides, for both trips. Then check that the friction found really keeps it rolling.
+  each('mech-l19-friction', (p, v, q) => { for (const u0 of [3, -3]) { const dt = 1e-3, u = u0 - 4 * dt, slide = u - u0, f = -Math.sign(slide); assert.equal(f, 1); const c = 0.5, [a, size] = rollDown(c, 4); assert.ok(size > 0); near((-4 + size), -a, 1e-9); near(-size / c, -a, 1e-6); } assert.equal(v, 'up'); assert.equal(rightOf(q), 'Up the ramp on both trips.'); });
+  each('mech-l19-slip', (p, v, q) => { const c = frac6(q.stem.match(/I = (\\frac\{\d\}\{\d\})/)[1]); for (const mu of [0.1, 0.3]) { let u = p.v, rim = 0; const dt = 1e-4; while (u > rim) { u -= mu * g * dt; rim += ((mu * g) / c) * dt; } near(u, v, 2e-3); } });
+  // Orbits: GM = m = 1. The circle fixes the speed, and the oval is stepped in time.
+  const E = (r) => 0.5 * (1 / r) - sum((u) => 1, 0, 1 / r, 10);
+  each('mech-l20-energy', ({ a, b }, v) => near(E(1 + b) / E(1 + a), v, 1e-9));
+  each('mech-l20-table', ({ up, k }, v, q) => { const [r1, r2] = up ? [1, k] : [k, 1], d = (f) => (f(r2) > f(r1) ? 'inc' : 'dec'); assert.equal([(r) => 0.5 / r, (r) => -1 / r, E].map(d).join(' '), v); assert.match(rightOf(q), up ? /kinetic energy decreases.*potential energy increases.*total energy increases/ : /kinetic energy increases.*potential energy decreases.*total energy decreases/); });
+  each('mech-l20-ellipse', ({ k, v: vp, s }, v) => { let [x, y, vx, vy] = [1, 0, 0, Math.sqrt((2 * k) / (1 + k))], far = 1, sp = vy; const v1 = vy, dt = 2e-4; for (let i = 0; i < 4e5; i++) { const r = Math.hypot(x, y); vx -= (x / r ** 3) * dt; vy -= (y / r ** 3) * dt; x += vx * dt; y += vy * dt; const d = Math.hypot(x, y); if (d > far) { far = d; sp = Math.hypot(vx, vy); } else if (d < far - 1e-3) break; } near(far, k, 5e-3); near(v1 / sp, k, 5e-3); near(s ? v : vp / v, s ? vp : k, 1e-9); });
+  each('mech-l20-escape', ({ k, s }, v) => { const out = (M, R) => Math.sqrt(2 * sum((z) => (M / (R * Math.exp(z)) ** 2) * R * Math.exp(z), 0, 16)); near(out(k, s) / out(1, 1), v, 1e-4); });
+});
+test('every step of the rolling questions with forces has its own drawing', () => {
+  for (const id of ['mech-l19-accel', 'mech-l19-friction', 'mech-l19-slip']) { const t = TEMPLATES.find((q) => q.id === id); for (const q of [GOLD.find((x) => x.id === id), remix(t, 3), remix(t, 9)]) assert.ok(q.steps.filter((x) => !x.figure).length <= 1, id); }
+});
+test('Unit 6 lesson numbers', () => {
+  const g = 10;
+  // Lesson 17: a disk, a brake, a block on a disk, and a swinging rod.
+  typed(input('rotating-systems'), sum((r) => 0.5 * (r * 6) ** 2 * ((8 * 2 * r) / 0.25), 0, 0.5), [3, 36, 72]); near((0.5 * 0.5 * 144) / 3, 12); near(12 / (2 * Math.PI), 1.9, 0.006);
+  near(Math.sqrt(2 * fall([2], [4]).a * 1.6), 4, 1e-4); typed(input('rotating-systems', 1), Math.sqrt(2 * fall([3], [4]).a * 0.75), [Math.sqrt(15), Math.sqrt(22.5 / 3.5)]);
+  let th = 0, w = 0; while (th < Math.PI / 2) { w += ((g * 0.6 * Math.cos(th)) / (1.44 / 3)) * 1e-5; th += w * 1e-5; } near(w, 5, 1e-3); typed(input('rotating-systems', 2), (w * 1.2).toFixed(2), [5, 3, Math.sqrt(24), 1.2 * Math.sqrt(50)]);
+  // Lesson 18: a ball past a post, a growing torque, a ring on a turntable, and a child who steps on.
+  near(2 * 3 * 0.5, 3); typed(input('angular-momentum'), sum((t) => 6 * t, 0, 2) / 3, [8, 12, 2]); near((0.3 * 8) / 0.4, 6); near(0.5 * 0.3 * 64, 9.6); near(0.5 * 0.4 * 36, 7.2); typed(input('angular-momentum', 1), 300 / (150 + 25 * 4), [1.5, 2 * Math.sqrt(150 / 250), 2]);
+  // Lesson 19: a ball down a ramp, a ring up a ramp, and a ring that slides first. The table of shares.
+  near(Math.sqrt((2 * rollDown(roundI('ball'), 5)[0] * 1.75) / 0.5), 5, 1e-3); typed(input('rolling'), 8 / rollDown(1, 5)[0] * 0.5, [0.8, 1.2]); near(rollDown(1, 1)[0], 0.5, 1e-6); near(Math.sqrt(35), 5.9, 0.005);
+  for (const [s, share] of [['ball', 2 / 7], ['disk', 1 / 3], ['shell', 2 / 5], ['hoop', 1 / 2]]) { const c = roundI(s); near(c / (1 + c), share, 2e-3); }
+  let u = 6, rim = 0; while (u > rim) { u -= 2e-4; rim += 2e-4; } near(u, 3, 1e-3);
+  // Lesson 20: energies of a round orbit, a bigger orbit, and the escape speed.
+  typed(input('orbits'), -12, [6, -6, 12]); typed(input('orbits', 1), -2 - -4, [-2, 4, 3]); typed(input('orbits', 2), (2.4 / Math.SQRT2).toFixed(2), [1.2, 2.4 * Math.SQRT2, 2.4]);
+});
+
 // ---- Quizzes and weak points ------------------------------------------------------------------------------------
 const key = (q) => JSON.stringify([q.stem, q.extra.figure, [...q.choices].sort()]);
 test('quizzes give the number asked for, on the topics picked, with no repeats', async () => {
@@ -426,6 +491,25 @@ test('gate arm numbers', () => {
   const d = gateArm(); near(d.w, Math.sqrt(5 / 2), 1e-3); const bend = (c) => c.slice(2, -1).every((q, i) => (q[1] - c[i + 1][1]) / (q[0] - c[i + 1][0]) < (c[i + 1][1] - c[i][1]) / (c[i + 1][0] - c[i][0]) + 1e-9);
   assert.ok(bend(d.torque) && bend(d.omega)); assert.equal(d.torque.at(-1)[1], 0); assert.ok(d.omega.every((q, i, a) => !i || q[1] >= a[i - 1][1]));
   near(1.5 + 1, 0.5 * 2 * (5 / 2)); has('mech-frq-droprod', '2mL^2', '\\frac{5}{2}mgL\\cos\\theta', '\\frac{5g}{4L}', '\\sqrt{\\frac{5gL}{2}}');
+});
+test('ball off a bench numbers', () => {
+  const [m, r, g] = [0.2, 0.05, 10], [a] = rollDown(roundI('ball'), 5); let x = 0, v = 0; while (x < 0.28 / 0.5) { v += a * 1e-5; x += v * 1e-5; } near(v, 2, 2e-3); near(v / r, 40, 2e-3); near(m * g * 0.28, 0.56);
+  let y = 0.8, d = 0, u = 0, t = 0; while (y > 0) { u += g * 1e-5; y -= u * 1e-5; d += v * 1e-5; t += 1e-5; } near(t, 0.4, 1e-3); near(d, 0.8, 4e-3);
+  const spinK = 0.5 * roundI('ball') * m * v * v; near(spinK, 0.16, 5e-3); near(0.5 * m * (v * v + u * u) + spinK, 2.16, 3e-3); near(0.16 / 2.16, 0.074, 2e-3); near(Math.sqrt(2 * g * 0.28), 2.4, 0.02);
+  const hv = Math.sqrt((2 * rollDown(roundI('shell'), 5)[0] * 0.28) / 0.5); near(hv, 1.8, 0.03); near(hv * 0.4, 0.73, 5e-3); has('mech-frq-rolloff', '= 0.56$ J', '40$ rad/s', '= 0.16$ J', '2.16', '0.074', '= 0.80$ m', '= 1.8$ m/s', 'D = 0.73$ m');
+});
+test('turntable numbers', () => {
+  const [F, R, I, T] = [3, 0.2, 0.05, 1.5]; let w = 0, th = 0; for (let i = 0; i < 150000; i++) { w += ((F * R) / I) * 1e-5; th += w * 1e-5; } near(w, (F * R * T) / I, 1e-3); near(R * th, (F * R * R * T * T) / (2 * I), 1e-3); near(F * R * th, 0.5 * I * w * w, 1e-3);
+  let a = 1, b = 0; while (a > b) { a -= 1e-5; b += 2e-5; } near(a, 2 / 3, 1e-3); near((1.5 * a * a) / 1, 2 / 3, 2e-3);
+  const k = DISH.wi.reduce((s, x, i) => s + x * DISH.wf[i], 0) / DISH.wi.reduce((s, x) => s + x * x, 0); near(k, 0.75, 0.01); near(0.06 / 0.75 - 0.06, 0.02, 1e-6); const Ix = 0.06 / k - 0.06; assert.ok(Ix > 0.017 && Ix < 0.023);
+  has('mech-frq-turntable', '\\frac{FRt_0}{I}', '\\frac{FR^2t_0^2}{2I}', '\\frac{2}{3}\\omega_0', '= 0.75$', '0.020\\ ');
+});
+test('cart on a turning table numbers', () => {
+  // m = l = w = 1. The force for the circle comes from the bend of the path; the table is added up from rings.
+  const r = 1.5, h = 1e-4, ax = -(r * Math.cos(h) - 2 * r + r * Math.cos(h)) / (h * h); near(ax / 0.5, 3, 1e-4); const table = sum((x) => 6 * ((2 * x) / 4) * x * x, 0, 2), I1 = table + r * r, I2 = table + 0.25; near(table, 12, 1e-6); near(I1, 57 / 4, 1e-6); near(I2, 49 / 4, 1e-6); near(I1 / I2, 1.16, 3e-3);
+  // Pull the cart in slowly: the work of the cord is the gain in energy, and the push of the rail on the cart points backward.
+  const w = (x) => I1 / (table + x * x); near(sum((x) => w(x) ** 2 * x, 0.5, 1.5), 0.5 * (I1 * I1 / I2 - I1), 1e-5); for (const x of [1.4, 1, 0.6]) assert.ok(slope((q) => q * q * w(q), x) > 0); assert.ok(I2 < I1);
+  has('mech-frq-platform', 'k = 3m\\omega^2', '12m\\ell^2', '\\frac{57}{4}m\\ell^2', '\\frac{49}{4}m\\ell^2', '\\frac{57}{49}');
 });
 test('wheel, spring and block numbers', () => {
   const { a } = fall([3], [4]); near(a, 6, 1e-6); near(30 / 150, 0.2); near(3 * (10 - a), 12, 1e-5); near(0.5 * 4 * a, 12, 1e-5); const v = Math.sqrt(2 * a * 0.75); near(v, 3, 1e-6); near(v / 0.2, 15, 1e-6); near(v / a, 0.5, 1e-6); near(Math.sqrt(2 * 30 * 3.75), 15);

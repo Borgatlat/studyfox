@@ -50,9 +50,14 @@ export function remixOf(q, seed) {
 // Some traps only show up with some numbers, so look at a few versions.
 const hasTrap = (q, id) => q.choices.some((c) => c.mistake === id);
 const trapSeed = (t, id, from, tries = 8) => { for (let s = from; s < from + tries; s++) if (hasTrap(remix(t, s), id)) return s; return null; };
+// The mistakes each template tests, from its gold question and 8 remixes. Worked out once and kept, because it means building every question.
+const TESTS = new Map();
+const testsOf = (t) => {
+  if (!TESTS.has(t.id)) TESTS.set(t.id, new Set([(isMech({ template: t.id }) ? MECH_GOLD : GOLD).find((g) => g.template === t.id), ...Array.from({ length: 8 }, (_, i) => remix(t, i + 1))].flatMap((q) => q.choices.map((c) => c.mistake)).filter(Boolean)));
+  return TESTS.get(t.id);
+};
 /** Templates whose wrong choices test a given mistake, for "Practice this". */
-export const templatesFor = (mistakeId) => (String(mistakeId).startsWith('m-') ? MECH_TEMPLATES : TEMPLATES).filter((t) => (isMech({ template: t.id }) ? MECH_GOLD : GOLD).find((g) => g.template === t.id).choices.some((c) => c.mistake === mistakeId)
-  || trapSeed(t, mistakeId, 1) != null);
+export const templatesFor = (mistakeId) => (String(mistakeId).startsWith('m-') ? MECH_TEMPLATES : TEMPLATES).filter((t) => testsOf(t).has(mistakeId));
 
 /** n fresh questions that test one mistake: remixes of every template with that trap, in turn. */
 export function practiceFor(mistakeId, n = 5, seed = Date.now() % 100000) {

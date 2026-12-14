@@ -11,6 +11,7 @@ import { FORCE_FRQS } from './frq-forces.js';
 import { ENERGY_FRQS } from './frq-energy.js';
 import { MOMENTUM_FRQS } from './frq-momentum.js';
 import { ROTATION_FRQS } from './frq-rotation.js';
+import { SYSTEM_FRQS } from './frq-systems.js';
 const R = String.raw;
 const fig = (kind, params, alt) => ({ kind, params, alt });
 
@@ -126,5 +127,5 @@ export const MECH_FRQS = [
     ] },
 
   ...FORCE_FRQS,
-  ...ENERGY_FRQS, ...MOMENTUM_FRQS, ...ROTATION_FRQS,
+  ...ENERGY_FRQS, ...MOMENTUM_FRQS, ...ROTATION_FRQS, ...SYSTEM_FRQS,
 ];

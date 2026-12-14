@@ -176,7 +176,7 @@ export function systemKinds({ label, arrow, line, dash, r1 }) {
     if (p.link === 'cord') s += line(cx, cy, x - 12, cy, 1.8);
     if (p.ghost != null) s += `<g opacity=".28">${box(cx + p.ghost * R - 12, cy - 11, 24, 22, 0.7)}</g>`;
     s += `<g class="qf-acc2"><rect x="${r1(x - 12)}" y="${cy - 11}" width="24" height="22" rx="4" fill="currentColor"/></g>` + (N.m ? label(x, cy + 31, N.m, { size: 13, weight: 600 }) : '') + dot(cx, cy, 4.6);
-    for (const f of p.arrows || []) { const [ux, uy] = d[f.dir], l = f.len || 44; s += arrow(x, cy, x + ux * l, cy + uy * l, f.cls || 'qf-net', 3.2) + label(x + ux * (l + 8) + (uy ? 9 : 0), cy + uy * (l - 4) + (uy ? 4 : -9), f.label, { size: 13, anchor: uy ? 'start' : ux > 0 ? 'start' : 'end' }); }
+    for (const f of p.arrows || []) { const [ux, uy] = d[f.dir], l = f.len || 44; s += arrow(x, cy, x + ux * l, cy + uy * l, f.cls || 'qf-net', 3.2) + label(x + ux * (l + 8) + (uy ? 9 : 0), cy + uy * (l - 4) + (uy ? 4 : -20), f.label, { size: 13, anchor: uy ? 'start' : ux > 0 ? 'start' : 'end' }); }
     if (N.r) s += line(cx, cy - 28, x, cy - 28, 1.2) + line(cx, cy - 33, cx, cy - 23, 1.2) + line(x, cy - 33, x, cy - 23, 1.2) + label((cx + x) / 2, cy - 35, N.r, { size: 13, italic: N.r.length < 3 });
     if (N.R) s += line(cx, cy, ...at(cx, cy, R, 215), 1.4) + label(...at(cx + 6, cy + 14, R * 0.6, 215), N.R, { size: 13, italic: true });
     if (N.w) s += turn(cx, cy, R + 13, R + 13, 122, 168, 'qf-net', 3) + label(...at(cx, cy + 4, R + 28, 148), N.w, { size: 13 });
