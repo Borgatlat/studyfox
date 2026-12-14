@@ -25,6 +25,8 @@ turning each into a check, is the core of the eval loop (see `docs/AI_PLAYBOOK.m
 | 14 | Mechanics Unit 6 | `run.mjs` | The figure check did not know that `\omega_0` in a stem and ω₀ in a drawing are the same label. | `norm()` in `checks.mjs` turns one into the other |
 | 15 | Mechanics Unit 6 | slow tests | Practicing one mistake rebuilt every question 8 times, about half a second for each click. | `bank.js` works it out once and keeps it |
 | 16 | Mechanics Unit 6 | phone check | Labels inside slider diagrams are only about 7 pixels high on a phone, in every unit. | Open: needs a phone layout for the diagrams |
+| 17 | Graphs | the owner | The first plan had graphs that no test ever asks for (friction over normal force, torque over angular acceleration). | Rule: before writing, look for the skill in the private sources. No source, no question. The list is in AP_PHYSICS_C_MECH.md. |
+| 18 | Graphs | copy check | Two stems shared 18% and 32% of their phrases with private questions, only because both used standard wording ("as a function of time"). | Reworded: "is plotted here against". |
 
 Not failures, but changes to the checker:
 - The free-response copy check used to glue all private questions together when a question had no listed model. The longer that list

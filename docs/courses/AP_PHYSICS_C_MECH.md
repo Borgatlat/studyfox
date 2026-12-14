@@ -5,7 +5,8 @@ diagrams, 3 free-response questions. Unit 2: 5 lessons, 26 question templates, 5
 Unit 3: 3 lessons, 20 question templates, 3 slider diagrams, 3 free-response questions.
 Unit 4: 2 lessons, 18 question templates, 3 slider diagrams, 3 free-response questions.
 Unit 5: 4 lessons, 24 question templates, 5 slider diagrams, 4 free-response questions. 
-Unit 6: 4 lessons, 23 question templates, 4 slider diagrams, 3 free-response questions. Unit 7 is next, after the owner's review. The older full lessons on Torque and Angular Momentum stay as they are.
+Unit 6: 4 lessons, 23 question templates, 4 slider diagrams, 3 free-response questions. 
+For all units: the lesson "Height, slope or area?" (`graph-skills`), 7 question templates, 1 slider diagram, a "Graphs only" quiz. Unit 7 is next, after the owner's review. The older full lessons on Torque and Angular Momentum stay as they are.
 
 ## Sources and the copyright rule
 
@@ -125,6 +126,29 @@ without friction, and point the other way. Friction on ramps is in Unit 6, with 
 Friction on a ramp uses the same rule as Unit 5 and is checked with the spin: while something rolls, friction points up the ramp on the
 way up and on the way down. A test lets the object go on ice first, and reads the direction from how the touching point slides.
 
+## Graphs: height, slope and area
+
+The owner wants every student to know what the height, the slope and the area of a graph mean. One list says it for all of them:
+`js/content/mech/graphs.js`. The "Read this graph" boxes in the lessons, the tables and the questions all read from it.
+
+Which graphs get in is decided by the sources (screenshots, free-response questions 2008 to 2022, practice tests 2017 and 2024, and the
+2019 E&M practice test), not by what is possible:
+
+| Where the real tests use it | Graphs |
+|---|---|
+| Multiple choice, again and again | position, velocity and acceleration over time; angular velocity over time; force over position (energy); force over time (momentum) |
+| Free response | spring force over stretch; acceleration over net force; the slope of a best-fit line in general; momentum over time |
+| Not seen, but asked for by the owner | kinetic energy over position; power and work over time |
+| Kept as twins, because the law is official | angular acceleration, torque and angular momentum over time; torque over angle |
+| Left out: never asked | friction over normal force; torque over angular acceleration; rotational kinetic energy over angle |
+
+E&M: charge over voltage (capacitance, stored energy), field over position, potential over position. The two short lessons on circuits
+and induction have a small table until Units 11 to 13 are written. Then those units need boxes and questions too.
+
+**For Unit 7:** add its graphs to `graphs.js` first. `tests/mech.test.js` fails when a lesson or question draws a graph that is not in the
+list, and when a unit is wrong. Likely ones: acceleration over position (slope: minus the square of the angular frequency), and the
+squared period over mass (both practice tests use a line like it).
+
 ## Explanations
 
 Every question has: why the picked choice was tempting, the idea in everyday words, 3 to 6 steps that each say what we do and why, a
@@ -135,9 +159,9 @@ finished only after every question is answered. Then the student may pick "Pract
 
 - Every lesson has a switch: step by step or one page (`settings.lessonStyle`). Place and answers are kept in `lessonState`.
 - The end of a lesson and of a quiz lists each skill as "Got it" or "Needs work" (`js/views/review.js`) and links to 5 new questions.
-- Quizzes (`js/content/quizzes.js`): one per unit, a short one per lesson, and "Make your own quiz" by official topic. No AI needed.
-  Links: `#/ap/ap-physics-c-mech?quiz=unit-1`, `?quiz=lesson-2`, `?quiz=fix&t=<template ids>`.
-- Slider diagrams: `js/ui/sims/explore.js` (Unit 1) `explore-forces.js` (Unit 2), `explore-energy.js` (Unit 3), `explore-momentum.js` (Unit 4) `explore-rotation.js` (Unit 5) and `explore-systems.js` (Unit 6).
+- Quizzes (`js/content/quizzes.js`): one per unit, "Graphs only", a short one per lesson, and "Make your own quiz" by official topic. No AI needed.
+  Links: `#/ap/ap-physics-c-mech?quiz=unit-1`, `?quiz=graphs`, `?quiz=lesson-2`, `?quiz=fix&t=<template ids>`.
+- Slider diagrams: `js/ui/sims/explore.js` (Unit 1) `explore-forces.js` (Unit 2), `explore-energy.js` (Unit 3), `explore-momentum.js` (Unit 4) `explore-rotation.js` (Unit 5), `explore-systems.js` (Unit 6) and `explore-graphs.js` (two graphs that belong together).
 
 ## How the scoring guides work
 
@@ -152,7 +176,7 @@ finished only after every question is answered. Then the student may pick "Pract
 
 ## Where things are
 
-- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js`, `unit2*.js`, `unit3*.js`, `unit4*.js`, `unit5*.js` and `unit6*.js` through
+- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js`, `unit2*.js`, `unit3*.js`, `unit4*.js`, `unit5*.js`, `unit6*.js` and `graph-skills.js` through
   `node tools/em-lessons/gen-checks.mjs`, which writes `mech-checks.js`. Don't edit that file by hand.
 - The same templates feed the practice bank (`js/content/em/bank.js`) and "Try a similar question" (`js/content/em/similar.js`).
 - Hard words and mistakes: `js/content/mech/concepts.js`, `concepts-forces.js`, `concepts-energy.js`, `concepts-momentum.js`, `concepts-rotation.js` and `concepts-systems.js`. Drawings: `js/content/mech/figures.js`, `figures-forces.js`, `figures-energy.js`, `figures-momentum.js`, `figures-rotation.js` and `figures-systems.js`.

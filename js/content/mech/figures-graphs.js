@@ -17,8 +17,10 @@ export function graphKinds({ label, line, dash, r1 }) {
       if (what === 'area' && means) s += `<path d="M${r1(X(0))},${B} L${pts(0, at).join(' L')} L${r1(X(at))},${B} Z" class="qf-acc3" fill="currentColor" opacity=".32"/>`;
       s += `<path d="M${pts(0, 1).join(' L')}" fill="none" class="qf-acc" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;
       if (what === 'height') s += dash(X(at), B, X(at), Y(f(at))) + dash(x0, Y(f(at)), X(at), Y(f(at)));
-      if (what === 'slope' && means) { const m = (f(at + 1e-4) - f(at - 1e-4)) / 2e-4, a = at - 0.36, b = at + 0.3, y = (u) => f(at) + m * (u - at); s += `<g class="qf-pos">${line(X(a), Y(y(a)), X(b), Y(y(b)), 2.4)}</g>`; }
-      if (what !== 'area') s += `<circle cx="${r1(X(at))}" cy="${r1(Y(f(at)))}" r="3.8" fill="currentColor"/>`;
+      // On a straight graph a touching line would lie on top of it, so show rise and run instead.
+      if (what === 'slope' && means && g.shape === 'line') s += `<g class="qf-pos">${line(X(0.3), Y(f(0.3)), X(0.8), Y(f(0.3)), 2.4)}${line(X(0.8), Y(f(0.3)), X(0.8), Y(f(0.8)), 2.4)}</g>`;
+      else if (what === 'slope' && means) { const m = (f(at + 1e-4) - f(at - 1e-4)) / 2e-4, a = at - 0.36, b = at + 0.3, y = (u) => f(at) + m * (u - at); s += `<g class="qf-pos">${line(X(a), Y(y(a)), X(b), Y(y(b)), 2.4)}</g>`; }
+      if (what === 'height' || (what === 'slope' && g.shape !== 'line')) s += `<circle cx="${r1(X(at))}" cy="${r1(Y(f(at)))}" r="3.8" fill="currentColor"/>`;
       s += '</g>' + label(x0 + (x1 - x0) / 2, 18, what, { size: 13, weight: 650, ...sym });
       const t = (means || 'no special\nname').split('\n');
       return s + t.map((q, k) => label(x0 + (x1 - x0) / 2, 148 + k * 15, q, { size: 11.5, weight: means ? 600 : 400, ...sym })).join('');
