@@ -58,6 +58,13 @@ console.log('Limits');
 delete process.env.OPENAI_API_KEY;
 await test('says it isn’t set up without a key', async () => assert.equal((await send(fakeStore(), fakeAI(answer()))).status, 503));
 process.env.OPENAI_API_KEY = 'not-a-real-key';
+await test('a finals plan is one question, and one that fails isn’t counted', async () => {
+  const body = { finals: { classes: [{ name: 'Bio', date: '2026-12-21' }], sessions: [{ name: 'Bio', date: '2026-12-14', min: 30, kind: 'learn' }] } }, store = fakeStore();
+  const r = await send(store, fakeAI({ items: [{ n: 0, todo: 'List the units.' }, { n: 4, todo: 'x' }], tip: 'Go.' }), { body });
+  assert.deepEqual([r.status, r.items, r.tip, store.total()], [200, { 0: 'List the units.' }, 'Go.', 1]);
+  assert.equal((await send(store, fakeAI({ items: [], tip: '' }), { body })).status, 502); assert.equal(store.total(), 1);
+  assert.equal((await send(store, fakeAI({}), { body: { finals: { sessions: [] } } })).status, 400);
+});
 process.env.FOX_DAILY_LIMIT = '3'; process.env.FOX_IP_LIMIT = '5'; process.env.FOX_GLOBAL_LIMIT = '8';
 await test('stops one browser at its limit and counts down', async () => {
   const s = fakeStore(), ai = fakeAI(answer()); const left = [];

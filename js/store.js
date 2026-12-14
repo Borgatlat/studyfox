@@ -5,6 +5,7 @@ import { dayKey, streakOf } from './days.js';
 import { logAnswer, mergeSkillLog } from './skills.js';
 import { mergeRuns } from './paused.js';
 import { mergePlan } from './plan.js';
+import { mergeFinals } from './finals.js';
 import { mergeDigReview } from './party.js';
 import { mergeCards, withIds } from './srs.js';
 import { mergeMisconceptions } from './misconceptions.js';
@@ -27,7 +28,7 @@ async function hashPw(email, pw) {
 const blank = () => ({
   attempts: [], mistakes: {}, saved: {}, stats: {}, skillStats: {}, activity: {},
   sets: [], setProgress: {}, settings: { theme: 'system', target: { SAT: 1400, ACT: 30 }, testDate: '', focus: 'SAT', lang: 'en', english: '' },
-  inProgress: null, pausedTest: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, skillLog: {}, plan: null, deletedSets: {},
+  inProgress: null, pausedTest: null, speed: { best: {}, runs: [] }, learned: {}, bank: {}, ap: {}, skillLog: {}, plan: null, finals: null, deletedSets: {},
 });
 
 // Practice tests are kept forever so score history stays complete; other sessions keep the latest 200.
@@ -85,6 +86,7 @@ function merge(a, b) {
   if (a.digReview || b.digReview) out.digReview = mergeDigReview(a.digReview, b.digReview);
   mergeRuns(out, a, b);
   out.plan = mergePlan(a.plan, b.plan);
+  out.finals = mergeFinals(a.finals, b.finals);
   return out;
 }
 

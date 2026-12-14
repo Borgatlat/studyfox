@@ -48,6 +48,7 @@ const unesc = (x) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quo
 export const rich = (s) => tex(esc(s).replace(/\\\$/g, '&#36;').replace(/\$([^$]+)\$/g, (m, x) => '$' + unesc(x) + '$')).replace(/\n(?![^<]*>)/g, '<br>'); // not inside tags (KaTeX's SVG paths have newlines)
 
 const apData = apDone;
+const NONE_ON = 'You left out all of these topics. Put one back under Choose your topics.';
 const unitOrder = apUnits;
 
 const apCourses = () => COURSES.filter((c) => c.ap);
@@ -122,7 +123,7 @@ export function apCourseView(main, { course: cid }) {
   const root = main.appendChild(document.createElement('div'));
   const course = cid === HARDEST_ID ? HARDEST : apCourses().find((c) => c.id === cid);
   if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All AP classes</a></div>`; return; }
-  const st = { count: 10, mode: 'smart', open: null, qs: [], session: null, quiz: { topics: null, n: 10, mode: 'new', open: false }, redo: null };
+  const st = { count: 10, mode: 'smart', open: null, qs: [], session: null, quiz: { n: 10, mode: 'new', open: false }, redo: null, topicsOpen: false };
   root.innerHTML = `<div class="cp apc sf-wrap" id="apRoot"><p class="hd-empty">Loading questions...</p></div>`;
   const host = () => $('#apRoot', root);
 
@@ -133,6 +134,31 @@ export function apCourseView(main, { course: cid }) {
   const topic = (q) => (official ? topicOf(cid, q) : q.concept);
   const unitNames = () => (official ? [...new Set([...official.map(unitLabel), ...st.qs.map(groupOf)])] : unitOrder(course, st.qs));
 
+  // Topics the student left out of practice, saved per class (settings.skipTopics). Every way to start a set follows it,
+  // except tapping one topic by name.
+  const quizNames = hasQuizzes(cid) ? new Map(quizTopics(cid).map((t) => [t.id, t.name])) : new Map();
+  const topicKey = (q) => (quizNames.has(q.extra?.topic) ? q.extra.topic : `${groupOf(q)}|${topic(q) || ''}`);
+  const left = () => store.data().settings.skipTopics?.[cid] || [];
+  const setLeft = (keys) => { const d = store.data().settings; d.skipTopics = { ...d.skipTopics, [cid]: keys }; store.save(); };
+  const included = (qs) => { const off = new Set(left()); return off.size ? qs.filter((q) => !off.has(topicKey(q))) : qs; };
+  const quizOn = () => [...quizNames.keys()].filter((id) => !left().includes(id));
+  // [{ unit, topics: [{ key, name, n }] }]
+  function topicList() {
+    return unitNames().map((unit) => {
+      const by = new Map();
+      for (const q of st.qs) if (groupOf(q) === unit) { const key = topicKey(q), t = by.get(key) || { key, name: quizNames.get(key) || topic(q) || 'Other questions', n: 0 }; t.n++; by.set(key, t); }
+      return { unit, topics: [...by.values()].sort((a, b) => (quizNames.has(b.key) - quizNames.has(a.key)) || (quizNames.has(a.key) ? a.key.localeCompare(b.key, 'en', { numeric: true }) : 0)) };
+    }).filter((u) => u.topics.length);
+  }
+  function topicsPanel() {
+    const list = topicList(), all = list.flatMap((u) => u.topics), off = new Set(left()), out = all.filter((t) => off.has(t.key)).length;
+    if (all.length < 2) return '';
+    return `<details class="qz-make tp"${st.topicsOpen ? ' open' : ''}><summary><b>Choose your topics</b><span role="status">${out === all.length ? 'Everything is left out. Pick at least one.' : out ? `${all.length - out} of ${all.length} in your practice` : `All ${all.length} topics are in your practice`}</span>${uiIcon('chevron-down')}</summary>
+      <p class="tp-n">Uncheck what you don’t want to practice. Your picks are saved for this class.${out ? ' <button type="button" class="tp-all" data-tpall>Put everything back</button>' : ''}</p>
+      ${list.map((u, i) => { const on = u.topics.some((t) => !off.has(t.key)); return `<fieldset><legend>${esc(u.unit)}</legend><button type="button" class="qz-all" data-tpunit="${i}">${on ? 'Leave out all' : 'Include all'}</button>
+        <div class="tp-g">${u.topics.map((t) => `<label class="qz-t"><input type="checkbox" data-tp="${esc(t.key)}" ${off.has(t.key) ? '' : 'checked'}><span>${quizNames.has(t.key) ? `<b>${t.key}</b> ` : ''}<span>${esc(t.name)}</span></span></label>`).join('')}</div></fieldset>`; }).join('')}
+    </details>`;
+  }
   // Free-response questions, listed inside their unit. Each has its own address (?frq=id), so links and Back work.
   let frqs = [], stopFrq = null;
   const closeFrq = () => { stopFrq?.(); stopFrq = null; };
@@ -181,6 +207,7 @@ export function apCourseView(main, { course: cid }) {
         </div>
       </div>
       ${courseTabs(cid, 'practice')}
+      ${topicsPanel()}
       ${quizPanel()}
       <div class="cp-cols">
         <div class="ap-units2">
@@ -230,20 +257,18 @@ export function apCourseView(main, { course: cid }) {
   // Quizzes (js/content/quizzes.js): ready-made ones, and one the student builds from official topics.
   function quizPanel() {
     if (!hasQuizzes(cid)) return '';
-    const ready = readyQuizzes(cid), z = st.quiz, topics = quizTopics(cid), on = (z.topics ||= topics.map((t) => t.id));
+    const ready = readyQuizzes(cid), z = st.quiz, on = quizOn();
     const seg = (label, attr, list, cur) => `<div class="qz-row"><span>${label}</span><div class="qb-seg sm" role="group" aria-label="${label}">${list.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div></div>`;
     const { weak } = weakSet();
     return `<section class="qz" aria-label="Practice and quizzes"><h2 class="qb-h2">Pick your practice</h2>
       <div class="qz-two"><button type="button" class="qz-card" data-zweak><b>Practice my weak points</b><span>${weak ? `10 new questions, starting with the ${weak === 1 ? 'skill' : `${weak} skills`} you missed` : 'Nothing missed yet. Do a lesson or a quiz first.'}</span></button>
-        <button type="button" class="qz-card" data-zmixed><b>Mixed practice</b><span>10 questions from every unit that has questions</span></button></div>
+        <button type="button" class="qz-card" data-zmixed><b>Mixed practice</b><span>10 questions from ${on.length === quizNames.size ? 'every unit that has questions' : 'the topics you chose'}</span></button></div>
       <h2 class="qb-h2">Quizzes</h2>
       <div class="qz-ready">${ready.map((q) => `<button type="button" class="qz-card ${q.kind}" data-quiz="${q.id}"><small>${q.kind === 'unit' ? 'Whole unit' : 'Short quiz'}</small><b>${esc(q.title)}</b><span>${q.n} questions</span></button>`).join('')}</div>
-      <details class="qz-make"${z.open ? ' open' : ''}><summary><b>Make your own quiz</b><span>Pick topics and how many questions.</span>${uiIcon('chevron-down')}</summary>
-        ${[...new Set(topics.map((t) => t.unit))].map((u) => `<fieldset><legend>${esc(unitLabel(official.find((x) => x.n === u)))}</legend><button type="button" class="qz-all" data-zunit="${u}">${topics.filter((t) => t.unit === u).every((t) => on.includes(t.id)) ? 'Clear all' : 'Pick all'}</button>
-          ${topics.filter((t) => t.unit === u).map((t) => `<label class="qz-t"><input type="checkbox" data-ztopic="${t.id}" ${on.includes(t.id) ? 'checked' : ''}><span><b>${t.id}</b> ${esc(t.name)}</span></label>`).join('')}</fieldset>`).join('')}
+      <details class="qz-make"${z.open ? ' open' : ''}><summary><b>Make your own quiz</b><span>On the topics you chose above.</span>${uiIcon('chevron-down')}</summary>
         ${seg('How many', 'zn', QUIZ_SIZES.map((n) => [n, n]), z.n)}
         ${seg('Which questions', 'zmode', [['new', 'All new'], ['weak', 'My weak points']], z.mode)}
-        <div class="qz-go"><button type="button" class="go green" data-zgo ${on.length ? '' : 'disabled'}>Start quiz</button><span role="status">${on.length ? `${z.n} questions on ${on.length} ${on.length === 1 ? 'topic' : 'topics'}` : 'Pick at least one topic'}</span></div>
+        <div class="qz-go"><button type="button" class="go green" data-zgo ${on.length ? '' : 'disabled'}>Start quiz</button><span role="status">${on.length ? `${z.n} questions on ${on.length} ${on.length === 1 ? 'topic' : 'topics'}` : 'Put at least one topic back first'}</span></div>
       </details></section>`;
   }
   function redrawQuiz(focus) {
@@ -252,6 +277,13 @@ export function apCourseView(main, { course: cid }) {
     el.outerHTML = quizPanel();
     if (focus) $(focus, root)?.focus({ preventScroll: true });
   }
+  function redrawTopics(focus) {
+    const el = $('.tp', root);
+    if (!el) return;
+    el.outerHTML = topicsPanel();
+    redrawQuiz();
+    $(focus, root)?.focus({ preventScroll: true });
+  }
   function startReady(id, again = false) {
     const z = readyQuiz(cid, id, { again });
     if (!z) return false;
@@ -259,19 +291,19 @@ export function apCourseView(main, { course: cid }) {
     return true;
   }
   function startOwn() {
-    const z = st.quiz, d = store.data(), { qs, weak } = makeQuiz(cid, { topics: z.topics, n: z.n, mode: z.mode, done: apData(), open: openMistakes(d) });
+    const z = st.quiz, d = store.data(), { qs, weak } = makeQuiz(cid, { topics: quizOn(), n: z.n, mode: z.mode, done: apData(), open: openMistakes(d) });
     if (!qs.length) return toast(z.mode === 'weak' ? 'No weak points in these topics yet. Try All new first.' : 'No questions here yet.');
     begin(qs, z.mode === 'weak' ? `Your weak points (${weak} ${weak === 1 ? 'skill' : 'skills'})` : 'Your quiz', startOwn);
   }
-  const weakSet = () => makeQuiz(cid, { topics: quizTopics(cid).map((t) => t.id), n: 10, mode: 'weak', done: apData(), open: openMistakes(store.data()) });
+  const weakSet = () => makeQuiz(cid, { topics: quizOn(), n: 10, mode: 'weak', done: apData(), open: openMistakes(store.data()) });
   function startWeak() {
     const { qs } = weakSet();
     if (!qs.length) return toast('No weak points yet. Do a lesson or a quiz first.');
     begin(qs, 'My weak points', startWeak);
   }
   function startMixed(unit) {
-    const qs = mixedQuiz(cid, unit, 10, { done: apData() });
-    if (!qs.length) return false;
+    const qs = mixedQuiz(cid, unit, 10, { done: apData(), skip: left() });
+    if (!qs.length) { toast(NONE_ON); return false; }
     begin(qs, unit > 1 ? `Mixed practice, Units 1 to ${unit}` : unit ? 'Mixed practice, Unit 1' : 'Mixed practice', () => startMixed(unit));
     return true;
   }
@@ -296,12 +328,15 @@ export function apCourseView(main, { course: cid }) {
   // redo: what "Another set" does for a quiz. Without it, the button draws again from the same pool.
   function begin(qs, title, redo = null) {
     st.redo = redo; st.quiz.open = false;
-    st.session = { title, qs: qs.map((q) => ({ ...q })), i: 0, picked: null, right: 0, log: [] };
+    st.session = { title, qs: qs.map((q) => ({ ...q })), i: 0, picked: null, right: 0, log: [], skipped: [] };
     st.look = lookOnByDefault(); setLook(st.look ? lookStyle('AP') : null);
     drawQ();
   }
 
-  function start(pool, title) {
+  // named: the student tapped this one topic, so it runs even if it's left out of mixed practice.
+  function start(all, title, named = false) {
+    const pool = named ? all : included(all);
+    if (!pool.length && all.length) return toast(NONE_ON);
     const qs = pickAP(pool, st.count, st.mode);
     if (!qs.length) return toast(st.mode === 'missed' ? 'Nothing missed here yet.' : st.mode === 'new' ? "You've done every question here. Try New first." : 'No questions here yet.');
     begin(qs, title);
@@ -352,7 +387,7 @@ export function apCourseView(main, { course: cid }) {
         <div class="qp-foot">
           <button type="button" class="go line" id="apBack2">Leave</button>
           <span class="qp-nav" aria-hidden="true">Question ${s.i + 1} of ${s.qs.length}</span>
-          <button type="button" class="go${shown ? ' green' : ''}" id="apNext" ${shown ? '' : 'disabled'}>${s.i + 1 < s.qs.length ? 'Next question' : 'See results'}</button>
+          ${shown ? `<button type="button" class="go green" id="apNext">${s.i + 1 < s.qs.length ? 'Next question' : 'See results'}</button>` : '<button type="button" class="go line" id="apSkip">Skip</button>'}
         </div>
       </div>`;
     if (shown) $('#apNext', root)?.focus();
@@ -380,25 +415,33 @@ export function apCourseView(main, { course: cid }) {
     drawQ();
   }
 
+  // A skipped question isn't scored or saved. After a first miss, the miss already counted, so it isn't listed as skipped.
+  function skip() {
+    const s = st.session;
+    if (s.firstWrong == null) s.skipped.push(s.qs[s.i]);
+    next();
+    $('#apSkip', root)?.focus();
+  }
+
   function next() {
     const s = st.session;
     s.i++; s.picked = null; s.firstWrong = null; s.hint = false; s.peek = null;
     if (s.i < s.qs.length) return drawQ();
     setLook(null);
     const missed = s.log.filter((x) => !x.ok);
-    const pctRight = Math.round((100 * s.right) / s.qs.length);
+    const tried = s.qs.length - s.skipped.length, pctRight = tried ? Math.round((100 * s.right) / tried) : 0, nSkip = s.skipped.length;
     host().innerHTML = `
       <nav class="sr-crumb" aria-label="Breadcrumb"><a href="#/ap">AP</a><span aria-hidden="true">/</span><button type="button" class="qp-crumb" id="apBack">${esc(course.title)}</button><span aria-hidden="true">/</span><span aria-current="page">Results</span></nav>
       <div class="sr-top">
         <div class="sr-main">
           <span class="sr-k">${esc(s.title)}</span>
-          <h1 class="sr-h1">${s.right} of ${s.qs.length} correct</h1>
-          <p class="sf-lead">${pctRight >= 80 ? '<b>Strong set.</b> ' : ''}${missed.length ? `Your ${missed.length} miss${missed.length === 1 ? ' is' : 'es are'} below, with every choice explained.` : 'No misses. <b>Nice work.</b>'}</p>
-          <div class="sr-strip" aria-label="Each question, right or wrong">${s.log.filter((x, k, a) => a.findIndex((y) => y.q.id === x.q.id) === k).map((x, k) => `<span class="${s.log.some((y) => y.q.id === x.q.id && !y.ok) ? 'no' : 'ok'}">${k + 1}</span>`).join('')}</div>
+          <h1 class="sr-h1">${tried ? `${s.right} of ${tried} correct` : 'You skipped them all'}</h1>
+          <p class="sf-lead">${!tried ? 'Nothing was scored.' : pctRight >= 80 ? '<b>Strong set.</b> ' : ''}${missed.length ? `Your ${missed.length} miss${missed.length === 1 ? ' is' : 'es are'} below, with every choice explained.` : tried ? 'No misses. <b>Nice work.</b>' : ''}${nSkip && tried ? ` You skipped ${nSkip}, so ${nSkip === 1 ? 'it doesn’t' : 'they don’t'} count.` : ''}</p>
+          <div class="sr-strip" aria-label="Each question: right, wrong or skipped">${s.qs.map((q, k) => `<span class="${s.skipped.includes(q) ? 'skip' : s.log.some((y) => y.q === q && !y.ok) ? 'no' : 'ok'}">${k + 1}</span>`).join('')}</div>
         </div>
-        <div class="sr-score"><span class="sr-k">Accuracy</span><b class="sr-big">${pctRight}%</b><p>A miss on the first try counts as a miss, even if you got it on the second.</p></div>
+        <div class="sr-score"><span class="sr-k">Accuracy</span><b class="sr-big">${tried ? `${pctRight}%` : '–'}</b><p>A miss on the first try counts as a miss, even if you got it on the second.</p></div>
       </div>
-      <div class="sr-ctas"><button type="button" class="go green lg" id="apAgain">Another set</button><button type="button" class="go lg" id="apBack3">Back to units</button></div>
+      <div class="sr-ctas">${nSkip ? `<button type="button" class="go lg" id="apSkipped">Do the ${nSkip === 1 ? 'one' : nSkip} I skipped</button>` : ''}<button type="button" class="go green lg" id="apAgain">Another set</button><button type="button" class="go lg" id="apBack3">Back to units</button></div>
       ${weakPointsHTML(s.log.map(({ q, a, ok }) => ({ skill: q.extra?.skill, first: ok, template: q.extra?.template, mistakes: [mistakeAt(q, a)].filter(Boolean) })), (ts) => (hasQuizzes(cid) ? `<button type="button" class="go green" data-fix="${esc(ts.join(','))}">Practice what you missed</button><small>5 new questions on ${ts.length === 1 ? 'that skill' : 'those skills'}.</small>` : ''))}
       ${missed.length ? `<h2 class="qb-h2 ap-rev-h">What you missed</h2><div class="sr-list">${missed.map(({ q, a }) => `<details class="sr-item ap-miss"><summary class="sr-row"><span class="dot no"></span><span class="s">${esc(q.extra?.skill || q.concept || q.unit)}<small>${esc(q.unit)}</small></span><span class="why">See why</span>${uiIcon('chevron-down')}</summary>
         <div class="sr-body">${stemFigureHTML(q)}<div class="qp-stem">${rich(q.stem)}</div>${tappableChoicesHTML(q, a, rich)}
@@ -419,7 +462,7 @@ export function apCourseView(main, { course: cid }) {
       s.qs.splice(s.i + 1, 0, rq);
       return next();
     }
-    const z = e.target.closest('[data-quiz],[data-zunit],[data-zn],[data-zmode],[data-zgo],[data-fix],[data-zweak],[data-zmixed]');
+    const z = e.target.closest('[data-quiz],[data-zn],[data-zmode],[data-zgo],[data-fix],[data-zweak],[data-zmixed]');
     if (z) {
       const k = st.quiz;
       if (z.dataset.quiz) return void startReady(z.dataset.quiz);
@@ -430,17 +473,22 @@ export function apCourseView(main, { course: cid }) {
       k.open = true;
       if (z.dataset.zn) { k.n = +z.dataset.zn; return redrawQuiz(`[data-zn="${k.n}"]`); }
       if (z.dataset.zmode) { k.mode = z.dataset.zmode; return redrawQuiz(`[data-zmode="${k.mode}"]`); }
-      const ids = quizTopics(cid).filter((t) => t.unit === +z.dataset.zunit).map((t) => t.id), all = ids.every((t) => k.topics.includes(t));
-      k.topics = all ? k.topics.filter((t) => !ids.includes(t)) : [...new Set([...k.topics, ...ids])];
-      return redrawQuiz(`[data-zunit="${z.dataset.zunit}"]`);
+    }
+    const tp = e.target.closest('[data-tpunit],[data-tpall]');
+    if (tp) {
+      st.topicsOpen = true;
+      const off = left(), ids = tp.dataset.tpunit && topicList()[+tp.dataset.tpunit].topics.map((t) => t.key);
+      setLeft(!ids ? [] : ids.some((k) => !off.includes(k)) ? [...new Set([...off, ...ids])] : off.filter((k) => !ids.includes(k)));
+      return redrawTopics(ids ? `[data-tpunit="${tp.dataset.tpunit}"]` : '.tp summary');
     }
     const mk = e.target.closest('[data-mistake]');
     if (mk) { const qs = practiceFor(mk.dataset.mistake, 5); if (!qs.length) return toast('No practice for this one yet.'); st.lastPool = null; return begin(qs, `Practice: ${mistakeName(mk.dataset.mistake)}`); }
     const pk = e.target.closest('[data-apeek]');
     if (pk) { const i = +pk.dataset.apeek; st.session.peek = st.session.peek === i ? null : i; return drawQ(); }
-    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack,#apBack2,#apBack3');
+    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apSkip,#apSkipped,#apQuit,#apAgain,#apBack,#apBack2,#apBack3');
     if (!t) return;
     const units = host()?._units || [];
+    if (t.dataset.quick || t.dataset.start) st.lastNamed = false;
     if (t.dataset.quick) {
       const k = t.dataset.quick, done = apData();
       const pool = k === 'hard' ? st.qs.filter((q) => q.difficulty === 3) : k === 'miss' ? st.qs.filter((q) => done[q.id] && !done[q.id].c) : st.qs;
@@ -461,19 +509,22 @@ export function apCourseView(main, { course: cid }) {
       const [ui, c] = [t.dataset.concept.slice(0, t.dataset.concept.indexOf('|')), t.dataset.concept.slice(t.dataset.concept.indexOf('|') + 1)];
       const u = units[+ui];
       st.lastPool = st.qs.filter((q) => groupOf(q) === u && topic(q) === c); st.lastTitle = c;
-      return start(st.lastPool, c);
+      st.lastNamed = true;
+      return start(st.lastPool, c, true);
     }
     if (t.dataset.pick) return pick(+t.dataset.pick);
     if (t.id === 'apNext') return next();
-    if (t.id === 'apAgain') return st.redo ? void st.redo() : st.lastPool ? start(st.lastPool, st.lastTitle) : drawIndex();
+    if (t.id === 'apSkip') return skip();
+    if (t.id === 'apSkipped') return begin(st.session.skipped, 'Questions you skipped', st.redo);
+    if (t.id === 'apAgain') return st.redo ? void st.redo() : st.lastPool ? start(st.lastPool, st.lastTitle, st.lastNamed) : drawIndex();
     if (['apQuit', 'apBack', 'apBack2', 'apBack3'].includes(t.id)) { st.session = null; return drawIndex(); }
   });
   root.addEventListener('change', (e) => {
-    const id = e.target.dataset?.ztopic;
-    if (!id) return;
-    const k = st.quiz; k.open = true;
-    k.topics = e.target.checked ? [...k.topics, id] : k.topics.filter((x) => x !== id);
-    redrawQuiz(`[data-ztopic="${id}"]`);
+    const key = e.target.dataset?.tp;
+    if (key == null) return;
+    st.topicsOpen = true;
+    setLeft(e.target.checked ? left().filter((x) => x !== key) : [...left(), key]);
+    redrawTopics(`[data-tp="${CSS.escape(key)}"]`);
   });
   const onKey = (e) => {
     if (!st.session || e.target.matches('input,textarea') || e.metaKey || e.ctrlKey) return;

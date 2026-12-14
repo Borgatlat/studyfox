@@ -80,3 +80,29 @@
 .hd-box.on { border: 0; background: #1f6b47; color: #fff; display: flex; align-items: center; justify-content: center; } .hd-task.done b { color: var(--gray); }
 .hd-sec-links button { font: inherit; font-weight: 600; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--green); cursor: pointer; }
 @media (max-width: 560px) { .pln-days button { font-size: 13px; } .pln-stat { padding: 22px; } }
+
+/* Finals plan (js/views/finals.js) */
+.fin-list, .fin-days, .fin-days ul { list-style: none; margin: 0; padding: 0; }
+.fin-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.fin-list > li { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.fin-li { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; } .fin-li b { font-size: 18px; font-weight: 650; } .fin-li > span { display: block; margin-top: 2px; font-size: 14px; color: var(--gray); }
+.fin-li p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; } .fin-li p.o-hard, .fin-li p.o-out { font-weight: 600; } .fin-li p.o-out { color: var(--red); }
+.fin-lb { display: flex; gap: 20px; }
+.fin-link { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0; border: 0; background: none; color: var(--green); cursor: pointer; text-align: left; } .fin-link:hover { text-decoration: underline; } .fin-link.bad { color: var(--red); }
+.fin-form { margin-top: clamp(28px, 3vw, 40px); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line-2); border-radius: 24px; background: var(--card); max-width: 860px; box-sizing: border-box; }
+.fin-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 16px; }
+.fin-f { display: flex; flex-direction: column; gap: 6px; min-width: 0; grid-column: span 2; font-size: 15px; font-weight: 600; } .fin-f.f-name, .fin-f.f-date { grid-column: span 3; } .fin-f em { font-style: normal; font-weight: 400; color: var(--gray); }
+.fin-f input, .fin-f textarea { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; } .fin-f textarea { line-height: 1.5; resize: vertical; }
+.fin-f input[aria-invalid="true"] { border-color: var(--red); } .fin-f small { min-height: 18px; font-size: 13px; font-weight: 400; color: var(--gray); } .fin-f small.bad { color: var(--red); }
+.fin-need { margin: 10px 0 20px; padding-left: 14px; border-left: 3px solid var(--green); font-size: 17px; line-height: 1.45; font-weight: 600; } .fin-fill { margin: 4px 0 0; }
+.fin-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; } .fin-btns > span { font-size: 15px; color: var(--gray); } .fin-btns button:disabled { opacity: .5; cursor: default; }
+.fin-time { margin-top: 18px; display: grid; gap: 24px; } .fin-time h3 { margin: 0; }
+.fin-by { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; max-width: 560px; } .fin-by .pln-o { border-radius: 18px; padding: 14px 18px; text-align: left; display: flex; flex-direction: column; gap: 4px; } .fin-by b { font-size: 16px; } .fin-by span { font-size: 14px; line-height: 1.4; color: var(--gray); }
+.fin-sum { margin-left: 8px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--gray); } .fin-tip { margin: 16px 0 0; font-size: 16px; line-height: 1.5; max-width: 720px; }
+.fin-days { margin-top: 18px; max-width: 860px; } .fin-day { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.fin-day > :not(h3) { grid-column: 2; } .fin-day h3 { grid-row: span 3; font-size: 17px; } .fin-day h3 span { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--gray); } .fin-day.today h3 { color: var(--green); }
+.fin-exam { margin: 0; min-height: 28px; display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.fin-s { display: flex; gap: 8px; } .fin-s + .fin-s { margin-top: 16px; } .fin-s > div { min-width: 0; overflow-wrap: anywhere; } .fin-s b { font-size: 16px; } .fin-k { margin-left: 8px; white-space: nowrap; font-size: 14px; color: var(--gray); } .fin-s p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); } .fin-s a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 600; color: var(--green); }
+.fin-s.done b, .fin-s.done p { color: var(--gray); } .fin-s.done p { text-decoration: line-through; }
+.fin-foot { margin-top: 32px; } .fin-foot a, .pln-fin a { font-weight: 600; color: var(--green); }
+@media (max-width: 620px) { .fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fin-f, .fin-f.f-name, .fin-f.f-date { grid-column: span 2; } .fin-f.f-grade, .fin-f.f-goal { grid-column: span 1; } .fin-f.f-weight { grid-column: span 2; order: 1; } .fin-day { grid-template-columns: minmax(0, 1fr); gap: 10px; } .fin-day > :not(h3) { grid-column: 1; } .fin-day h3 span { display: inline; margin-left: 8px; } }

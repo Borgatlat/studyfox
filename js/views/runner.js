@@ -167,7 +167,7 @@ export function runnerView(root) {
       <div class="qp-foot">
         <button type="button" class="go line" data-act="back" ${run.qi > 0 ? '' : 'disabled'}>Back</button>
         <button type="button" class="qp-nav" data-act="nav" aria-expanded="${ui.navOpen}">Question ${run.qi + 1} of ${n} ${uiIcon('chevron-up')}</button>
-        <button type="button" class="go${run.qi === n - 1 ? ' green' : ''}" data-act="next">${run.qi === n - 1 ? 'Finish' : 'Next'}</button>
+        <button type="button" class="go${run.qi === n - 1 ? ' green' : ''}" data-act="next">${run.qi === n - 1 ? 'Finish' : run.feedback && !answered ? 'Skip' : 'Next'}</button>
         ${ui.navOpen ? navPopup(m) : ''}
       </div>
     </div>`;
@@ -178,7 +178,7 @@ export function runnerView(root) {
         if (v !== spr.value) spr.value = v;
         m.answers[run.qi] = v;
         $('#sprPrev', tr).textContent = v && !isNaN(parseSpr(v)) ? v : '—';
-        const cb = $('[data-act="check"]', tr); if (cb) cb.disabled = !v;
+        const cb = $('[data-act="check"]', tr); if (cb) cb.disabled = !v; const nb = $('.qp-foot [data-act="next"]', tr); if (nb && /^(Skip|Next)$/.test(nb.textContent)) nb.textContent = run.feedback && !v ? 'Skip' : 'Next';
         persist();
       });
       if (!checked) spr.focus();

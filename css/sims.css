@@ -208,3 +208,9 @@ body.look-digital .fq textarea, body.look-act .fq textarea { border: 1px solid #
 .qz-t > span { display: flex; } .qz-t b { flex: none; } .qz-make summary { padding: 12px 0; }
 @media (max-width: 560px) { .qz-make summary { flex-wrap: wrap; position: relative; padding-right: 32px; } .qz-make summary span { flex: 1 0 100%; } .qz-make summary > :last-child { position: absolute; right: 0; top: 50%; margin-top: -8px; } .qz-card span { margin-top: 0; } }
 .sim-sl-t b { white-space: nowrap; }
+
+/* Choose your topics (js/views/ap.js) */
+.tp { margin-top: 28px; } .tp-n { margin: 0; padding: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.tp-all { font: inherit; font-weight: 600; min-height: 40px; padding: 0; border: 0; background: none; color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.tp-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 24px; } .tp .qz-t { padding: 7px 0; box-sizing: border-box; font-weight: 400; } .tp .qz-t b { min-width: 2.6em; font-weight: 600; }
+.sr-strip span.skip { border: 1px dashed var(--gray-3); color: var(--gray); }

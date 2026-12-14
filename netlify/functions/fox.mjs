@@ -15,6 +15,7 @@ import { SIMS } from '../../js/ui/sims/index.js';
 import { recompute } from '../lib/calc.mjs';
 import { take } from '../lib/limits.mjs';
 import { askJSON } from '../lib/openai.mjs';
+import { FINALS_SCHEMA, cleanFinals, finalsInput } from '../lib/finals.mjs';
 
 export const config = { path: '/api/fox' };
 
@@ -109,8 +110,9 @@ export async function handle(req, ctx, deps = {}) {
   if (!process.env.OPENAI_API_KEY) return json(503, { error: 'The tutor isn’t set up yet.' });
   let body;
   try { body = await req.json(); } catch { return json(400, { error: 'Bad request.' }); }
+  const finals = body?.finals ? finalsInput(body.finals) : null; // a finals plan counts as one question
   const msgs = Array.isArray(body?.messages) ? body.messages.slice(-16) : [];
-  if (!msgs.length || msgs[msgs.length - 1]?.role !== 'user') return json(400, { error: 'Ask a question.' });
+  if (!finals && (!msgs.length || msgs[msgs.length - 1]?.role !== 'user')) return json(400, { error: 'Ask a question.' });
 
   // Count the question before spending anything. If counting doesn't work, say no: better than an unlimited bill.
   const day = new Date().toISOString().slice(0, 10), ip = ctx?.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
@@ -129,6 +131,14 @@ export async function handle(req, ctx, deps = {}) {
   }
   const left = DAILY() - use.used.browser;
   const giveBack = async (message) => { await use.refund(); return json(502, { error: `${message} That question wasn’t counted.`, left: left + 1 }); };
+
+  if (finals) {
+    try {
+      const ans = await ask(deps.fetch || fetch, finals.input, 'finals_plan', FINALS_SCHEMA, 8000, Date.now() + 50000);
+      const out = ans.refusal ? { items: {} } : cleanFinals(ans, finals.n);
+      return Object.keys(out.items).length ? json(200, { ...out, left }) : giveBack('Your fox couldn’t write this plan.');
+    } catch (e) { console.error('finals', e.message); return giveBack('Your fox had a problem. Try again in a minute.'); }
+  }
 
   const c = body.context || {};
   const list = (x) => (Array.isArray(x) ? x : []);

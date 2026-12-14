@@ -393,7 +393,7 @@ function runSession(root, cfg, blocks, friend) {
         return `<button type="button" role="radio" aria-checked="${st.pick === k}" class="${cls}" data-ans="${k}" ${answered ? 'disabled' : ''}><span class="l">${'ABCDE'[k]}</span><span>${show(c)}</span></button>`;
       }).join('')}</div>
       ${answered ? `<div class="fcs-fb" role="status">${sfIcon(ok ? 'correct' : 'incorrect', 24)}<span><b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : 'Not quite.'}</b> ${!ok && q.choiceExpl?.[st.pick] ? `${show(q.choiceExpl[st.pick])} ` : ''}${show(q.expl || '')}</span></div>
-        <div class="fcs-btns"><button type="button" class="go" id="next">Next</button></div>` : ''}
+        <div class="fcs-btns"><button type="button" class="go" id="next">Next</button></div>` : '<div class="fcs-btns"><button type="button" class="go line" id="skipQ">Skip</button></div>'}
     </div>`;
   }
   function cardHTML(c) {
@@ -499,7 +499,7 @@ function runSession(root, cfg, blocks, friend) {
       store.save();
       return draw();
     }
-    if (b.id === 'next' || b.id === 'lessonNext') return advance();
+    if (b.id === 'next' || b.id === 'lessonNext' || (b.id === 'skipQ' && st.pick === null)) return advance(); // skipped questions aren't scored
     if (b.id === 'flip') { st.flipped = !st.flipped; return draw(); }
     if (b.dataset.know != null && cur.kind === 'card') {
       const d = store.data(), s = [...d.sets, ...BUILTIN_DECKS].find((x) => x.id === cur.set), ok = b.dataset.know === '1';

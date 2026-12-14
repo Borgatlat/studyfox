@@ -81,3 +81,7 @@ that worked were built, and it keeps the content current without retraining.
 - Proposal, needs your OK: count by StudyFox account instead of browser. It means checking the student's Supabase sign-in on
   the server. It's the only limit clearing the browser can't reset.
 - Old daily counters (scrambled, no names) aren't deleted yet.
+
+## Finals plans
+
+On `#/finals`, "My fox (AI)" sends `{ finals: { classes, sessions } }` to the same `/api/fox` (`netlify/lib/finals.mjs`). `js/finals.js` has already worked out the days, minutes and the score needed; the AI only writes what to do in each session. Grades are never sent. A plan counts as one question, and one that fails isn't counted. If the fox can't answer, the page keeps StudyFox's own plan and says so.

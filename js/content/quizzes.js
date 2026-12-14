@@ -94,9 +94,10 @@ export function makeQuiz(cid, { topics, n = 10, mode = 'new', done = {}, open = 
   return { qs, weak: 0 };
 }
 
-/** "Mixed practice": n questions from every topic up to and including a unit (all units when it is not given). */
-export function mixedQuiz(cid, unit, n = 10, opts = {}) {
-  return makeQuiz(cid, { ...opts, n, topics: quizTopics(cid).filter((t) => !unit || t.unit <= unit).map((t) => t.id) }).qs;
+/** "Mixed practice": n questions from every topic up to and including a unit (all units when it is not given),
+ *  without the topics in skip. */
+export function mixedQuiz(cid, unit, n = 10, { skip = [], ...opts } = {}) {
+  return makeQuiz(cid, { ...opts, n, topics: quizTopics(cid).filter((t) => (!unit || t.unit <= unit) && !skip.includes(t.id)).map((t) => t.id) }).qs;
 }
 
 /** New questions on the given skills (template ids), for "Practice what you missed". Unknown ids are ignored. */

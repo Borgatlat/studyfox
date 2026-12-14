@@ -14,6 +14,7 @@ import { myCourses } from '../next-lesson.js';
 import { lastDays } from '../days.js';
 import { currentPlan } from '../plan-data.js';
 import { movedHTML } from './plan.js';
+import { finalsToday } from './finals.js';
 import { canFocus, focusToday, startTask } from '../plan-start.js';
 import { level, percent, weakSkills } from '../skills.js';
 import { newsWidget } from './news.js';
@@ -89,6 +90,7 @@ export function dashboardView(root) {
   tasks.push({ title: `${focus} practice test, one module`, tag: `${focus} practice`, t: 'test', min: 32, href: '#/exams' });
   if (!lc) tasks.unshift({ title: 'Pick a course and do lesson 1', tag: 'Courses', t: 'course', min: 10, href: '#/learn' });
   // With a study plan, today's list is the plan's. On a rest day (or after the test) it's the usual suggestions.
+  const fin = finalsToday();
   const plan = currentPlan(), planned = plan && !plan.over && plan.tasks.length ? plan.tasks : null;
   const KIND = { lesson: ['Lesson', 'course'], cards: ['Flashcards', 'deck'], review: ['Review', 'test'], mock: ['Mini mock', 'test'], check: ['Quick check', 'test'], practice: ['Practice', 'test'] };
   const todayList = planned ? planned.map((t) => ({ title: esc(t.title), tag: KIND[t.kind][0], t: KIND[t.kind][1], min: t.min, plan: t.id, done: t.done })) : tasks.slice(0, 5);
@@ -157,6 +159,7 @@ export function dashboardView(root) {
     <section class="hd-sec">
       <div class="hd-sec-h"><h2>Today <span>${planned ? `${todayList.filter((t) => t.done).length} of ${todayList.length} done, about ${todayMin} minutes in all` : plan && !plan.over ? 'Rest day in your plan. If you feel like it:' : `${todayList.length} things, about ${todayMin} minutes`}</span></h2><span class="hd-sec-links"><a href="#/plan">${sfIcon('plan', 24)} ${plan ? 'Your plan' : 'Make a study plan'} ›</a>${planned && canFocus(planned).length ? '<button type="button" id="planFocus">Do today as a focus session ›</button>' : ''}<a href="#/ask">${sfIcon('tutor', 24)} Ask your fox ›</a><a href="#/focus">${sfIcon('focus', 24)} Focus session ›</a><a href="#/practice">Build your own set ›</a></span></div>
       ${planned ? movedHTML(plan.moved, plan.plan.mins) : ''}
+      ${fin.length ? `<div class="hd-note"><span>${sfIcon('calendar', 24)} ${fin.every((x) => x.done) ? '<b>Finals:</b> done for today.' : `<b>Finals:</b> ${fin.filter((x) => !x.done).map((x) => `${esc(x.name)}, ${x.min} min`).join(' · ')}`}</span><a class="go sm" href="#/finals">Open my finals plan</a></div>` : ''}
       <div class="hd-list">${todayList.map(taskRow).join('')}</div>
     </section>
 

@@ -46,6 +46,21 @@ export async function askFox(messages, context = {}) {
   return data;
 }
 
+/**
+ * The fox writes what to do in each session of a finals plan (netlify/lib/finals.mjs). Dates and minutes stay StudyFox's.
+ * plan: { classes: [{ name, date, level, topics }], sessions: [{ name, date, min, kind, topics }] }, never grades.
+ * Resolves to { items: { sessionNumber: text }, tip, left } or throws Error(message for the student).
+ */
+export async function askFoxFinals(finals) {
+  let r;
+  try { r = await fetch('/api/fox', { method: 'POST', headers: { 'content-type': 'application/json', 'x-fox-id': foxId() }, body: JSON.stringify({ finals }) }); } catch { throw new Error('Couldn’t reach your fox. Check your connection.'); }
+  if ([404, 405, 501].includes(r.status)) throw new Error('Your fox isn’t switched on here.');
+  const data = await r.json().catch(() => ({}));
+  if (data.left != null) setLeft(data.left);
+  if (!r.ok || !data.items) throw new Error(data.error || 'Your fox had a problem.');
+  return data;
+}
+
 // ---------- Chats on this device ----------
 export function chats() { try { return JSON.parse(localStorage.getItem(CHATS) || '[]'); } catch { return []; } }
 export function saveChat(chat) {
