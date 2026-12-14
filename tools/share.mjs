@@ -30,11 +30,20 @@ swap('js/config.js', [[/SUPABASE_URL = '[^']*'/, "SUPABASE_URL = ''"], [/SUPABAS
 swap('js/fox/api.js', [[/_Sample answer:[^']*_/, '_Sample answer: your fox isn’t switched on in this test version._']]);
 swap('js/views/mock-exam.js', [['shown on localhost', 'shown in this test version'], ['nothing was sent from localhost', 'nothing was sent']]);
 swap('js/views/mock.js', [['Sample on localhost.', 'Sample in this test version.']]);
-const NOTICE = '<p style="margin:0;padding:8px 16px;background:#111613;color:#fff;font:500 14px/1.45 system-ui,sans-serif;text-align:center">Test version. Your progress stays in this browser, and the student numbers are samples. If you sign up, use a made-up email and password.</p>';
+const NOTICE = '<p style="margin:0;padding:8px 16px;background:#111613;color:#fff;font:500 14px/1.45 system-ui,sans-serif;text-align:center">Test version. Your progress stays in this browser, and the student numbers are samples. No account needed.</p>';
 swap('index.html', [[/<head>/, '<head>\n  <meta name="robots" content="noindex">'], [/(<body[^>]*>)/, `$1\n  ${NOTICE}`]]);
 swap('js/app.js', [['document.body.innerHTML = `<header', `document.body.innerHTML = \`${NOTICE}<header`]]); // the app redraws the page
 // Google, Apple and Microsoft sign-in need the real accounts, so the copy only has email.
 swap('js/views/account.js', [[/<div class="au-sso">\$\{PROVIDERS[^\n]*\n\s*<div class="au-or">[^\n]*\n/, '<div style="height:20px"></div>\n'], ['It saves your progress, your streak and your review set. Free, no ads.', 'This is a test version: use a made-up email and password. It stays in this browser.']]);
+
+// No accounts in this copy: every page opens right away, and progress is kept in the browser as a guest.
+swap('js/app.js', [['if (!store.user() && !PUBLIC.includes(path)) {', "if (['/login', '/signup', '/welcome'].includes(path)) { location.replace('#/dashboard'); return; }\n  if (false) {"]]);
+swap('js/ui/shell.js', [['<a class="sfh-login" href="#/login">Log in</a>', '<a class="sfh-login" href="#/finals">Finals</a>'], ["goBtn('Sign up free', { href: '#/signup' })", "goBtn('My home', { href: '#/dashboard' })"], ['<a href="#/login">Log in</a>', '<a href="#/dashboard">My home</a><a href="#/finals">Finals study planner</a><a href="#/practice-test">Practice tests</a><a href="#/progress">Your progress</a><a href="#/settings">Settings</a>']]);
+swap('js/views/home.js', [['<a href="#/signup" class="sf-join', '<a href="#/dashboard" class="sf-join'], [/signedIn \? '#\/practice' : '#\/signup'/g, "'#/practice'"], ['Free account. Sign up with <b class="sf-b">Google, Apple, or Microsoft</b>.', 'Free. <b class="sf-b">No account needed.</b>'],
+  [/\['Do I need an account\?', '[^\n]*'\],/, "['Do I need an account?', 'No. Everything in this test version opens right away.'],"], [/\['Where is my data stored\?', '[^\n]*'\],/, "['Where is my data stored?', 'Only in this browser. If you clear your browser or switch devices, your progress starts over.'],"], ['Sign up to keep this and track every skill.', 'Keep practicing to track every skill.']]);
+swap('js/views/qotd-card.js', [[/'<a class="btn primary" href="#\/login">Sign in to play<\/a>[^\n]*?<\/p>'/, "'<a class=\"btn primary\" href=\"#/practice\">Practice questions</a><p class=\"muted small\">The daily race isn’t part of this test version.</p>'"]]);
+swap('js/views/classes.js', [['Sign in to join a class or study group.</p><a class="btn primary" href="#/login">Sign in</a>', 'Classes need a real account, so they aren’t part of this test version.</p><a class="btn primary" href="#/dashboard">My home</a>']]);
+swap('index.html', [['href="#/login">Log in', 'href="#/finals">Finals'], ['href="#/signup">Sign up free', 'href="#/dashboard">My home'], ['href="#/signup">Start practicing', 'href="#/practice">Start practicing']]);
 
 execFileSync(process.execPath, [join(ROOT, 'tools/build-web.mjs'), dir], { stdio: ['ignore', 'ignore', 'inherit'] });
 // The pages now run from build/. Only these source files are still loaded by address.
