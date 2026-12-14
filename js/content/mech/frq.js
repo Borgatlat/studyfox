@@ -9,6 +9,7 @@
 import { curve } from './figures.js';
 import { FORCE_FRQS } from './frq-forces.js';
 import { ENERGY_FRQS } from './frq-energy.js';
+import { MOMENTUM_FRQS } from './frq-momentum.js';
 const R = String.raw;
 const fig = (kind, params, alt) => ({ kind, params, alt });
 
@@ -124,5 +125,5 @@ export const MECH_FRQS = [
     ] },
 
   ...FORCE_FRQS,
-  ...ENERGY_FRQS, // Unit 2
+  ...ENERGY_FRQS, ...MOMENTUM_FRQS, // Unit 2
 ];

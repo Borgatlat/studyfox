@@ -116,7 +116,7 @@ export const MECH_COLLISIONS = {
       step(R`<b>2. Swap the velocities.</b> Equal masses trade. Now C moves left at $v$, and D moves right at $3v$.`, 'carts', pair(row('before', ['C', 60, '3v'], ['D', -24, 'v']), row('after', ['C', -24, 'v'], ['D', 60, '3v'])), 'Before and after. The two velocity arrows have changed owners'),
       step(R`<b>3. Square again.</b> Now C has $1$ share and D has $9$. The total is $10$ both times.`, 'bars', { panels: [{ title: 'before', bars: [K(0.9, 'C: 9'), K(0.1, 'D: 1')] }, { title: 'after', bars: [K(0.1, 'C: 1'), K(0.9, 'D: 9')] }] }, 'The tall bar and the short bar have changed owners'),
       step(R`<b>4. Draw it over time.</b> Before the hit, nothing changes, so both lines are flat. At the hit, they jump. After it, they are flat again. C steps <b>down</b> from $9$ to $1$. D steps <b>up</b> from $1$ to $9$.`, 'sketches', graphs(flat(9, 1), flat(1, 9)), 'Two graphs of energy against time. One steps down at the collision and the other one steps up'),
-      step(R`<b>5. Know the trap.</b> These graphs show a hit that is <b>not</b> possible here. Both at $5$ shares adds up to $10$, but then C and D would be equally fast, and the total momentum would be zero. It was not.`, 'sketches', graphs(flat(9, 5), flat(1, 5)), 'A wrong pair of graphs: both energies end at the same middle height'),
+      step(R`<b>5. Know the trap.</b> These graphs show a hit that is <b>not</b> possible here. Both at $5$ shares adds up to $10$, but then C and D would bounce apart equally fast. Their total momentum would be zero, and it was not zero before.`, 'sketches', graphs(flat(9, 5), flat(1, 5)), 'A wrong pair of graphs: both energies end at the same middle height'),
     ] },
     CHECK['mech-l12-graphs'],
 

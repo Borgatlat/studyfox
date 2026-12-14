@@ -29,7 +29,7 @@ export const MECH_MOMENTUM = {
 <p class="lb-eq">$\displaystyle \vec{p} = m\vec{v}$</p>
 <p>The letter is $p$. The unit is kg·m/s. A $6$ kg bowling ball at $2$ m/s has $12$ kg·m/s. A $0.06$ kg tennis ball at $2$ m/s has only $0.12$ kg·m/s.</p>` },
     { type: 'callout', kind: 'rule', title: 'Momentum is an arrow', html: R`<p>It points the way the object moves. On a straight line, pick one way as plus. Whatever moves the other way gets a <b>minus</b> sign. Most lost points in this unit come from a forgotten minus sign.</p>` },
-    fig('carts', { rows: [{ carts: [{ x: 84, w: 66, m: '3 kg', v: 60, vl: '+2 m/s' }, { x: 236, w: 48, m: '1 kg', v: -84, vl: '−3 m/s' }] }] }, 'A 3 kg cart that moves right at 2 m/s and a 1 kg cart that moves left at 3 m/s', 'Right is plus. The momentum is +6 and −3, so the total is +3 kg·m/s.'),
+    fig('carts', { rows: [{ carts: [{ x: 84, w: 66, m: '3 kg', v: 44, vl: '+2 m/s' }, { x: 236, w: 48, m: '1 kg', v: -66, vl: '−3 m/s' }] }] }, 'A 3 kg cart that moves right at 2 m/s and a 1 kg cart that moves left at 3 m/s', 'Right is plus. The momentum is +6 and −3, so the total is +3 kg·m/s.'),
     { type: 'text', html: R`<p><b>The center of mass.</b> Two or more things together move as if all of their mass sat at the center of mass. Its velocity is the total momentum divided by the total mass:</p>
 <p class="lb-eq">$\displaystyle \vec{v}_{cm} = \frac{m_1\vec{v}_1 + m_2\vec{v}_2}{m_1 + m_2}$</p>
 <p>For the two carts in the picture: $v_{cm} = \frac{+6 - 3}{3 + 1} = +0.75$ m/s.</p>` },

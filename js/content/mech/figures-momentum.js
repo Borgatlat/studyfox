@@ -91,7 +91,7 @@ export function momentumKinds({ label, arrow, line, dash, r1 }) {
     s += p.hit ? ball(px, by, 9) : line(px, py, px - L, py, 1.6) + ball(px - L, py, 9) + `<path d="M${px - L},${py + 12} A${L},${L} 0 0 0 ${px - 12},${by + 1}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5" opacity=".7"/>` + `<circle cx="${px}" cy="${by}" r="9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 4"/>`;
     s += line(x0, ty, edge, ty, 3) + line(x0 + 14, ty, x0 + 14, fl, 3) + line(edge - 10, ty, edge - 10, fl, 3) + line(10, fl, 310, fl, 2) + box(bx - 11, ty - 20, 20, 20);
     if (p.m && !p.hit) s += label(px - L + 16, py + 18, p.m, { size: 13, anchor: 'start' });
-    if (p.M) s += label(bx + 14, ty - 8, p.M, { size: 13, anchor: 'start' });
+    if (p.M) s += label(bx, ty - 26, p.M, { size: 13, anchor: 'start' });
     if (p.L) s += label(px - L / 2 + 3, py - 7, p.L, { size: 13, italic: true });
     if (p.h) s += tall(edge + 12, ty, fl, p.h, 1);
     if (p.out !== false) { const e = 284; s += `<path d="M${bx + 10},${ty - 8} Q${(bx + e) / 2 + 16},${ty - 8} ${e},${fl - 9}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>` + `<circle cx="${e}" cy="${fl}" r="3.5" class="qf-pos" fill="currentColor"/>` + (p.d ? span(edge, e, fl - 12, '') + label((edge + e) / 2, fl - 18, p.d, { size: 13, italic: true }) : ''); }
@@ -104,7 +104,7 @@ export function momentumKinds({ label, arrow, line, dash, r1 }) {
     let s = line(14, fl, 306, fl, 2) + box(x, fl - h, w, h) + (p.M ? label(x + w / 2, fl - h + 18, p.M, { size: 13 }) : '');
     s += dash(x, y + 6, x + w, y + 6);
     const puck = (cx, extra = '') => ball(cx, y + 6, 7, extra);
-    if (p.in !== false) s += puck(50) + arrow(62, y + 6, 108, y + 6, 'qf-net', 3) + (p.v ? label(84, y - 5, p.v, { size: 13 }) : '') + (p.m ? label(50, y - 8, p.m, { size: 13 }) : '');
+    if (p.in !== false) s += puck(50) + arrow(62, y + 6, 108, y + 6, 'qf-net', 3) + (p.v ? label(84, y - 5, p.v, { size: 13 }) : '') + (p.m ? label(50, y + 44, p.m, { size: 13 }) : '');
     if (p.u) s += puck(x + w + 22, ' stroke-dasharray="4 3"') + arrow(x + w + 33, y + 6, x + w + 62, y + 6, 'qf-pos', 3) + label(x + w + 50, y - 5, p.u, { size: 13 });
     if (p.stop) s += puck(x + w * p.stop, ' stroke-dasharray="4 3"');
     if (fixed) s += `<path d="M${x + 8},${fl - h} v-12 h${w - 16} v12" fill="none" stroke="currentColor" stroke-width="4"/>` + label(x + w / 2, fl - h - 20, p.hold || 'clamp', { size: 12, ...sym });

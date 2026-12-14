@@ -11,6 +11,7 @@ import { MISTAKES } from '../js/content/em/mistakes.js';
 import { MECH_FRQS, DROP } from '../js/content/mech/frq.js';
 import { CART, PULL } from '../js/content/mech/frq-forces.js';
 import { WELL, BAND, BAND_X2 } from '../js/content/mech/frq-energy.js';
+import { PUSH, CART_V } from '../js/content/mech/frq-momentum.js';
 import { FRQ_UNITS, loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
 import { unitOf, topicOf } from '../js/content/physics-units.js';
 import { problems } from '../tools/qcheck/checks.mjs';
@@ -317,4 +318,23 @@ test('stretchy band numbers', () => {
   near(sum((x) => 200 * x * x, 0, 0.3), 1.8, 1e-6); const m = 1.8 / (g * 0.8); near(m, 0.23, 0.003); near(Math.sqrt((m * g) / 200), 0.106, 0.002);
   let y = 0, v = 0, top = 0, at = 0; while (v >= 0) { const x = Math.max(0, y - 0.5); v += (g - (200 * x * x) / m) * 1e-6; y += v * 1e-6; if (v > top) { top = v; at = y; } } near(y, 0.8, 1e-3); near(top, 3.3, 0.015); near(at, 0.606, 0.002);
   near(m * g * 0.606, 1.364, 0.001); near((200 * 0.106 ** 3) / 3, 0.079, 0.01); has('mech-frq-cord', '= 0.23$ kg', 'v = 3.3$ m/s', '= 0.61$ m');
+});
+test('bumper numbers', () => {
+  const J = sum(PUSH, 0, 0.04); near(J, 0.8, 1e-6); near(PUSH(0.02), 30); let v = -1.2; for (let t = 5e-7; t < 0.04; t += 1e-6) v += (PUSH(t) / 0.4) * 1e-6; near(v, 0.8, 1e-3); near(CART_V(0.04), 0.8, 1e-9);
+  for (const t of [0.01, 0.02, 0.03]) near(slope(CART_V, t), PUSH(t) / 0.4, 1e-5); near(0.5 * 0.4 * 1.44, 0.288); near(0.2 * (1.44 - 0.64), 0.16); near(1 - 0.64 / 1.44, 0.56, 0.01); near(0.48 / 0.04, 12); near((0.8 + 0.48) / 0.4, 3.2);
+  has('mech-frq-bumper', '= 0.80$ N·s', '= +0.80$ m/s', '= 20$ N');
+});
+test('swing and block numbers', () => {
+  const g = 9.8; for (const [m, L, H] of [[0.1, 0.5, 0.8], [0.3, 1.2, 1.1]]) {
+    let th = Math.PI / 2, w = 0; while (th > 0) { w -= (g / L) * Math.sin(th) * 1e-6; th += w * 1e-6; } const v = -w * L; near(v, Math.sqrt(2 * g * L), 1e-3); near(g + (v * v) / L, 3 * g, 1e-3);
+    const [a, b] = bump(m, v, 3 * m, 0); near(b, Math.sqrt((g * L) / 2), 2e-3); near(a, -v / 2, 2e-3); near(b * Math.sqrt((2 * H) / g), Math.sqrt(L * H), 2e-3); near((a * a) / (2 * g), L / 4, 4e-3); assert.ok(v / 3 < b);
+  }
+  has('mech-frq-swing', '\\sqrt{LH}', '3mg$', '\\frac{L}{4}$');
+});
+test('dart numbers', () => {
+  // Step both tests forward in time with the same constant force.
+  const run = (M) => { let v = 12, V = 0, x = 0, X = 0, t = 0; const dt = 1e-7; while (v > V) { v -= (120 / 0.1) * dt; V += M ? (120 / M) * dt : 0; x += v * dt; X += V * dt; t += dt; } return { v, x, X, t }; };
+  const a = run(0), b = run(0.5); near(a.x, 0.06, 1e-3); near(a.t, 0.01, 1e-3); near(b.v, 2, 1e-3); near(b.x - b.X, 0.05, 1e-3); near(b.X, 0.0083, 5e-3); near(b.t, 0.0083, 5e-3);
+  near(0.05 * 144, 7.2); near(0.3 * 4, 1.2); near(0.25 * 4, 1); near(0.05 * 4, 0.2); near(Math.sqrt(7.2 / 0.3), 4.9, 0.001); near(7.2 / 8 * 0.5, 0.45); near(6 / 8, 0.75); near(1 / 8, 0.125); near(0.2 / 8, 0.025);
+  has('mech-frq-dart', '= 120$ N', '= 0.010$ s', '= 0.050$ m', '= 0.0083$ m');
 });
