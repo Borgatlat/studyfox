@@ -1,6 +1,7 @@
 // Key ideas and mistakes for AP Physics C: Mechanics questions, in the same shape as js/content/em/concepts.js and
 // mistakes.js, which merge them in. Ids start with m- so they never clash with the E&M ones. DOM-free.
 // Unit 2 (forces) is in concepts-forces.js, Unit 3 (energy) in concepts-energy.js.
+import { MOMENTUM_CONCEPTS, MOMENTUM_MISTAKES } from './concepts-momentum.js';
 import { FORCE_CONCEPTS, FORCE_MISTAKES } from './concepts-forces.js';
 import { ENERGY_CONCEPTS, ENERGY_MISTAKES } from './concepts-energy.js';
 export const MECH_CONCEPTS = {
@@ -42,6 +43,7 @@ export const MECH_CONCEPTS = {
     real: 'The acceleration seen by a viewer is $\\vec{a}_{object} - \\vec{a}_{viewer}$, both measured from the ground. A viewer at constant velocity changes nothing.' },
   ...FORCE_CONCEPTS,
   ...ENERGY_CONCEPTS,
+  ...MOMENTUM_CONCEPTS,
 };
 for (const c of Object.values(MECH_CONCEPTS)) c.mech = true;
 
@@ -101,4 +103,5 @@ export const MECH_MISTAKES = {
   'm-frame-none': M('Forgetting that the viewer is accelerating', 'With no sideways force, nobody sees a sideways acceleration.', 'A viewer who is speeding up or braking sees everything else accelerate the other way.', 'cabin', { a: 'a', dir: -1, path: 'inside' }),
   ...FORCE_MISTAKES,
   ...ENERGY_MISTAKES,
+  ...MOMENTUM_MISTAKES,
 };

@@ -10,6 +10,8 @@ import { MECH_CIRCULAR } from './lessons/mech-circular.js';
 import { MECH_WORK } from './lessons/mech-work.js';
 import { MECH_POTENTIAL } from './lessons/mech-potential.js';
 import { MECH_ENERGY } from './lessons/mech-energy.js';
+import { MECH_MOMENTUM } from './lessons/mech-momentum.js';
+import { MECH_COLLISIONS } from './lessons/mech-collisions.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -731,20 +733,8 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       MECH_WORK,
       MECH_POTENTIAL,
       MECH_ENERGY,
-      {
-        id: 'momentum',
-        title: 'Linear momentum and impulse',
-        mins: 7,
-        body: `
-<ul>
-  <li><b>Impulse:</b> $J = \\int F\\,dt = \\Delta p$.</li>
-  <li>Momentum is conserved when no net external force acts on the system.</li>
-  <li><b>Center of mass velocity:</b> $v_{cm} = \\frac{\\Sigma m_iv_i}{\\Sigma m_i}$. External forces alone change the center of mass motion.</li>
-  <li>Elastic collisions conserve kinetic energy; in one dimension, relative speed of approach equals relative speed of separation.</li>
-</ul>
-${worked('Example', '<p>$F(t) = 6t$ N acts from $t = 0$ to $t = 2$ s on a 3 kg object at rest. $J = \\int_0^2 6t\\,dt = 12$ N·s, so $v = 4$ m/s.</p>')}`,
-        check: { q: 'A force $F(t) = 4t$ acts from $t = 0$ to $t = 3$ s. What is the impulse?', choices: ['12 N·s', '18 N·s', '36 N·s', '4 N·s'], answer: 1, why: '$\\int_0^3 4t\\,dt = 2t^2\\big|_0^3 = 18$ N·s.' },
-      },
+      MECH_MOMENTUM,
+      MECH_COLLISIONS,
       {
         id: 'rotation',
         title: 'Rotation: torque and rotational inertia',

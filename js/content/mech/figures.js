@@ -1,9 +1,10 @@
 // Mechanics drawings for the figure kit (js/content/em/figures.js registers them). DOM-free. mechKinds gets the kit's
 // helpers as an argument instead of importing them, so the two files don't import each other in a circle.
 // Tick numbers and axis names are drawn as symbols ({ symbol: true }), so the question checker doesn't look for them
-// in the question text. `params.tall` makes a drawing taller than the usual 200. Unit 2 (forces) is in figures-forces.js, Unit 3 in figures-energy.js.
+// in the question text. `params.tall` makes a drawing taller than the usual 200. Unit 2 (forces) is in figures-forces.js, Unit 3 in figures-energy.js, Unit 4 in figures-momentum.js.
 import { forceKinds } from './figures-forces.js';
 import { energyKinds } from './figures-energy.js';
+import { momentumKinds } from './figures-momentum.js';
 
 /** n+1 points of y = f(x) from a to b, rounded, for a plot's curve. */
 export const curve = (f, a, b, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [+x.toFixed(4), +f(x).toFixed(4)]; });
@@ -190,5 +191,5 @@ export function mechKinds(kit) {
     return s;
   }
 
-  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track, ...forceKinds(kit), ...energyKinds(kit) };
+  return { plot, sketches, 'data-table': dataTable, arcs, cabin, slope, 'fall-timer': fallTimer, vectors, launch, river, track, ...forceKinds(kit), ...energyKinds(kit), ...momentumKinds(kit) };
 }

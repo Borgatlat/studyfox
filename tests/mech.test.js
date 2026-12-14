@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-9), `${a} vs ${b}`);
 const course = getCourse(MECH_COURSE), lesson = (id) => course.lessons.find((l) => l.id === id);
-const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation'];
+const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation', 'momentum', 'collisions'];
 const sum = (f, a, b, n = 20000) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
 const slope = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => k !== 'params' && walk(v, fn)); };
@@ -82,6 +82,10 @@ test('numbers in the newer lesson parts', () => {
   order('potential-energy', 'Worked example: a stretchy band', 'mech-l9-strap'); order('potential-energy', 'From a force graph to an energy graph', 'mech-l9-pads');
   order('potential-energy', 'Reading an energy graph', 'mech-l9-points'); order('energy-conservation', 'Two questions, two tools', 'mech-l10-throw');
   order('energy-conservation', 'Worked example: average or right now?', 'mech-l10-power'); order('energy-conservation', 'Worked example: the lowest start that works', 'mech-l10-loop');
+  order('momentum', 'A push over time', 'mech-l11-triangle'); order('momentum', 'Worked example: a ball off the floor, one small step at a time', 'mech-l11-bounce');
+  order('momentum', 'Time or distance? Look at the axis', 'mech-l11-compare'); order('momentum', 'Turned around? Add. Still going the same way? Subtract.', 'mech-l11-slant');
+  order('collisions', 'Two directions at once', 'mech-l12-right'); order('collisions', 'Worked example: two that meet at an angle and stick', 'mech-l12-angle'); order('collisions', 'Worked example: two that meet at an angle and stick', 'mech-l12-replace');
+  order('collisions', 'Worked example: two carts with magnets', 'mech-l12-carts'); order('collisions', 'Worked example: energy graphs, one small step at a time', 'mech-l12-graphs');
 });
 
 const input = (id, n = 0) => lesson(id).blocks.filter((b) => b.type === 'input')[n];
@@ -141,6 +145,39 @@ test('Unit 3 question answers, worked out a second way', () => {
   each('mech-l10-steady', ({ m, P, t }, a) => { let v = 0.01; for (let q = 0; q < t; q += 1e-4) v += (P / (m * v)) * 1e-4; near(v, a, 0.01); });
   each('mech-l10-loop', ({ k }, a) => { const [R, g] = [2, 9.8], v2 = 2 * g * (k * R - 2 * R); near(v2 / R / g - 1, a, 1e-9); });
   each('mech-l10-cruise', ({ n }, a) => near((n * n) * n, a)); each('mech-l8-more', ({ k }, a) => near(sum((v) => v, 1, k) / 0.5, a, 1e-6));
+});
+
+/** Two carts that meet on a line with a stiff spring between them, stepped forward in time with Newton's laws. Returns both velocities. */
+const bump = (m1, u1, m2, u2) => { let x1 = -0.01, x2 = 0.01, v1 = u1, v2 = u2; const k = 4e4, dt = 1e-6; for (let i = 0; i < 5e5; i++) { const q = x1 - x2; if (q > 0) { v1 -= ((k * q) / m1) * dt; v2 += ((k * q) / m2) * dt; } else if (v2 >= v1) break; x1 += v1 * dt; x2 += v2 * dt; } return [v1, v2]; };
+test('Unit 4 lesson numbers: momentum and impulse', () => {
+  near((6 - 3) / (3 + 1), 0.75); const F = (t) => 12 * t - 3 * t * t; near(sum(F, 0, 4), 32, 1e-6); near(F(2), 12); near((8 + 32) / 4, 10);
+  near(0.5 * (6 - -8), 7); typed(input('momentum'), 0.4 * (5 + 7), [0.4 * 2, 0.4 * 7, 12]);
+});
+test('Unit 4 lesson numbers: collisions', () => {
+  const [a, b] = bump(2, 3, 1, -3); near(a, -1, 1e-3); near(b, 5, 1e-3); near(0.5 * 2 * 9 + 0.5 * 9, 13.5); near(0.5 * 2 * a * a + 0.5 * b * b, 13.5, 1e-3);
+  typed(input('collisions'), bump(4, 5, 1, 0)[1], [5, 20 / 5, 20]); near(bump(4, 5, 1, 0)[0], 3, 1e-3); near(0.5 * 4 * 25, 50); near(0.5 * 20 ** 2, 200);
+  near((2 * 12 * 0.8) / 5, 3.84); near(Math.cos((37 * Math.PI) / 180), 0.8, 0.002); near(Math.cos((53 * Math.PI) / 180), 0.6, 0.004);
+  const c = bump(1, 3, 1, -1); near(c[0], -1, 1e-3); near(c[1], 3, 1e-3);
+});
+test('Unit 4 question answers, worked out a second way', () => {
+  const each = (id, fn) => { const t = TEMPLATES.find((q) => q.id === id); let n = 0; for (let s = 1; s <= 300 && n < 12; s++) { const p = t.params(rng(s)); if (t.valid && !t.valid(p)) continue; n++; fn(p, t.solve(p), t.make(p)); } assert.ok(n >= 3, id); };
+  const right = (q) => q.choices[q.answer], g = 9.8;
+  each('mech-l11-energy', ({ k }, a) => { const pq = 6, [m, M] = [2, 2 * k]; near((0.5 * M * (pq / M) ** 2) / (0.5 * m * (pq / m) ** 2), a); });
+  each('mech-l11-center', ({ a, u, b, w }, v) => { const at = (t) => (a * u * t + b * (5 - w * t)) / (a + b); near(at(1) - at(0), v); });
+  each('mech-l11-triangle', ({ f, a, T }, v) => near(sum((t) => (t < a ? (f * t) / a : (f * (T - t)) / (T - a)), 0, T), v, 1e-5));
+  each('mech-l11-integral', ({ m, v, a, T }, e) => { let q = v; for (let t = 0.5e-5; t < T; t += 1e-5) q += ((a * t * t) / m) * 1e-5; near(q, e, 1e-4); });
+  each('mech-l11-slope', ({ a, b, T }, v) => near(slope((t) => a * t * t + b * t, T), v, 1e-6));
+  // Bounce: a half cycle of a spring stops the ball, and a weaker one sends it back.
+  each('mech-l11-bounce', ({ m, u, w }, v) => { const half = (q, k) => { const om = Math.sqrt(k / m); return sum((t) => m * q * om * Math.cos(om * t), 0, Math.PI / 2 / om); }; near(half(u, 5e3) + half(w, 3e3), v, 1e-5); });
+  each('mech-l11-landing', ({ m, v, t }, N) => { let q = v; for (let i = 0; i < 1000; i++) q -= (N / m - g) * (t / 1000); assert.ok(Math.abs(q) < 1e-6); });
+  each('mech-l11-compare', (p, a, q) => { const at = (t) => { const c = q.figure.params.curves[0].pts, i = Math.max(1, c.findIndex((z) => z[0] >= t)), [x0, y0] = c[i - 1], [x1, y1] = c[i]; return y0 + ((y1 - y0) * (t - x0)) / (x1 - x0); }; const w = [...q.stem.matchAll(/\$([\d.]+)\$ s/g)].map((x) => +x[1]); assert.equal(w.length, 4, q.stem); assert.equal(sum(at, w[0], w[1], 400) > sum(at, w[2], w[3], 400) ? 'early' : 'late', a, q.stem); });
+  each('mech-l12-right', (p, v, q) => { const n = [...q.stem.matchAll(/\$([\d.]+)\$/g)].map((x) => +x[1]); near(Math.hypot(n[0] * n[1], n[2] * n[3]), v); });
+  each('mech-l12-apart', ({ a, b, u }, v) => { let va = 0, vb = 0; while (va < u) { va += (500 / a) * 1e-5; vb += (500 / b) * 1e-5; } near(vb, v, 1e-3); });
+  each('mech-l12-angle', ({ k }, v) => { const th = Math.acos(0.6), pq = k, pp = (pq * Math.sin(th)) / Math.sin(th); near(Math.hypot((pp + pq) * 0.6, (pp - pq) * Math.sin(th)) / (1 + k), v); });
+  each('mech-l12-stick', ({ k }, v) => { const red = k / (1 + k); near((0.5 * red) / 0.5, v); }); // the energy of their relative motion is what is lost
+  each('mech-l12-slide', ({ m, M, mu, d }, v) => { let V = (m * v) / (m + M), x = 0; while (V > 0) { x += V * 1e-5; V -= mu * g * 1e-5; } near(x, d, 1e-3); });
+  each('mech-l12-carts', ({ k, way }, a, q) => { const [v1, v2] = way === 'light' ? bump(1, 2, k, 0) : bump(k, 2, 1, 0); assert.equal(v1 < 0 ? 'back' : 'both', a); assert.ok(v2 > 0 && v2 > v1); assert.ok(a === 'back' ? /bounces back/.test(right(q).text) : /Both move forward/.test(right(q).text)); });
+  each('mech-l12-graphs', (p, a, q) => { const [A, B] = q.figure.params.rows[0].carts.map((c) => c.v / 15), [v1, v2] = bump(1, A, 1, B), [c, d] = right(q).figure.params.panels.map((x) => x.pts.at(-1)[1]); near(v1 * v1, c, 1e-3); near(v2 * v2, d, 1e-3); });
 });
 
 // ---- Quizzes and weak points ------------------------------------------------------------------------------------

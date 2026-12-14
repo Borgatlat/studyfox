@@ -36,6 +36,8 @@ const MECH_PICKS = {
   'mech-l8-total': 2, 'mech-l8-slant': 2, 'mech-l8-signs': 7, 'mech-l8-more': 2, 'mech-l8-stop': 2, 'mech-l8-graph': 2, 'mech-l8-integral': 2, // 8
   'mech-l9-strap': 2, 'mech-l9-pads': 7, 'mech-l9-slope': 2, 'mech-l9-valley': 2, 'mech-l9-points': 7, 'mech-l9-raise': 2, // 9
   'mech-l10-throw': 7, 'mech-l10-friction': 2, 'mech-l10-spring': 2, 'mech-l10-loop': 2, 'mech-l10-power': 2, 'mech-l10-cruise': 2, 'mech-l10-steady': 2, // 10
+  'mech-l11-center': 3, 'mech-l11-energy': 2, 'mech-l11-triangle': 3, 'mech-l11-compare': 3, 'mech-l11-integral': 3, 'mech-l11-slope': 3, 'mech-l11-bounce': 2, 'mech-l11-slant': 2, 'mech-l11-landing': 2, // 11
+  'mech-l12-apart': 3, 'mech-l12-right': 8, 'mech-l12-kind': 2, 'mech-l12-stick': 3, 'mech-l12-angle': 3, 'mech-l12-replace': 8, 'mech-l12-carts': 8, 'mech-l12-graphs': 3, 'mech-l12-slide': 3, // 12
 };
 
 // The Mechanics file keeps the question, the choices with their reasons, and the seed. The lesson page puts the full explanation
