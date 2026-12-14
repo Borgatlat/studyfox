@@ -118,8 +118,9 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
       if (q.kind === 'cord' || q.kind === 'cut') { const b = y - h / 2, t = 26; s += hatch(x - 20, t, x + 20); s += q.kind === 'cord' ? line(x, t, x, b, 2) : line(x, t, x, t + 18, 2) + `<path d="M${r1(x - 7)},${t + 16} l14,10 M${r1(x + 7)},${t + 16} l-14,10" stroke="currentColor" stroke-width="2" class="qf-pos" fill="none"/>`; if (q.label) s += label(x + (q.lx ?? 9), (t + b) / 2 + 4, q.label, { size: 13, anchor: (q.lx ?? 9) < 0 ? 'end' : 'start' }); }
       if (q.kind === 'slant') { const a = rad(q.deg || 30), wall = x0 - 8, d = (x - wall) / Math.cos(a), b = y - h / 2, e = [wall, b - d * Math.sin(a)]; s += line(x, b, ...e, 2) + dot(...e, 3) + arcMark(x, b, 34, 180 - (q.deg || 30), 180, q.ang || '', 17) + (q.label ? label((x + e[0]) / 2 + 4, (b + e[1]) / 2 - 9, q.label, { size: 13 }) : ''); }
     }
-    s += p.wedge ? `<path d="M${X(0)},${y + h / 2} V${y + h / 2 - 3} L${r1(X(1))},${y + h / 2 - (p.wh || 34)} V${y + h / 2} Z" class="qf-metal" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.6"/>` : box(x0, y - h / 2, L, h);
+    s += p.wedge ? `<path d="M${X(0)},${y + h / 2} V${y + h / 2 - (p.wa || 3)} L${r1(X(1))},${y + h / 2 - (p.wh || 34)} V${y + h / 2} Z" class="qf-metal" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.6"/>` : box(x0, y - h / 2, L, h);
     if ((p.sup || []).some((q) => q.kind === 'hinge')) s += dot(x0 + 4, y, 4.5);
+    if (p.ends) s += label(x0 - 12, y + 5, p.ends[0], { size: 14, weight: 650 }) + label(x0 + L + 13, y + 5, p.ends[1], { size: 14, weight: 650 });
     if (p.m) s += label(X(p.mx ?? 0.5), y + h / 2 + 16, p.m, { size: 13 });
     if (p.cm != null) s += `<g class="qf-pos">${ring(X(p.cm), y, 5, 2)}${dot(X(p.cm), y, 2)}</g>`;
     if (p.slice != null) s += `<rect x="${r1(X(p.slice) - 4)}" y="${y - 18}" width="8" height="26" class="qf-pos" fill="currentColor"/>` + label(X(p.slice), y - 24, 'dm', { size: 13, italic: true, ...sym });
@@ -143,12 +144,16 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
     const px = p.px ?? 84, py = p.py ?? 52, L = p.len || 136, one = (deg, extra) => {
       const g = ` transform="rotate(${r1(deg)} ${px} ${py})"${extra}`;
       const body = p.shape === 'wedge' ? `<path d="M${px},${py - 2} L${px + L},${py - 13} V${py + 13} L${px},${py + 2} Z" class="qf-metal" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.6"/>` : p.shape === 'ball' ? line(px, py, px + L, py, 3) + dot(px + L, py, 11, 'qf-acc2') : box(px - 4, py - 6, L + 4, 12);
-      return `<g${g}>${body}</g>`;
+      return `<g${g}>${body}${p.ball ? dot(px + L, py, 10, 'qf-acc2') : ''}</g>`;
     };
     let s = (p.ghost || []).map((d) => one(d, ' opacity=".28"')).join('') + one(p.deg || 0, '');
     s += line(px - 26, py - 26, px + 26, py - 26, 2.2) + line(px, py - 26, px, py, 2) + dot(px, py, 5) + (p.pivot ? label(px - 14, py + 6, p.pivot, { size: 13, anchor: 'end', weight: 650 }) : '');
     const a = rad(p.deg || 0), P = (u, up = 0) => [px + u * L * Math.cos(a) + up * Math.sin(a), py + u * L * Math.sin(a) - up * Math.cos(a)];
-    if (p.w) { const c = P(p.w.at ?? 0.5); s += `<g class="qf-pos">${ring(...c, 5, 2)}${dot(...c, 2)}</g>` + force(...c, { deg: -90, len: p.w.len || 46, label: p.w.label, cls: 'qf-neg' }); if (p.lever) { const ly = c[1] + (p.w.len || 46) + 10; s += line(px, py, px, ly, 1, ' stroke-dasharray="4 4"') + `<g class="qf-acc2">${line(px, ly, c[0], ly, 3.4)}</g>` + label((px + c[0]) / 2, ly + 16, p.lever, { size: 12 }); } }
+    if (p.ball) { const c = P(1); s += label(c[0] + 16, c[1] + 5, p.ball, { size: 13, anchor: 'start' }); }
+    if (p.name) { const c = P(0.5, -22); s += label(...c, p.name, { size: 13 }); }
+    if (p.ang) s += dash(px, py, px + L * 0.62, py) + arcMark(px, py, 46, -(p.deg || 0), 0, p.ang, 14);
+    for (const q of Array.isArray(p.w) ? p.w : []) { const c = P(q.at); s += force(...c, { deg: -90, len: q.len || 40, label: q.label, cls: 'qf-neg' }) + dot(...c, 3.4); }
+    if (p.w && !Array.isArray(p.w)) { const c = P(p.w.at ?? 0.5); s += `<g class="qf-pos">${ring(...c, 5, 2)}${dot(...c, 2)}</g>` + force(...c, { deg: -90, len: p.w.len || 46, label: p.w.label, cls: 'qf-neg' }); if (p.lever) { const ly = c[1] + (p.w.len || 46) + 10; s += line(px, py, px, ly, 1, ' stroke-dasharray="4 4"') + `<g class="qf-acc2">${line(px, ly, c[0], ly, 3.4)}</g>` + label((px + c[0]) / 2, ly + 16, p.lever, { size: 12 }); } }
     if (p.L) { const u = P(0, 24), v = P(1, 24), m = P(0.5, 34); s += line(...u, ...v, 1.2) + line(...P(0, 19), ...P(0, 29), 1.2) + line(...P(1, 19), ...P(1, 29), 1.2) + label(m[0], m[1] + 4, p.L, { size: 13, italic: true }); }
     if (p.ends) { const e = P(1); s += label(e[0] + 18, e[1] + 5, p.ends[1], { size: 13, weight: 650 }); }
     if (p.turn) s += turn(px, py, p.tr || L + 18, -(p.deg || 0) - 8, -(p.deg || 0) - 34, 'qf-net') + label(...at(px, py + 4, (p.tr || L + 18) + 13, -(p.deg || 0) - 21), p.turn, { size: 13 });
