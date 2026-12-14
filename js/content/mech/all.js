@@ -10,6 +10,8 @@ import { MECH_L8, MECH_L9 } from './unit3.js';
 import { MECH_L10 } from './unit3-more.js';
 import { MECH_L11 } from './unit4.js';
 import { MECH_L12 } from './unit4-more.js';
+import { MECH_L13 } from './unit5.js';
+import { MECH_L14, MECH_L15 } from './unit5-more.js';
 import { MECH_L16 } from './unit5-twostep.js';
 
 /** Lesson titles by number (docs/courses/AP_PHYSICS_C_MECH.md). The practice page lists questions under these. */
@@ -17,6 +19,6 @@ export const MECH_LESSONS = { 1: 'Motion with calculus', 2: 'Vectors, projectile
   8: 'Work and kinetic energy', 9: 'Potential energy and its graphs', 10: 'Conservation of energy and power',
   11: 'Momentum and impulse', 12: 'Collisions',
   13: 'Rotational motion', 14: 'Torque and rotational inertia', 15: 'Balance', 16: 'The two-step: Newton’s second law for rotation' };
-export const TEMPLATES = [...MECH_L1, ...MECH_L1_AP, ...MECH_L2, ...MECH_L2_AP, ...MECH_L3, ...MECH_L4, ...MECH_L5, ...MECH_L6, ...MECH_L7, ...MECH_L8, ...MECH_L9, ...MECH_L10, ...MECH_L11, ...MECH_L12, ...MECH_L16].map(withReasons).map(withIdeas);
+export const TEMPLATES = [...MECH_L1, ...MECH_L1_AP, ...MECH_L2, ...MECH_L2_AP, ...MECH_L3, ...MECH_L4, ...MECH_L5, ...MECH_L6, ...MECH_L7, ...MECH_L8, ...MECH_L9, ...MECH_L10, ...MECH_L11, ...MECH_L12, ...MECH_L13, ...MECH_L14, ...MECH_L15, ...MECH_L16].map(withReasons).map(withIdeas);
 /** The hand-checked version of every template, with word choices shuffled so the answer isn't always the first one. */
 export const GOLD = TEMPLATES.map((t, i) => shuffleChoices(finish(t, t.gold, t.id), rng(i * 7 + 2)));

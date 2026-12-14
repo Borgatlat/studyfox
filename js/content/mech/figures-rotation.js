@@ -107,7 +107,7 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
 
   // A beam or board seen from the side. Places along it go from 0 (left end) to 1 (right end).
   // sup: [{ x, kind: 'pivot' | 'hinge' | 'cord' | 'cut' | 'slant' (a cord up to a wall on the left), label, deg, ang }]; wedge: thin at the left, thick at the right;
-  // loads: [{ x, label, w, h, r: a round one, under: hang it below }]; forces: [{ x, deg, len, label, cls, y }]; dims: [{ a, b, label, row }]; turn: { x, cw, label }; m: label on the beam; cm: mark; lever: { a, b, label } a dashed line on the beam.
+  // loads: [{ x, label, w, h, r: a round one, under: hang it below }]; forces: [{ x, deg, len, label, cls, y }]; dims: [{ a, b, label, row }]; turn: { x, cw, label }; m: label on the beam; cm: mark; lever: { a, b, label } a line on the beam; angs: [{ x, a, b, label }] angle marks.
   function beam(p) {
     const x0 = p.x0 ?? 44, L = p.len || 232, y = p.y || 104, h = p.h || 12, X = (u) => x0 + u * L;
     let s = '';
@@ -132,6 +132,7 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
     if (p.lever) s += `<g class="qf-acc2">${line(X(p.lever.a), y, X(p.lever.b), y, 4)}</g>` + (p.lever.label ? label((X(p.lever.a) + X(p.lever.b)) / 2, y - 10, p.lever.label, { size: 12 }) : '');
     for (const f of p.forces || []) s += force(X(f.x), f.y ?? y, f) + dot(X(f.x), f.y ?? y, 3.4);
     (p.dims || []).forEach((d) => { s += span(X(d.a), X(d.b), (p.dy || 168) - (d.row || 0) * 26, d.label); });
+    for (const q of p.angs || []) s += arcMark(X(q.x), y, q.r || 26, q.a, q.b, q.label, q.gap);
     if (p.turn) { const x = X(p.turn.x), r = p.turn.r || 34, k = p.turn.cw; s += turn(x, y, r, ...(p.turn.tr || (k ? [60, -50] : [-50, 60])), 'qf-net') + (p.turn.label ? label(x + r + 8, y + (p.turn.ly ?? -18), p.turn.label, { size: 13, anchor: 'start' }) : ''); }
     return s;
   }
