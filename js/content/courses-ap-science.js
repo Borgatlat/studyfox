@@ -20,6 +20,8 @@ import { MECH_ROTATING_ENERGY } from './lessons/mech-rotating-energy.js';
 import { MECH_ANGULAR_MOMENTUM } from './lessons/mech-angular-momentum.js';
 import { MECH_ROLLING } from './lessons/mech-rolling.js';
 import { MECH_ORBITS } from './lessons/mech-orbits.js';
+import { MECH_GRAPH_SKILLS } from './lessons/mech-graph-skills.js';
+import { graphTable } from './mech/graphs.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -753,6 +755,7 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       MECH_ANGULAR_MOMENTUM,
       MECH_ROLLING,
       MECH_ORBITS,
+      MECH_GRAPH_SKILLS,
       {
         id: 'oscillations',
         title: 'Oscillations',
@@ -804,7 +807,9 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
   <li><b>Discharging:</b> $q(t) = Q_0e^{-t/RC}$.</li>
   <li>The time constant $\\tau = RC$: after one τ, a charging capacitor reaches about 63% of its final charge.</li>
   <li>At $t = 0$ an uncharged capacitor acts like a wire; at steady state it acts like a break in the circuit.</li>
-</ul>`,
+</ul>
+<h3>What the graphs mean</h3>
+${graphTable([11])}`,
         check: { q: 'Immediately after a switch closes on an uncharged capacitor in series with a resistor, the capacitor acts like:', choices: ['An open circuit', 'A short circuit (a wire)', 'A battery', 'An inductor'], answer: 1, why: 'With no charge, there\'s no voltage across the capacitor, so current flows as if it were a wire.' },
       },
       {
@@ -833,7 +838,9 @@ ${tip('To show something is SHM on an FRQ, write Newton\'s second law, get it in
   <li><b>LC circuits</b> oscillate with $\\omega = \\frac{1}{\\sqrt{LC}}$.</li>
   <li><b>Maxwell's equations</b> summarize all of E&M.</li>
 </ul>
-${rule('Inductors are the opposite of capacitors in the moment after a switch closes: an inductor acts like an open circuit at first and like a wire at steady state.')}`,
+${rule('Inductors are the opposite of capacitors in the moment after a switch closes: an inductor acts like an open circuit at first and like a wire at steady state.')}
+<h3>What the graph means</h3>
+${graphTable([13])}`,
         check: { q: 'What is the time constant of an RL circuit?', choices: ['$RL$', '$\\frac{L}{R}$', '$\\frac{R}{L}$', '$\\sqrt{LC}$'], answer: 1, why: 'The current approaches its final value with time constant $\\tau = L/R$.' },
       },
     ],

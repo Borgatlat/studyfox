@@ -4,16 +4,17 @@ import assert from 'node:assert/strict';
 import { getCourse } from '../js/content/courses.js';
 import { EM_LOCAL } from '../js/content/em/bank.js';
 import { MOCK_AP } from '../js/data/mock-ap.js';
-import { UNIT_COURSES, unitOf, unitOfLesson, topicOf, topicsIn, courseTabs, MORE } from '../js/content/physics-units.js';
+import { UNIT_COURSES, unitOf, unitOfLesson, topicOf, topicsIn, courseTabs, MORE, ALL_UNITS } from '../js/content/physics-units.js';
 
 const EM = 'ap-physics-c-em', M = 'ap-physics-c-mech';
-test('every lesson is listed in exactly one unit, and every listed lesson exists', () => {
+test('every lesson is listed in exactly one unit (or belongs to all of them), and every listed lesson exists', () => {
   for (const cid of [EM, M]) {
     const ids = getCourse(cid).lessons.map((l) => l.id);
     const listed = UNIT_COURSES[cid].units.flatMap((u) => [u.short, ...u.topics.flatMap((t) => t[1])]).filter(Boolean);
-    assert.deepEqual([...listed].sort(), [...ids].sort(), cid);
+    const all = ALL_UNITS[cid] || [];
+    assert.deepEqual([...listed, ...all].sort(), [...ids].sort(), cid);
     for (const u of UNIT_COURSES[cid].units) for (const t of u.topics) if (t[2]) assert.ok(ids.includes(t[2]), t[2]);
-    for (const id of ids) assert.ok(unitOfLesson(cid, id), id);
+    for (const id of ids) assert.equal(!!unitOfLesson(cid, id), !all.includes(id), id);
   }
   assert.deepEqual(UNIT_COURSES[EM].units.map((u) => u.n), [8, 9, 10, 11, 12, 13]);
   assert.deepEqual(UNIT_COURSES[M].units.map((u) => u.n), [1, 2, 3, 4, 5, 6, 7]);
@@ -28,7 +29,7 @@ test('every other way a question names its unit works', () => {
   const old = { [EM]: [["Electric charges, fields, and Gauss's law", 8], ['Electric potential', 9], ['Conductors, capacitors, and dielectrics', 10], ['Electric circuits and RC circuits', 11], ["Magnetic fields and Ampère's law", 12], ['Electromagnetic induction and inductors', 13]],
     [M]: [['Kinematics with calculus', 1], ['Forces, drag, and translational dynamics', 2], ['Work, energy, and power with variable forces', 3], ['Linear momentum and impulse', 4], ['Rotation: torque and rotational inertia', 5], ['Oscillations', 7]] };
   for (const cid of [EM, M]) for (const [u, n] of old[cid]) assert.equal(unitOf(cid, { unit: u, concept: 'x' })?.n, n, u);
-  for (const l of [...getCourse(M).lessons]) assert.equal(unitOf(M, { unit: l.title })?.n, unitOfLesson(M, l.id).n, l.title);
+  for (const l of getCourse(M).lessons.filter((x) => !ALL_UNITS[M].includes(x.id))) assert.equal(unitOf(M, { unit: l.title })?.n, unitOfLesson(M, l.id).n, l.title);
   assert.equal(unitOf(M, { unit: 'Rotation: torque and rotational inertia', concept: 'Conservation of angular momentum' }).n, 6);
   assert.equal(unitOf(EM, { unit: 'Something new' }), null);
   assert.equal(unitOf('ap-bio', { unit: 'Unit 2: Cells' }), null);

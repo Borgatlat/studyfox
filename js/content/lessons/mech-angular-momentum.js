@@ -1,6 +1,7 @@
 // AP Physics C: Mechanics lesson 18: angular momentum (interactive blocks, js/content/blocks.js). Official topics 6.3 and 6.4.
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 10 m/s²).
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -49,6 +50,8 @@ export const MECH_ANGULAR_MOMENTUM = {
 <p class="lb-eq">$\displaystyle \int\tau\,dt = \Delta L = I\omega - I\omega_0$</p>
 <p>On a graph of torque against <b>time</b>, that is the area. Keep it apart from the last lesson: torque against <b>angle</b> gives the work.</p>` },
     { type: 'callout', kind: 'tip', title: 'Work or angular impulse?', html: R`<p>Does the question give you an <b>angle</b>? Use $W = \tau\Delta\theta$ and energy. Does it give you a <b>time</b>? Use $\tau\Delta t = \Delta L$.</p>` },
+    graphBox('tau-t'),
+    graphBox('L-t'),
     CHECK['mech-l18-push'],
     { type: 'input', similar: 'mech-l18-push', skill: 'Spin from a torque that grows with time', topic: '6.3', q: R`A wheel with rotational inertia $3.0$ kg·m² is at rest. A torque $\tau = 6.0t$ acts on it, with $\tau$ in N·m and $t$ in seconds. How fast does the wheel spin at $t = 2.0$ s, in rad/s?`, answers: ['4', '4.0'], numeric: true, tolerance: 0.05, placeholder: 'rad/s',
       hint: 'The torque changes, so you need an integral, or the area of a triangle.',

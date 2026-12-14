@@ -76,7 +76,9 @@ export function topicsIn(cid, qs) {
   const rank = (t) => (t === MORE ? 1e3 : order.indexOf(t) + 1 || 500);
   return [...new Set(qs.map((q) => topicOf(cid, q)))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
-/** The unit a lesson is listed under. */
+/** Lessons that belong to every unit, not to one. The course page shows them at the end. */
+export const ALL_UNITS = { 'ap-physics-c-mech': ['graph-skills'] };
+/** The unit a lesson is listed under, or null for a lesson of ALL_UNITS. */
 export const unitOfLesson = (cid, id) => UNIT_COURSES[cid]?.units.find((u) => u.short === id || u.topics.some((t) => t[1].includes(id))) || null;
 
 /** The Lessons / Practice switch at the top of both pages. */

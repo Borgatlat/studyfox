@@ -2,6 +2,7 @@
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 9.8 m/s²).
 // Keeps the id `momentum` of the old short lesson, so links and progress still work.
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -47,6 +48,7 @@ export const MECH_MOMENTUM = {
     { type: 'sim', kind: 'impulse-area', params: { F: 60, T: 0.06 }, try: 'Find three different pushes that all give 2.0 N·s. What do their areas have in common?' },
     CHECK['mech-l11-triangle'],
     { type: 'callout', kind: 'tip', title: 'Time or distance? Look at the axis', html: R`<p>Force against <b>time</b>: the area is the change in <b>momentum</b>.<br>Force against <b>position</b>: the area is the work, the change in <b>energy</b>.</p><p>The graphs look the same. Read the name on the level axis first.</p>` },
+    graphBox('F-t'),
     CHECK['mech-l11-compare'],
     { type: 'steps', title: 'Worked example: a push with a formula', steps: [
       step(R`The net force on a $4.0$ kg cart is $F = 12t - 3t^2$, in newtons, with $t$ in seconds. At $t = 0$ the cart moves at $2.0$ m/s. How fast is it at $t = 4.0$ s?`, 'plot', { x: [0, 4, 1], y: [0, 15, 3], xl: 't (s)', yl: 'F (N)', curves: [{ pts: push }] }, 'The force rises from zero to 12 N at 2 s and comes back to zero at 4 s'),
@@ -58,6 +60,7 @@ export const MECH_MOMENTUM = {
     { type: 'text', html: R`<p><b>Backward: from momentum to force.</b> If the force adds up to momentum, then the force is how fast the momentum changes. That is the <b>slope</b> of a graph of $p$ against $t$:</p>
 <p class="lb-eq">$\displaystyle \vec{F}_{net} = \frac{d\vec{p}}{dt}$</p>
 <p>This is Newton's second law in its most general form. If the mass stays the same, $\frac{d(mv)}{dt} = m\frac{dv}{dt} = ma$, the form you know.</p>` },
+    graphBox('p-t'),
     CHECK['mech-l11-slope'],
 
     { type: 'break', title: 'Bouncing: why the speeds add' },

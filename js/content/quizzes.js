@@ -2,9 +2,12 @@
 // Questions come from the built-in templates (js/content/mech/all.js), so a quiz never runs out and needs no AI. DOM-free.
 import { MECH_LOCAL, MECH_COURSE, MECH_LESSONS, remixOf } from './em/bank.js';
 import { UNIT_COURSES, unitOf } from './physics-units.js';
+import { GRAPH_QUESTIONS } from './mech/graphs.js';
 
 export const QUIZ_SIZES = [5, 10, 15, 20];
 const SHORT = 5; // questions in a lesson quiz
+const GRAPHS = 15; // questions in the quiz "Graphs only"
+const GRAPH_LESSON = 21;
 const BANKS = { [MECH_COURSE]: MECH_LOCAL };
 export const hasQuizzes = (cid) => !!BANKS[cid];
 const bank = (cid) => BANKS[cid] || [];
@@ -20,11 +23,12 @@ export function quizTopics(cid) {
   });
 }
 
-/** Ready-made quizzes: one per unit (the exam-style questions written for it), and a short one per lesson. */
+/** Ready-made quizzes: one per unit (the exam-style questions written for it), one with only graph questions, and a short one per lesson. */
 export function readyQuizzes(cid) {
   const qs = bank(cid), units = [...new Set(qs.map((q) => unitOf(cid, q)?.n).filter(Boolean))];
   return [
     ...units.map((u) => ({ id: `unit-${u}`, kind: 'unit', title: `Unit ${u} quiz`, n: unitSet(cid, u).length })),
+    { id: 'graphs', kind: 'graphs', title: 'Graphs only: height, slope and area', n: GRAPHS },
     ...[...new Set(qs.map((q) => q.extra.lesson))].map((l) => ({ id: `lesson-${l}`, kind: 'lesson', title: MECH_LESSONS[l], n: Math.min(SHORT, qs.filter((q) => q.extra.lesson === l).length) })),
   ];
 }
@@ -34,6 +38,11 @@ function unitSet(cid, u) {
   const main = all.filter((q) => EXAM_STYLE.has(q.extra.template));
   const gaps = [...new Set(all.map(topicNo))].filter((t) => !main.some((q) => topicNo(q) === t));
   return main.length ? [...main, ...gaps.map((t) => all.find((q) => topicNo(q) === t))] : all.slice(0, 10);
+}
+// "Graphs only": every question of the graphs lesson, then graph questions from the units, mixed.
+function graphSet(cid, r) {
+  const own = bank(cid).filter((q) => q.extra.lesson === GRAPH_LESSON), more = mix(bank(cid).filter((q) => GRAPH_QUESTIONS.includes(q.extra.template)), r);
+  return mix([...own, ...more.slice(0, GRAPHS - own.length)], r);
 }
 const EXAM_STYLE = new Set(['mech-l1-two-times', 'mech-l1-flatspot', 'mech-l1-gap', 'mech-l1-chute', 'mech-l2-minus', 'mech-l2-video', 'mech-l2-drones', 'mech-l2-jets', 'mech-l2-ride',
   'mech-l3-third', 'mech-l4-tug', 'mech-l4-sign', 'mech-l4-diagram', 'mech-l4-lift', 'mech-l5-tray', 'mech-l5-buckets', 'mech-l5-springs', 'mech-l6-shuttle', 'mech-l6-graph', 'mech-l7-swing', 'mech-l7-high', 'mech-l7-wheel',
@@ -66,7 +75,7 @@ export function readyQuiz(cid, id, { again = false, seed = Date.now() % 1e6 } = 
   const z = readyQuizzes(cid).find((x) => x.id === id);
   if (!z) return null;
   const k = +id.split('-')[1];
-  const from = z.kind === 'unit' ? unitSet(cid, k) : mix(bank(cid).filter((q) => q.extra.lesson === k), rand(again ? seed : 11 + k)).slice(0, SHORT);
+  const from = z.kind === 'unit' ? unitSet(cid, k) : z.kind === 'graphs' ? graphSet(cid, rand(again ? seed : 11)) : mix(bank(cid).filter((q) => q.extra.lesson === k), rand(again ? seed : 11 + k)).slice(0, SHORT);
   return { title: z.title, qs: fill(from, z.n, seed, () => again) };
 }
 

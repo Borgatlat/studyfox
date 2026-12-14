@@ -1,6 +1,7 @@
 // AP Physics C: Mechanics lesson 10: conservation of energy and power (interactive blocks, js/content/blocks.js). Official topics 3.4 and 3.5.
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 9.8 m/s²).
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -79,6 +80,8 @@ export const MECH_ENERGY = {
       step(R`<b>At that moment.</b> $\frac{dW}{dt} = 8t$, which is $24$ W at $3$ s.`, 'plot', { x: [0, 4, 1], y: [0, 70, 10], xl: 't (s)', yl: 'W (J)', curves: [{ pts: work }, { pts: [[2, 12], [4, 60]], cls: 'qf-net' }], dots: [[3, 36]] }, 'A line that touches the curve at 3 s. Its slope is the power at that moment'),
       R`<b>Why are they different?</b> The motor works harder and harder. The average still remembers the slow start.`,
     ] },
+    graphBox('W-t'),
+    graphBox('P-t'),
     CHECK['mech-l10-power'],
     { type: 'input', similar: 'mech-l10-steady', skill: 'Average power', topic: '3.5', q: R`A $60$ kg student runs up a flight of stairs $3.0$ m high in $4.0$ s. What average power does the student need against gravity, in watts? Use $g = 9.8$ m/s².`, answers: ['441'], numeric: true, tolerance: 5, placeholder: 'W',
       hint: 'How much potential energy do they gain? Then divide by the time.',

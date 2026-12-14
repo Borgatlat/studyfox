@@ -264,7 +264,7 @@ export function apCourseView(main, { course: cid }) {
       <div class="qz-two"><button type="button" class="qz-card" data-zweak><b>Practice my weak points</b><span>${weak ? `10 new questions, starting with the ${weak === 1 ? 'skill' : `${weak} skills`} you missed` : 'Nothing missed yet. Do a lesson or a quiz first.'}</span></button>
         <button type="button" class="qz-card" data-zmixed><b>Mixed practice</b><span>10 questions from ${on.length === quizNames.size ? 'every unit that has questions' : 'the topics you chose'}</span></button></div>
       <h2 class="qb-h2">Quizzes</h2>
-      <div class="qz-ready">${ready.map((q) => `<button type="button" class="qz-card ${q.kind}" data-quiz="${q.id}"><small>${q.kind === 'unit' ? 'Whole unit' : 'Short quiz'}</small><b>${esc(q.title)}</b><span>${q.n} questions</span></button>`).join('')}</div>
+      <div class="qz-ready">${ready.map((q) => `<button type="button" class="qz-card ${q.kind}" data-quiz="${q.id}"><small>${{ unit: 'Whole unit', graphs: 'All units' }[q.kind] || 'Short quiz'}</small><b>${esc(q.title)}</b><span>${q.n} questions</span></button>`).join('')}</div>
       <details class="qz-make"${z.open ? ' open' : ''}><summary><b>Make your own quiz</b><span>On the topics you chose above.</span>${uiIcon('chevron-down')}</summary>
         ${seg('How many', 'zn', QUIZ_SIZES.map((n) => [n, n]), z.n)}
         ${seg('Which questions', 'zmode', [['new', 'All new'], ['weak', 'My weak points']], z.mode)}

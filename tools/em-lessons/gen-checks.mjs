@@ -16,7 +16,7 @@ const PICKS = {
   'em-l3-total-charge': 7, 'em-u8-arc-direction': 3, 'em-l3-ring': 7, 'em-l3-gap': 3, // 3 (twin: arc-direction)
   'em-l4-flux-tilt': 3, 'em-l4-gauss-count': 3, 'em-l4-cube': 3, 'em-l4-changing-field': 3, // 4
   'em-l5-which': 3, 'em-l5-line': 3, 'em-l5-ball': 3, 'em-l5-sheets': 7, 'em-l5-density': 7, // 5
-  'em-u9-sign-du': 3, 'em-u9-same-volt': 7, 'em-u9-vx-slope': 3, 'em-u9-speed': 3, 'em-u9-tetra-total': 3, // 6 (all twins)
+  'em-u9-sign-du': 3, 'em-u9-same-volt': 7, 'em-u9-vx-slope': 3, 'em-u9-speed': 3, 'em-u9-tetra-total': 3, 'em-l6-field-area': 3, // 6 (all twins but the last)
   'em-u9-dipole-points': 3, 'em-l7-ring': 7, 'em-l7-shell': 7, 'em-u9-equi-move': 7, 'em-l7-field-from-v': 3, // 7 (twins: dipole-points, equi-move)
   'em-l8-near-metal': 3, // 8
   'em-u10-share-rank': 7, 'em-u10-grounded-near': 7, 'em-gold-2': 3, 'em-u10-ground-order': 7, 'em-u10-electroscope': 7, // charging (all twins)
@@ -46,6 +46,7 @@ const MECH_PICKS = {
   'mech-l18-line': 2, 'mech-l18-push': 2, 'mech-l18-skater': 2, 'mech-l18-star': 2, 'mech-l18-drop': 2, 'mech-l18-rodhit': 3, 'mech-l18-kept': 2, // 18
   'mech-l19-ramp': 2, 'mech-l19-race': 2, 'mech-l19-speed': 2, 'mech-l19-accel': 2, 'mech-l19-friction': 2, 'mech-l19-slip': 2, // 19
   'mech-l20-energy': 2, 'mech-l20-table': 2, 'mech-l20-ellipse': 2, 'mech-l20-escape': 2, // 20
+  'mech-l21-three': 3, 'mech-l21-area': 2, 'mech-l21-slope': 3, 'mech-l21-spring': 2, 'mech-l21-kx': 2, 'mech-l21-power': 2, 'mech-l21-most': 2, // 21
 };
 
 // The Mechanics file keeps the question, the choices with their reasons, and the seed. The lesson page puts the full explanation

@@ -154,7 +154,7 @@ function unitCoursePage(main, cid) {
               </div>` : ''}
             </section>`;
           }).join('')}
-          ${extra.length ? `<section class="ph-u open"><div class="ph-u-btn"><span><b>More lessons</b></span></div><div class="ph-topics">${extra.map((r) => `<a class="ph-row" href="${r.href}">${dot(r.done)}<span class="ph-t">${esc(r.title)}<small>${r.mins} min</small></span></a>`).join('')}</div></section>` : ''}
+          ${extra.length ? `<section class="ph-u open"><div class="ph-u-btn"><span><b>${em ? 'More lessons' : 'For all units'}</b></span></div><div class="ph-topics">${extra.map((r) => `<a class="ph-row" href="${r.href}">${dot(r.done)}<span class="ph-t">${esc(r.title)}<small>${r.mins} min</small></span></a>`).join('')}</div></section>` : ''}
           <p class="ph-foot">Units and topics follow the AP course outline. Ready means there's a full lesson.</p>
         </div>
         <aside class="cp-side ph-side">

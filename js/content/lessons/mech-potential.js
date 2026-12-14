@@ -1,6 +1,7 @@
 // AP Physics C: Mechanics lesson 9: potential energy and its graphs (interactive blocks, js/content/blocks.js). Official topic 3.3.
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 9.8 m/s²).
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -66,6 +67,7 @@ export const MECH_POTENTIAL = {
     { type: 'text', html: R`<p>Going the other way, take the slope and flip its sign:</p>
 <p class="lb-eq">$\displaystyle F_x = -\frac{dU}{dx}$</p>
 <p><b>Why the minus sign?</b> Picture the graph as a hilly track with a marble on it. If the track goes <b>up</b> to the right, the slope is positive, but the marble rolls to the <b>left</b>. The force always points <b>downhill</b>.</p>` },
+    graphBox('U-x'),
     { type: 'steps', title: 'Worked example: a force from a formula', steps: [
       step(R`The potential energy of a bead is $U = 2x^2 - 8x$, in joules. Find the force at $x = 1$ m and at $x = 3$ m.`, 'plot', { ...dipAx, curves: [{ pts: dip }], dots: [[1, -6], [3, -6]] }, 'An energy curve shaped like a valley, with the lowest point at x = 2 m. Points at 1 m and 3 m are marked'),
       R`<b>Take the derivative.</b> $\frac{dU}{dx} = 4x - 8$, so $F = -(4x - 8) = 8 - 4x$.`,

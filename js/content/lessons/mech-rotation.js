@@ -2,6 +2,7 @@
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 10 m/s²).
 // Keeps the id `rotation` of the old short lesson, so links and progress still work.
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -62,6 +63,9 @@ export const MECH_ROTATION = {
   <li><b>Down the list, take derivatives:</b> $\omega = \frac{d\theta}{dt}$ and $\alpha = \frac{d\omega}{dt}$. On a graph, that is the <b>slope</b>.</li>
   <li><b>Back up, take integrals:</b> $\Delta\omega = \int\alpha\,dt$ and $\Delta\theta = \int\omega\,dt$. On a graph, that is the <b>area</b>.</li>
 </ul>` },
+    graphBox('theta-t'),
+    graphBox('omega-t'),
+    graphBox('alpha-t'),
     CHECK['mech-l13-theta'],
     { type: 'steps', title: 'Worked example: an angular acceleration that runs out', steps: [
       step(R`A wheel starts from rest. Its angular acceleration is $\alpha = 6 - 2t$ (rad/s², with $t$ in seconds). How fast does it turn at $t = 3$ s, and how far has it turned by then?`, 'plot', { x: [0, 4, 1], y: [-2, 8, 2], xl: 't (s)', yl: 'α (rad/s²)', curves: [{ pts: [[0, 6], [4, -2]] }] }, 'A line that falls from 6 and reaches zero at 3 s'),

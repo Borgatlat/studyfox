@@ -2,6 +2,7 @@
 // mistakes.js, which merge them in. Ids start with m- so they never clash with the E&M ones. DOM-free.
 // Unit 2 (forces) is in concepts-forces.js, Unit 3 (energy) in concepts-energy.js.
 import { SYSTEM_CONCEPTS, SYSTEM_MISTAKES } from './concepts-systems.js';
+import { GRAPH_MISTAKES } from './concepts-graphs.js';
 import { ROTATION_CONCEPTS, ROTATION_MISTAKES } from './concepts-rotation.js';
 import { MOMENTUM_CONCEPTS, MOMENTUM_MISTAKES } from './concepts-momentum.js';
 import { FORCE_CONCEPTS, FORCE_MISTAKES } from './concepts-forces.js';
@@ -110,4 +111,5 @@ export const MECH_MISTAKES = {
   ...MOMENTUM_MISTAKES,
   ...ROTATION_MISTAKES,
   ...SYSTEM_MISTAKES,
+  ...GRAPH_MISTAKES,
 };

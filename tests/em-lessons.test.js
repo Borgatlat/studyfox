@@ -221,6 +221,6 @@ test('"Try a similar question" makes a valid, different question for every lesso
       seen.push(q);
     }
   }
-  assert.equal(n, 65);
+  assert.equal(n, 66);
   assert.equal(similarBlock('nope'), null);
 });

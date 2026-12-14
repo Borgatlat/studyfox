@@ -192,7 +192,7 @@ export function lessonView(root, { course, lesson }) {
   // Optional practice after a Mechanics lesson: just the missed skills, or everything up to this unit (js/content/quizzes.js).
   const pickNext = (ts) => `<div class="np"><h3>Want more practice?</h3><p>This part is optional. Pick one.</p><div class="np-b">
     ${ts.length ? `<a class="qz-card" href="#/ap/${c.id}?quiz=fix&t=${ts.join(',')}"><b>Practice my weak points</b><span>5 new questions on ${ts.length === 1 ? 'the skill' : `the ${ts.length} skills`} you missed</span></a>` : ''}
-    <a class="qz-card" href="#/ap/${c.id}?quiz=mixed&to=${unit?.n || 1}"><b>Mixed practice</b><span>10 questions from ${unit?.n > 1 ? `Units 1 to ${unit.n}` : 'Unit 1'}</span></a></div></div>`;
+    ${unit ? '' : `<a class="qz-card" href="#/ap/${c.id}?quiz=graphs"><b>Graphs only</b><span>15 graph questions from all units</span></a>`}<a class="qz-card" href="#/ap/${c.id}?quiz=mixed${unit ? `&to=${unit.n}` : ''}"><b>Mixed practice</b><span>10 questions from ${!unit ? 'all units' : unit.n > 1 ? `Units 1 to ${unit.n}` : 'Unit 1'}</span></a></div></div>`;
   let stop = () => {}, gone = false;
   const mount = (check = null, full = blocks) => {
     stop = mountLessonPlayer($('#player', root), {

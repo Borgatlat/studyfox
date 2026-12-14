@@ -1,6 +1,7 @@
 // AP Physics C: Mechanics lesson 5: friction, springs and pulleys (interactive blocks, js/content/blocks.js). Official topics 2.7, 2.8 and part of 2.5.
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 9.8 m/s²).
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -87,6 +88,7 @@ export const MECH_FRICTION = {
 <p class="lb-eq">$\displaystyle F_s = -kx$</p>
 <p>$x$ is how far it is stretched or squeezed <b>from its relaxed length</b>, not how long it is. $k$ is the <b>spring constant</b>, in N/m. A stiff spring has a big $k$. The minus sign means "back toward the middle."</p>
 <p>If something hangs at rest from a spring, the forces balance: $kx = mg$.</p>` },
+    graphBox('Fs-x'),
     { type: 'input', similar: 'mech-l5-springs', skill: 'Finding a spring constant', topic: '2.8', q: R`A $0.50$ kg mass hangs at rest from a light spring and stretches it by $4.0$ cm. What is the spring constant, in N/m?`, answers: ['122.5'], numeric: true, tolerance: 3, placeholder: 'N/m',
       hint: 'The spring force balances the weight. Change centimeters to meters first.',
       why: R`$kx = mg$, so $k = \frac{(0.50)(9.8)}{0.040} = 122.5$ N/m, about $120$ N/m.`,

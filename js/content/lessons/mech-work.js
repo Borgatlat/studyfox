@@ -1,6 +1,7 @@
 // AP Physics C: Mechanics lesson 8: work and kinetic energy (interactive blocks, js/content/blocks.js). Official topics 3.1 and 3.2.
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 9.8 m/s²).
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -78,6 +79,7 @@ export const MECH_WORK = {
   <li><b>A formula for $F$?</b> Do the integral.</li>
   <li><b>Below the axis?</b> That area counts as negative work.</li>
 </ul>` },
+    graphBox('F-x'),
     CHECK['mech-l8-graph'],
     { type: 'steps', title: 'Worked example: a force with a formula', steps: [
       step(R`The net force on a $2.0$ kg cart is $F = 12 - 3x^2$, in newtons. At $x = 0$ it moves at $3.0$ m/s. How fast is it at $x = 2.0$ m?`, 'plot', { x: [0, 3, 1], y: [0, 12, 4], xl: 'x (m)', yl: 'F (N)', curves: [{ pts: parabola }] }, 'The force starts at 12 N and curves down to zero at x = 2 m'),
@@ -85,6 +87,7 @@ export const MECH_WORK = {
       step(R`<b>Add what it had.</b> At the start $K = \frac{1}{2}(2.0)(3.0)^2 = 9$ J. At the end $K = 9 + 16 = 25$ J.`, 'bars', { panels: [{ title: 'start', bars: [K(0.36)] }, { title: 'added', bars: [W(0.64)] }, { title: 'end', bars: [K(1)] }] }, 'The starting energy of 9 J, the work of 16 J, and the final energy of 25 J'),
       R`<b>Find the speed.</b> $\frac{1}{2}(2.0)v^2 = 25$, so $v = 5.0$ m/s.`,
     ] },
+    graphBox('K-x'),
     CHECK['mech-l8-integral'],
 
     { type: 'break', title: 'Recap' },

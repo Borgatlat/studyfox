@@ -2,6 +2,7 @@
 // Written by StudyFox; no questions are taken from College Board exams. Numbers are recomputed in tests/mech.test.js (g = 10 m/s²).
 // Keeps the id `rotating-systems` of the old short lesson, so links and progress still work.
 import { MECH_CHECKS as CHECK } from './mech-checks.js';
+import { graphBox } from '../mech/graphs.js';
 const R = String.raw;
 const fig = (kind, params, alt, caption = '') => ({ type: 'figure', figure: { kind, params, alt }, caption });
 const step = (html, kind, params, alt) => ({ html, figure: { kind, params, alt } });
@@ -53,6 +54,7 @@ export const MECH_ROTATING_ENERGY = {
 <tr><td>$\tau$ against $\theta$</td><td>the work $W$</td></tr>
 <tr><td>$\tau$ against $t$</td><td>the change in angular momentum (next lesson)</td></tr></table>
 <p>Not sure? Multiply the units of the two axes. N·m times rad gives joules, so that area is work.</p>` },
+    graphBox('tau-theta'),
     CHECK['mech-l17-graph'],
 
     { type: 'break', title: 'When does the energy stop growing?' },

@@ -518,5 +518,57 @@ const shellGround = {
   },
 };
 
-export const LESSON6 = [closest, path, zeroV, bringThird, twoRelease];
+// ---- potential from the area under an E-x graph ----
+const EX = [[40, 3, 200], [60, 2, 150], [50, 4, 180], [80, 3, 250], [20, 5, 90], [100, 2, 320], [30, 4, 100], [40, 5, 260]]; // E₀ V/m, d m, V at x = 0
+const exVals = (p) => { const [E, d, V] = EX[p.k], A = (E * d) / 2; return { A, R: V - A, box: V - 2 * A, plus: V + A }; };
+const fieldArea = {
+  ...base('em-l6-field-area', 6, 'Potential from a field graph', 2, 'number from a graph'),
+  gold: { k: 0 },
+  params: (r) => ({ k: Math.floor(r() * EX.length) }),
+  valid: (p) => { const v = exVals(p); return v.box > 0 && distinct([v.R, v.box, v.plus, v.A]); },
+  solve: (p) => exVals(p).R,
+  traps: (p) => { const v = exVals(p); return { 'box-for-triangle': [v.box], 'lost-minus': [v.plus], 'change-only': [v.A] }; },
+  make(p) {
+    const [E, d, V] = EX[p.k], v = exVals(p), T = (x) => `$${f3(x)}$ V`, step = E <= 20 ? 5 : E <= 40 ? 10 : 20;
+    const g = (more, alt) => ({ kind: 'plot', params: { x: [0, d, 1], y: [0, Math.ceil(E / step) * step, step], xl: 'x (m)', yl: 'E (V/m)', curves: [{ pts: [[0, E], [d, 0]] }], ...more }, alt });
+    const fig = g({}, `A graph of the electric field against position: a straight line that falls from ${E} volts per meter at zero to zero at ${d} meters.`);
+    const area = g({ shade: [[[0, E], [d, 0]]] }, 'The same graph with the triangle under the line shaded.');
+    const vals = [
+      ch(T(v.R), v.R, null, 'The potential drops by the area of the triangle under the line.',
+        `Right. The area is $\\frac{1}{2}(${E})(${d}) = ${f3(v.A)}$ V. Moving along the field lowers the potential, so it is $${V} - ${f3(v.A)} = ${f3(v.R)}$ V.`,
+        'The field is strong at first, so the potential drops quickly there. Near the end the field is weak, and the potential hardly changes.'),
+      ch(T(v.box), v.box, 'box-for-triangle', 'This uses the full field the whole way, but the field gets weaker.',
+        `This takes away the whole rectangle, $(${E})(${d}) = ${f3(2 * v.A)}$ V. The field falls evenly to zero, so only half of that counts: $${f3(v.A)}$ V.`,
+        'The rule "field times distance" works only when the field stays the same. Otherwise use the area under the graph.'),
+      ch(T(v.plus), v.plus, 'lost-minus', 'This adds the area, but along the field the potential goes down.',
+        `The area is right, but $\\Delta V = -\\int E\\,dx$ has a minus sign. The field points along positive x, so the potential drops to $${f3(v.R)}$ V.`,
+        'A field always points from high potential to low potential, like water that runs downhill. If you walk with the field, you walk down.'),
+      ch(T(v.A), v.A, 'change-only', 'This is only how much the potential changes, not where it ends up.',
+        `The area $${f3(v.A)}$ V is the drop. The potential started at $${V}$ V, so it ends at $${V} - ${f3(v.A)} = ${f3(v.R)}$ V.`,
+        'An area always gives a change. To get the final value, you need the starting value too.'),
+    ];
+    return {
+      idea: 'On a graph of field against position, the area under the line tells how much the potential drops.',
+      simple: 'Walk down a hill that gets flatter and flatter. The steepness at each step tells how much lower you get. Add up all the steps and you know how far down you came.',
+      concepts: ['potential', 'field', 'slope'],
+      figure: fig,
+      stem: `The electric field in a region points in the positive x direction. Its strength $E$ depends on the position $x$, as shown. The electric potential at $x = 0$ is $${V}$ V. What is the potential at $x = ${d}$ m?`,
+      hint: 'Multiply the units of the two axes. What do you get?',
+      ...ordered(vals),
+      steps: [
+        { title: 'See what the area means.', text: 'A volt per meter times a meter is a volt. So the area under this graph is a change in potential.', figure: fig },
+        { title: 'Find the area.', text: `It is a triangle: $\\frac{1}{2}(${E}\\ \\text{V/m})(${d}\\ \\text{m}) = ${f3(v.A)}$ V.`, figure: area },
+        { title: 'Choose the sign.', text: `$\\Delta V = -\\int E\\,dx = -${f3(v.A)}$ V. You move the same way the field points, so the potential drops.`, figure: { kind: 'readgraph', params: { id: 'E-x', only: 'area', tall: 168 }, alt: 'The area under a graph of field against position is the drop in potential.' } },
+        { title: 'Add the start.', text: `$V = ${V} - ${f3(v.A)} = ${f3(v.R)}$ V.`, figure: null },
+      ],
+      mistakes: [
+        { id: 'box-for-triangle', text: '**It is a triangle, not a box.** The field is not the same everywhere.' },
+        { id: 'lost-minus', text: '**Along the field, the potential drops.** Subtract the area.' },
+      ],
+      more: 'Backward it is a slope: on a graph of potential against position, the field is minus the slope. **Check:** the field is zero at the end, so the potential graph is flat there.',
+    };
+  },
+};
+
+export const LESSON6 = [closest, path, zeroV, bringThird, twoRelease, fieldArea];
 export const LESSON8 = [unequal, surfaceField, cavity, nearMetal, shellGround];

@@ -149,6 +149,15 @@ test('toBank keeps remix seeds and every template has gold', () => {
   assert.equal(toBank(GOLD[0]).extra.seed, null);
 });
 
+test('potential from a field graph, added up in small steps along the drawn line', () => {
+  const t = TEMPLATES.find((q) => q.id === 'em-l6-field-area');
+  for (let k = 0; k < 8; k++) {
+    if (!t.valid({ k })) continue;
+    const q = t.make({ k }), [[, E], [d]] = q.figure.params.curves[0].pts; let V = +q.stem.match(/is \$(\d+)\$ V/)[1];
+    for (let i = 0; i < 1000; i++) V -= E * (1 - (i + 0.5) / 1000) * (d / 1000);
+    assert.ok(Math.abs(V - t.solve({ k })) < 1e-6); assert.equal(q.choices[q.answer].text, `$${+V.toFixed(6)}$ V`);
+  }
+});
 const { readFileSync } = await import('node:fs');
 const { lessonsSql } = await import('../tools/gen-em-sql.mjs');
 test('the Supabase file for Units 8-10 matches the lessons here', () => {

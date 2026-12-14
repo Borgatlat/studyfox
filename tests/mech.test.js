@@ -16,6 +16,7 @@ import { gateArm } from '../js/content/mech/frq-rotation.js';
 import { DISH } from '../js/content/mech/frq-systems.js';
 import { ROUND } from '../js/content/mech/unit6-rolling.js';
 import { FRQ_UNITS, loadFrqs, getFrq, frqPoints, frqMinutes, partName } from '../js/content/frq.js';
+import { GRAPHS, GRAPH_QUESTIONS } from '../js/content/mech/graphs.js';
 import { unitOf, topicOf } from '../js/content/physics-units.js';
 import { problems } from '../tools/qcheck/checks.mjs';
 import { mechChecksSource } from '../tools/em-lessons/gen-checks.mjs';
@@ -23,7 +24,7 @@ import { readFileSync } from 'node:fs';
 
 const near = (a, b, tol = 0.01) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(b), 1e-9), `${a} vs ${b}`);
 const course = getCourse(MECH_COURSE), lesson = (id) => course.lessons.find((l) => l.id === id);
-const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation', 'momentum', 'collisions', 'rotation', 'torque', 'balance', 'two-step', 'rotating-systems', 'angular-momentum', 'rolling', 'orbits'];
+const LESSONS = ['kinematics', 'vectors-projectiles', 'center-of-mass', 'dynamics', 'friction-pulleys', 'drag', 'circular-gravity', 'energy', 'potential-energy', 'energy-conservation', 'momentum', 'collisions', 'rotation', 'torque', 'balance', 'two-step', 'rotating-systems', 'angular-momentum', 'rolling', 'orbits', 'graph-skills'];
 const sum = (f, a, b, n = 20000) => { let s = 0; const h = (b - a) / n; for (let i = 0; i < n; i++) s += f(a + (i + 0.5) * h) * h; return s; };
 const slope = (f, x, h = 1e-5) => (f(x + h) - f(x - h)) / (2 * h);
 const walk = (o, fn) => { if (typeof o === 'string') fn(o); else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => k !== 'params' && walk(v, fn)); };
@@ -300,6 +301,67 @@ test('Unit 6 question answers, worked out a second way', () => {
 });
 test('every step of the rolling questions with forces has its own drawing', () => {
   for (const id of ['mech-l19-accel', 'mech-l19-friction', 'mech-l19-slip']) { const t = TEMPLATES.find((q) => q.id === id); for (const q of [GOLD.find((x) => x.id === id), remix(t, 3), remix(t, 9)]) assert.ok(q.steps.filter((x) => !x.figure).length <= 1, id); }
+});
+// ---- Graphs: height, slope and area ----
+test('every slope and area in the graph table has the right unit', () => {
+  // Every unit as powers of [kg, m, s, rad, A]. The axis units are written out here again, not taken from the table.
+  const U = { m: [0, 1, 0], s: [0, 0, 1], 'm/s': [0, 1, -1], 'm/s²': [0, 1, -2], N: [1, 1, -2], J: [1, 2, -2], W: [1, 2, -3], 'kg·m/s': [1, 1, -1], 'N·s': [1, 1, -1], 'N/m': [1, 0, -2], '1/kg': [-1, 0, 0], rad: [0, 0, 0, 1], 'rad/s': [0, 0, -1, 1], 'rad/s²': [0, 0, -2, 1],
+    'N·m': [1, 2, -2], 'kg·m²/s': [1, 2, -1], V: [1, 2, -3, 0, -1], 'V/m': [1, 1, -3, 0, -1], C: [0, 0, 1, 0, 1], A: [0, 0, 0, 0, 1], F: [-1, -2, 4, 0, 2], 'Ω': [1, 2, -3, 0, -2], Wb: [1, 2, -2, 0, -1] };
+  const AX = { 'x-t': ['m', 's'], 'v-t': ['m/s', 's'], 'a-t': ['m/s²', 's'], 'a-F': ['m/s²', 'N'], 'Fs-x': ['N', 'm'], 'F-x': ['N', 'm'], 'K-x': ['J', 'm'], 'U-x': ['J', 'm'], 'W-t': ['J', 's'], 'P-t': ['W', 's'], 'F-t': ['N', 's'], 'p-t': ['kg·m/s', 's'], 'theta-t': ['rad', 's'], 'omega-t': ['rad/s', 's'], 'alpha-t': ['rad/s²', 's'], 'tau-theta': ['N·m', 'rad'], 'tau-t': ['N·m', 's'], 'L-t': ['kg·m²/s', 's'],
+    'E-x': ['V/m', 'm'], 'V-x': ['V', 'm'], 'Q-V': ['C', 'V'], 'V-I': ['V', 'A'], 'I-t': ['A', 's'], 'Q-t': ['C', 's'], 'flux-t': ['Wb', 's'] };
+  const MEANS = { velocity: 'm/s', displacement: 'm', acceleration: 'm/s²', 'change in velocity': 'm/s', '1 divided by the mass': '1/kg', 'spring constant k': 'N/m', 'energy stored': 'J', 'change in kinetic energy': 'J', 'net force': 'N', 'minus the force': 'N', power: 'W', work: 'J', 'change in momentum': 'kg·m/s',
+    'angular velocity': 'rad/s', 'angular acceleration': 'rad/s²', 'angle turned': 'rad', 'change in angular velocity': 'rad/s', 'change in angular momentum': 'kg·m²/s', 'net torque': 'N·m', 'drop in potential': 'V', 'minus the electric field': 'V/m', capacitance: 'F', resistance: 'Ω', charge: 'C', current: 'A', 'minus the induced emf': 'V' };
+  const mix = (a, b, k) => [0, 1, 2, 3, 4].map((i) => (U[a][i] || 0) + k * (U[b][i] || 0)), same = (v, u, id) => assert.deepEqual([0, 1, 2, 4].map((i) => v[i] || 0), [0, 1, 2, 4].map((i) => U[u][i] || 0), id); // the radian is only a number
+  assert.deepEqual(GRAPHS.map((g) => g.id).sort(), Object.keys(AX).sort());
+  for (const g of GRAPHS) {
+    const [y, x] = AX[g.id]; assert.ok(g.slope || g.area, g.id);
+    for (const [means, note, k, sign] of [[g.slope, g.su, -1, '÷'], [g.area, g.au, 1, '×']]) {
+      assert.equal(!!means, !!note, `${g.id}: a meaning needs its units`); if (!means) continue;
+      const word = means.replace('\n', ' '); assert.ok(MEANS[word], `${g.id}: ${word}`); same(mix(y, x, k), MEANS[word], `${g.id}: ${word}`);
+      const [left, res] = note.split(' = '), [a, b] = left.split(` ${sign} `); assert.deepEqual([a, b], [y, x], `${g.id}: ${note}`); if (U[res]) same(mix(y, x, k), res, note); else assert.equal(res, 'no unit');
+    }
+  }
+});
+test('a lesson or question never uses a graph that is not explained in the graph table', () => {
+  // Other names for a graph of the table, and graphs that are explained right where they are used.
+  const ALSO = { 'h/t': 'x-t', 'height/t': 'x-t', 'y/t': 'x-t', 'd/t': 'x-t', 'speed/t': 'v-t', 'speed/time': 'v-t', 'torque/t': 'tau-t', 'brake torque/angle': 'tau-theta', 'torque/angle': 'tau-theta', 'F/length': 'Fs-x', 'U/r': 'U-x' };
+  const HERE = { 'λ/x': 'the integral in the lesson on uneven rods', 'dI/dx/x': 'the integral for rotational inertia', 'friction/push': 'static friction keeps up with the push', 'K/v': 'shows the square in kinetic energy', 'K_C/t': 'only the height matters', 'K_D/t': 'only the height matters', 'F/v': 'only the height matters', 'height/along the track': 'a picture of the track' };
+  const seen = new Map(), known = new Set(GRAPHS.map((g) => `${g.y}/${g.x}`)), short = (x) => String(x).replace(/ \(.*/, '');
+  const walkG = (o, where) => { if (!o || typeof o !== 'object') return; const p = o.params; if (p && o.kind === 'plot') seen.set(`${short(p.yl)}/${short(p.xl)}`, where); if (p && o.kind === 'sketches') (p.panels || []).forEach((q) => seen.set(`${short(q.y)}/${short(q.xn || 't')}`, where)); Object.values(o).forEach((v) => walkG(v, where)); };
+  for (const l of course.lessons) walkG(l.blocks, l.id); for (const q of GOLD) walkG(q, q.id);
+  for (const [k, where] of seen) assert.ok(known.has(k) || ALSO[k] || HERE[k], `${where}: the graph ${k} is not in js/content/mech/graphs.js`);
+  for (const id of Object.values(ALSO)) assert.ok(GRAPHS.some((g) => g.id === id), id);
+  // Every graph of the units that have full lessons has its box in a lesson ("a-F" is worked through in the graphs lesson instead).
+  const boxes = new Set([...course.lessons, ...getCourse('ap-physics-c-em').lessons].flatMap((l) => (l.blocks || []).map((b) => b.graph))); for (const g of GRAPHS.filter((x) => x.unit < 11 && !x.frq)) assert.ok(boxes.has(g.id), g.id);
+});
+test('the two-graph slider: heights, slopes and areas fit together', async () => {
+  const { GRAPH_SHAPES, GRAPH_PAIRS } = await import('../js/ui/sims/explore-graphs.js');
+  for (const [k, f] of Object.entries(GRAPH_SHAPES)) for (const u of [0.5, 2, 3, 4.7, 6]) { assert.ok(Math.abs(sum(f.r, 0, u, 2000) - f.sum(u)) < 1e-6, k); assert.ok(Math.abs(slope(f.sum, u) - f.r(u)) < 1e-6, k); assert.ok(f.sum(u) > -1e-9); }
+  const top = Array.from({ length: 601 }, (_, i) => i / 100).reduce((a, b) => (GRAPH_SHAPES.cross.sum(b) > GRAPH_SHAPES.cross.sum(a) ? b : a)); near(top, 3, 1e-9);
+  // Each pair of the slider is a pair of the table: the lower graph's slope, the upper graph's area.
+  const of = { 'x-v': ['x-t', 'v-t'], 'v-a': ['v-t', 'a-t'], 'K-F': ['K-x', 'F-x'], 'W-P': ['W-t', 'P-t'], 'p-F': ['p-t', 'F-t'], 'omega-alpha': ['omega-t', 'alpha-t'], 'L-tau': ['L-t', 'tau-t'] };
+  assert.deepEqual(Object.keys(of).sort(), Object.keys(GRAPH_PAIRS).sort());
+  for (const [k, [lo, up]] of Object.entries(of)) { const P = GRAPH_PAIRS[k], a = GRAPHS.find((g) => g.id === lo), b = GRAPHS.find((g) => g.id === up); assert.equal(a.slope.replace('\n', ' '), P.up[1]); assert.ok(b.area.replace('\n', ' ').includes(P.low[1])); assert.deepEqual([P.up[0], P.low[0], P.u[0]], [b.y, a.y, a.x]); }
+});
+test('graph question answers, read again from the drawn graph', () => {
+  const at = (pts) => (x) => { const i = Math.max(1, pts.findIndex((q) => q[0] >= x)), [a, b] = [pts[i - 1], pts[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); }, line = (q) => q.figure.params.curves[0].pts;
+  eachMade('mech-l21-kx', (p, v, q) => { const x = +q.stem.match(/x = ([\d.]+)\$/)[1]; near(slope(at(line(q)), x, 0.01), v, 1e-6); near(+rightOf(q).match(/[\d.]+/)[0], v, 0.005); });
+  eachMade('mech-l21-spring', (p, v, q) => { const f = at(line(q)), [a, b] = [line(q)[0][0], line(q)[1][0]]; near((f(b - 0.1) - f(a + 0.1)) / ((b - a - 0.2) * 0.01), v, 1e-6); near(+rightOf(q).match(/[\d.]+/)[0], v, 0.005); });
+  eachMade('mech-l21-power', (p, v, q) => { const pts = line(q); near(sum(at(pts), 0, pts.at(-1)[0], 40000), v, 1e-5); });
+  eachMade('mech-l21-most', (p, v, q) => { const f = at(line(q)), end = line(q).at(-1)[0]; let P = 0, best = 0, when = 0; for (let t = 0; t < end; t += 0.001) { P += f(t + 0.0005) * 0.001; if (P > best) { best = P; when = t; } } assert.ok(Math.abs(when - v) < 0.01, `${when} ${v}`); assert.ok(rightOf(q).includes(`$t = ${v}$`)); });
+  // The three "what does it mean" questions: units decide, written out here again.
+  const right = { 0: /change in momentum/, 1: /change in kinetic energy/, 2: /change in angular momentum/ }, rate = { 0: /net force/, 1: /net torque/, 2: /net force/ };
+  eachMade('mech-l21-area', (p, v, q) => assert.match(rightOf(q), right[p.k])); eachMade('mech-l21-slope', (p, v, q) => assert.match(rightOf(q), rate[p.k]));
+  const need = [['slope', 'area'], ['height', 'area'], ['height', 'area'], ['height', 'area'], ['height', 'slope'], ['height', 'slope']];
+  for (let k = 0; k < 6; k++) { const t = TEMPLATES.find((q) => q.id === 'mech-l21-three'), q = t.make({ k, w: 0, t: 3 }); assert.deepEqual(q.choices[q.answer].cells.map((c) => c.toLowerCase()), need[k]); }
+  // The lesson's own numbers: momentum line, and the lab line with friction.
+  typed(input('graph-skills'), (18 - 6) / (4 - 1), [4.5, 12, 36]); const cart = (F) => (F - 1) / 1; near(cart(5), 4); near(cart(1) + 1, 1);
+});
+test('the quiz "Graphs only" has 15 different graph questions', async () => {
+  const { readyQuizzes, readyQuiz } = await import('../js/content/quizzes.js');
+  for (const id of GRAPH_QUESTIONS) assert.ok(TEMPLATES.some((t) => t.id === id), id);
+  const z = readyQuizzes(MECH_COURSE).find((q) => q.id === 'graphs'); assert.equal(z.n, 15);
+  for (const again of [false, true]) { const { qs, title } = readyQuiz(MECH_COURSE, 'graphs', { again, seed: 5 }); assert.equal(title, z.title); assert.equal(qs.length, 15); assert.equal(new Set(qs.map((q) => q.stem + q.choices.join())).size, 15); assert.equal(qs.filter((q) => q.extra.lesson === 21).length, 7); }
 });
 test('Unit 6 lesson numbers', () => {
   const g = 10;
