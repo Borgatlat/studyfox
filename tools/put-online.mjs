@@ -13,7 +13,14 @@ const first = !existsSync('.netlify/state.json');
 console.log('\nPutting StudyFox online. The first time takes a few minutes.\n\nStep 1 of 4: sign in to Netlify. Your browser may open.');
 if (!cli('login')) stop('Sign-in didn’t finish. Open this again to retry.');
 console.log('\nStep 2 of 4: your site.');
-if (first && !cli('sites:create')) stop('The site wasn’t made. Open this again to retry.');
+if (first) {
+  const old = await ask('Already have a StudyFox link from Netlify? Paste it and press Enter to keep it. Or just press Enter to make a new one: ');
+  const name = old.replace(/^https?:\/\//, '').split(/[/?#]/)[0].replace(/\.netlify\.app$/, '').split('--').pop().toLowerCase();
+  if (old && !/^[a-z0-9][a-z0-9-]{0,62}$/.test(name)) stop('That doesn’t look like a link ending in .netlify.app. Open this again to retry.');
+  if (old && !cli(`link --name ${name}`)) stop('That site wasn’t found in the Netlify account you signed in with. Open this again to retry.');
+  if (!old && !cli('sites:create')) stop('The site wasn’t made. Open this again to retry.');
+  if (!existsSync('.netlify/state.json')) stop('This folder isn’t connected to your site. Open this again to retry.');
+}
 if (!first) console.log('Using the same site as last time, so your link stays the same.');
 console.log('\nStep 3 of 4: your OpenAI key, so the fox can answer.');
 const key = await ask(`Paste the key and press Enter. Or just press Enter to ${first ? 'go on without it' : 'keep the one you have'}: `);
