@@ -3,7 +3,7 @@
 // It is locked to test mode: accounts and progress stay in each friend's browser, and the address and key of the real
 // database are taken out, so it can't reach real student data. The fox runs as a Netlify Function with low daily limits. The
 // OpenAI key is never in this folder: the person putting it online pastes it, and it's kept in Netlify's private settings.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,6 +44,11 @@ cpSync(join(dir, 'keep-js'), join(dir, 'js/physics'), { recursive: true }); cpSy
 rmSync(join(dir, 'keep-js'), { recursive: true }); rmSync(join(dir, 'keep.css'));
 writeFileSync(join(dir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 writeFileSync(join(dir, '_headers'), `${readFileSync(join(ROOT, '_headers'), 'utf8').trimEnd()}\n/*\n  X-Robots-Tag: noindex\n`);
+
+// Netlify Drop can leave out a folder named "build", and then the page shows with no styling or code. So it's "site" here.
+renameSync(join(dir, 'build'), join(dir, 'site'));
+for (const f of ['index.html', '_headers']) { const p = join(dir, f), s = readFileSync(p, 'utf8'); writeFileSync(p, s.replaceAll('"build/', '"site/').replaceAll('/build/*', '/site/*')); }
+if (/\bbuild\//.test(readFileSync(join(dir, 'index.html'), 'utf8'))) throw new Error('index.html still points at build/');
 
 // The fox's server part, in one file with everything it needs. Low limits, because every question costs money.
 const FN = join(dir, 'netlify/functions'), LIB = join(dir, 'netlify/lib');
