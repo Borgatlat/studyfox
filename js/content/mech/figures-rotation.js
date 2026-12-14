@@ -139,7 +139,7 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
   }
 
   // A rod that can swing around a pivot at its left end. deg: 0 level, 90 straight down; shape: 'bar' | 'wedge' (thick at the far end) | 'ball' (light rod with a ball);
-  // ghost: more positions, dashed; w: { at: place of the weight 0 to 1, label }; lever: label of the level distance from the pivot to the line of the weight; turn: label of the spin; L: length label; pivot: name; ends: [near, far] names.
+  // ghost: more positions, dashed; w: { at: place of the weight 0 to 1, label }; lever: label of the level distance from the pivot to the line of the weight; turn: label of the spin; L: length label; pivot: name; ends: [near, far] names; v: [[place 0 to 1, arrow length, label]] speeds of points on the rod; bare: no ceiling over the pivot.
   function swingrod(p) {
     const px = p.px ?? 84, py = p.py ?? 52, L = p.len || 136, one = (deg, extra) => {
       const g = ` transform="rotate(${r1(deg)} ${px} ${py})"${extra}`;
@@ -147,13 +147,14 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
       return `<g${g}>${body}${p.ball ? dot(px + L, py, 10, 'qf-acc2') : ''}</g>`;
     };
     let s = (p.ghost || []).map((d) => one(d, ' opacity=".28"')).join('') + one(p.deg || 0, '');
-    s += line(px - 26, py - 26, px + 26, py - 26, 2.2) + line(px, py - 26, px, py, 2) + dot(px, py, 5) + (p.pivot ? label(px - 14, py + 6, p.pivot, { size: 13, anchor: 'end', weight: 650 }) : '');
+    s += (p.bare ? '' : line(px - 26, py - 26, px + 26, py - 26, 2.2) + line(px, py - 26, px, py, 2)) + dot(px, py, 5) + (p.pivot ? label(px - 14, py + 6, p.pivot, { size: 13, anchor: 'end', weight: 650 }) : '');
     const a = rad(p.deg || 0), P = (u, up = 0) => [px + u * L * Math.cos(a) + up * Math.sin(a), py + u * L * Math.sin(a) - up * Math.cos(a)];
     if (p.ball) { const c = P(1); s += label(c[0] + 16, c[1] + 5, p.ball, { size: 13, anchor: 'start' }); }
     if (p.name) { const c = P(0.72, 18); s += label(...c, p.name, { size: 13 }); }
     if (p.ang) s += dash(px, py, px + L * 0.62, py) + arcMark(px, py, 46, -(p.deg || 0), 0, p.ang, 14);
     for (const q of Array.isArray(p.w) ? p.w : []) { const c = P(q.at); s += force(...c, { deg: -90, len: q.len || 40, label: q.label, cls: 'qf-neg' }) + dot(...c, 3.4); }
     if (p.w && !Array.isArray(p.w)) { const c = P(p.w.at ?? 0.5); s += `<g class="qf-pos">${ring(...c, 5, 2)}${dot(...c, 2)}</g>` + force(...c, { deg: -90, len: p.w.len || 46, label: p.w.label, cls: 'qf-neg' }); if (p.lever) { const ly = c[1] + (p.w.len || 46) + 10; s += line(px, py, px, ly, 1, ' stroke-dasharray="4 4"') + `<g class="qf-acc2">${line(px, ly, c[0], ly, 3.4)}</g>` + label((px + c[0]) / 2, ly + 16, p.lever, { size: 12 }); } }
+    for (const [u, len, t] of p.v || []) { const c = P(u), e = [c[0] - len * Math.sin(a), c[1] + len * Math.cos(a)]; s += arrow(...c, ...e, 'qf-net', 3.2) + (t ? label(e[0] - 7, e[1] + 5, t, { size: 13, anchor: 'end' }) : ''); }
     if (p.L) { const k = p.below ? -1 : 1, u = P(0, 24 * k), v = P(1, 24 * k), m = P(0.5, 34 * k); s += line(...u, ...v, 1.2) + line(...P(0, 19 * k), ...P(0, 29 * k), 1.2) + line(...P(1, 19 * k), ...P(1, 29 * k), 1.2) + label(m[0], m[1] + 4, p.L, { size: 13, italic: true }); }
     if (p.ends) { const e = P(1); s += label(e[0] + 18, e[1] + 5, p.ends[1], { size: 13, weight: 650 }); }
     if (p.turn) s += turn(px, py, p.tr || L + 18, -(p.deg || 0) - 8, -(p.deg || 0) - 34, 'qf-net') + label(...at(px, py + 4, (p.tr || L + 18) + 13, -(p.deg || 0) - 21), p.turn, { size: 13 });

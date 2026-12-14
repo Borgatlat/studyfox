@@ -1,6 +1,7 @@
 // Key ideas and mistakes for AP Physics C: Mechanics questions, in the same shape as js/content/em/concepts.js and
 // mistakes.js, which merge them in. Ids start with m- so they never clash with the E&M ones. DOM-free.
 // Unit 2 (forces) is in concepts-forces.js, Unit 3 (energy) in concepts-energy.js.
+import { SYSTEM_CONCEPTS, SYSTEM_MISTAKES } from './concepts-systems.js';
 import { ROTATION_CONCEPTS, ROTATION_MISTAKES } from './concepts-rotation.js';
 import { MOMENTUM_CONCEPTS, MOMENTUM_MISTAKES } from './concepts-momentum.js';
 import { FORCE_CONCEPTS, FORCE_MISTAKES } from './concepts-forces.js';
@@ -46,6 +47,7 @@ export const MECH_CONCEPTS = {
   ...ENERGY_CONCEPTS,
   ...MOMENTUM_CONCEPTS,
   ...ROTATION_CONCEPTS,
+  ...SYSTEM_CONCEPTS,
 };
 for (const c of Object.values(MECH_CONCEPTS)) c.mech = true;
 
@@ -107,4 +109,5 @@ export const MECH_MISTAKES = {
   ...ENERGY_MISTAKES,
   ...MOMENTUM_MISTAKES,
   ...ROTATION_MISTAKES,
+  ...SYSTEM_MISTAKES,
 };

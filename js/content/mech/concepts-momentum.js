@@ -1,12 +1,12 @@
 // Key ideas and mistakes for Mechanics Unit 4 (momentum). concepts.js merges them in; same shape as there. DOM-free.
 export const MOMENTUM_CONCEPTS = {
-  'm-momentum': { term: 'Momentum', word: /\bmomentum\b/i,
+  'm-momentum': { term: 'Momentum', word: /(?<!angular )\bmomentum\b/i,
     kid: 'Momentum says how hard it is to stop something that moves. A slow truck has a lot of it. A slow tennis ball has very little.',
     real: '$\\vec{p} = m\\vec{v}$, in kg·m/s. It is an arrow: it points the way the object moves, so directions count when you add.' },
-  'm-impulse': { term: 'Impulse', word: /\bimpulses?\b/i,
+  'm-impulse': { term: 'Impulse', word: /(?<!angular )\bimpulses?\b/i,
     kid: 'Impulse is a push multiplied by how long it lasts. A short hard push and a long soft push can change the motion by the same amount.',
     real: '$\\vec{J} = \\int \\vec{F}\\,dt = \\Delta\\vec{p}$, in N·s, which is the same as kg·m/s. On a graph of force against time it is the area.' },
-  'm-pconserve': { term: 'Conservation of momentum', word: /momentum is conserved|conservation of momentum|conserves? momentum|same total momentum|total momentum/i,
+  'm-pconserve': { term: 'Conservation of momentum', word: /(?<!angular )momentum is conserved|conservation of momentum|conserves? momentum|same total momentum|total momentum/i,
     kid: 'When two things bump, one loses momentum and the other gets exactly that much. The total stays the same, like passing coins between two friends.',
     real: 'If the net outside force on a system is zero, $\\sum m\\vec{v}$ is the same before and after. That holds for every kind of collision.' },
   'm-elastic': { term: 'Elastic collision', word: /\belastic\b(?! (cord|band))/i,
