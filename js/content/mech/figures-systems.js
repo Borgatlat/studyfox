@@ -26,21 +26,21 @@ export function systemKinds({ label, arrow, line, dash, r1 }) {
   // items: [{ shape, at: 0 to 1 along the ramp, R, name, ghost, floor: it is on the level ground before the ramp }];
   // go: { dir: 'up' | 'down', label } along the ramp beside the first one; on the first one: f, slip: { dir, label } at the touching point, N, w: labels, ws: label of the part of the weight along the ramp, spin: 'up' | 'down' (turns as if it rolls that way), sl: its label.
   function ramp(p) {
-    const A = rad(p.deg ?? 24), k = p.flip ? -1 : 1, x0 = p.flat ? 92 : 40, y0 = (p.tall || 200) - 28, len = Math.min((300 - x0) / Math.cos(A), (y0 - 34) / Math.sin(A)), X = (x) => (p.flip ? 320 - x : x);
+    const A = rad(p.deg ?? 24), k = p.flip ? -1 : 1, x0 = p.flat ? 92 : 40, y0 = (p.tall || 200) - 28, len = Math.min((300 - (p.h && p.h.length < 3 ? 24 : 0) - x0) / Math.cos(A), (y0 - 34) / Math.sin(A)), X = (x) => (p.flip ? 320 - x : x);
     const P = (d, up = 0) => [X(x0 + d * Math.cos(A) - up * Math.sin(A)), y0 - d * Math.sin(A) - up * Math.cos(A)], T = P(len), along = (dir) => (dir === 'up' ? 1 : -1);
     let s = line(X(p.flat ? 12 : x0), y0, T[0], y0, 2) + line(X(x0), y0, ...T, 2.4) + line(T[0], y0, ...T, 1.4);
     if (p.th) s += `<path d="M${r1(X(x0 + 40))},${y0} A40,40 0 0 ${p.flip ? 1 : 0} ${P(40).map(r1)}" fill="none" stroke="currentColor" stroke-width="1.4"/>` + label(X(x0 + 56), y0 - 7, p.th, { size: 13, italic: true });
     const its = p.items || [{ shape: 'disk', at: 0.75 }], C = its.map((q) => { const R = q.R || 20; return q.floor ? [X(q.x || 40), y0 - R] : P((q.at ?? 0.6) * len, R); });
     its.forEach((q, i) => { const R = q.R || 20, g = round(...C[i], R, q.shape); s += q.ghost ? `<g opacity=".3">${g}</g>` : g; if (q.name) s += tag(...C[i], q.nx || 0, q.ny ?? -R - 8, q.name, { size: 12, weight: 600 }); });
     const q = its[0], R = q.R || 20, c = C[0], u = [k * Math.cos(A), -Math.sin(A)], n = [-k * Math.sin(A), -Math.cos(A)], J = [c[0] - n[0] * R, c[1] - n[1] * R];
-    if (p.h) { const x = T[0] + k * 10 > 306 ? 306 : Math.max(14, T[0] + k * 10), top = p.hat === 'item' ? J[1] : T[1]; s += (p.hat === 'item' ? dash(...J, x, top) : '') + line(x, top, x, y0, 1.2) + line(x - 5, top, x + 5, top, 1.2) + line(x - 5, y0, x + 5, y0, 1.2) + label(x - k * 8, (top + y0) / 2 + 5, p.h, { size: 13, italic: p.h.length < 3, anchor: k > 0 ? 'end' : 'start' }); }
+    if (p.h) { const x = T[0] + k * 10 > 306 ? 306 : Math.max(14, T[0] + k * 10), top = p.hat === 'item' ? J[1] : T[1]; s += (p.hat === 'item' ? dash(...J, x, top) : '') + line(x, top, x, y0, 1.2) + line(x - 5, top, x + 5, top, 1.2) + line(x - 5, y0, x + 5, y0, 1.2) + label(x + k * (p.h.length < 3 ? 8 : -8), (top + y0) / 2 + 5, p.h, { size: 13, italic: p.h.length < 3, anchor: (k > 0) === (p.h.length < 3) ? 'start' : 'end' }); }
     if (p.L) { const a = P(0, -14), b = P(len, -14), m = P(len / 2, -28); s += line(...a, ...b, 1.2) + label(m[0], m[1] + 4, p.L, { size: 13, italic: true }); }
-    if (p.go) { const d = along(p.go.dir), o = R + (p.go.up ?? 16), a = [c[0] + n[0] * o - u[0] * d * 22, c[1] + n[1] * o - u[1] * d * 22], b = [a[0] + u[0] * d * 46, a[1] + u[1] * d * 46]; s += arrow(...a, ...b, 'qf-acc2', 3) + (p.go.label ? label((a[0] + b[0]) / 2 + n[0] * 12, (a[1] + b[1]) / 2 + n[1] * 12 + 4, p.go.label, { size: 13, ...(p.go.label.length > 3 ? sym : {}) }) : ''); }
+    if (p.go) { const d = along(p.go.dir), o = R + (p.go.up ?? 16), [U, V] = q.floor ? [[k, 0], [0, -1]] : [u, n], a = [c[0] + V[0] * o - U[0] * d * 22, c[1] + V[1] * o - U[1] * d * 22], b = [a[0] + U[0] * d * 46, a[1] + U[1] * d * 46]; s += arrow(...a, ...b, 'qf-acc2', 3) + (p.go.label ? label((a[0] + b[0]) / 2 + V[0] * 12, (a[1] + b[1]) / 2 + V[1] * 12 + 4, p.go.label, { size: 13, ...(p.go.label.length > 3 ? sym : {}) }) : ''); }
     if (p.spin) { const cw = (p.spin === 'up') === (k > 0), r = R * 0.58; s += turn(...c, r, r, cw ? 200 : -20, cw ? -20 : 200, 'qf-net', 2.6) + (p.sl ? tag(...c, -k * (R + 8), -4, p.sl) : ''); }
     if (p.w) { const l = p.wl || 56; s += arrow(...c, c[0], c[1] + l, 'qf-neg', 3) + label(c[0] + k * 8, c[1] + l + 2, p.w, { size: 13, anchor: k > 0 ? 'start' : 'end' }); }
     if (p.ws) { const b = [c[0] - u[0] * 52, c[1] - u[1] * 52]; s += arrow(...c, ...b, 'qf-neg', 3) + label(b[0] - k * 4, b[1] - 8, p.ws, { size: 13, anchor: k > 0 ? 'end' : 'start' }); }
     if (p.N) { const b = [c[0] + n[0] * 52, c[1] + n[1] * 52]; s += arrow(...c, ...b, 'qf-acc2', 3) + label(b[0] - k * 9, b[1] + 6, p.N, { size: 13, anchor: k > 0 ? 'end' : 'start' }); }
-    if (p.slip) { const d = along(p.slip.dir), m = (z, o) => [J[0] + u[0] * d * z - n[0] * o, J[1] + u[1] * d * z - n[1] * o], a = m(2, 11), b = m(48, 11), t = m(26, 26); s += arrow(...a, ...b, 'qf-mut', 2) + label(t[0], t[1] + 4, p.slip.label || '', { size: 12, ...sym }); }
+    if (p.slip) { const d = along(p.slip.dir), m = (z, o) => [J[0] + u[0] * d * z - n[0] * o, J[1] + u[1] * d * z - n[1] * o], a = m(2, 11), b = m(48, 11), t = m(26, 33); s += arrow(...a, ...b, 'qf-mut', 2) + label(t[0], t[1] + 4, p.slip.label || '', { size: 12, ...sym }); }
     if (p.f) { const d = along(p.f.dir), b = [J[0] + u[0] * d * 46, J[1] + u[1] * d * 46]; s += arrow(J[0] + n[0], J[1] + n[1], b[0] + n[0], b[1] + n[1], 'qf-pos', 4) + label(b[0] + n[0] * 13 + u[0] * d * 4, b[1] + n[1] * 13 + 4, p.f.label || 'f', { size: 13 }); }
     if (p.spin || p.w || p.ws || p.N) s += dot(...c, 3.4);
     return s;
@@ -54,7 +54,7 @@ export function systemKinds({ label, arrow, line, dash, r1 }) {
       let s = round(cx, cy, R, q.shape || 'ball') + dot(cx, cy, 3.2);
       if (q.v) s += arrow(cx, cy - R - 12, cx + q.v, cy - R - 12, 'qf-acc2', 3.2) + (N.v ? label(cx + q.v + Math.sign(q.v) * 7, cy - R - 7, N.v, { size: 13, anchor: q.v > 0 ? 'start' : 'end' }) : '');
       if (q.w) s += turn(cx, cy, R * 0.6, R * 0.6, q.w > 0 ? 180 : 0, q.w > 0 ? 180 - q.w : -q.w, 'qf-net', 2.8) + (N.w ? tag(cx, cy, -R - 7, 4, N.w) : '');
-      if (q.f) s += arrow(cx, g - 1, cx + q.f.dir * (R + 18), g - 1, 'qf-pos', 4) + label(cx + q.f.dir * (R + 24), g - 8, q.f.label || 'f', { size: 13, anchor: q.f.dir > 0 ? 'start' : 'end' });
+      if (q.f) { const many = ps.length > 1, e = cx + q.f.dir * (R + (many ? 8 : 18)); s += arrow(cx, g - 1, e, g - 1, 'qf-pos', 4) + label(e + (many ? 0 : q.f.dir * 6), g - (many ? 11 : 8), q.f.label || 'f', { size: 13, anchor: many ? 'middle' : q.f.dir > 0 ? 'start' : 'end' }); }
       return s + (q.title ? label(W * (i + 0.5), 186, q.title, { size: 12, weight: 600, ...sym }) : '') + (q.top ? label(W * (i + 0.5), 22, q.top, { size: 12, ...sym }) : '');
     }).join('');
   }
@@ -105,7 +105,7 @@ export function systemKinds({ label, arrow, line, dash, r1 }) {
     if (on('r')) s += line(...O, x, y, 1.8) + (N.r ? label((O[0] + x) / 2 + (x > 160 ? 9 : -9), (O[1] + y) / 2 + 10, N.r, { size: 13, italic: N.r.length < 3, anchor: x > 160 ? 'start' : 'end' }) : '');
     if (on('d')) s += `<g class="qf-pos">${line(...O, O[0], y, 2)}</g>` + `<path d="M${O[0]},${y + 9} h${x > 160 ? 9 : -9} v-9" fill="none" stroke="currentColor" stroke-width="1.1"/>` + (N.d ? label(O[0] + (x > 160 ? -8 : 8), (O[1] + y) / 2 + 5, N.d, { size: 13, italic: N.d.length < 3, anchor: x > 160 ? 'end' : 'start' }) : '');
     if (on('s')) s += line(160, y - 24, x, y - 24, 1.2) + line(160, y - 29, 160, y - 19, 1.2) + line(x, y - 29, x, y - 19, 1.2) + label((160 + x) / 2, y - 31, N.s || 's', { size: 13 });
-    s += arrow(x, y, x + k * 44, y, 'qf-net', 3.2) + (N.v ? label(x + k * 28, y + (on('s') ? 18 : -9), N.v, { size: 13, anchor: k > 0 ? 'start' : 'end' }) : '');
+    s += arrow(x, y, x + k * 44, y, 'qf-net', 3.2) + (N.v ? label(x + k * 26, y + (on('s') ? 18 : -11), N.v, { size: 13 }) : '');
     s += dot(x, y, 8, 'qf-acc2') + (N.m ? label(x, y - (on('s') ? -24 : 14), N.m, { size: 12 }) : '');
     return s + dot(...O, 5) + label(O[0] + 12, O[1] + 14, N.O || 'O', { size: 13, weight: 650, anchor: 'start' });
   }
