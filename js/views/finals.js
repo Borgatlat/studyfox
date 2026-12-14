@@ -5,7 +5,7 @@ import { store } from '../store.js';
 import { dayKey } from '../days.js';
 import { COURSES } from '../content/courses.js';
 import { addDays, daysBetween } from '../plan.js';
-import { ALL_DAYS, FINAL_MINS, MAX_AHEAD, MAX_FINALS, buildFinals, isDone, missed, outlook, problems } from '../finals.js';
+import { ALL_DAYS, FINAL_MINS, MAX_AHEAD, MAX_FINALS, buildFinals, isDone, missed, outlook, problems, ptCoursesOf } from '../finals.js';
 import { askFoxFinals } from '../fox/api.js';
 import { confirmBox } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
@@ -27,6 +27,18 @@ function save(p) { store.data().finals = { ...p, ts: Date.now() }; store.save();
 export function finalsToday() {
   const p = finalsPlan(), today = dayKey();
   return p?.built ? p.sessions.filter((s) => s.date === today).map((s) => ({ ...s, name: p.list.find((f) => f.id === s.f)?.name || '', done: isDone(s) })) : [];
+}
+
+/** The finals planner at the top of Home: the next final and today's studying, or an invitation to make a plan. */
+export function finalsCardHTML() {
+  const p = finalsPlan(), today = dayKey(), open = (p?.list || []).filter((f) => f.date >= today).sort((a, b) => a.date.localeCompare(b.date)), next = open[0];
+  if (!next) return `<section class="hd-fin" aria-labelledby="hdFin"><div class="hd-fin-t"><span class="hd-fin-k">${sfIcon('calendar', 24)} Finals study planner</span><h2 id="hdFin">${p ? 'Any more finals? Plan the next one.' : 'Finals coming up? Plan them here.'}</h2>
+    <p>Add your finals. See the score you need on each one, and get a short list of what to study each day.</p><div class="hd-fin-b"><a class="go green" href="#/finals">Make my finals plan</a><a class="go line" href="#/practice-test">Build a practice test</a></div><small>Practice tests are for AP Physics C: Mechanics, E&amp;M, or both.</small></div></section>`;
+  const n = daysBetween(today, next.date), now = finalsToday(), todo = now.filter((s) => !s.done), pt = open.find((f) => ptCoursesOf(f).length), ready = p.built && p.sessions.length;
+  const say = n === 0 ? 'Your final is today. Good luck!' : !ready ? 'Next: make your day-by-day plan.' : todo.length ? `Today: ${todo.map((s) => `${s.name}, ${s.min} min`).join('; ')}.` : now.length ? 'Done for today.' : 'No studying planned today.';
+  return `<section class="hd-fin" aria-labelledby="hdFin"><div class="hd-fin-t"><span class="hd-fin-k">${sfIcon('calendar', 24)} Finals study planner</span><h2 id="hdFin">${esc(next.name)} final ${n === 0 ? 'today' : inDays(n)}</h2>
+    <p><b>${esc(say)}</b>${n ? ` ${esc(outlook(next).text)}` : ''}</p><div class="hd-fin-b"><a class="go green" href="#/finals">${ready ? 'Open my finals plan' : 'Finish my finals plan'}</a>${pt ? `<a class="go line" href="#/practice-test?final=${encodeURIComponent(pt.id)}">Take a practice test</a>` : ''}</div></div>
+    ${open.length > 1 ? `<ul class="hd-fin-l">${open.slice(0, 4).map((f) => { const d = daysBetween(today, f.date); return `<li><b>${esc(f.name)}</b><span>${nice(f.date)} · ${d === 0 ? 'today' : inDays(d)}</span></li>`; }).join('')}</ul>` : ''}</section>`;
 }
 
 export function finalsView(root) {
@@ -63,8 +75,9 @@ export function finalsView(root) {
   function sessionHTML(p, s, now) {
     const f = p.list.find((x) => x.id === s.f), c = COURSES.find((x) => x.id === f?.cid), done = isDone(s);
     const lesson = c && s.topics?.map((t) => c.lessons.find((l) => l.title === t)).find(Boolean);
-    const href = !c ? '' : s.kind === 'learn' && lesson ? `#/learn/${c.id}/${lesson.id}` : c.ap ? `#/ap/${c.id}` : `#/learn/${c.id}`;
-    const link = !c ? '' : s.kind === 'learn' && lesson ? 'Open the lesson' : c.ap ? 'Open practice questions' : 'Open the course';
+    const pt = s.kind !== 'learn' && s.kind !== 'review' && f && ptCoursesOf(f).length ? `#/practice-test?final=${encodeURIComponent(f.id)}` : '';
+    const href = pt || (!c ? '' : s.kind === 'learn' && lesson ? `#/learn/${c.id}/${lesson.id}` : c.ap ? `#/ap/${c.id}` : `#/learn/${c.id}`);
+    const link = pt ? (s.kind === 'test' ? 'Take the practice test' : 'Build a short practice test') : !c ? '' : s.kind === 'learn' && lesson ? 'Open the lesson' : c.ap ? 'Open practice questions' : 'Open the course';
     return `<li class="fin-s${done ? ' done' : ''}"><button type="button" role="checkbox" class="pln-cb" data-tick="${esc(s.id)}" aria-checked="${done}" aria-label="Done: ${esc(f?.name || '')}, ${KIND[s.kind]}"><i>${done ? CHECK : ''}</i></button>
       <div><b>${esc(f?.name || '')}</b><span class="fin-k">${KIND[s.kind]} · ${s.min} min</span><p>${esc(s.text)}</p>${href && now ? `<a href="${href}">${link}</a>` : ''}</div></li>`;
   }
@@ -80,11 +93,12 @@ export function finalsView(root) {
   function draw(focus) {
     const p = plan(), today = dayKey(), list = [...p.list].sort((a, b) => a.date.localeCompare(b.date)), open = list.filter((f) => f.date > today), total = p.sessions.filter((s) => s.date >= today && !isDone(s)).reduce((n, s) => n + s.min, 0);
     root.innerHTML = `<div class="pln fin sf-wrap">
-      <div class="pln-title">${sfIcon('calendar', 56)}<div class="grow"><h1 class="qb-h1">Finals plan</h1><p class="pln-sub">Add your finals. See the score you need on each one, and what to study each day.</p></div></div>
+      <div class="pln-title">${sfIcon('calendar', 56)}<div class="grow"><h1 class="qb-h1">Finals study planner</h1><p class="pln-sub">Add your finals. See the score you need on each one, and what to study each day.</p></div></div>
       ${list.length ? `<section class="pln-sec"><div class="pln-sh"><h2>Your finals</h2>${edit == null && list.length < MAX_FINALS ? '<button type="button" class="go line sm" id="finAdd">Add a final</button>' : ''}</div>
         <ul class="fin-list">${list.map((f) => { const o = outlook(f), past = f.date <= today, n = daysBetween(today, f.date); return `<li><div class="fin-li"><b>${esc(f.name)}</b><span>${nice(f.date)}${n === 0 ? ', today. Good luck!' : past ? ', done' : `, ${inDays(n)}`} · ${f.grade}% now · final is ${f.weight}%</span><p class="o-${o.level}">${esc(o.text)}</p></div>
-          <div class="fin-lb"><button type="button" class="fin-link" data-edit="${esc(f.id)}" aria-label="Change ${esc(f.name)}">Change</button><button type="button" class="fin-link bad" data-rm="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">Remove</button></div></li>`; }).join('')}</ul></section>` : ''}
+          <div class="fin-lb">${!past && ptCoursesOf(f).length ? `<a class="fin-link fin-pt" href="#/practice-test?final=${encodeURIComponent(f.id)}" aria-label="Practice test for ${esc(f.name)}">Practice test</a>` : ''}<button type="button" class="fin-link" data-edit="${esc(f.id)}" aria-label="Change ${esc(f.name)}">Change</button><button type="button" class="fin-link bad" data-rm="${esc(f.id)}" aria-label="Remove ${esc(f.name)}">Remove</button></div></li>`; }).join('')}</ul></section>` : ''}
       ${edit != null ? formHTML() : ''}
+      <section class="fin-ptb"><div><h2>AP Physics C practice tests</h2><p>Pick the units and topics on your final, for Mechanics, E&amp;M or both. Choose how many multiple-choice and free-response questions, and how long. Then see your weak points.</p></div><a class="go line" href="#/practice-test">Build a practice test</a></section>
       ${open.length && edit == null ? `<section class="pln-sec"><h2>Your study time</h2>
         <div class="fin-time"><div><h3 class="pln-k">MINUTES A DAY</h3><div class="pln-chips" role="group" aria-label="Minutes a day">${FINAL_MINS.map((m) => `<button type="button" class="pln-o" data-mins="${m}" aria-pressed="${m === p.mins}">${m}</button>`).join('')}</div></div>
           <div><h3 class="pln-k">WHICH DAYS</h3><div class="pln-days" role="group" aria-label="Study days">${ALL_DAYS.map((k) => `<button type="button" data-day="${k}" aria-pressed="${p.days.includes(k)}">${DAY[k]}</button>`).join('')}</div></div>

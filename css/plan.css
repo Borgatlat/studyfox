@@ -106,3 +106,6 @@
 .fin-s.done b, .fin-s.done p { color: var(--gray); } .fin-s.done p { text-decoration: line-through; }
 .fin-foot { margin-top: 32px; } .fin-foot a, .pln-fin a { font-weight: 600; color: var(--green); }
 @media (max-width: 620px) { .fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fin-f, .fin-f.f-name, .fin-f.f-date { grid-column: span 2; } .fin-f.f-grade, .fin-f.f-goal { grid-column: span 1; } .fin-f.f-weight { grid-column: span 2; order: 1; } .fin-day { grid-template-columns: minmax(0, 1fr); gap: 10px; } .fin-day > :not(h3) { grid-column: 1; } .fin-day h3 span { display: inline; margin-left: 8px; } }
+
+.fin-link.fin-pt { display: inline-flex; align-items: center; text-decoration: none; }
+.fin-ptb { margin-top: clamp(28px, 4vw, 44px); padding: clamp(18px, 2.6vw, 28px); border-radius: 24px; background: var(--panel); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; } .fin-ptb > div { flex: 1 1 340px; min-width: 0; } :root .fin-ptb h2 { margin: 0; font-size: 20px; } .fin-ptb p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; max-width: 640px; } .fin-ptb .go.line { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); }

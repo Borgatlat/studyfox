@@ -86,5 +86,5 @@ export function courseTabs(cid, on) {
   const C = UNIT_COURSES[cid];
   if (!C) return '';
   const tab = (k, href, t) => `<a href="${href}"${on === k ? ' aria-current="page"' : ''}>${t}</a>`;
-  return `<nav class="ph-tabs" aria-label="Lessons or practice">${tab('lessons', C.lessons, 'Lessons')}${tab('practice', `#/ap/${cid}`, 'Practice')}</nav>`;
+  return `<nav class="ph-tabs" aria-label="Lessons or practice">${tab('lessons', C.lessons, 'Lessons')}${tab('practice', `#/ap/${cid}`, 'Practice')}${tab('test', `#/practice-test?c=${cid}`, 'Practice test')}</nav>`;
 }

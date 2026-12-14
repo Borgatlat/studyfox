@@ -128,8 +128,8 @@ function stampSets(d) {
   }
 }
 const dataKey = () => 'fm_data_' + (read(K_SESSION, null) || 'guest');
-// Things kept on this device only, per account (js/mock.js, js/views/party.js). They aren't in the synced progress.
-const LOCAL_ONLY = ['sf_mock_', 'sf_party_'];
+// Things kept on this device only, per account (js/mock.js, js/views/party.js, js/views/practice-test.js). They aren't in the synced progress.
+const LOCAL_ONLY = ['sf_mock_', 'sf_party_', 'sf_ptest_'];
 const localKeys = () => LOCAL_ONLY.map((p) => p + (read(K_SESSION, null) || 'guest'));
 const listeners = new Set(), saveListeners = new Set();
 

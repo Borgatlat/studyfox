@@ -11,6 +11,8 @@ export async function loadFrqs(cid) {
   const s = SETS[cid];
   return s && (!s.on || await s.on()) ? s.load() : [];
 }
+/** Every question written for a course, also the ones its pages don't list yet. Practice tests use these (js/content/practice-test.js). */
+export const allFrqs = async (cid) => (SETS[cid] ? SETS[cid].load() : []);
 /** One question by id, from any course (also one that is hidden from the lists), or null. */
 export async function getFrq(id) {
   const s = Object.values(SETS).find((x) => String(id).startsWith(x.prefix));

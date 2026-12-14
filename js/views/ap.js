@@ -47,6 +47,15 @@ export { pickAP, recordAP };
 const unesc = (x) => x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 export const rich = (s) => tex(esc(s).replace(/\\\$/g, '&#36;').replace(/\$([^$]+)\$/g, (m, x) => '$' + unesc(x) + '$')).replace(/\n(?![^<]*>)/g, '<br>'); // not inside tags (KaTeX's SVG paths have newlines)
 
+/** Everything shown after a question is answered. `wrong`: the wrong choice the student picked, or null. Practice tests use it too. */
+export const solutionHTML = (q, wrong) => (isFull(q) ? fullExplHTML(q, wrong, rich) : `
+  ${ideaHTML(q, rich)}
+  ${q.extra?.choices ? choicesXHTML(q, wrong, rich) : choiceFeedbackHTML(q, wrong, rich)}
+  ${stepsXHTML(q, rich) ?? (() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
+  ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${rich(q.expl)}</div>` : ''}
+  ${mistakesHTML(q, rich, mistakeAt(q, wrong))}
+  ${moreHTML(q, rich)}`);
+
 const apData = apDone;
 const NONE_ON = 'You left out all of these topics. Put one back under Choose your topics.';
 const unitOrder = apUnits;
@@ -372,13 +381,7 @@ export function apCourseView(main, { course: cid }) {
           ${!shown ? `<p class="qp-note">Pick an answer. Keys A to ${L(q.choices.length - 1)} work too.</p>` : `<div class="qp-expl">
             <div class="qp-expl-h"><h3>${isFull(q) ? 'How to solve it' : 'Step-by-step explanation'}</h3><span role="status" class="${right ? 'ok' : 'no'}">${right ? `Right${s.firstWrong != null ? ' on the second try' : ''}.` : `The answer is ${L(q.answer)}.`}</span></div>
             <p class="qp-note">Tap any choice above to see why it's right or wrong.</p>
-            ${isFull(q) ? fullExplHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich) : `
-            ${ideaHTML(q, rich)}
-            ${q.extra?.choices ? choicesXHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich) : choiceFeedbackHTML(q, s.picked === q.answer ? s.firstWrong : s.picked, rich)}
-            ${stepsXHTML(q, rich) ?? (() => { const steps = Array.isArray(q.steps) && q.steps.length ? q.steps : q.expl ? [q.expl] : []; return steps.length ? `<ol class="qp-steps">${steps.map((x, k) => `<li><span class="dot${k === steps.length - 1 ? ' last' : ''}" aria-hidden="true"></span><b>Step ${k + 1}${steps.length === 1 ? ': How to solve it' : ''}</b><div>${rich(x)}</div></li>`).join('')}</ol>` : ''; })()}
-            ${Array.isArray(q.steps) && q.steps.length && q.expl ? `<div class="qp-sum"><b>In short:</b> ${rich(q.expl)}</div>` : ''}
-            ${mistakesHTML(q, rich, mistakeAt(q, s.picked === q.answer ? s.firstWrong : s.picked))}
-            ${moreHTML(q, rich)}`}
+            ${solutionHTML(q, s.picked === q.answer ? s.firstWrong : s.picked)}
             ${q.extra?.template ? `<div class="qx-remix"><span><b>Want another like this?</b> Same idea, new numbers.</span><button type="button" class="go line" data-remix>${isFull(q) ? 'Try a similar question' : 'Try a remix'}</button></div>` : ''}
             <p class="qp-end">End of explanation</p>
             ${s.picked !== q.answer || s.firstWrong != null ? whatWentWrongHTML('ap:' + q.id) : ''}

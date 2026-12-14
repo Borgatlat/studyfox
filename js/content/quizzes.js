@@ -51,12 +51,12 @@ const EXAM_STYLE = new Set(['mech-l1-two-times', 'mech-l1-flatspot', 'mech-l1-ga
   'mech-l13-rest', 'mech-l13-average', 'mech-l13-grow', 'mech-l13-belt', 'mech-l13-wheels', 'mech-l16-pull',
   'mech-l17-graph', 'mech-l17-stop', 'mech-l17-motor', 'mech-l18-line', 'mech-l18-star', 'mech-l19-ramp', 'mech-l20-energy', 'mech-l20-table']);
 
-const rand = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
-const mix = (list, r) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const rand = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+export const mix = (list, r) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const face = (q) => JSON.stringify([q.stem, q.extra.figure, [...q.choices].sort()]);
 
 /** n different questions from these bank questions, taking turns. `fresh`: skip the bank version and make a new one. */
-function fill(from, n, seed, fresh = () => false) {
+export function fill(from, n, seed, fresh = () => false) {
   const out = [], seen = new Set(), used = new Map();
   if (!from.length) return out;
   const add = (q) => { const f = face(q); if (seen.has(f)) return false; seen.add(f); out.push({ ...q }); return true; };
@@ -80,7 +80,7 @@ export function readyQuiz(cid, id, { again = false, seed = Date.now() % 1e6 } = 
 }
 
 /** How much each skill needs work: its last bank answer was wrong, or its traps caught the student before. */
-function weakness(q, done, open) {
+export function weakness(q, done, open) {
   const miss = done[q.id] && !done[q.id].c ? 2 : 0;
   return miss + q.extra.choices.reduce((s, c) => s + Math.min(3, open.find((m) => m.id === c.mistake)?.n || 0), 0);
 }

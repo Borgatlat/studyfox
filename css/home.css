@@ -194,3 +194,11 @@ html.motion-ok .sf-fox.blink-on .sf-fox-eyes { animation: sf-blink 5.5s infinite
 
 @media (max-width: 480px) { .sf-join { padding-right: 16px; gap: 10px; } .sf-join-n { font-size: 20px; } .sf-join-l { font-size: 13px; } }
 @media (max-width: 640px) { .hm-q-main, .hm-calc { border-right: 0; border-bottom: 1px solid var(--line); } .hm-choice { font-size: 18px; } }
+
+/* finals study planner, right under the headline */
+.hm-fin { margin-top: clamp(36px, 5vw, 64px); } .hm-fin-in { display: flex; flex-wrap: wrap; gap: 28px clamp(28px, 5vw, 72px); align-items: center; padding: clamp(22px, 4vw, 48px); border-radius: 28px; background: var(--card); border: 1px solid var(--line); }
+.hm-fin-t { flex: 1 1 400px; min-width: 0; } .hm-fin-t .sf-h2 { margin-top: 10px; } .hm-fin-t .sf-body { margin-top: 12px; } .hm-fin-b { margin: 22px 0 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+.hm-fin-d { flex: 1 1 320px; min-width: 0; margin: 0; padding: 0; list-style: none; } .hm-fin-d li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; } .hm-fin-d li:first-child { border-top: 0; }
+.hm-fin-d li > b { flex: 0 0 38px; color: var(--gray); font-weight: 600; } .hm-fin-d li span b { display: block; font-size: 16px; } .hm-fin-d li.x span b { color: var(--green); }
+@media (max-width: 480px) { .hm-fin-b .go { width: 100%; } }
+.hm .hm-line { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); } .hm .hm-line:hover { border-color: var(--green); color: var(--green); }

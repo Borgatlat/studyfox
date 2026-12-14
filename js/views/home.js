@@ -98,7 +98,7 @@ export function homeView(root) {
   <section class="sf-wrap hm-hero">
     <h1 class="sf-h1 rise"><span class="hm-free">Free<svg viewBox="0 0 200 16" aria-hidden="true"><path class="ul-draw" d="M4 11C55 4 130 3 196 8" pathLength="1" stroke="var(--fox)" stroke-width="8" stroke-linecap="round" fill="none"/></svg></span> SAT and ACT practice that actually explains the answers.</h1>
     <p class="sf-lead hm-sub rise d1"><b>${(sat + act).toLocaleString()} questions</b> in the real test format, plus AP classes and a Desmos course, without ads or paywall.</p>
-    <div class="hm-ctas rise d2">${goBtn('Start practicing', { href: signedIn ? '#/practice' : '#/signup', tone: 'green', size: 'lg' })}
+    <div class="hm-ctas rise d2">${goBtn('Start practicing', { href: signedIn ? '#/practice' : '#/signup', tone: 'green', size: 'lg' })}<a class="go lg hm-line" href="#/finals">Plan my finals</a>
       <button type="button" class="go ghost lg" id="toTry">Try the question below<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="margin-left:6px"><path d="M8 2.5V13M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <p class="sf-small hm-acct rise d2">Free account. Sign up with <b class="sf-b">Google, Apple, or Microsoft</b>.</p>
     ${joinPill(nStu)}
@@ -109,6 +109,17 @@ export function homeView(root) {
         <div class="sf-group sf-dup" aria-hidden="true">${SUBJECTS.map((s) => chip(s, true)).join('')}</div>
       </div></nav>
       <a href="#/learn" class="link-go">See all ${nCourses} courses${arrowIcon()}</a>
+    </div>
+  </section>
+
+  <section class="sf-wrap hm-fin" aria-labelledby="hmFin">
+    <div class="hm-fin-in">
+      <div class="hm-fin-t"><div class="eyebrow">${sfIcon('calendar', 32)}Finals study planner</div><h2 class="sf-h2" id="hmFin">Studying for finals?</h2>
+        <p class="sf-body">Add your finals and your grades. See <b>the score you need</b> on each one, and <b>what to study each day</b> until then.</p>
+        <div class="hm-fin-b">${goBtn('Plan my finals', { href: '#/finals', tone: 'green' })}<a class="go hm-line" href="#/practice-test">Build a practice test</a></div>
+        <p class="sf-small">Practice tests are for AP Physics C: Mechanics, E&amp;M, or both. Pick your units, the number of questions and the time.</p></div>
+      <ol class="hm-fin-d" aria-label="Example of a finals plan">
+        <li><b>Mon</b><span><b>Learn</b> Electric flux and Gauss’s law, 30 min</span></li><li><b>Tue</b><span><b>Practice</b> Units 8 and 9, 45 min</span></li><li><b>Wed</b><span><b>Practice test</b> 15 multiple choice, 1 free response</span></li><li><b>Thu</b><span><b>Light review</b> What you missed, 20 min</span></li><li class="x"><b>Fri</b><span><b>Physics C final</b> You need 84%</span></li></ol>
     </div>
   </section>
 

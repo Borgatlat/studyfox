@@ -126,3 +126,12 @@ export function mergeFinals(a, b) {
   const old = new Map((l.sessions || []).map((s) => [s.id, s.tick || 0]));
   return { ...w, sessions: w.sessions.map((s) => { const t = old.get(s.id) || 0; return Math.abs(t) > Math.abs(s.tick || 0) ? { ...s, tick: t } : s; }) };
 }
+
+const PT = ['ap-physics-c-mech', 'ap-physics-c-em']; // the classes with build-your-own practice tests (js/content/practice-test.js)
+/** Which AP Physics C courses a class on the finals plan is, from its course id or the name the student typed. */
+export function ptCoursesOf({ cid = '', name = '' }) {
+  if (PT.includes(cid)) return [cid];
+  if (cid || !/physics\s*c\b/i.test(name)) return [];
+  const mech = /mech/i.test(name), em = /e\s*(&|and|\/|\+)\s*m\b|electr|magnet/i.test(name);
+  return mech === em ? [...PT] : [mech ? PT[0] : PT[1]];
+}

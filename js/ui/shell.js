@@ -54,7 +54,7 @@ export function headerHTML(path, { admin = false } = {}) {
         <div class="sfh-wrapd"><button type="button" class="sfh-acct" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Your account">${foxSVG(data.accountFox(), { size: 34 })}</button>
           <div class="sfh-drop" id="acctMenu" role="menu" hidden>
             <div class="who"><b>${esc(u.name || 'Student')}</b>${esc(u.email || '')}</div>
-            <a role="menuitem" href="#/dashboard">Home</a><a role="menuitem" href="#/plan">Study plan</a><a role="menuitem" href="#/finals">Finals plan</a><a role="menuitem" href="#/progress">Your progress</a><a role="menuitem" href="#/mock">Mock exams</a><a role="menuitem" href="#/fox">Your fox</a><a role="menuitem" href="#/classes">Classes</a><a role="menuitem" href="#/settings">Settings</a><a role="menuitem" href="#/contact">Support</a>${admin ? '<a role="menuitem" href="#/admin">Admin</a>' : ''}
+            <a role="menuitem" href="#/dashboard">Home</a><a role="menuitem" href="#/plan">Study plan</a><a role="menuitem" href="#/finals">Finals study planner</a><a role="menuitem" href="#/progress">Your progress</a><a role="menuitem" href="#/mock">Mock exams</a><a role="menuitem" href="#/fox">Your fox</a><a role="menuitem" href="#/classes">Classes</a><a role="menuitem" href="#/settings">Settings</a><a role="menuitem" href="#/contact">Support</a>${admin ? '<a role="menuitem" href="#/admin">Admin</a>' : ''}
             <div class="sep"></div>
             <button type="button" role="menuitem" id="themeBtn">Dark mode</button>
             <button type="button" role="menuitem" id="signOutBtn">Sign out</button>

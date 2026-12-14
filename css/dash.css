@@ -176,3 +176,11 @@ html.motion-ok .hd-tool { transition: transform 250ms var(--ease-out), box-shado
 .hd-signout { margin-top: clamp(44px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--gray); font-size: 14px; }
 .hd-signout .go { background: var(--panel); color: var(--ink); gap: 8px; }
 @media (max-width: 520px) { .hd-cont-ic { display: none; } }
+
+/* finals study planner, at the top of Home (finalsCardHTML in js/views/finals.js) */
+.hd-fin { margin-top: clamp(22px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: 18px; background: var(--green-soft); color: var(--ink); }
+.hd-fin-t { flex: 2 1 380px; min-width: 0; overflow-wrap: anywhere; } .hd-fin-k { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; color: var(--green); }
+:root .hd-fin h2 { margin: 8px 0 0; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.12; letter-spacing: -.025em; } .hd-fin p { margin: 8px 0 0; max-width: 640px; font-size: 16px; line-height: 1.5; }
+.hd-fin-b { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; } .hd-fin .go.line { background: var(--card); color: var(--ink); border: 1px solid var(--line-2); } .hd-fin small { display: block; margin-top: 12px; font-size: 14px; color: var(--gray-2); }
+.hd-fin-l { flex: 1 1 220px; min-width: 0; margin: 0; padding: 0; list-style: none; } .hd-fin-l li { padding: 10px 0; border-top: 1px solid var(--line-2); overflow-wrap: anywhere; } .hd-fin-l li:first-child { border-top: 0; } .hd-fin-l span { display: block; font-size: 14px; color: var(--gray-2); }
+@media (max-width: 480px) { .hd-fin-b .go { width: 100%; } }
