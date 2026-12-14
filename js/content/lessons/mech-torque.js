@@ -53,7 +53,7 @@ export const MECH_TORQUE = {
 <p>Why squared? Twice as far out, a bit of mass has to move twice as fast. And your push also works on an arm twice as long. Two times two is four.</p>` },
     { type: 'sim', kind: 'mass-spread', params: { m: 2, r: 0.4 }, try: 'What is worse for spinning: twice the mass, or twice the distance? Guess first.' },
     CHECK['mech-l14-length'],
-    fig('shapes', { cy: 92, panels: [{ shape: 'hoop', R: 40, name: 'MR²' }, { shape: 'disk', R: 40, name: '½MR²' }, { shape: 'sphere', R: 40, name: '⅖MR²' }, { shape: 'rod', R: 34, name: '1/12 ML²' }] }, 'A hoop, a disk, a ball and a rod, each with its rotational inertia about the center', 'The same mass, but spread out in different ways. The hoop is the hardest to spin.'),
+    fig('shapes', { cy: 92, panels: [{ shape: 'hoop', R: 30, name: 'MR²' }, { shape: 'disk', R: 32, name: '½MR²' }, { shape: 'sphere', R: 32, name: '⅖MR²' }, { shape: 'rod', R: 32, name: '1/12 ML²' }] }, 'A hoop, a disk, a ball and a rod, each with its rotational inertia about the center', 'The same mass, but spread out in different ways. The hoop is the hardest to spin.'),
     { type: 'callout', kind: 'tip', title: 'Do you have to know these by heart?', html: R`<p>Exam questions usually give the formula you need. It helps to know three of them anyway: hoop $MR^2$, disk $\frac{1}{2}MR^2$, and rod about its end $\frac{1}{3}ML^2$. And you should be able to derive the one for a rod.</p>` },
     CHECK['mech-l14-rank'],
 

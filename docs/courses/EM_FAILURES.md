@@ -18,8 +18,13 @@ turning each into a check, is the core of the eval loop (see `docs/AI_PLAYBOOK.m
 | 7 | Prompt 10 | browser check | A voltmeter reading was drawn on top of a wire. | Review page (visual only) |
 | 8 | Prompt 11 | broken fixtures | A wrong choice's number not matching the trap it claims would have passed the old checker. | `key()`: every wrong choice must equal what its mistake gives, recomputed by the template's `traps()` |
 | 9 | Prompt 11 | broken fixtures | A figure label not used in the stem (spheres A and B in the picture, M and I in the text). | `figures()`: every label the figure draws must appear in the stem |
+| 10 | Mechanics Unit 5 | copy check | Three first drafts shared 18 to 19% of their phrases with a private question, although the story was new. | `copying()`, now also run against the practice-exam questions |
+| 11 | Mechanics Unit 5 | browser check | Labels on top of other parts of a drawing (an angle on a lamp, two weights close together). Worst in remixes, where the numbers move things closer. | Looking at several remixes of every drawing, not only the first version |
+| 12 | Mechanics Unit 5 | reading the tests | One new "second way" test checked nothing: it passed for any answer. | Rule: a new test has to read the numbers from the question and fail for a wrong answer |
 
 Not failures, but changes to the checker:
+- The free-response copy check used to glue all private questions together when a question had no listed model. The longer that list
+  got, the more plain physics words counted as "shared". It now compares with each private question alone and reports the closest.
 - The label check first missed "A", because the word "A" started a sentence. One-letter labels now count only in
   math or right after a word ("sphere M").
 - A meter's circled "V" is a circuit symbol, not a name, so the figure kit marks it with `symbol: true`.

@@ -69,7 +69,7 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
       if (p.parts && p.layer === 'sum' && n !== 'center') s += arrow(x, y, x + sl[0], y + sl[1], 'qf-mut', 2) + (n === 'top' ? '' : arrow(x + sl[0], y + sl[1], x + sl[0] + sp[n][0], y + sl[1] + sp[n][1], 'qf-mut', 2));
       if (L > 1) s += arrow(x, y, x + v[0], y + v[1], p.layer === 'slide' ? 'qf-acc' : p.layer === 'spin' ? 'qf-pos' : 'qf-net', 3.2);
       s += dot(x, y, 4.6);
-      if (N[n]) s += L > 1 ? label(x + v[0] + (v[0] ? Math.sign(v[0]) * 7 : k * 8), y + v[1] + (Math.abs(v[1]) > 1 ? 8 : 4), N[n], { size: 13, anchor: (v[0] || k) > 0 ? 'start' : 'end' }) : label(x, n === 'bottom' ? g + 19 : y - 10, N[n], { size: 13 });
+      if (N[n]) s += L > 1 ? label(x + v[0] + (v[0] ? Math.sign(v[0]) * 7 : k * 8), y + v[1] + (n === 'bottom' ? 18 : Math.abs(v[1]) > 1 ? 8 : 4), N[n], { size: 13, anchor: (v[0] || k) > 0 ? 'start' : 'end' }) : label(x, n === 'bottom' ? g + 19 : y - 10, N[n], { size: 13 });
     }
     for (const [n, t] of Object.entries(M)) { const [x, y] = P[n], o = { top: [0, -11], front: [k * 12, 5], back: [-k * 12, 5], center: [-10, -8], bottom: [0, 19] }[n]; s += dot(x, y, 4.6) + label(x + o[0], y + o[1], t, { size: 14, weight: 650 }); }
     if (p.slip) s += dash(cx, g + 11, cx + p.slip.dir * 46, g + 11) + arrow(cx + p.slip.dir * 40, g + 11, cx + p.slip.dir * 54, g + 11, 'qf-mut', 2) + label(cx + p.slip.dir * 62, g + 16, p.slip.label || '', { size: 12, anchor: p.slip.dir > 0 ? 'start' : 'end', ...sym });
@@ -150,11 +150,11 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
     s += line(px - 26, py - 26, px + 26, py - 26, 2.2) + line(px, py - 26, px, py, 2) + dot(px, py, 5) + (p.pivot ? label(px - 14, py + 6, p.pivot, { size: 13, anchor: 'end', weight: 650 }) : '');
     const a = rad(p.deg || 0), P = (u, up = 0) => [px + u * L * Math.cos(a) + up * Math.sin(a), py + u * L * Math.sin(a) - up * Math.cos(a)];
     if (p.ball) { const c = P(1); s += label(c[0] + 16, c[1] + 5, p.ball, { size: 13, anchor: 'start' }); }
-    if (p.name) { const c = P(0.5, -22); s += label(...c, p.name, { size: 13 }); }
+    if (p.name) { const c = P(0.72, 18); s += label(...c, p.name, { size: 13 }); }
     if (p.ang) s += dash(px, py, px + L * 0.62, py) + arcMark(px, py, 46, -(p.deg || 0), 0, p.ang, 14);
     for (const q of Array.isArray(p.w) ? p.w : []) { const c = P(q.at); s += force(...c, { deg: -90, len: q.len || 40, label: q.label, cls: 'qf-neg' }) + dot(...c, 3.4); }
     if (p.w && !Array.isArray(p.w)) { const c = P(p.w.at ?? 0.5); s += `<g class="qf-pos">${ring(...c, 5, 2)}${dot(...c, 2)}</g>` + force(...c, { deg: -90, len: p.w.len || 46, label: p.w.label, cls: 'qf-neg' }); if (p.lever) { const ly = c[1] + (p.w.len || 46) + 10; s += line(px, py, px, ly, 1, ' stroke-dasharray="4 4"') + `<g class="qf-acc2">${line(px, ly, c[0], ly, 3.4)}</g>` + label((px + c[0]) / 2, ly + 16, p.lever, { size: 12 }); } }
-    if (p.L) { const u = P(0, 24), v = P(1, 24), m = P(0.5, 34); s += line(...u, ...v, 1.2) + line(...P(0, 19), ...P(0, 29), 1.2) + line(...P(1, 19), ...P(1, 29), 1.2) + label(m[0], m[1] + 4, p.L, { size: 13, italic: true }); }
+    if (p.L) { const k = p.below ? -1 : 1, u = P(0, 24 * k), v = P(1, 24 * k), m = P(0.5, 34 * k); s += line(...u, ...v, 1.2) + line(...P(0, 19 * k), ...P(0, 29 * k), 1.2) + line(...P(1, 19 * k), ...P(1, 29 * k), 1.2) + label(m[0], m[1] + 4, p.L, { size: 13, italic: true }); }
     if (p.ends) { const e = P(1); s += label(e[0] + 18, e[1] + 5, p.ends[1], { size: 13, weight: 650 }); }
     if (p.turn) s += turn(px, py, p.tr || L + 18, -(p.deg || 0) - 8, -(p.deg || 0) - 34, 'qf-net') + label(...at(px, py + 4, (p.tr || L + 18) + 13, -(p.deg || 0) - 21), p.turn, { size: 13 });
     return s;
@@ -169,7 +169,7 @@ export function rotationKinds({ label, arrow, line, dash, r1 }) {
     const up = (x, y, t, k = 1) => arrow(x, y, x, y - 34, 'qf-acc', 3) + label(x + k * 9, y - 16, t, { anchor: k > 0 ? 'start' : 'end' });
     const down = (x, y, t, cls = 'qf-neg', k = 1, l = 32) => arrow(x, y, x, y + l, cls, 3) + label(x + k * 9, y + l - 4, t, { anchor: k > 0 ? 'start' : 'end' });
     const spin = (cx, cy, cw = true) => turn(cx, cy, R - 12, cw ? 165 : 15, cw ? 15 : 165, 'qf-net') + label(cx - R - 8, cy - R + 8, n.al || 'α', { size: 13, anchor: 'end' });
-    const disk = (cx, cy) => plate(cx, cy, R, 0.34) + dot(cx, cy, 4) + (n.M ? label(cx, cy + R - 10, n.M, { size: 13 }) : '') + (n.R ? line(cx, cy, cx - R, cy, 1.4) + label(cx - R / 2 - 1, cy + 13, n.R, { size: 12, italic: true }) : '');
+    const disk = (cx, cy) => plate(cx, cy, R, 0.34) + dot(cx, cy, 4) + (n.M ? label(cx + (mode === 'spring' ? 13 : 0), cy + R - 10, n.M, { size: 13 }) : '') + (n.R ? line(cx, cy, cx - R, cy, 1.4) + label(cx - R / 2 - 1, cy + 13, n.R, { size: 12, italic: true }) : '');
     let s = '';
     if (mode === 'drone') {
       const cx = 150, cy = 142, x = cx + R, hy = 40, body = `<g class="qf-metal"><rect x="${x - 15}" y="${hy - 12}" width="30" height="12" rx="5" fill="currentColor"/>${line(x - 28, hy - 14, x + 28, hy - 14, 2.4)}${line(x - 40, hy - 19, x - 16, hy - 19, 2)}${line(x + 16, hy - 19, x + 40, hy - 19, 2)}${line(x - 28, hy - 19, x - 28, hy - 13, 2)}${line(x + 28, hy - 19, x + 28, hy - 13, 2)}</g>`;

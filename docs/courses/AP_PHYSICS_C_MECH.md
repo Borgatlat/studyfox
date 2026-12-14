@@ -1,9 +1,10 @@
 # AP Physics C: Mechanics course plan
 
-Status: **Units 1 to 4 are written and waiting for the owner's review.** Unit 1: 2 lessons, 19 question templates, 5 slider
+Status: **Units 1 to 5 are written and waiting for the owner's review.** Unit 1: 2 lessons, 19 question templates, 5 slider
 diagrams, 3 free-response questions. Unit 2: 5 lessons, 26 question templates, 5 slider diagrams, 3 free-response questions.
 Unit 3: 3 lessons, 20 question templates, 3 slider diagrams, 3 free-response questions.
-Unit 4: 2 lessons, 18 question templates, 3 slider diagrams, 3 free-response questions. Unit 5 is next. Units 5 to 7 follow one at a time, each with its own review. The older full lessons on Torque and Angular Momentum stay as they are.
+Unit 4: 2 lessons, 18 question templates, 3 slider diagrams, 3 free-response questions.
+Unit 5: 4 lessons, 24 question templates, 5 slider diagrams, 4 free-response questions. Unit 6 is next. Units 6 and 7 follow one at a time, each with its own review. The older full lessons on Torque and Angular Momentum stay as they are.
 
 ## Sources and the copyright rule
 
@@ -17,7 +18,8 @@ question and for the scoring guide.
 
 The owner also sent 19 multiple-choice screenshots from AP Classroom (9 for Unit 1, 5 for Unit 2, 5 for Unit 4).
 Later came 20 more (1 for Unit 2, 5 for Unit 3, 4 for Unit 4, 6 for Unit 5, 4 for Unit 6).
-The same rule applies: they stay in the private folder, and each gets a twin. `node tools/qcheck/run.mjs js/content/mech/all.js --ref
+The same rule applies: they stay in the private folder, and each gets a twin. Two full practice exams (2017, 2024) may not be passed on, so they only served as a
+list of skills, and their Unit 5 question texts are in the private copy check. `node tools/qcheck/run.mjs js/content/mech/all.js --ref
 <private file>` compares the wording.
 
 ## Lessons
@@ -32,11 +34,11 @@ older short lessons, so nobody loses progress.
 | 2 Forces | Center of mass; Newton's laws and force diagrams [`dynamics`]; Friction, springs and pulleys; Drag and terminal speed; Circular motion and gravity [new ids `center-of-mass`, `friction-pulleys`, `drag`, `circular-gravity`] | Written |
 | 3 Energy | Work and kinetic energy [`energy`]; Potential energy and its graphs [new id `potential-energy`]; Conservation of energy and power [new id `energy-conservation`] | Written |
 | 4 Momentum | Momentum and impulse [`momentum`]; Collisions [new id `collisions`] | Written |
-| 5 Rotation | Rotational motion, and linking it to straight-line motion [`rotation`] | |
-| 6 Rotating systems | Rolling; Orbits | |
+| 5 Rotation | Rotational motion [`rotation`]; Torque and rotational inertia [new id `torque`]; Balance [new id `balance`]; The two-step: Newton's second law for rotation [new id `two-step`] | Written |
+| 6 Rotating systems | Rolling; Orbits. For now a one-page lesson [`rotating-systems`] keeps the Unit 6 part of the old `rotation` page | |
 | 7 Oscillations | Simple harmonic motion and springs [`oscillations`]; Pendulums, graphs and energy | |
 
-## Free-response questions (3 per unit, 15 points each)
+## Free-response questions (3 per unit, 4 in Unit 5, 15 points each)
 
 | Unit | Questions |
 |---|---|
@@ -44,7 +46,7 @@ older short lessons, so nobody loses progress.
 | 2 | Washers that pull a cart (connected objects and data); A paper lantern in still air (differential equation); Pulling a block of unknown mass (mass and friction from a graph) |
 | 3 | A glider between two magnets (motion from an energy function); A toy car shot through a loop (track, loop and spring); A stretchy band that is not a spring (data, then a drop) |
 | 4 | A cart meets a springy bumper (impulse from a function); A ball knocks a block off a table (swing, hit and fly); A dart digs into a foam block (clamped, then free) |
-| 5 | Uneven rod; Beam held by a cord; Falling rods |
+| 5 | An oar that gets heavier toward one end (integrals and a new axis); A shelf held up by a cord (balance, then let go); A gate arm swings down (an angular acceleration that changes); A wheel between a spring and a block (balance, then the two-step) |
 | 6 | Rolling down, then off an edge; Dropping an object on a turntable; Sliding mass on a spinning platform |
 | 7 | Twisting pendulum; Swinging bar; Block and spring |
 
@@ -97,6 +99,19 @@ Turning around is taught as "v changes sign". "v = 0 and a is not zero" is menti
 | `mech-l12-carts` elastic hit with unequal masses | Collisions: Two carts with magnets, and the three cases |
 | `mech-l12-graphs` energy graphs of an elastic hit | Collisions: Energy graphs, one small step at a time |
 
+## Unit 5: which lesson part teaches each exam-style question
+
+| Question template | Lesson and part that teaches it |
+|---|---|
+| `mech-l13-grow` spin from a changing angular acceleration; `mech-l13-average` average angular velocity | Rotational motion: When α changes |
+| `mech-l13-rest` angle turned from rest | Rotational motion: When it speeds up steadily |
+| `mech-l13-belt` two wheels and a belt; `mech-l13-wheels` big and small wheels | Rotational motion: From turning to moving |
+| `mech-l16-pull` a string pulled off a hovering wheel | The two-step: Strings that unwind, boards that swing |
+
+"Two-step" always means: one equation for the forces, one for the torque, then a = αR ties them together. Every step in those six
+questions has its own drawing (a test checks it). Direction of friction is taught one way only: ask how the touching point would slide
+without friction, and point the other way. Friction on ramps waits for Unit 6, with rolling.
+
 ## Explanations
 
 Every question has: why the picked choice was tempting, the idea in everyday words, 3 to 6 steps that each say what we do and why, a
@@ -109,7 +124,7 @@ finished only after every question is answered. Then the student may pick "Pract
 - The end of a lesson and of a quiz lists each skill as "Got it" or "Needs work" (`js/views/review.js`) and links to 5 new questions.
 - Quizzes (`js/content/quizzes.js`): one per unit, a short one per lesson, and "Make your own quiz" by official topic. No AI needed.
   Links: `#/ap/ap-physics-c-mech?quiz=unit-1`, `?quiz=lesson-2`, `?quiz=fix&t=<template ids>`.
-- Slider diagrams: `js/ui/sims/explore.js` (Unit 1) `explore-forces.js` (Unit 2), `explore-energy.js` (Unit 3) and `explore-momentum.js` (Unit 4).
+- Slider diagrams: `js/ui/sims/explore.js` (Unit 1) `explore-forces.js` (Unit 2), `explore-energy.js` (Unit 3), `explore-momentum.js` (Unit 4) and `explore-rotation.js` (Unit 5).
 
 ## How the scoring guides work
 
@@ -124,11 +139,11 @@ finished only after every question is answered. Then the student may pick "Pract
 
 ## Where things are
 
-- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js`, `unit2*.js`, `unit3*.js` and `unit4*.js` through
+- Lessons: `js/content/lessons/mech-*.js`. Their multiple-choice questions come from `js/content/mech/unit1*.js`, `unit2*.js`, `unit3*.js`, `unit4*.js` and `unit5*.js` through
   `node tools/em-lessons/gen-checks.mjs`, which writes `mech-checks.js`. Don't edit that file by hand.
 - The same templates feed the practice bank (`js/content/em/bank.js`) and "Try a similar question" (`js/content/em/similar.js`).
-- Hard words and mistakes: `js/content/mech/concepts.js`, `concepts-forces.js`, `concepts-energy.js` and `concepts-momentum.js`. Drawings: `js/content/mech/figures.js`, `figures-forces.js`, `figures-energy.js` and `figures-momentum.js`.
-- Free response: `js/content/mech/frq.js`, `frq-forces.js`, `frq-energy.js` and `frq-momentum.js`, loaded by `js/content/frq.js`, drawn by `js/ui/frq.js`.
+- Hard words and mistakes: `js/content/mech/concepts.js`, `concepts-forces.js`, `concepts-energy.js`, `concepts-momentum.js` and `concepts-rotation.js`. Drawings: `js/content/mech/figures.js`, `figures-forces.js`, `figures-energy.js`, `figures-momentum.js` and `figures-rotation.js`.
+- Free response: `js/content/mech/frq.js`, `frq-forces.js`, `frq-energy.js`, `frq-momentum.js` and `frq-rotation.js`, loaded by `js/content/frq.js`, drawn by `js/ui/frq.js`.
 - Checks: `node tools/qcheck/run.mjs js/content/mech/all.js`, `node tests/mech.test.js`, `node tools/mech-frq-check.mjs`.
 
 ## [CHECK] before launch
