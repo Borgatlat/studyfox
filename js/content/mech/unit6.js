@@ -207,7 +207,7 @@ const drop = {
   },
 };
 
-const RODS = [['rod', 'a pivot'], ['trapdoor', 'a hinge'], ['drawbridge', 'a hinge']];
+const RODS = [['rod', 'a pivot'], ['trapdoor', 'a hinge'], ['barrier arm', 'a pivot']];
 // Where it starts: k = [n, d] in ω² = (n/d)(g/L), and h = how far the center of mass drops, in L.
 const FROM = [{ k: [3, 1], deg: 0, h: [1, 2], say: 'It is held level and let go from rest.', from: 'level' }, { k: [9, 2], deg: -30, h: [3, 4], say: 'It is held at $30°$ above level and let go from rest.', from: '$30°$ above level' }, { k: [6, 1], deg: -90, h: [1, 1], say: 'It stands straight up and tips over from rest.', from: 'straight up' }];
 const swing = {
@@ -225,7 +225,7 @@ const swing = {
       simple: 'Let a ruler swing from your fingers. It drops, and the dropping turns into swinging. The tip has the longest way to go, so it moves the fastest.',
       concepts: ['m-krot', 'm-inertia', 'm-cm', 'm-pe', 'm-link'],
       figure: g(B.deg, { ghost: [90], L: 'L' }, `The ${it} starts ${['level', '30 degrees above level', 'straight up'][p.k]}. Its lowest position is drawn faded.`),
-      stem: `A ${it} is a thin uniform board of length $L$ and mass $M$. It turns freely around ${hinge} $P$ at one end. Its rotational inertia about $P$ is $\\frac{1}{3}ML^2$. ${B.say} How fast does its ${where} move at the moment when the ${it} points straight down?`,
+      stem: `A thin uniform ${it} of length $L$ and mass $M$ turns freely around ${hinge} $P$ at one end. Its rotational inertia about $P$ is $\\frac{1}{3}ML^2$. ${B.say} How fast does its ${where} move at the moment when the ${it} points straight down?`,
       hint: 'How far does the center of mass come down? That height pays for the spin.',
       ...mixed([
         C(`$${root(n, d, mid)}$`, swing.solve(p), null, 'The center of mass drops, and all of that energy goes into the spin.', `Right. $Mg(${hL}) = \\frac{1}{2}\\cdot\\frac{1}{3}ML^2\\omega^2$ gives $\\omega = \\sqrt{${by(n, d, '')}\\frac{g}{L}}$. The ${where} is at $r = ${r}$ from $P$, so $v = r\\omega = ${root(n, d, mid)}$.`, 'The mass has cancelled. A heavy board and a light one of the same length swing down equally fast.'),

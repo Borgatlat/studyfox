@@ -42,6 +42,10 @@ const MECH_PICKS = {
   'mech-l14-net': 3, 'mech-l14-rank': 2, 'mech-l14-length': 3, 'mech-l14-shift': 2, 'mech-l14-spokes': 3, 'mech-l14-integral': 2, // 14
   'mech-l15-seesaw': 2, 'mech-l15-cord': 3, 'mech-l15-wedge': 3, // 15
   'mech-l16-pull': 2, 'mech-l16-one': 2, 'mech-l16-tensions': 2, 'mech-l16-table': 2, 'mech-l16-cut': 3, 'mech-l16-friction': 2, // 16
+  'mech-l17-spin': 2, 'mech-l17-graph': 2, 'mech-l17-stop': 2, 'mech-l17-motor': 2, 'mech-l17-drop': 3, 'mech-l17-swing': 2, // 17
+  'mech-l18-line': 2, 'mech-l18-push': 2, 'mech-l18-skater': 2, 'mech-l18-star': 2, 'mech-l18-drop': 2, 'mech-l18-rodhit': 3, 'mech-l18-kept': 2, // 18
+  'mech-l19-ramp': 2, 'mech-l19-race': 2, 'mech-l19-speed': 2, 'mech-l19-accel': 2, 'mech-l19-friction': 2, 'mech-l19-slip': 2, // 19
+  'mech-l20-energy': 2, 'mech-l20-table': 2, 'mech-l20-ellipse': 2, 'mech-l20-escape': 2, // 20
 };
 
 // The Mechanics file keeps the question, the choices with their reasons, and the seed. The lesson page puts the full explanation

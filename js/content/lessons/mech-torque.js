@@ -63,17 +63,17 @@ export const MECH_TORQUE = {
 <p>$\lambda$ (lambda) is the mass per length. You know it from the center of mass in Unit 2.</p>` },
     { type: 'steps', title: 'Worked example: an even rod about its end', steps: [
       step(R`A rod has mass $M$ and length $L$, spread evenly. Find $I$ about its left end.`, 'beam', { cm: 0, dims: [{ a: 0, b: 1, label: 'L' }] }, 'An even rod with its axis at the left end'),
-      step(R`<b>1. Cut out a slice.</b> Each bit of length has the same mass, so $\lambda = \frac{M}{L}$. The slice has $dm = \frac{M}{L}\,dx$.`, 'beam', { cm: 0, slice: 0.6 }, 'One thin slice of the rod is marked'),
-      step(R`<b>2. What does one slice add?</b> $dI = x^2\,dm = \frac{M}{L}x^2\,dx$.`, 'beam', { cm: 0, slice: 0.6, lever: { a: 0, b: 0.58, label: 'x' } }, 'The slice at the distance x from the axis'),
-      step(R`<b>3. Add them all up,</b> from one end to the other: $I = \frac{M}{L}\int_0^L x^2\,dx = \frac{M}{L}\cdot\frac{L^3}{3} = \frac{1}{3}ML^2$.`, 'plot', { x: [0, 1, 0.25], y: [0, 1.2, 0.2], blank: true, xl: 'x', yl: 'dI/dx', curves: [{ pts: Array.from({ length: 21 }, (_, i) => [i / 20, (i / 20) ** 2]) }], shade: [Array.from({ length: 21 }, (_, i) => [i / 20, (i / 20) ** 2])] }, 'A curve that rises with x squared. The far slices add the most'),
+      step(R`<b>Cut out a slice.</b> Each bit of length has the same mass, so $\lambda = \frac{M}{L}$. The slice has $dm = \frac{M}{L}\,dx$.`, 'beam', { cm: 0, slice: 0.6 }, 'One thin slice of the rod is marked'),
+      step(R`<b>What does one slice add?</b> $dI = x^2\,dm = \frac{M}{L}x^2\,dx$.`, 'beam', { cm: 0, slice: 0.6, lever: { a: 0, b: 0.58, label: 'x' } }, 'The slice at the distance x from the axis'),
+      step(R`<b>Add them all up,</b> from one end to the other: $I = \frac{M}{L}\int_0^L x^2\,dx = \frac{M}{L}\cdot\frac{L^3}{3} = \frac{1}{3}ML^2$.`, 'plot', { x: [0, 1, 0.25], y: [0, 1.2, 0.2], blank: true, xl: 'x', yl: 'dI/dx', curves: [{ pts: Array.from({ length: 21 }, (_, i) => [i / 20, (i / 20) ** 2]) }], shade: [Array.from({ length: 21 }, (_, i) => [i / 20, (i / 20) ** 2])] }, 'A curve that rises with x squared. The far slices add the most'),
     ] },
     { type: 'callout', kind: 'rule', title: 'If the rod is uneven', html: R`<p>Then $\lambda$ changes along the rod, for example $\lambda = bx$. The plan is the same, with one more step:</p><ol><li>$I = \int x^2\lambda\,dx$. The result still has $b$ in it.</li><li>$M = \int\lambda\,dx$. The result has $b$ in it too.</li><li>Solve the second one for $b$ and put it into the first one.</li></ol>` },
     CHECK['mech-l14-integral'],
     { type: 'steps', title: 'Worked example: a disk made of rings', steps: [
       step(R`Why does a solid disk have $\frac{1}{2}MR^2$? Cut it into thin <b>rings</b>. Every bit of one ring has the same distance $r$ from the center.`, 'shapes', one({ shape: 'disk', R: 66, rl: 'R', ra: 35 }), 'A solid disk with its radius'),
-      step(R`<b>1. The area of one ring.</b> Cut it open and lay it flat. It is a strip as long as the circle, $2\pi r$, and as wide as $dr$. So $dA = 2\pi r\,dr$.`, 'shapes', one({ shape: 'hoop', R: 44, rl: 'r', ra: 35 }), 'One thin ring of radius r'),
-      R`<b>2. The mass of one ring.</b> It is its share of the whole area: $dm = M\frac{2\pi r\,dr}{\pi R^2} = \frac{2M}{R^2}r\,dr$.`,
-      step(R`<b>3. Add up the rings.</b> $I = \int_0^R r^2\,dm = \frac{2M}{R^2}\int_0^R r^3\,dr = \frac{2M}{R^2}\cdot\frac{R^4}{4} = \frac{1}{2}MR^2$.`, 'bars', { panels: [{ title: 'rotational inertia', bars: [['hoop', 0.85, 'qf-acc'], ['disk', 0.425, 'qf-net']] }] }, 'The disk has half of the rotational inertia of a hoop'),
+      step(R`<b>The area of one ring.</b> Cut it open and lay it flat. It is a strip as long as the circle, $2\pi r$, and as wide as $dr$. So $dA = 2\pi r\,dr$.`, 'shapes', one({ shape: 'hoop', R: 44, rl: 'r', ra: 35 }), 'One thin ring of radius r'),
+      R`<b>The mass of one ring.</b> It is its share of the whole area: $dm = M\frac{2\pi r\,dr}{\pi R^2} = \frac{2M}{R^2}r\,dr$.`,
+      step(R`<b>Add up the rings.</b> $I = \int_0^R r^2\,dm = \frac{2M}{R^2}\int_0^R r^3\,dr = \frac{2M}{R^2}\cdot\frac{R^4}{4} = \frac{1}{2}MR^2$.`, 'bars', { panels: [{ title: 'rotational inertia', bars: [['hoop', 0.85, 'qf-acc'], ['disk', 0.425, 'qf-net']] }] }, 'The disk has half of the rotational inertia of a hoop'),
     ] },
 
     { type: 'break', title: 'Moving the axis' },

@@ -16,6 +16,10 @@ import { MECH_ROTATION } from './lessons/mech-rotation.js';
 import { MECH_TORQUE } from './lessons/mech-torque.js';
 import { MECH_BALANCE } from './lessons/mech-balance.js';
 import { MECH_TWO_STEP } from './lessons/mech-two-step.js';
+import { MECH_ROTATING_ENERGY } from './lessons/mech-rotating-energy.js';
+import { MECH_ANGULAR_MOMENTUM } from './lessons/mech-angular-momentum.js';
+import { MECH_ROLLING } from './lessons/mech-rolling.js';
+import { MECH_ORBITS } from './lessons/mech-orbits.js';
 import { EM_COULOMB } from './lessons/em-coulomb.js';
 import { EM_POINT_FIELDS } from './lessons/em-point-fields.js';
 import { EM_CONTINUOUS_CHARGE } from './lessons/em-continuous-charge.js';
@@ -744,18 +748,11 @@ ${worked('Example', '<p>Two 6 Ω resistors in parallel: $\\frac{1}{R} = \\frac{1
       MECH_TORQUE,
       MECH_BALANCE,
       MECH_TWO_STEP,
-      // Unit 6, the short version for now: what the old one-page rotation lesson said about rolling and angular momentum
-      {
-        id: 'rotating-systems',
-        title: 'Energy and momentum of rotating systems',
-        mins: 5,
-        body: `
-<ul>
-  <li><b>Rolling without slipping:</b> $v_{cm} = R\\omega$. Total kinetic energy = $\\frac{1}{2}Mv^2 + \\frac{1}{2}I\\omega^2$.</li>
-  <li><b>Angular momentum:</b> $L = I\\omega$ for a rigid body, and $\\vec{L} = \\vec{r} \\times \\vec{p}$ for a particle. $\\Sigma\\tau = \\frac{dL}{dt}$.</li>
-</ul>`,
-        check: { q: 'A solid disk ($I = \\frac{1}{2}MR^2$) rolls without slipping. What share of its kinetic energy is in the spinning?', choices: ['$\\frac{1}{4}$', '$\\frac{1}{3}$', '$\\frac{1}{2}$', '$\\frac{2}{3}$'], answer: 1, why: 'The spin has $\\frac{1}{2}\\left(\\frac{1}{2}MR^2\\right)\\omega^2 = \\frac{1}{4}Mv^2$, and the center has $\\frac{1}{2}Mv^2$. So the spin has $\\frac{1}{4}$ out of $\\frac{3}{4}$, which is one third.' },
-      },
+      // Unit 6: lessons 17-20 (`rotating-systems` keeps the old short lesson's id)
+      MECH_ROTATING_ENERGY,
+      MECH_ANGULAR_MOMENTUM,
+      MECH_ROLLING,
+      MECH_ORBITS,
       {
         id: 'oscillations',
         title: 'Oscillations',
