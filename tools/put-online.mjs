@@ -5,7 +5,13 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 
-const cli = (args, quiet) => spawnSync(`npx --yes netlify-cli ${args}`, { shell: true, stdio: quiet ? ['inherit', 'ignore', 'inherit'] : 'inherit' }).status === 0;
+// On Windows computers with an ARM chip, Netlify's check for Go and Rust programs crashes Node with no message. The fox is
+// plain JavaScript, so that check (@netlify/binary-info) is replaced by one that always says "not one of those".
+const js = (code) => `data:text/javascript,${encodeURIComponent(code).replace(/'/g, '%27')}`;
+const noCheck = js('export const detect=()=>{throw new Error("not a binary")};export const Runtime={},Arch={},Platform={};export default{detect,Runtime,Arch,Platform};');
+const hook = js(`export const resolve=(s,c,n)=>s==="@netlify/binary-info"?{url:${JSON.stringify(noCheck)},shortCircuit:true}:n(s,c);`);
+const fix = process.platform === 'win32' && process.arch === 'arm64' ? { NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --import=${js(`import{register}from"node:module";register(${JSON.stringify(hook)});`)}`.trim() } : {};
+const cli = (args, quiet) => spawnSync(`npx --yes netlify-cli ${args}`, { shell: true, env: { ...process.env, ...fix }, stdio: quiet ? ['inherit', 'ignore', 'inherit'] : 'inherit' }).status === 0;
 const ask = async (q) => { const r = createInterface({ input: process.stdin, output: process.stdout }), a = (await r.question(q)).trim(); r.close(); return a; };
 const stop = (m) => { console.log(`\n${m}`); process.exit(1); };
 const first = !existsSync('.netlify/state.json');
