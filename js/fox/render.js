@@ -1,8 +1,9 @@
 // Draw a fox answer ({ lead, blocks, followups }) into a container. Blocks: text, hint, steps, sim (a StudyFox
-// simulation), graph (live Desmos you can drag), fbd (free-body diagram), practice (a question it checks).
+// simulation), graph (live Desmos you can drag), fbd (free-body diagram), diagram (js/fox/diagram.js), practice (a question it checks).
 import { esc, texDots } from '../util.js';
 import { mountSim, SIMS } from '../ui/sims/index.js';
 import { loadDesmos } from '../ui/desmos.js';
+import { drawDiagram } from './diagram.js';
 
 // Light markdown: paragraphs, **bold**, _italic_, "- " lists, $math$ and $$display math$$.
 function math(src, display) {
@@ -71,6 +72,7 @@ export function renderAnswer(el, ans, { onFollow, onPractice } = {}) {
         case 'sim': return SIMS[b.kind] ? `<div class="ft-fig ft-sim" data-sim="${i}"></div>` : '';
         case 'graph': return `<figure class="ft-fig"><div class="ft-desmos" data-graph="${i}"><span class="sim-loading">Loading the graph…</span></div>${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
         case 'fbd': return `<figure class="ft-fig ft-fbd">${fbdSVG(b)}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
+        case 'diagram': return `<figure class="ft-fig ft-diagram">${drawDiagram(b).svg}${b.caption ? `<figcaption>${inline(b.caption)}</figcaption>` : ''}</figure>`;
         case 'practice': return practiceHTML(b, i);
         default: return '';
       }

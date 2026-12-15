@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Fox answer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/tutor.css">
+<style>body{background:#fff;margin:0;padding:20px;width:700px}</style></head>
+<body><div id="a" class="ft-answer"></div>
+<script type="module">
+import { renderAnswer } from '/js/fox/render.js';
+const id = new URLSearchParams(location.search).get('id');
+const all = await (await fetch('/eval/answers.json')).json();
+renderAnswer(document.getElementById('a'), all[id] || { blocks: [{ type: 'text', md: 'No answer.' }] });
+</script></body></html>

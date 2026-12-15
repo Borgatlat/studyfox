@@ -52,6 +52,7 @@
 .ft-fig figcaption { padding: 6px 4px 0; font-size: 13px; line-height: 1.45; color: var(--gray, #5b635e); }
 .ft-desmos { height: 320px; border: 1px solid var(--line, #e1e4e2); border-radius: 16px; overflow: hidden; background: #fff; }
 .ft-fbd svg { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--line, #e1e4e2); border-radius: 16px; background: #fff; font-family: system-ui, sans-serif; }
+.ft-diagram svg { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--line, #e1e4e2); border-radius: 16px; background: #fff; }
 .ft-sim .sim { padding: 14px 16px 16px; }
 .ft-q { margin-top: 12px; border: 1px solid #d6e5db; border-radius: 18px; background: var(--card, #fff); overflow: hidden; }
 .ft-q-h { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 10px 14px; background: #f3f7f4; border-bottom: 1px solid var(--line, #e1e4e2); font-size: 13px; font-weight: 600; color: var(--green, #1f6b47); }

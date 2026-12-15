@@ -122,5 +122,23 @@ await test('a practice question is dropped when they disagree or the answer is o
   assert.equal((await send(fakeStore(), fakeAI(answer({ blocks: [practice(4)] }), { working: '', answer: 4 }))).blocks[0].type, 'text');
 });
 
+console.log('Diagrams');
+const { drawDiagram, KINDS } = await import('../js/fox/diagram.js');
+const part = (o) => ({ kind: 'line', x: 0, y: 0, x2: 0, y2: 0, size: 0, angle_deg: 0, label: '', ...o });
+await test('every kind of part draws without problems', () => {
+  for (const kind of KINDS) {
+    const { svg, issues } = drawDiagram({ width: 8, height: 5, caption: 'c', parts: [part({ kind, x: 2, y: 2, x2: 5, y2: 3.5, size: 0.6, label: kind === 'angle' ? 'theta' : 'A' })].map((p) => (kind === 'angle' ? { ...p, x2: 30 } : p)) });
+    assert.ok(svg.startsWith('<svg') && !svg.includes('NaN'), kind); assert.deepEqual(issues, [], kind);
+  }
+});
+await test('parts outside the picture, unknown kinds and crowded labels are reported', () => {
+  const { issues } = drawDiagram({ width: 4, height: 3, parts: [part({ kind: 'arrow', x: 1, y: 1, x2: 9, y2: 1, label: 'F' }), part({ kind: 'blob' }), ...Array.from({ length: 14 }, () => part({ kind: 'text', x: 2, y: 1.5, label: 'same spot' }))] });
+  assert.ok(issues.some((i) => /outside/.test(i)) && issues.some((i) => /unknown/.test(i)) && issues.some((i) => /overlaps/.test(i)), issues.join('; '));
+});
+await test('labels are escaped and greek names become letters', () => {
+  const { svg } = drawDiagram({ width: 6, height: 4, parts: [part({ kind: 'text', x: 3, y: 2, label: '<script>theta' }), part({ kind: 'text', x: 3, y: 1, label: 'F_N' })] });
+  assert.ok(!svg.includes('<script>') && svg.includes('θ') && svg.includes('<tspan'));
+});
+
 if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }
 console.log('Ask your fox server OK.');

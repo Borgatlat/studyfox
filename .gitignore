@@ -19,3 +19,4 @@ video/__pycache__/
 
 # Question checker work files (blind questions, grader answers, review results)
 tools/qcheck/out/
+tools/fox-eval/out/

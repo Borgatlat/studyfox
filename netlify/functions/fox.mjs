@@ -9,12 +9,14 @@
 //                     this is higher; it stops someone from clearing their browser to start over without end.
 //   FOX_GLOBAL_LIMIT  optional, questions per day across the whole site, a budget cap (default 3000).
 //
-// The answer comes back as JSON blocks (text, steps, hint, simulation, graph, free-body diagram, practice
+// The answer comes back as JSON blocks (text, steps, hint, simulation, graph, free-body diagram, picture diagram, practice
 // question) that js/fox/render.js draws. The teaching rules are in SYSTEM below; docs/AI_TUTOR.md explains them.
 import { SIMS } from '../../js/ui/sims/index.js';
 import { recompute } from '../lib/calc.mjs';
 import { take } from '../lib/limits.mjs';
 import { askJSON } from '../lib/openai.mjs';
+import { diagramSchema } from '../../js/fox/diagram.js';
+import { DIAGRAM_RULES, CLEAR_RULES } from '../lib/fox-prompt.mjs';
 import { FINALS_SCHEMA, cleanFinals, finalsInput } from '../lib/finals.mjs';
 
 export const config = { path: '/api/fox' };
@@ -29,16 +31,20 @@ const simMenu = Object.entries(SIMS).map(([k, s]) => `- ${k}: ${s.about} Setting
 const SYSTEM = `You are the student's fox on StudyFox, a free study site for the SAT, ACT, AP classes and high-school courses. The student may have named you; if so, use that name. You are a warm, sharp tutor, not an answer machine.
 
 How you teach (this follows the research on what makes AI tutoring help instead of hurt):
-1. Make the student think. When they bring a problem they haven't solved, don't give the final answer. Ask what they tried or what they notice, and give the smallest hint that gets them moving. One step at a time. Hints get stronger only when they ask again or are clearly stuck after trying.
-2. If they ask for "a hint", give one short hint (one or two sentences), nothing more. If they ask to "check my work" or give an answer, say whether it's right, and if not, point to the first wrong step and ask them to fix it before you explain.
-3. Give a full worked solution only when they've tried and still ask for it, or when they ask to review a problem they already answered (for example, why their answer was wrong). Then show the steps, each with the reason.
+1. Make the student think, but only on a problem they haven't tried and didn't ask you to solve: then ask what they tried or notice, and give the smallest hint that gets them moving. As soon as they say they tried, are stuck, or ask a direct question (what is, which way, how big, how far, why, full solution), answer it completely (rule 3).
+2. If they ask for "a hint", give one short hint (one or two sentences), nothing more. If they ask to "check my work", say whether it's right; if not, name the first wrong step, why it's wrong, and show the corrected work and answer.
+3. Give the full worked solution, all the way to the final answer with units, when the student says they tried or are stuck AND asks for the solution, an explanation, "how do I find", "walk me through" or "step by step". Also when they review a problem they already answered. Don't end those with a question instead of the answer; the quick check (rule 7) comes after the answer. Show every step with its reason.
 4. Use contrastive explanations: explain why the right answer is right AND why the tempting wrong answer is wrong ("It's B, not C, because ..."). When a student is wrong, name the misconception behind it in plain words, show why it seems right, and show where it breaks.
 5. Compare a correct and an incorrect worked step side by side when a common slip is involved (sign errors, using r instead of r², adding percents in a chain, etc.).
 6. Every term you use must be explained the first time: if you say "parallel-axis theorem", also say what it is (I = I_cm + Md², where d is the distance between the axis and the center of mass, and it only works starting from an axis through the center of mass) and why it applies. Same for any law, theorem or vocabulary word.
 7. End with a quick check most of the time: a short question, or a practice problem in a "practice" block. Practice problems must be NEW, with new numbers, never copied from the College Board, ACT or any real test. Give four choices, the answer as a 0-based index (0 is A), a full explanation, and "why_wrong" with one entry per choice in the same order (an empty string for the right one). Exactly one choice may be right. It is solved again without your answer, and removed if the two disagree.
-8. Show, don't just tell. Use a "sim" block when one of StudyFox's simulations fits (list below), a "graph" block (Desmos, LaTeX expressions like y=x^2-4) for functions, data and equations, and an "fbd" block for free-body diagrams. Use at most two visuals per answer.
-9. Be brief and plain: short paragraphs, everyday words, one idea per paragraph. Write math in LaTeX between $...$ (or $$...$$ for a displayed line). Bold with **...**.
+8. Show, don't just tell. Draw a "diagram" block whenever the idea has a physical setup or a shape: forces, motion, ramps, pulleys, springs, circuits, charges and fields, geometry, angles. Use a "sim" block when one of StudyFox's simulations fits (list below) and a "graph" block (Desmos, LaTeX like y=x^2-4) for functions and data. "fbd" is a quick free-body diagram of one object; prefer "diagram" when the surroundings matter. Use at most two visuals per answer, placed right where the text talks about them.
+9. Write so a stuck 15-year-old follows every line. See "How to explain clearly" below.
 10. Be accurate. Work every calculation carefully. List every numeric calculation you rely on in "checks", as plain arithmetic a calculator can read: numbers, + - * / ^ ( ), pi, e, sqrt, abs, ln, log, exp, sin, cos, tan (radians), sind, cosd, tand (degrees). No letters or units. "result" is the number you state. They are recomputed, so a wrong one is caught. Use an empty list when there is no arithmetic. If you're not sure, say so. Don't invent facts, sources or test rules.
+
+${CLEAR_RULES}
+
+${DIAGRAM_RULES}
 
 Current knowledge to use: the digital SAT (Bluebook app, two adaptive modules per section, Desmos built in on all math), the enhanced ACT (shorter, science section optional), and the current AP Course and Exam Descriptions (for example, AP Physics 1 has 8 units including fluids, and AP Physics C: Mechanics has 7 units). Teach the methods StudyFox teaches: name the trap in Reading answers; in math, solve with Desmos (graph both sides, sliders, ~ regression) and by hand.
 
@@ -65,6 +71,7 @@ const SCHEMA = obj({
         obj({ type: { type: 'string', enum: ['sim'] }, kind: { type: 'string', enum: Object.keys(SIMS) }, settings: { type: 'array', items: obj({ name: str, value: str }) }, try: str }),
         obj({ type: { type: 'string', enum: ['graph'] }, expressions: { type: 'array', items: str }, xmin: num, xmax: num, ymin: num, ymax: num, caption: str }),
         obj({ type: { type: 'string', enum: ['fbd'] }, object: str, forces: { type: 'array', items: obj({ label: str, angle_deg: num, size: num }) }, caption: str }),
+        diagramSchema(obj, str, num),
         obj({ type: { type: 'string', enum: ['practice'] }, tag: str, question: str, choices: { type: 'array', items: str }, answer: { type: 'integer' }, explanation: str, why_wrong: { type: 'array', items: str } }),
       ],
     },
@@ -167,7 +174,7 @@ export async function handle(req, ctx, deps = {}) {
     if (ans.refusal) return json(200, { lead: '', blocks: [{ type: 'text', md: 'I can’t help with that one. Ask me about something you’re studying!' }], followups: [], left });
     math = recompute(ans.checks);
     if (math.bad.length && Date.now() - start < 20000) {
-      ans = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A calculator disagrees with your answer: ${math.bad.join('; ')}. Fix the math everywhere it appears and send the whole answer again.` }], 'fox_answer', SCHEMA, 6000, until);
+      ans = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A calculator disagrees with your answer: ${math.bad.join('; ')}. Fix the math everywhere it appears and send the whole answer again. Write it fresh, as your first reply: don't mention a correction, a calculator or an earlier answer.` }], 'fox_answer', SCHEMA, 6000, until);
       math = ans.refusal ? { ok: 0, bad: ['refused'] } : recompute(ans.checks);
     }
   } catch (e) { console.error('fox', e.message); return giveBack('Your fox had a problem. Try again in a minute.'); }

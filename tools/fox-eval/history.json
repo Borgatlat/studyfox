@@ -1,0 +1,72 @@
+[
+ {
+  "run": "2026-12-15-02-09",
+  "questions": 40,
+  "calls": 82,
+  "autoPass": 22,
+  "correct": 27,
+  "graded": 40,
+  "clarity": 4,
+  "diagram": 3.71,
+  "slowest": 15,
+  "timeouts": 0,
+  "pictureWhenNeeded": "32/32",
+  "pass": 13
+ },
+ {
+  "run": "2026-12-15-02-12",
+  "questions": 40,
+  "calls": 83,
+  "autoPass": 26,
+  "correct": 36,
+  "graded": 39,
+  "clarity": 4.28,
+  "diagram": 3.79,
+  "slowest": 25,
+  "timeouts": 0,
+  "pictureWhenNeeded": "32/32",
+  "pass": 16
+ },
+ {
+  "run": "2026-12-15-02-14",
+  "questions": 40,
+  "calls": 81,
+  "autoPass": 32,
+  "correct": 39,
+  "graded": 39,
+  "clarity": 4.31,
+  "diagram": 4.06,
+  "slowest": 18,
+  "timeouts": 0,
+  "pictureWhenNeeded": "31/32",
+  "pass": 28
+ },
+ {
+  "run": "2026-12-15-02-17",
+  "questions": 40,
+  "calls": 83,
+  "autoPass": 34,
+  "correct": 40,
+  "graded": 40,
+  "clarity": 4.35,
+  "diagram": 3.78,
+  "slowest": 27,
+  "timeouts": 0,
+  "pictureWhenNeeded": "32/32",
+  "pass": 24
+ },
+ {
+  "run": "2026-12-15-02-19",
+  "questions": 40,
+  "calls": 82,
+  "autoPass": 32,
+  "correct": 40,
+  "graded": 40,
+  "clarity": 4.42,
+  "diagram": 4.11,
+  "slowest": 20,
+  "timeouts": 0,
+  "pictureWhenNeeded": "31/32",
+  "pass": 29
+ }
+]
