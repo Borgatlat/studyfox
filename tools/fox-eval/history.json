@@ -68,5 +68,35 @@
   "timeouts": 0,
   "pictureWhenNeeded": "31/32",
   "pass": 29
+ },
+ {
+  "run": "2026-12-15-02-19",
+  "questions": 40,
+  "calls": 40,
+  "autoPass": 32,
+  "correct": 40,
+  "graded": 40,
+  "clarity": 4.33,
+  "diagram": 4.14,
+  "slowest": 0,
+  "timeouts": 0,
+  "pictures": 40,
+  "pictureWhenNeeded": "31/32",
+  "pass": 27
+ },
+ {
+  "run": "2026-12-15-02-27",
+  "questions": 43,
+  "calls": 88,
+  "autoPass": 34,
+  "correct": 43,
+  "graded": 43,
+  "clarity": 4.47,
+  "diagram": 4.13,
+  "slowest": 32,
+  "timeouts": 0,
+  "pictures": 43,
+  "pictureWhenNeeded": "34/34",
+  "pass": 28
  }
 ]

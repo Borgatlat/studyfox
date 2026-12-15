@@ -40,7 +40,7 @@ const counted = (f) => async (...a) => { calls++; return f(...a); };
 const store = (() => { const m = new Map(); let v = 0; return { async getWithMetadata(k) { return m.has(k) ? m.get(k) : null; }, async set(k, data, o = {}) { if (o.onlyIfNew && m.has(k)) return { modified: false }; if (o.onlyIfMatch && m.get(k)?.etag !== o.onlyIfMatch) return { modified: false }; m.set(k, { data, etag: `e${++v}` }); return { modified: true }; } }; })();
 
 async function askFox(q) {
-  const r = await handle(new Request('http://x/api/fox', { method: 'POST', headers: { 'x-fox-id': q.id }, body: JSON.stringify({ messages: [{ role: 'user', content: q.ask }], context: { page: q.subject } }) }), { ip: 'eval' }, { store, fetch: counted(fetch) });
+  const r = await handle(new Request('http://x/api/fox', { method: 'POST', headers: { 'x-fox-id': q.id }, body: JSON.stringify({ messages: [{ role: 'user', content: q.ask }], context: { page: q.subject, ...(q.screen ? { screen: q.screen } : {}) } }) }), { ip: 'eval' }, { store, fetch: counted(fetch) });
   return r.json();
 }
 
@@ -60,7 +60,8 @@ const BROWSER = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 async function picture(id) {
   const png = join(OUT, `${id}.png`);
   try {
-    await execAsync(BROWSER, ['--headless', `--user-data-dir=${join(HERE, 'out', '.browser')}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000', '--window-size=760,3200', `--screenshot=${png}`, `http://127.0.0.1:${PORT}/eval/view.html?id=${encodeURIComponent(id)}`], { timeout: 60000 });
+    await execAsync(BROWSER, ['--headless', `--user-data-dir=${join(HERE, 'out', '.browser', id)}`, '--no-first-run', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=6000', '--window-size=760,3200', `--screenshot=${png}`, `http://127.0.0.1:${PORT}/eval/view.html?id=${encodeURIComponent(id)}`], { timeout: 90000 });
+    if (!existsSync(png)) throw new Error('the browser saved no picture');
     execFileSync('python', [join(HERE, 'trim.py'), png], { stdio: 'ignore' });
     return png;
   } catch (e) { console.log(`  (no picture for ${id}: ${e.message.split('\n')[0]})`); return null; }
@@ -81,12 +82,13 @@ const JUDGE = `You grade answers from a high-school tutor app. You see a screens
 Score strictly:
 - clarity 5 = every step is short, says why, defines each letter and word, no skipped algebra, a stuck 15-year-old could follow it. 3 = mostly fine but some jumps, long sentences or undefined terms. 1 = confusing.
 - diagram 5 = physically correct (directions, angles, where arrows start), neat (nothing overlapping or cut off), every arrow labeled, and it clearly helps. 3 = usable with flaws. 1 = wrong or misleading. 0 = no picture.
+- Desmos graphs do NOT load in these screenshots (you'll see an empty grid or a loading note). Judge a graph block from its expressions and caption in the JSON, not from the picture.
 - For SAT math, a Desmos graph that checks the answer is part of StudyFox's method: don't count it as clutter if it's correct and its caption says what the graphs are. Simulations are optional extras: judge the diagram block first.
 - correct: compare to the key. Rounding differences are fine. For a hint question, a correct small hint without the final answer is correct.
 Name the single biggest problem, and one concrete change to the tutor's instructions that would fix it.`;
 
 async function judge(q, a, png) {
-  const content = [{ type: 'input_text', text: `Question: ${q.ask}\nAnswer key: ${q.answer}\nNeeds a picture: ${q.diagram ? 'yes' : 'no'}\n\nAnswer JSON:\n${JSON.stringify({ lead: a.lead, blocks: a.blocks }).slice(0, 12000)}` }];
+  const content = [{ type: 'input_text', text: `${q.screen ? `The student's screen showed:\n${q.screen}\n\n` : ''}Question: ${q.ask}\nAnswer key: ${q.answer}\nNeeds a picture: ${q.diagram ? 'yes' : 'no'}\n\nAnswer JSON:\n${JSON.stringify({ lead: a.lead, blocks: a.blocks }).slice(0, 12000)}` }];
   if (png) content.push({ type: 'input_image', image_url: `data:image/png;base64,${readFileSync(png).toString('base64')}` });
   calls++;
   const r = await askJSON(fetch, { model: JUDGE_MODEL, input: [{ role: 'system', content: JUDGE }, { role: 'user', content }], name: 'grade', schema: RUBRIC, maxTokens: 4000, until: Date.now() + 120000 });
@@ -106,7 +108,7 @@ const results = await pool(qs, 5, async (q) => {
   const auto = check(q, a);
   const png = a.error ? null : await picture(q.id);
   let grade = null;
-  for (let t = 0; t < 2 && !noJudge && !a.error && (!grade || grade.error); t++) { try { grade = await judge(q, a, png); } catch (e) { grade = { error: e.message }; } }
+  for (let t = 0; t < 2 && !noJudge && !a.error && png && (!grade || grade.error); t++) { try { grade = await judge(q, a, png); } catch (e) { grade = { error: e.message }; } }
   process.stdout.write(`${auto.pass ? '✓' : '✗'} ${q.id}${grade && !grade.error ? `  correct ${grade.correct} clarity ${grade.clarity} diagram ${grade.diagram}` : ''}\n`);
   return { id: q.id, secs, subject: q.subject, ask: q.ask, key: q.answer, answer: a, auto, grade, png: png ? `${q.id}.png` : null };
 });
@@ -122,6 +124,7 @@ const score = {
   correct: graded.filter((r) => r.grade.correct === 1).length, graded: graded.length,
   clarity: avg(graded.map((r) => r.grade.clarity)), diagram: avg(withPic.map((r) => r.grade.diagram)),
   slowest: Math.max(...results.map((r) => r.secs || 0)), timeouts: results.filter((r) => r.answer.error).length,
+  pictures: results.filter((r) => r.png).length,
   pictureWhenNeeded: results.filter((r) => all.find((q) => q.id === r.id)?.diagram && (r.answer.blocks || []).some((b) => b.type === 'diagram')).length + '/' + results.filter((r) => all.find((q) => q.id === r.id)?.diagram).length,
 };
 score.pass = results.filter((r) => r.auto.pass && (!r.grade || (r.grade.correct === 1 && r.grade.clarity >= 4 && (r.grade.diagram === 0 || r.grade.diagram >= 4)))).length;

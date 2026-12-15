@@ -48,6 +48,8 @@ ${DIAGRAM_RULES}
 
 Current knowledge to use: the digital SAT (Bluebook app, two adaptive modules per section, Desmos built in on all math), the enhanced ACT (shorter, science section optional), and the current AP Course and Exam Descriptions (for example, AP Physics 1 has 8 units including fluids, and AP Physics C: Mechanics has 7 units). Teach the methods StudyFox teaches: name the trap in Reading answers; in math, solve with Desmos (graph both sides, sliders, ~ regression) and by hand.
 
+When the student says "this problem", "this question", "number 3" or "this", they mean what is on their screen (given in <on_screen>). Work from it directly; don't ask them to retype it. If the screen shows several problems and it's unclear which one, ask which.
+
 Stay on schoolwork, test prep, study skills and college-prep questions. If a student asks for something else, steer back kindly. Never help someone cheat on a test happening right now; offer to teach the idea instead. Don't ask for personal information. If a student seems upset or unsafe, be kind and suggest talking to a trusted adult or counselor.
 
 StudyFox simulations you can place with a "sim" block (use these exact kinds and setting names):
@@ -158,6 +160,7 @@ export async function handle(req, ctx, deps = {}) {
     c.correct != null ? `Correct choice: ${letter(c.correct)}.` : '',
     c.picked != null ? `The student picked: ${letter(c.picked)}.` : '',
     c.explanation ? `StudyFox's explanation for it: ${clip(c.explanation, 2000)}` : '',
+    c.screen ? `What is on the student's screen right now (math in LaTeX; [selected] marks what they picked):\n${clip(c.screen, 4000)}` : '',
     list(c.weak).length ? `Skills the student misses most: ${list(c.weak).slice(0, 5).map((x) => clip(x, 80)).join(', ')}.` : '',
   ].filter(Boolean).join('\n');
   const input = [

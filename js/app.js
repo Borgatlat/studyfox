@@ -225,9 +225,12 @@ function foxCorner(path) {
   import('./ui/fox-panel.js').then((m) => {
     m.closeFox();
     if (!FOX_PAGES.test(path) || document.querySelector('.ft-fab')) return;
-    document.body.appendChild(m.foxButton(() => {
+    document.body.appendChild(m.foxButton(async () => {
       const h = document.querySelector('#main h1, #main h2');
-      return { page: `${document.title.replace(/^StudyFox · /, '')}${h ? `: ${h.textContent.trim().slice(0, 120)}` : ''} (${path})` };
+      const page = `${document.title.replace(/^StudyFox · /, '')}${h ? `: ${h.textContent.trim().slice(0, 120)}` : ''} (${path})`;
+      // The fox gets the problem on screen: exact details when a question offers them, else the visible text.
+      const { questionOnScreen, screenText } = await import('./fox/screen.js');
+      return { page, ...(questionOnScreen() || {}), screen: screenText() };
     }));
   });
 }

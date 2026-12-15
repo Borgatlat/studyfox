@@ -11,13 +11,27 @@ function math(src, display) {
   if (!k) return `<span class="tex-fallback">${esc(src)}</span>`;
   try { return k.renderToString(texDots(src), { throwOnError: false, displayMode: display }); } catch { return esc(src); }
 }
+// A bare "$20" is money, not math, when no math closes it right after a number: "$20 and $24", "costs $5.".
+function money(t) {
+  let out = '', i = 0;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === '$' && t[i + 1] === '$') { const j = t.indexOf('$$', i + 2); if (j < 0) { out += t.slice(i); break; } out += t.slice(i, j + 2); i = j + 2; continue; }
+    if (c !== '$') { out += c; i++; continue; }
+    const j = t.indexOf('$', i + 1);
+    if (/\d/.test(t[i + 1] || '') && (j < 0 || /\s/.test(t[j - 1]) || t.slice(i + 1, j).includes('\n'))) { out += '\u0002'; i++; continue; }
+    if (j < 0) { out += t.slice(i); break; }
+    out += t.slice(i, j + 1); i = j + 1;
+  }
+  return out;
+}
 function inline(s) {
   // Math is set aside first, so bold or italic can wrap around it: **Why not just $I_{cm}$?**
   const maths = [];
   const keep = (src, display) => `\u0001${maths.push(math(src, display)) - 1}\u0001`;
-  const text = String(s ?? '').replace(/\u0001/g, '').replace(/\$\$([^$]+)\$\$|\$([^$\n]+)\$/g, (_, d, m) => keep(d ?? m, d != null));
+  const text = money(String(s ?? '').replace(/[\u0001\u0002]/g, '').replace(/\\\$/g, '\u0002')).replace(/\$\$([^$]+)\$\$|\$([^$\n]+)\$/g, (_, d, m) => keep(d ?? m, d != null));
   return esc(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s.,;:!?)]|$)/g, '$1<i>$2</i>')
-    .replace(/\u0001(\d+)\u0001/g, (_, n) => maths[n]);
+    .replace(/\u0001(\d+)\u0001/g, (_, n) => maths[n]).replace(/\u0002/g, '$');
 }
 export function md(s) {
   return String(s ?? '').trim().split(/\n{2,}/).map((p) => {

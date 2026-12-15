@@ -12,6 +12,7 @@ export const CLEAR_RULES = `How to explain clearly:
 - End with a one-line check that makes sense of the result (is it smaller than g? does the sign match the picture?).
 - Answer exactly what was asked: every quantity they asked for, with its direction when it has one.
 - No filler ("Great question!", "Let's dive in"). No walls of text: a paragraph is at most 3 sentences.
+- Money: write \\$20 (a backslash before the dollar sign), never a bare $20, because $ starts math.
 - Math in LaTeX between $...$ (or $$...$$ for a line on its own). Bold with **...**.`;
 
 export const DIAGRAM_RULES = `How to draw a "diagram" block:

@@ -12,13 +12,13 @@ export function openFox(context = {}, ask = '') {
   wrap.className = 'ft-panel-wrap';
   wrap.innerHTML = `<div class="ft-scrim" data-close></div>
     <aside class="ft-panel" role="dialog" aria-modal="true" aria-label="Ask your fox">
-      <div class="ft-panel-h">${foxFace(40)}<div><b>Ask ${foxName() || 'your fox'}</b><span>${context.question ? 'About this question' : context.page ? `About ${context.page}` : 'Your study buddy'}</span></div>
+      <div class="ft-panel-h">${foxFace(40)}<div><b>Ask ${foxName() || 'your fox'}</b><span>${context.question || context.screen ? 'About what’s on your screen' : context.page ? `About ${context.page}` : 'Your study buddy'}</span></div>
         <a class="ft-full" href="#/ask">Open full chat</a><button type="button" class="ft-x" data-close aria-label="Close">×</button></div>
       <div class="ft-panel-b"></div>
     </aside>`;
   document.body.appendChild(wrap);
   const intro = `<p class="ft-hello">Stuck? Ask for a <b>small hint</b> first, or tell me what you tried and I’ll check it.</p>`;
-  const chat = mountChat(wrap.querySelector('.ft-panel-b'), { context, intro, placeholder: context.question ? 'Ask about this question…' : 'Ask anything…' });
+  const chat = mountChat(wrap.querySelector('.ft-panel-b'), { context, intro, placeholder: context.question || context.screen ? 'Ask about this problem…' : 'Ask anything…' });
   const onKey = (e) => { if (e.key === 'Escape') closeFox(); };
   wrap.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeFox(); if (e.target.closest('.ft-full')) closeFox(); });
   document.addEventListener('keydown', onKey);
@@ -40,6 +40,6 @@ export function foxButton(getContext = () => ({})) {
   b.type = 'button';
   b.className = 'ft-fab';
   b.innerHTML = `${foxFace(34)}<span>Ask your fox</span>`;
-  b.addEventListener('click', () => openFox(getContext()));
+  b.addEventListener('click', async () => openFox(await getContext()));
   return b;
 }
