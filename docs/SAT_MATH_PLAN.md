@@ -127,3 +127,10 @@ one-variable data 2 / 1 / 1, scatterplots 1 / 1 / 1, area and volume 1 / 1 / 2, 
 
 **Also fixed:** area and volume level 1 sometimes gave only 3 choices (a cylinder with radius 2 and height 4); it now has a 5th wrong choice to fall back on.
 
+**Desmos everywhere (owner's request, 2026-12-16).** Desmos is the most important tool for SAT Math, so:
+- Both SAT Math course pages open with "How the SAT Math section works" and "Desmos is built into the test. Use it."
+  (`overview` in `js/content/courses-test-prep.js`), with a link to the Desmos for the SAT course.
+- Every SAT Math lesson, old and new, has the Desmos button (`calculator: true`).
+- The lesson list marks lessons that teach a Desmos way. Each rebuilt skill must show the Desmos way wherever it's a
+  real shortcut, with a live Desmos graph and, where it helps, a Desmos video.
+

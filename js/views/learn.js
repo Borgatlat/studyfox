@@ -24,6 +24,18 @@ const SUBJECT_SF = { Math: 'calculus', Science: 'chemistry', English: 'pen', His
 const nextLesson = (c) => c.lessons.findIndex((l) => !learned()[`${c.id}/${l.id}`]);
 const decksFor = (c) => BUILTIN_DECKS.filter((d) => [d.tag, d.title].some((x) => x && (x === c.title || x.includes(c.title.replace(/^AP /, '')))));
 
+/** The course's overview at the top of its page (SAT Math: how the section works, and Desmos). '' when it has none. */
+function overviewHTML(c) {
+  const o = c.overview;
+  if (!o) return '';
+  const list = (ps) => `<ul>${ps.map((p) => `<li>${p}</li>`).join('')}</ul>`;
+  return `<div class="cp-over">
+      <section class="cp-box"><b>${esc(o.title)}</b>${list(o.points)}</section>
+      ${o.desmos ? `<section class="cp-box cp-desmos"><b>${sfIcon('desmos', 24)} ${esc(o.desmos.title)}</b>${list(o.desmos.points)}
+        <a class="cp-link" href="#/desmos">${sfIcon('desmos', 32)}<span><b>New to Desmos?</b><span>Desmos for the SAT: <b>eleven short lessons</b> on solving by graphing.</span></span></a></section>` : ''}
+    </div>`;
+}
+
 // A course tile (canvas: Courses).
 export const courseCard = (c) => {
   const n = doneCount(c), pct = Math.round((100 * n) / c.lessons.length);
@@ -117,6 +129,7 @@ export function courseView(root, { course }) {
       </div>
       <div class="cp-cta"><a class="go green lg" href="#/learn/${c.id}/${next.id}">${n === c.lessons.length ? 'Review lesson 1' : n ? `Continue lesson ${ni + 1}` : 'Start lesson 1'}</a><span>About ${next.mins || 10} min</span></div>
     </div>
+    ${overviewHTML(c)}
     <div class="cp-cols">
       <section class="cp-unit">
         <div class="cp-unit-h"><div><span class="cr-k gray">ALL LESSONS · ${esc(c.level)}</span><h2>${esc(c.title)}</h2></div>
@@ -126,7 +139,7 @@ export function courseView(root, { course }) {
           return `<a class="cp-row${cur ? ' cur' : ''}" href="#/learn/${c.id}/${l.id}">
             <span class="cp-st ${done ? 'done' : cur ? 'cur' : ''}" role="img" aria-label="${done ? 'Done' : cur ? 'Up next' : 'Not started'}">${done ? '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 L5 8.6 L9.5 3.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' : cur ? '<i></i>' : ''}</span>
             <span class="cp-n">${i + 1}</span>
-            <span class="cp-l"><b>${esc(l.title)}</b><span>${l.mins} min${l.blocks ? ' · interactive' : l.check ? ' · quick check' : ''}${l.desmos ? ' · graphing' : ''}</span></span>
+            <span class="cp-l"><b>${esc(l.title)}</b><span>${l.mins} min${l.blocks ? ' · interactive' : l.check ? ' · quick check' : ''}${l.desmos ? ' · graphing' : ''}${l.blocks?.some((b) => b.type === 'desmos') ? ' · Desmos way' : ''}</span></span>
             <em class="${cur ? 'on' : ''}">${done ? 'Review' : cur ? (n ? 'Continue' : 'Start') : 'Open'}</em>
           </a>`;
         }).join('')}
@@ -137,7 +150,7 @@ export function courseView(root, { course }) {
           <a class="cp-link" href="${decks[0] ? `#/flashcards/${encodeURIComponent(decks[0].id)}` : '#/flashcards/new'}">${sfIcon('flashcards', 32)}<span><b>Flashcards</b><span>${decks[0] ? `${esc(decks[0].title)}, ${decks[0].cards.length} cards` : 'Make a set from your notes'}</span></span></a>
           ${practiced ? `<button type="button" class="cp-link" data-practice="${esc(practiced.id)}">${sfIcon('bank', 32)}<span><b>Practice questions</b><span>10 ${esc(practiced.practice.test)} questions, every answer explained</span></span></button>` : `<a class="cp-link" href="${c.ap ? `#/ap/${c.id}` : '#/practice'}">${sfIcon('bank', 32)}<span><b>Practice questions</b><span>${c.ap ? 'AP-style questions for this class' : 'SAT and ACT question bank'}</span></span></a>`}
         </div>
-        <a class="cp-link big" href="#/desmos">${sfIcon('desmos', 32)}<span><b>Taking the SAT too?</b><span>Desmos for the SAT is <b>eleven short lessons</b> on solving by graphing.</span></span></a>
+        ${c.overview?.desmos ? '' : `<a class="cp-link big" href="#/desmos">${sfIcon('desmos', 32)}<span><b>Taking the SAT too?</b><span>Desmos for the SAT is <b>eleven short lessons</b> on solving by graphing.</span></span></a>`}
       </aside>
     </div>
   </div>`;

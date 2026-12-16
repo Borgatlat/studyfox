@@ -139,6 +139,25 @@ ${rule('In synthesis questions every choice is usually true. The only question i
   ],
 };
 
+// The top of both SAT Math course pages (js/views/learn.js): how the math section works, and Desmos, which is built in.
+const SAT_MATH_OVERVIEW = {
+  title: 'How the SAT Math section works',
+  points: [
+    '<b>2 parts, 22 questions each, 35 minutes each.</b> That’s 44 questions in 70 minutes.',
+    '<b>The second part adapts.</b> Do well on the first part and the second one gets harder, which is how you reach a top score.',
+    '<b>About 3 in 4 questions are multiple choice.</b> For the rest, you type in your own answer.',
+    '<b>A formula sheet is built in,</b> with the area, volume and triangle facts you need.',
+  ],
+  desmos: {
+    title: 'Desmos is built into the test. Use it.',
+    points: [
+      'The Desmos graphing calculator is part of the SAT app, and you can use it on <b>every</b> math question.',
+      'Many questions are faster in Desmos: graph both sides and click where they cross, find a highest or lowest point, or check your answer.',
+      'In this course, <b>every lesson has a Desmos button</b> at the top, and lessons show the Desmos way next to the by-hand way.',
+    ],
+  },
+};
+
 const SAT_MATH_ALG = {
   id: 'sat-math-algebra',
   subject: 'SAT & ACT',
@@ -146,6 +165,7 @@ const SAT_MATH_ALG = {
   title: 'SAT Math: Algebra and Advanced Math',
   blurb: 'Linear equations, systems, inequalities, quadratics, and exponential functions, the two domains that make up about 70% of SAT Math.',
   level: 'SAT Math',
+  overview: SAT_MATH_OVERVIEW,
   lessons: [
     {
       id: 'linear-eq',
@@ -268,6 +288,7 @@ const SAT_MATH_DATA = {
   title: 'SAT Math: Data, Geometry, and Trig',
   blurb: 'Percentages, rates, statistics, probability, area and volume, triangles, trigonometry, and circles.',
   level: 'SAT Math',
+  overview: SAT_MATH_OVERVIEW,
   lessons: [
     SAT_PERCENT, // the full lesson: js/content/lessons/sat-percent.js
     {
@@ -765,5 +786,8 @@ ${tip('When a question asks which finding would <b>weaken</b> a viewpoint, look 
     },
   ],
 };
+
+// Every SAT Math lesson has a Desmos button, as on the real test (js/views/lesson-player.js).
+for (const c of [SAT_MATH_ALG, SAT_MATH_DATA]) for (const l of c.lessons) l.calculator = true;
 
 export const TEST_PREP_COURSES = [SAT_RW, SAT_MATH_ALG, SAT_MATH_DATA, ACT_ENGLISH, ACT_MATH, ACT_READING, ACT_SCIENCE];
