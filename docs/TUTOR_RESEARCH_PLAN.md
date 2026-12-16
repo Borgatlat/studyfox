@@ -145,3 +145,20 @@ The 2 fixes: "How do I set this up?" with a problem on screen now asks first, an
 - The fact check costs time: the slowest answer was 33 s (it was 19 s), still under the 50 s limit.
 - **Still honest:** "learned" is 100% for both versions even with the own-words note. Simulated students aren't a good enough stand-in to show the long-term gain from asking first. Real students (step 7: the owner rates 10 conversations) are the next real measure.
 - Ask-first finds the exact mistake a little less often (87% vs 97%), because it asks before it has seen the student's work. Next fix: when a diagnose answer reveals the belief, the feedback turn should name it outright.
+
+## Progress (2026-12-16, part 3)
+- **Ask-first now draws out the real mistake.** Its first question asks for the student's own plan ("How would you convert it? Tell me your plan"), not a leading step that walks them past the mistake. When they get it right, it ends with one quick contrast check on the tempting wrong method ("Some people multiply by 3.6 here. Would that give 20?").
+- **The fact check and the practice-question check now run at the same time.** This only saves time when a reply has a practice question.
+- **The student test is more realistic.** Students skim long replies and hold their belief firmly. The next day they keep only what they understood or worked out themselves. Note: this favors teaching that makes the student do the work, which matches the research (the generation effect), but it is our assumption, not a measurement.
+- **Rating page for the owner:** `npm run fox-rate`, then open http://localhost:8090. It shows 10 students, each with today's fox and the ask-first fox side by side, unnamed and in random order. You rate each one and pick one; the names show after you save. Ratings go in `tools/fox-eval/ratings.json`.
+
+| 30 students (run tutor-2026-12-16-20-55) | Today's fox | Ask-first |
+|---|---|---|
+| Follow-up right, from their own note | 97% | 97% |
+| Asked before explaining | 0% | 87% |
+| Gave the answer away early | 80% | 3% |
+| Found the exact misconception | 97% | **93%** (was 87%) |
+| Student's share of the talking | 0% | **23%** (was 7%) |
+| Correct / clarity | 100% / 5.0 | 100% / 5.0 |
+
+Single-answer eval run 11: 28/43 pass, 43/43 correct. Answers take 15 s in the middle, 24 s for 9 in 10, and 39 s at the slowest. The pass count moves between 28 and 34 from run to run with no code change; this run's misses were picture details in physics answers.

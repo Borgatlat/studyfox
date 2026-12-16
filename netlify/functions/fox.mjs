@@ -122,6 +122,18 @@ async function ask(doFetch, input, name, schema, maxTokens, until) {
   return r.refusal ? { refusal: true } : r.value;
 }
 
+// Practice questions stay only if a second solve, without the answer, agrees. At most 2 are checked.
+async function checkPractice(doFetch, from, until) {
+  let practice = 0;
+  const blocks = await Promise.all((from || []).map(async (b, i, all) => {
+    if (b.type !== 'practice') return b;
+    const nth = all.slice(0, i).filter((x) => x.type === 'practice').length;
+    if (nth < 2 && await confirmed(doFetch, b, until)) { practice++; return b; }
+    return { type: 'text', md: 'I wrote a practice question, but a second check didn’t agree with its answer, so I left it out. Ask me for another one.' };
+  }));
+  return { from, blocks, practice };
+}
+
 // Solve a practice question without seeing its answer. True only if the answer is the same.
 async function confirmed(doFetch, b, until) {
   const n = b.choices?.length;
@@ -197,7 +209,7 @@ export async function handle(req, ctx, deps = {}) {
   ];
 
   const doFetch = deps.fetch || fetch, start = Date.now(), until = start + 50000;
-  let ans, math;
+  let ans, math, checkedPractice;
   try {
     ans = await ask(doFetch, input, 'fox_answer', SCHEMA, 6000, until);
     if (ans.refusal) return json(200, { lead: '', blocks: [{ type: 'text', md: 'I can’t help with that one. Ask me about something you’re studying!' }], followups: [], left });
@@ -206,26 +218,21 @@ export async function handle(req, ctx, deps = {}) {
       ans = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A calculator disagrees with your answer: ${math.bad.join('; ')}. Fix the math everywhere it appears and send the whole answer again. Write it fresh, as your first reply: don't mention a correction, a calculator or an earlier answer.` }], 'fox_answer', SCHEMA, 6000, until);
       math = ans.refusal ? { ok: 0, bad: ['refused'] } : recompute(ans.checks);
     }
-    if (!math.bad.length && FACT_CHECK() && Date.now() - start < 22000) {
-      const errors = await factCheck(doFetch, input, ans, mode, until);
+    // The fact check and the practice-question check run at the same time, so the second read adds little waiting.
+    if (!math.bad.length) {
+      const practiceNow = checkPractice(doFetch, ans.blocks, until);
+      const errors = FACT_CHECK() && Date.now() - start < 22000 ? await factCheck(doFetch, input, ans, mode, until) : [];
       if (errors.length && Date.now() - start < 32000) {
         const fixed = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A checker found these problems in your reply: ${errors.join('; ')}. Fix them and send the whole reply again, still doing the same job. Write it fresh, as your first reply: don't mention a checker or a correction.` }], 'fox_answer', SCHEMA, 6000, until);
         const m2 = fixed.refusal ? { bad: ['refused'] } : recompute(fixed.checks);
         if (!m2.bad.length) { ans = fixed; math = m2; }
         console.error('fact check fixed', errors.join('; '));
       }
+      checkedPractice = ans.blocks === (await practiceNow).from ? await practiceNow : await checkPractice(doFetch, ans.blocks, until);
     }
   } catch (e) { console.error('fox', e.message); return giveBack('Your fox had a problem. Try again in a minute.'); }
   if (math.bad.length) { console.error('math', math.bad.join('; ')); return giveBack('Your fox’s math didn’t check out, so it isn’t shown. Try asking another way.'); }
-
-  // Practice questions stay only if a second solve, without the answer, agrees.
-  let practice = 0;
-  const blocks = await Promise.all((ans.blocks || []).map(async (b, i, all) => {
-    if (b.type !== 'practice') return b;
-    const nth = all.slice(0, i).filter((x) => x.type === 'practice').length;
-    if (nth < 2 && await confirmed(doFetch, b, until)) { practice++; return b; }
-    return { type: 'text', md: 'I wrote a practice question, but a second check didn’t agree with its answer, so I left it out. Ask me for another one.' };
-  }));
+  const { blocks, practice } = checkedPractice;
   // "Just show me" is always one tap away while the fox is asking instead of telling.
   let followups = (ans.followups || []).filter((f) => !/^just show me\b/i.test(f));
   if (mode !== 'explain') followups = [...followups.slice(0, 3), 'Just show me'];

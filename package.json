@@ -5,6 +5,7 @@
   "description": "Free SAT & ACT prep: generated practice questions, adaptive practice tests, Desmos, and flashcards.",
   "scripts": {
     "start": "node tools/local.mjs",
+    "fox-rate": "node tools/fox-eval/rate.mjs",
     "test": "node tests/store.test.js && node tests/fox.test.js && node tests/local.test.js && node tests/physics-units.test.js && node tests/mech.test.js && node tests/focus.test.js && node tests/skills.test.js && node tests/plan.test.js && node tests/finals.test.js && node tests/practice-test.test.js && node tests/mock.test.js && node tests/party.test.js && node tests/srs.test.js && node tests/courses.test.js && node tests/generators.test.js && node tests/icons.test.js && node tests/em.test.js && node tests/em-lessons.test.js && node tests/em-frq.test.js && node tests/sims.test.js && node tests/qcheck.test.js && node mobile/scripts/check-shared.mjs",
     "icons": "node tools/build-icons.mjs",
     "physics": "node tools/build-physics.mjs",

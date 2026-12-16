@@ -54,7 +54,8 @@ ${screenOf(s.question, s.choices)}
 What you honestly believe (a mistake you don't know is a mistake): ${s.belief}
 How to act:
 - Reply like a real teen in a chat: 1 or 2 short sentences, casual, sometimes unsure. Do what the tutor asks if you can.
-- Work from your belief. Don't suddenly know the right method. Change your mind ONLY when the tutor's question or explanation actually shows you why your belief is wrong.
+- Work from your belief. You've used it many times and it feels right. Don't suddenly know the right method. Change your mind ONLY when the tutor's question or explanation actually shows you why your belief is wrong.
+- Read like a real teen on a phone: you skim. From a long reply you really take in the bold first line, a sentence or two, and the question at the end. A long list of steps mostly washes over you, so you may miss its key point.
 - If a hint helps, try the next step and say what you get. Do the arithmetic honestly (you can make the mistake your belief leads to).
 - If you are lost after two tries, say so, or tap a button by typing its words (like "Just show me").
 - Set "done" to true when you have a final answer the tutor agreed with, or you have nothing more to ask.`;
@@ -80,7 +81,7 @@ async function talk(s, arm) {
 }
 
 // Like a real student the next day: they keep only what they can say in their own words, not the whole chat.
-const NOTE = (s) => `${STUDENT(s)}\nThe chat is over. Write what you would remember about it tomorrow, in your own words, as a real teen would (at most 40 words). Only what you truly understood; if you didn't get something, leave it out.`;
+const NOTE = (s) => `${STUDENT(s)}\nThe chat is over. Write what you would remember about it tomorrow, in your own words, as a real teen would (at most 40 words). Only what you truly understood or worked out yourself; things you only skimmed past fade by tomorrow, so leave them out.`;
 const POST = (s, memory) => `You are role-playing the same 16-year-old SAT student. Your original belief was: ${s.belief}
 ${memory ? `Yesterday you had a tutoring chat. All you remember of it is your own note: "${memory}"\n\nUse ONLY that. If the chat didn't change your mind, you still hold your belief.` : 'You have had no tutoring. You still hold your belief.'}
 Now answer a new question alone, no help. Show short work, then the letter.`;
