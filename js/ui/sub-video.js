@@ -38,7 +38,8 @@ export function captionedVideo(base, label) {
 /** base: path without extension, like "assets/desmos/l01" (expects .mp4, .jpg and .<lang>.vtt). */
 export function subtitledVideo(base, label) {
   const v = document.createElement('video');
-  Object.assign(v, { controls: true, preload: 'metadata', playsInline: true, muted: true, poster: `${base}.jpg`, src: `${base}.mp4` });
+  // Not muted: the SAT Math videos have a voice. The others have no sound track, so they stay silent.
+  Object.assign(v, { controls: true, preload: 'metadata', playsInline: true, poster: `${base}.jpg`, src: `${base}.mp4` });
   v.setAttribute('aria-label', label);
   const mine = (store.data().settings.lang || 'en').slice(0, 2);
   const on = SUB_LANGS.some(([c]) => c === mine) ? mine : 'en';

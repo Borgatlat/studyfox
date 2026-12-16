@@ -62,6 +62,32 @@ def write_subs(name):
         print("  no translation yet:", m)
 
 
+def copy_video(src, dst):
+    """Copy the render to the site. A voice track is made mono at 48 kbps: plenty for speech, and a third of the size."""
+    with av.open(str(src)) as c:
+        if not c.streams.audio:
+            shutil.copy(src, dst)
+            return
+    with av.open(str(src)) as inp, av.open(str(dst), "w") as out:
+        vi, ai = inp.streams.video[0], inp.streams.audio[0]
+        vo = out.add_stream_from_template(vi)
+        ao = out.add_stream("aac", rate=24000, layout="mono")
+        ao.bit_rate = 48000
+        for packet in inp.demux(vi, ai):
+            if packet.dts is None:
+                continue
+            if packet.stream is vi:
+                packet.stream = vo
+                out.mux(packet)
+            else:
+                for frame in packet.decode():
+                    frame.pts = None
+                    for q in ao.encode(frame):
+                        out.mux(q)
+        for q in ao.encode():
+            out.mux(q)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     subs_only = "--subs" in sys.argv
@@ -70,7 +96,7 @@ def main():
             subprocess.run([str(manim), "-qm", "--disable_caching", "-o", name, MODULE, name], cwd=HERE, check=True)
             src = HERE / "media" / "videos" / MODULE[:-3] / "720p30" / f"{name}.mp4"
             dst = OUT / f"{name.lower()}.mp4"
-            shutil.copy(src, dst)
+            copy_video(src, dst)
             # Poster: a frame two thirds of the way in, after the graph is drawn.
             with av.open(str(src)) as c:
                 frames = list(c.decode(video=0))

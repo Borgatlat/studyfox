@@ -81,14 +81,23 @@ class EMScene(Scene):
         """Hold the picture until the open caption has been up long enough to read it and look at the picture."""
         if self.cues and self.cues[-1]["end"] is None:
             c = self.cues[-1]
-            need = max(2.6, 1.6 + len(c["text"]) * 0.06) - (self.now() - c["start"])
+            # Long enough to read, and, in a video with a voice, long enough for the line to be spoken.
+            need = max(2.6, 1.6 + len(c["text"]) * 0.06, c.pop("voice", 0) + 0.4) - (self.now() - c["start"])
             if need > 0.05:
                 self.wait(need)
             c["end"] = round(self.now(), 2)
 
-    def say(self, text):
+    VOICE = False  # True: each line is also spoken (voice.py)
+
+    def say(self, text, spoken=None):
+        """A subtitle line. `spoken` is how to read it aloud when the text has symbols, like "p/100"."""
         self.end_cue()
-        self.cues.append({"start": round(self.now(), 2), "end": None, "text": text, "step": None})
+        cue = {"start": round(self.now(), 2), "end": None, "text": text, "step": None}
+        if self.VOICE:
+            import voice
+            path, cue["voice"] = voice.line(spoken or text)
+            self.add_sound(str(path))
+        self.cues.append(cue)
         self.wait(0.5)
 
 

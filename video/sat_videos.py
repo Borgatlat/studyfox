@@ -1,6 +1,7 @@
-"""StudyFox SAT Math videos (silent, with subtitles): one "watch this first" video per lesson (docs/SAT_MATH_PLAN.md).
+"""StudyFox SAT Math videos (spoken, with subtitles): one "watch this first" video per lesson (docs/SAT_MATH_PLAN.md).
 
-Same caption system as the E&M videos: each self.say line becomes a subtitle in every language in captions/sat/.
+Same caption system as the E&M videos: each self.say line becomes a subtitle in every language in captions/sat/,
+and is spoken in English (voice.py; the voice is chosen in .env).
 Only numbers and math are drawn, so one video fits every language. The bars are drawn to scale from the numbers,
 and assert lines stop a render whose numbers are wrong.
 
@@ -22,6 +23,7 @@ def bar(x, value, base, scale, color=GREEN, width=1.2):
 class Percent(EMScene):
     # A $100 price goes up 20%, then the new price goes down 20%.
     START, UP, DOWN = 100, 20, 20
+    VOICE = True
 
     def script(self):
         s, up, dn = self.START, self.UP, self.DOWN
@@ -80,7 +82,8 @@ class Percent(EMScene):
         self.play(FadeIn(e3, shift=UP * 0.2))
         self.play(Circumscribe(e3, color=GREEN))
 
-        self.say("Remember: up p% multiplies by 1 + p/100. Down p% multiplies by 1 − p/100.")
+        self.say("Remember: up p% multiplies by 1 + p/100. Down p% multiplies by 1 − p/100.",
+                 "Remember: going up p percent multiplies by one plus p over 100. Going down p percent multiplies by one minus p over 100.")
         r1 = mt(r"\uparrow p\%:\ \times\left(1+\tfrac{p}{100}\right)", P(1.2, -1.6), 0.54, INK, True)
         r2 = mt(r"\downarrow p\%:\ \times\left(1-\tfrac{p}{100}\right)", P(1.2, -2.6), 0.54, INK, True)
         self.play(FadeIn(r1, shift=UP * 0.2))
