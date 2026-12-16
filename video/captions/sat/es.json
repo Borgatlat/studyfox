@@ -7,5 +7,11 @@
 "Quita los 24 y el precio es $96. Eso es 120 por 0.8.",
 "El segundo cambio quitó más de lo que sumó el primero, porque empezó desde un número más grande.",
 "Los cambios seguidos se multiplican. 1.2 por 0.8 es 0.96, así que el precio termina un 4% más bajo que al principio.",
-"Recuerda: subir un p% es multiplicar por 1 + p/100. Bajar un p% es multiplicar por 1 − p/100."
+"Recuerda: subir un p% es multiplicar por 1 + p/100. Bajar un p% es multiplicar por 1 − p/100.",
+"El problema: un artículo de $100 sube un p% y luego baja un p%. Termina en $96. ¿Cuánto vale p?",
+"Usa x en lugar de p. Escribe el precio después de los dos cambios: 100(1 + x/100)(1 − x/100).",
+"Esta curva es el precio final para cada porcentaje. Con 0% no cambia nada, así que empieza en 100.",
+"Escribe el precio final de la pregunta: y = 96.",
+"Haz clic donde se cruzan las dos gráficas.",
+"x = 20, así que p = 20. Comprueba: 100 × 1.2 = 120, y 120 × 0.8 = 96."
 ]

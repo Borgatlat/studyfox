@@ -198,7 +198,7 @@ test('every video in a lesson has its files: the video, a poster, and subtitles 
       });
     }
   }
-  assert.equal(new Set(used).size, 9); // 8 E&M videos and the SAT Percentages video
+  assert.equal(new Set(used).size, 10); // 8 E&M videos and the 2 SAT Percentages videos
   assert.equal(videoSrc({ src: 'https://example.com/x' }), ''); assert.equal(videoSrc({ src: 'assets/../x' }), '');
 });
 

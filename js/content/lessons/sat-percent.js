@@ -7,8 +7,9 @@ const ch = (text, why) => ({ text, why });
 export const SAT_PERCENT = {
   id: 'percent',
   title: 'Percentages',
-  mins: 18,
+  mins: 20,
   satCheck: 'psda.percent',
+  calculator: true, // a Desmos button, as on the real SAT
   body: R`
 <ul>
   <li><b>Percent means "out of 100".</b> $35\%$ is $0.35$. "Of" means multiply: $35\%$ of $80$ is $0.35 \times 80 = 28$.</li>
@@ -69,7 +70,8 @@ export const SAT_PERCENT = {
       R`<b>Divide.</b> $x = \frac{60}{0.75} = 80$. The price was &#36;80.`,
       R`<b>Check.</b> $25\%$ of &#36;80 is &#36;20, and &#36;80 - &#36;20 = &#36;60. ✓`,
       R`<b>The trap.</b> Adding $25\%$ of &#36;60 back gives &#36;75. That's wrong, because the $25\%$ was taken from the bigger, original price.` ] },
-    { type: 'callout', kind: 'tip', title: 'Two ways to do it', html: R`<p><b>By hand:</b> divide by the multiplier, as above.</p><p><b>Plug in the choices:</b> take each choice, apply the change, and see which one lands on the number in the question. On a multiple-choice question this is often just as fast, and it can't go the wrong way.</p>` },
+    { type: 'callout', kind: 'tip', title: 'Three ways to do it', html: R`<p><b>By hand:</b> divide by the multiplier, as above.</p><p><b>Desmos:</b> type the equation exactly as you wrote it, $0.75x=60$. Desmos draws a line straight up at $x=80$, and that's the answer. Try it below.</p><p><b>Plug in the choices:</b> take each choice, apply the change, and see which one lands on the number in the question. On a multiple-choice question this is often just as fast, and it can't go the wrong way.</p>` },
+    { type: 'desmos', expressions: ['0.75x=60'], bounds: { left: -10, right: 120, bottom: -40, top: 80 } },
     { type: 'input', skill: 'Percentages', q: R`This month a streaming channel has $360$ subscribers, which is $50\%$ more than it had a year earlier. How many subscribers did it have a year earlier?<br><br>Finish the work: $50\%$ more means $1.5x = 360$, so $x = \ ?$`,
       answers: ['240'], numeric: true, hint: 'Divide 360 by 1.5.', placeholder: 'subscribers',
       why: R`$x = \frac{360}{1.5} = 240$. Check: $50\%$ of $240$ is $120$, and $240 + 120 = 360$. ✓`,
@@ -79,6 +81,13 @@ export const SAT_PERCENT = {
     { type: 'reveal', prompt: 'A &#36;100 game goes up 20%. Then the new price goes down 20%. Is it back to &#36;100?', label: 'Show me', html: R`<p><b>No, it ends at &#36;96.</b> Up $20\%$: $100 \times 1.2 = 120$. Down $20\%$ of the <b>new</b> price: $120 \times 0.8 = 96$.</p><p>The second $20\%$ is taken from a bigger number, so it takes away more than the first one added. That's why changes in a row <b>multiply</b>: $1.2 \times 0.8 = 0.96$.</p>` },
     { type: 'mcq', skill: 'Percentages', q: R`The price of a bike was &#36;200. The price was increased by $10\%$, and then the new price was decreased by $10\%$. What is the final price of the bike?`, answer: 1, hint: 'Multiply by 1.1, then by 0.9.',
       choices: [ch(R`&#36;180`, R`This only applies the decrease.`), ch(R`&#36;198`, R`Right. $200 \times 1.1 = 220$, then $220 \times 0.9 = 198$.`), ch(R`&#36;200`, R`The two changes don't cancel, because the decrease is taken from &#36;220, not &#36;200.`), ch(R`&#36;220`, R`This stops after the increase.`)] },
+    { type: 'text', html: R`<p><b>When Desmos is faster.</b> Some questions hide the percent: the same $p\%$ goes up and then down, and you're told only where the price ended. By hand that's an equation with $p^2$ in it. In Desmos, you type the price after both changes and let the graph find $p$.</p>` },
+    { type: 'video', src: 'assets/sat/percentdesmos', caption: 'Watch: let Desmos find the percent' },
+    { type: 'desmos', expressions: [R`y=100\left(1+\frac{x}{100}\right)\left(1-\frac{x}{100}\right)`, 'y=96'], bounds: { left: -5, right: 55, bottom: 60, top: 105 } },
+    { type: 'input', skill: 'Percentages', q: R`Your turn, in Desmos. The price of a &#36;200 jacket was raised by $p\%$. Then the new price was lowered by $p\%$. The final price was &#36;182. What is the value of $p$?`,
+      answers: ['30'], numeric: true, placeholder: 'p', hint: R`In the graph above, change 100 to 200 and 96 to 182. Then click where the graphs cross.`,
+      why: R`The crossing is at $x = 30$, so $p = 30$. Check: $200 \times 1.3 = 260$, and $260 \times 0.7 = 182$. ✓`,
+      mistakes: [{ answer: '9', why: R`That's $\frac{p^2}{100}$, not $p$. The price fell by &#36;18, which is $9\%$ of &#36;200. Click the crossing in Desmos instead.` }, { answer: '-30', why: R`Desmos shows two crossings, at $-30$ and $30$. A percent you raise the price by is positive.` }] },
     { type: 'callout', kind: 'tip', title: 'Pick 100', html: R`<p>When a question has no starting number ("$x$ is $30\%$ greater than $y$..."), pretend the start is $100$. Percents of $100$ are easy, and the answer comes out as a percent.</p>` },
 
     { type: 'break', title: 'The harder questions' },

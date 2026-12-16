@@ -7,5 +7,11 @@
 "Take the 24 away, and the price is $96. That's 120 times 0.8.",
 "The second change took away more than the first one added, because it started from a bigger number.",
 "Changes in a row multiply. 1.2 times 0.8 is 0.96, so the price ends 4% lower than it started.",
-"Remember: up p% multiplies by 1 + p/100. Down p% multiplies by 1 − p/100."
+"Remember: up p% multiplies by 1 + p/100. Down p% multiplies by 1 − p/100.",
+"The problem: a $100 item goes up p%, then down p%. It ends at $96. What is p?",
+"Use x for p. Type the price after both changes: 100(1 + x/100)(1 − x/100).",
+"This curve is the final price for every percent. At 0% nothing changes, so it starts at 100.",
+"Type the final price from the question: y = 96.",
+"Click where the two graphs cross.",
+"x = 20, so p = 20. Check: 100 × 1.2 = 120, and 120 × 0.8 = 96."
 ]

@@ -11,7 +11,7 @@ import { choiceNotes } from '../explain.js';
 import { choiceBodyHTML, choiceHeadsHTML, choiceListClass, figureHTML, stemFigureHTML, ideaHTML, stepsXHTML, choicesXHTML, mistakesHTML, moreHTML, mistakeAt, fixHTML, isFull, seeHTML, restHTML, md as mdRich } from '../qextra.js';
 import { watchExplain } from '../ui/explain.js';
 import { noteMistake, noteRight } from '../misconceptions.js';
-import { mountCalculator } from '../tools.js';
+import { mountCalculator, toggleCalculator, destroyCalculator } from '../tools.js';
 import { sfIcon } from '../ui/icon.js';
 import { lookSwitchHTML, lookOn, setLook, toggleLook } from '../test-look.js';
 import { mountSim } from '../ui/sims/index.js';
@@ -245,7 +245,9 @@ export function mountLessonPlayer(host, opts) {
     host.querySelectorAll('[data-video]').forEach((el) => { const b = flat[+el.dataset.video].b; el.append(captionedVideo(videoSrc(b), b.caption || 'Video')); });
   }
 
-  const switchHTML = () => (!opts.styleSwitch || scr.length < 2 ? '' : `<div class="lp-style" role="group" aria-label="Study style"><span>Study style</span>${[['step', 'Step by step'], ['page', 'One page']].map(([v, t]) => `<button type="button" data-act="style" data-style="${v}" aria-pressed="${steps === (v === 'step')}">${t}</button>`).join('')}</div>`);
+  // lesson.calculator: a Desmos button, as on the real test (SAT Math lessons). It opens the same floating calculator as practice.
+  const calcHTML = () => (opts.lesson?.calculator ? `<button type="button" class="lp-calc" data-act="calc">${sfIcon('desmos', 24)} Desmos</button>` : '');
+  const switchHTML = () => (!opts.styleSwitch || scr.length < 2 ? (calcHTML() ? `<div class="lp-style">${calcHTML()}</div>` : '') : `<div class="lp-style">${calcHTML()}<span aria-hidden="true">Study style</span><span class="lp-style-btns" role="group" aria-label="Study style">${[['step', 'Step by step'], ['page', 'One page']].map(([v, t]) => `<button type="button" data-act="style" data-style="${v}" aria-pressed="${steps === (v === 'step')}">${t}</button>`).join('')}</span></div>`);
   const leftText = () => { const n = flat.filter((x, i) => isQuestion(x.b) && !st[i].done).length; return n ? `${n} ${n === 1 ? 'question' : 'questions'} left` : 'All questions answered'; };
 
   // One-page style: remember which part is at the top of the screen, so leaving or switching styles keeps the place.
@@ -412,6 +414,7 @@ export function mountLessonPlayer(host, opts) {
     const a = t.dataset.act;
     if (a === 'look') return toggleLook('AP');
     if (a === 'style') return setStyle(t.dataset.style);
+    if (a === 'calc') return toggleCalculator();
     if (a === 'next') {
       if (!screenReady(cur)) return;
       if (cur < scr.length - 1) { cur++; remember(); draw(); host.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
@@ -459,5 +462,5 @@ export function mountLessonPlayer(host, opts) {
     stay(host.querySelector(`[data-part="${cur}"]`));
     watchParts();
   }, 60);
-  return () => { alive = false; stopExplain(); setLook(null); watch?.disconnect(); calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
+  return () => { alive = false; if (opts.lesson?.calculator) destroyCalculator(); stopExplain(); setLook(null); watch?.disconnect(); calcs.forEach((c) => c?.destroy?.()); sims.forEach((stop) => stop()); host.removeEventListener('click', onClick); host.removeEventListener('submit', onSubmit); host.removeEventListener('change', onChange); };
 }

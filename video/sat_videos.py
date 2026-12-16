@@ -11,7 +11,9 @@ Preview:  .venv/Scripts/manim -ql sat_videos.py Percent
 from em_videos import EMScene, P, mt, dashed
 from desmos_kit import *
 
-ORDER = ["Percent"]
+TX = lambda s: r"\text{" + s + "}"  # words inside a problem line
+
+ORDER = ["Percent", "PercentDesmos"]
 GOLD, RED, SLATE = "#d9a514", "#c9372c", "#64708a"
 
 
@@ -88,3 +90,34 @@ class Percent(EMScene):
         r2 = mt(r"\downarrow p\%:\ \times\left(1-\tfrac{p}{100}\right)", P(1.2, -2.6), 0.54, INK, True)
         self.play(FadeIn(r1, shift=UP * 0.2))
         self.play(FadeIn(r2, shift=UP * 0.2))
+
+
+class PercentDesmos(DesmosScene):
+    """The same percent up and then down, with only the final price given: Desmos finds the percent."""
+    KICKER = "SAT MATH"
+    TITLE = "Percentages in Desmos"
+    WIN = (-5, 55, 60, 105)
+    VOICE = True
+    START, END = 100, 96
+
+    def script(self):
+        price = lambda x: self.START * (1 + x / 100) * (1 - x / 100)
+        assert abs(price(20) - self.END) < 1e-9 and abs(self.START * 1.2 - 120) < 1e-9 and abs(120 * 0.8 - 96) < 1e-9
+        self.problem_card([TX("A store raised the price of a ") + r"\$100" + TX(" item by ") + r"p\%.",
+                           TX("Then it lowered the new price by ") + r"p\%.",
+                           TX("The final price was ") + r"\$96." + TX(" What is ") + "p?"],
+                          "The problem: a $100 item goes up p%, then down p%. It ends at $96. What is p?", hold=4.0,
+                          spoken="Here's the problem. A 100 dollar item goes up p percent, then down p percent. It ends at 96 dollars. What is p?")
+        self.say("Use x for p. Type the price after both changes: 100(1 + x/100)(1 − x/100).", step=1,
+                 spoken="Use x for p. Type the price after both changes: 100, times 1 plus x over 100, times 1 minus x over 100.")
+        self.type_line(r"y=100\left(1+\frac{x}{100}\right)\left(1-\frac{x}{100}\right)", graph=self.fn(price, x_range=(-5, 55)))
+        self.read("This curve is the final price for every percent. At 0% nothing changes, so it starts at 100.")
+        self.say("Type the final price from the question: y = 96.", step=2,
+                 spoken="Type the final price from the question: y equals 96.")
+        self.type_line("y=96", graph=self.fn(lambda x: self.END))
+        self.say("Click where the two graphs cross.", step=3)
+        self.click_point(20, self.END, r"(20,\,96)", side=UR)
+        self.read("x = 20, so p = 20. Check: 100 × 1.2 = 120, and 120 × 0.8 = 96.",
+                  spoken="x is 20, so p is 20. Check: 100 times 1.2 is 120, and 120 times 0.8 is 96.")
+        self.answer_card("p=20")
+

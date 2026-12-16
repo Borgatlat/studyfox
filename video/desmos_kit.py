@@ -89,21 +89,34 @@ class DesmosScene(Scene):
         """Close the open caption, first holding the picture until it has been up long enough to read."""
         if self.cues and self.cues[-1]["end"] is None:
             c = self.cues[-1]
-            need = max(1.5, len(c["text"]) * 0.052) - (self.now() - c["start"])
+            # Long enough to read, and, in a video with a voice, long enough for the line to be spoken.
+            need = max(1.5, len(c["text"]) * 0.052, c.pop("voice", 0) + 0.4) - (self.now() - c["start"])
             if need > 0.05:
                 self.wait(need)
             c["end"] = round(self.now(), 2)
 
-    def say(self, text, step=None, wait=None):
+    VOICE = False  # True: each caption is also spoken (voice.py)
+
+    def say(self, text, step=None, wait=None, spoken=None):
         """Start a caption. It stays up until the next one. `wait` holds the video so it can be read;
-        by default it waits a little and lets the next animation play under it."""
+        by default it waits a little and lets the next animation play under it. `spoken`: how to read it aloud."""
         self.end_cue()
-        self.cues.append({"start": round(self.now(), 2), "end": None, "text": text, "step": step})
+        cue = {"start": round(self.now(), 2), "end": None, "text": text, "step": step}
+        if self.VOICE:
+            import voice
+            words = spoken or text
+            path, secs = voice.line(f"Step {step}. {words}" if step else words)
+            cue["voice"] = secs
+            self.add_sound(str(path))
+            # A held caption is held until it has been spoken too.
+            if wait is not None:
+                wait = max(wait, secs + 0.3)
+        self.cues.append(cue)
         self.wait(wait if wait is not None else 0.4)
 
-    def read(self, text, step=None):
+    def read(self, text, step=None, spoken=None):
         """A caption the viewer needs time to read before anything else happens."""
-        self.say(text, step, wait=max(1.6, len(text) * 0.05))
+        self.say(text, step, wait=max(1.6, len(text) * 0.05), spoken=spoken)
 
     # ---------- frame ----------
     def build_chrome(self):
@@ -355,7 +368,7 @@ class DesmosScene(Scene):
         return r
 
     # ---------- cards ----------
-    def problem_card(self, tex_lines, caption, hold=3.2):
+    def problem_card(self, tex_lines, caption, hold=3.2, spoken=None):
         """The problem, in math, on screen from the very first frame (no empty lead-in)."""
         k = T("THE PROBLEM", 18, GREEN, BOLD)
         body = VGroup(*[M(t, em=0.5) for t in tex_lines]).arrange(DOWN, aligned_edge=LEFT, buff=0.22)
@@ -365,7 +378,7 @@ class DesmosScene(Scene):
         card = VGroup(bg, g).move_to([0, 0.1, 0])
         g.move_to(bg)
         self.add(card)
-        self.say(caption, wait=hold)
+        self.say(caption, wait=hold, spoken=spoken)
         self.play(FadeOut(card, scale=0.97), run_time=0.35)
 
     def note_card(self, title, tex_lines):
