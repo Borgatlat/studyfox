@@ -93,3 +93,26 @@ Single answers can't show whether teaching works, so the eval adds **simulated s
 - **Ask first, with an easy escape:** it always starts with a question or hint, and "Just show me" is always one tap away.
 - **Memory:** on the device for the test version (the no-account link). Also write the SQL for account storage, for the owner to run later; nothing runs on Supabase until then.
 - **Scope:** SAT Math first, then Reading and Writing.
+
+## Progress (2026-12-16)
+**Step 1 done: one prompt per job.** `netlify/lib/fox-modes.mjs` has the 7 job prompts (diagnose, hint, feedback, explain, check, review, memory), with SAT Math examples and the methods list. It also has the router, which is code only and covered by tests in `tests/fox.test.js`. Each answer now carries its `mode`, and "Just show me" is always a button outside explain mode. Buttons never contain the answer.
+- Asking first is a switch: `FOX_ASK_FIRST=1` on the Netlify site. **It is off on the live site.** With it off, the fox behaves as before. The single-answer eval after the split: 30/43 pass (best so far), 43/43 correct.
+
+**Step 2 done: simulated-student eval.** `node tools/fox-eval/tutor.mjs` runs 30 SAT Math students (`tools/fox-eval/students.json`), each with a real misconception. A run costs about 300 calls for one version and 450 for both.
+
+| 30 students | Today's fox | Ask-first, first try | Ask-first after 2 fixes |
+|---|---|---|---|
+| After question right (3% right with no tutoring) | 100% | 97% | 100% |
+| Asked before explaining | 0% | 67% | **87%** |
+| Gave the answer away early | 83% | 13% | **3%** |
+| Used the student's own words | 100% | 100% | 100% |
+| Found the exact misconception | 93% | 87% | 93% |
+| Left stuck | 0% | 0% | 0% |
+| Everything said was correct | 100% | 100% | 93% (2 wording slips) |
+| Clarity | 4.97 | 5.0 | 4.93 |
+
+The 2 fixes: "How do I set this up?" with a problem on screen now asks first, and "I got 7" now gets "how did you get it?" before any explaining.
+
+**Honest limit:** simulated students learn from any clear explanation and don't forget, so "after question right" is close to 100% for both versions. It can't show the long-term advantage research finds for asking first; the teaching-move scores carry that for now. Ideas for a harder measure: an after question that needs the idea in a new form (transfer), and a student that keeps only what it said in its own words.
+
+**Next:** a sentence-level fact check for wording slips (step 4 area), confidence ratings and evidence quotes, skill ratings and spaced review, then memory.

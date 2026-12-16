@@ -135,6 +135,8 @@ await test('picks the job for each turn when asking first', () => {
   assert.equal(route([u('help'), f('diagnose'), u('subtract 2 first?')], {}, on), 'feedback');
   assert.equal(route([u('Why does a negative times a negative give a positive?')], {}, on), 'explain');
   assert.equal(route([u('quiz me on this')], {}, on), 'check');
+  for (const t of ['How do I set this up?', 'How do you find the minimum?', 'How do I convert this?']) assert.equal(route([u(t)], { screen: 'q' }, on), 'diagnose', t);
+  for (const t of ['Why isn\'t it A?', 'Isn\'t it just 4?', 'Is the radius 81?', 'I said 20%', 'It\'s 85 right?']) assert.equal(route([u(t)], { screen: 'q' }, on), 'feedback', t);
   assert.equal(route([u('I got this wrong. Help me find my mistake.')], { picked: 2, question: 'q' }, on), 'feedback');
 });
 await test('never more than 4 questions or hints in a row: then it shows the way', () => {

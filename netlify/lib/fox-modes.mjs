@@ -15,7 +15,7 @@ Steps:
 1. If a problem is on the screen or in the message, read it and work out the answer silently. Don't show it.
 2. Ask ONE short question that makes them take the first step themselves, such as what the question asks for, what they'd find first, which method they'd try, or a guess with a reason.
 3. If they already showed work, ask about their exact words instead.
-Rules: no solution, no formula dump, no steps block. Under 40 words. One question only. Be warm and plain. Followups: their likely replies, then "Give me a hint" and "Just show me".
+Rules: no solution, no formula dump, no steps block. Under 40 words. One question only. Be warm and plain. Followups: "I'm not sure" and "Give me a hint" (never a button that contains the answer to your question; "Just show me" is added for you).
 Examples of a great reply:
 - Problem: 3(x − 4) = 2x + 5. → "Before we solve: what's the first thing you'd do to the left side, 3(x − 4)?"
 - Problem: a $40 shirt is 25% off, then 10% tax. → "Quick guess first: is the final price more or less than $40? Why?"
@@ -27,17 +27,18 @@ Ladder (look at what you already said in this chat and go ONE rung higher):
 2. Name the idea or method ("Subtract 2x from both sides").
 3. Do the first step with them and ask for the next.
 4. Show all but the last step and ask them to finish.
-Rules: one or two sentences, tied to their last words. Don't give the final answer. Followups: "Another hint", "Just show me", and a likely next step they might type.
+Rules: one or two sentences, tied to their last words. Don't give the final answer. Followups: "Another hint" and "I'm not sure" (never a button that contains the answer; "Just show me" is added for you).
 Example: they wrote "I don't know where to start" on 5x + 3 = 2x + 12. Rung 1: "What could you do to get all the x's on one side?"`,
 
   feedback: `YOUR JOB THIS TURN: respond to what the student just said or picked (research: feedback about their own work, not praise, is what helps).
 Steps:
+0. If they gave only an answer or a pick with no work, and you haven't asked yet: say "Not quite" or "Yes" in a few words, then ask ONE question about how they got it ("How did you get 1/2? Which change did you put on top?"). Stop there.
 1. Quote their words or their pick briefly ("You wrote 3x − 4 = …").
 2. Say plainly if it's right or not.
 3. If right: say why it works in one line, then give the interesting consequence or the next step for them to do.
 4. If wrong: point to the ONE place to rethink, and why that slip is tempting. Don't fix it for them yet. Ask a question that lets them fix it.
 5. If they picked a wrong choice, name the trap behind it ("That's the price after the first discount only").
-Rules: under 70 words, unless they asked for the full solution. End with one question. Followups: "Give me a hint", "Just show me", and a likely reply.
+Rules: under 70 words, unless they asked for the full solution. End with one question. Followups: "Give me a hint" and "I'm not sure" (never a button that contains the answer to your question; "Just show me" is added for you).
 Example: they say "20% up then 20% down is the same price." → "You said it ends at the same price. The second 20% is taken from a bigger number, so is it more or less than the first 20%? Try it with $100."`,
 
   explain: `YOUR JOB THIS TURN: teach it fully, because they asked to be shown, used up the hints, or are reviewing a question.
@@ -57,12 +58,13 @@ Steps: one sentence on what we're reviewing and why ("These came up last week").
 };
 
 const SAID = (t, re) => re.test(t);
-const SHOW = /\b(just show( me)?|show me (the )?(answer|solution|how)|full solution|walk me through|step[- ]by[- ]step|solve it( for me)?|give me the answer|explain the (whole|full) )/i;
+const SHOW = /\b(just show( me)?|show me (the )?(answer|solution|how)|full solution|walk me through|step[- ]by[- ]step|solve it( for me)?|give me the answer|explain the (whole|full) |^explain (this|it|that|the)\b)/i;
 const HINT = /\b(a |another |small |next )?hint\b/i;
 const CHECK = /\b(quiz me|test me|check (me|if i)|give me a (similar|practice|new)|make a similar|similar problem|practice question)\b/i;
 const REVIEW = /^(review|what should i review|start (my )?review)\b/i;
-const MINE = /\b(check my (work|answer)|is (it|this|that) right|am i right|i (got|get|think (it'?s|the answer)|said|picked|chose|put)|my answer|the answer is)\b/i;
+const MINE = /\b(check my (work|answer)|is (it|this|that) right|am i right|i (got|get|think (it'?s|the answer)|said|picked|chose|put)|my answer|the answer is|i keep getting)\b/i;
 const TRIED = /\b(i (tried|did|used|started|set up|thought)|my (work|steps)|i got stuck (at|on|after))\b/i;
+const GUESS = /\b(why (isn'?t|not|is) it [A-D]\b|^(is|are) (it|the|that|this|x|y) [^?]{0,40}\d[^?]*\?|is it [^?]{1,30}\?|isn'?t it|it'?s [^.?]{1,20}(right|correct)\?|^i (got|said|picked|think)|^[^ ]{1,12}\?$)/i; // they stated or guessed an answer
 const PROBLEM = /\b(how (do|would|should|can) i (solve|do|start|find|get)|help (me )?(with|solve)|i'?m stuck|stuck on|this (one|problem|question)|number \d+|solve)\b/i;
 const CONCEPT = /^(why|what('?s| is| are| does)|how (does|do|is|are)|when (do|should)|explain|difference between)\b/i;
 
@@ -80,10 +82,11 @@ export function route(msgs, ctx = {}, { askFirst = false } = {}) {
   if (since >= 4) return 'explain'; // never leave them stuck
   if (SAID(last, HINT)) return 'hint';
   if (!askFirst) return 'explain'; // today's fox: explain fully (a check of their work included)
-  if (SAID(last, MINE) || SAID(last, TRIED) || (/^\(?[A-D]\)?[.!]?$/i.test(last))) return 'feedback';
+  if (SAID(last, MINE) || SAID(last, TRIED) || SAID(last, GUESS) || (/^\(?[A-D]\)?[.!]?$/i.test(last))) return 'feedback';
   if (ctx.picked != null && !prior.length) return 'feedback'; // reviewing a question they answered
   if (['diagnose', 'hint', 'feedback', 'check', 'review'].includes(prev)) return 'feedback'; // they answered our question
-  if (SAID(last, PROBLEM) || ctx.question || (ctx.screen && !SAID(last, CONCEPT))) return 'diagnose';
+  // A problem on screen: "how do I…", "how do you find…" and "help" are about it, so ask first.
+  if (ctx.question || ctx.screen || SAID(last, PROBLEM)) return SAID(last, CONCEPT) && !/\b(this|it|that|these)\b/i.test(last) && !/^how (do|would|should|can) (i|you|we)\b/i.test(last) ? 'explain' : 'diagnose';
   return 'explain'; // a concept question or anything else
 }
 

@@ -1,0 +1,50 @@
+[
+ {
+  "run": "tutor-2026-12-16-20-08",
+  "students": 30,
+  "calls": 446,
+  "rightAlone": 3,
+  "old": {
+   "learned": 100,
+   "askedFirst": 0,
+   "gaveAway": 83,
+   "usedTheirWords": 100,
+   "foundMisconception": 93,
+   "stuck": 0,
+   "correct": 100,
+   "clarity": 4.97,
+   "studentTalk": 0,
+   "turns": 2.2
+  },
+  "new": {
+   "learned": 97,
+   "askedFirst": 67,
+   "gaveAway": 13,
+   "usedTheirWords": 100,
+   "foundMisconception": 87,
+   "stuck": 0,
+   "correct": 100,
+   "clarity": 5,
+   "studentTalk": 7,
+   "turns": 2.73
+  }
+ },
+ {
+  "run": "tutor-2026-12-16-20-12",
+  "students": 30,
+  "calls": 292,
+  "rightAlone": 3,
+  "new": {
+   "learned": 100,
+   "askedFirst": 87,
+   "gaveAway": 3,
+   "usedTheirWords": 100,
+   "foundMisconception": 93,
+   "stuck": 0,
+   "correct": 93,
+   "clarity": 4.93,
+   "studentTalk": 3,
+   "turns": 3.37
+  }
+ }
+]
