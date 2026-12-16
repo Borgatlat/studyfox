@@ -98,5 +98,35 @@
   "pictures": 43,
   "pictureWhenNeeded": "34/34",
   "pass": 28
+ },
+ {
+  "run": "2026-12-16-20-02",
+  "questions": 43,
+  "calls": 86,
+  "autoPass": 28,
+  "correct": 42,
+  "graded": 43,
+  "clarity": 4.21,
+  "diagram": 4.14,
+  "slowest": 22,
+  "timeouts": 0,
+  "pictures": 43,
+  "pictureWhenNeeded": "32/34",
+  "pass": 21
+ },
+ {
+  "run": "2026-12-16-20-05",
+  "questions": 43,
+  "calls": 87,
+  "autoPass": 37,
+  "correct": 43,
+  "graded": 43,
+  "clarity": 4.33,
+  "diagram": 4.08,
+  "slowest": 19,
+  "timeouts": 0,
+  "pictures": 43,
+  "pictureWhenNeeded": "34/34",
+  "pass": 30
  }
 ]

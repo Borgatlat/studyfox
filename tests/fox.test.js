@@ -122,6 +122,31 @@ await test('a practice question is dropped when they disagree or the answer is o
   assert.equal((await send(fakeStore(), fakeAI(answer({ blocks: [practice(4)] }), { working: '', answer: 4 }))).blocks[0].type, 'text');
 });
 
+console.log('Router');
+const { route } = await import('../netlify/lib/fox-modes.mjs');
+const u = (content) => ({ role: 'user', content }), f = (mode) => ({ role: 'assistant', content: JSON.stringify({ mode }) });
+await test('picks the job for each turn when asking first', () => {
+  const on = { askFirst: true };
+  assert.equal(route([u('How do I solve this one? I am stuck.')], { screen: '3x+2=11' }, on), 'diagnose');
+  assert.equal(route([u('Just show me')], {}, on), 'explain');
+  assert.equal(route([u('I tried substitution and got fractions. Full solution please')], {}, on), 'explain');
+  assert.equal(route([u('Give me a hint')], {}, on), 'hint');
+  assert.equal(route([u('help with this'), f('diagnose'), u('I got 12')], {}, on), 'feedback');
+  assert.equal(route([u('help'), f('diagnose'), u('subtract 2 first?')], {}, on), 'feedback');
+  assert.equal(route([u('Why does a negative times a negative give a positive?')], {}, on), 'explain');
+  assert.equal(route([u('quiz me on this')], {}, on), 'check');
+  assert.equal(route([u('I got this wrong. Help me find my mistake.')], { picked: 2, question: 'q' }, on), 'feedback');
+});
+await test('never more than 4 questions or hints in a row: then it shows the way', () => {
+  const m = [u('help me solve this'), f('diagnose'), u('idk'), f('hint'), u('no'), f('hint'), u('still no'), f('hint'), u('hmm')];
+  assert.equal(route(m, {}, { askFirst: true }), 'explain');
+});
+await test('with asking first off, it explains unless asked for a hint', () => {
+  assert.equal(route([u('How do I solve this one?')], { screen: 'x' }), 'explain');
+  assert.equal(route([u('Give me a hint')], {}), 'hint');
+  assert.equal(route([u('Check my work: I got 7')], {}), 'explain');
+});
+
 console.log('Diagrams');
 const { drawDiagram, KINDS } = await import('../js/fox/diagram.js');
 const part = (o) => ({ kind: 'line', x: 0, y: 0, x2: 0, y2: 0, size: 0, angle_deg: 0, label: '', ...o });

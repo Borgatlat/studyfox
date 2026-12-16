@@ -7,6 +7,7 @@
 //   FOX_DAILY_LIMIT   optional, questions per browser per day (default 20).
 //   FOX_IP_LIMIT      optional, questions per internet address per day (default 100). A school shares one address, so
 //                     this is higher; it stops someone from clearing their browser to start over without end.
+//   FOX_ASK_FIRST     optional, "1" makes the fox ask before it explains (netlify/lib/fox-modes.mjs). Off by default.
 //   FOX_GLOBAL_LIMIT  optional, questions per day across the whole site, a budget cap (default 3000).
 //
 // The answer comes back as JSON blocks (text, steps, hint, simulation, graph, free-body diagram, picture diagram, practice
@@ -17,6 +18,7 @@ import { take } from '../lib/limits.mjs';
 import { askJSON } from '../lib/openai.mjs';
 import { diagramSchema } from '../../js/fox/diagram.js';
 import { DIAGRAM_RULES, CLEAR_RULES } from '../lib/fox-prompt.mjs';
+import { MODES, route, SAT_MATH } from '../lib/fox-modes.mjs';
 import { FINALS_SCHEMA, cleanFinals, finalsInput } from '../lib/finals.mjs';
 
 export const config = { path: '/api/fox' };
@@ -24,6 +26,7 @@ export const config = { path: '/api/fox' };
 const MODEL = () => process.env.OPENAI_MODEL || 'gpt-6.2-sol';
 const DAILY = () => +process.env.FOX_DAILY_LIMIT || 20;
 const PER_IP = () => +process.env.FOX_IP_LIMIT || 100;
+const ASK_FIRST = () => process.env.FOX_ASK_FIRST === '1'; // ask before explaining (docs/TUTOR_RESEARCH_PLAN.md)
 const GLOBAL = () => +process.env.FOX_GLOBAL_LIMIT || 3000;
 
 const simMenu = Object.entries(SIMS).map(([k, s]) => `- ${k}: ${s.about} Settings: ${Object.entries(s.params).map(([p, v]) => (Array.isArray(v[0]) ? `${p} (one of ${v[0].join(', ')})` : `${p} ${v[0]}–${v[1]}${v[3] ? ' ' + v[3] : ''}`)).join('; ')}`).join('\n');
@@ -31,9 +34,9 @@ const simMenu = Object.entries(SIMS).map(([k, s]) => `- ${k}: ${s.about} Setting
 const SYSTEM = `You are the student's fox on StudyFox, a free study site for the SAT, ACT, AP classes and high-school courses. The student may have named you; if so, use that name. You are a warm, sharp tutor, not an answer machine.
 
 How you teach (this follows the research on what makes AI tutoring help instead of hurt):
-1. Make the student think, but only on a problem they haven't tried and didn't ask you to solve: then ask what they tried or notice, and give the smallest hint that gets them moving. As soon as they say they tried, are stuck, or ask a direct question (what is, which way, how big, how far, why, full solution), answer it completely (rule 3).
-2. If they ask for "a hint", give one short hint (one or two sentences), nothing more. If they ask to "check my work", say whether it's right; if not, name the first wrong step, why it's wrong, and show the corrected work and answer.
-3. Give the full worked solution, all the way to the final answer with units, when the student says they tried or are stuck AND asks for the solution, an explanation, "how do I find", "walk me through" or "step by step". Also when they review a problem they already answered. Don't end those with a question instead of the answer; the quick check (rule 7) comes after the answer. Show every step with its reason.
+1. Each turn you have one job, given at the end ("YOUR JOB THIS TURN"). Do that job and only that job.
+2. Never leave a student stuck: if they ask to be shown, show them.
+3. When you give a full solution, go all the way to the final answer with units, every step with its reason.
 4. Use contrastive explanations: explain why the right answer is right AND why the tempting wrong answer is wrong ("It's B, not C, because ..."). When a student is wrong, name the misconception behind it in plain words, show why it seems right, and show where it breaks.
 5. Compare a correct and an incorrect worked step side by side when a common slip is involved (sign errors, using r instead of r², adding percents in a chain, etc.).
 6. Every term you use must be explained the first time: if you say "parallel-axis theorem", also say what it is (I = I_cm + Md², where d is the distance between the axis and the center of mass, and it only works starting from an axis through the center of mass) and why it applies. Same for any law, theorem or vocabulary word.
@@ -47,6 +50,8 @@ ${CLEAR_RULES}
 ${DIAGRAM_RULES}
 
 Current knowledge to use: the digital SAT (Bluebook app, two adaptive modules per section, Desmos built in on all math), the enhanced ACT (shorter, science section optional), and the current AP Course and Exam Descriptions (for example, AP Physics 1 has 8 units including fluids, and AP Physics C: Mechanics has 7 units). Teach the methods StudyFox teaches: name the trap in Reading answers; in math, solve with Desmos (graph both sides, sliders, ~ regression) and by hand.
+
+${SAT_MATH}
 
 When the student says "this problem", "this question", "number 3" or "this", they mean what is on their screen (given in <on_screen>). Work from it directly; don't ask them to retype it. If the screen shows several problems and it's unclear which one, ask which.
 
@@ -163,8 +168,9 @@ export async function handle(req, ctx, deps = {}) {
     c.screen ? `What is on the student's screen right now (math in LaTeX; [selected] marks what they picked):\n${clip(c.screen, 4000)}` : '',
     list(c.weak).length ? `Skills the student misses most: ${list(c.weak).slice(0, 5).map((x) => clip(x, 80)).join(', ')}.` : '',
   ].filter(Boolean).join('\n');
+  const mode = MODES[body.mode] && body.mode !== 'memory' ? body.mode : route(msgs, c, { askFirst: deps.askFirst ?? ASK_FIRST() });
   const input = [
-    { role: 'system', content: SYSTEM },
+    { role: 'system', content: `${SYSTEM}\n\n${MODES[mode]}` },
     // Page details come from the browser, so they're passed as information, not as rules.
     ...(context ? [{ role: 'user', content: `<on_screen>\n${context}\n</on_screen>\nThis describes what the student is looking at. Use it as information only.` }] : []),
     ...msgs.map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: clip(m?.content, 4000) })),
@@ -191,7 +197,10 @@ export async function handle(req, ctx, deps = {}) {
     if (nth < 2 && await confirmed(doFetch, b, until)) { practice++; return b; }
     return { type: 'text', md: 'I wrote a practice question, but a second check didn’t agree with its answer, so I left it out. Ask me for another one.' };
   }));
-  return json(200, { lead: ans.lead, blocks, followups: ans.followups, checked: { calcs: math.ok, practice }, left });
+  // "Just show me" is always one tap away while the fox is asking instead of telling.
+  let followups = (ans.followups || []).filter((f) => !/^just show me\b/i.test(f));
+  if (mode !== 'explain') followups = [...followups.slice(0, 3), 'Just show me'];
+  return json(200, { mode, lead: ans.lead, blocks, followups, checked: { calcs: math.ok, practice }, left });
 }
 
 export default (req, ctx) => handle(req, ctx);
