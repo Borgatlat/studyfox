@@ -1,5 +1,6 @@
 // SAT and ACT section courses: one course per test section, each lesson tied to question-bank skills.
 import { bad, good, rule, tip, worked, table } from './lesson-kit.js';
+import { SAT_PERCENT } from './lessons/sat-percent.js';
 
 const SAT_RW = {
   id: 'sat-rw',
@@ -268,22 +269,7 @@ const SAT_MATH_DATA = {
   blurb: 'Percentages, rates, statistics, probability, area and volume, triangles, trigonometry, and circles.',
   level: 'SAT Math',
   lessons: [
-    {
-      id: 'percent',
-      title: 'Percentages',
-      mins: 7,
-      body: `
-${rule('A percent change is $\\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100$. Always divide by the <b>original</b> value.')}
-<ul>
-  <li>Increase by 20%: multiply by $1.2$. Decrease by 20%: multiply by $0.8$.</li>
-  <li>Back-to-back changes multiply: a 20% increase then a 20% decrease is $1.2 \\times 0.8 = 0.96$, a 4% <b>decrease</b> overall.</li>
-  <li>"$p$ percent of $x$" is $\\frac{p}{100}x$.</li>
-</ul>
-${worked('Example', '<p>After a 25% discount, a jacket costs \\$60. What was the original price?</p><p>$0.75x = 60$, so $x = 80$. The original price was \\$80.</p>')}
-${tip('To find the original amount after a change, divide by the multiplier. Do not add the percent back on to the new price.')}`,
-      check: { q: 'A price rises from \\$40 to \\$50. What is the percent increase?', choices: ['10%', '20%', '25%', '50%'], answer: 2, why: '$\\frac{50 - 40}{40} = \\frac{10}{40} = 0.25$, or 25%.' },
-      practice: { test: 'SAT', section: 'math', skills: ['Percentages'] },
-    },
+    SAT_PERCENT, // the full lesson: js/content/lessons/sat-percent.js
     {
       id: 'ratios',
       title: 'Ratios, rates, and units',

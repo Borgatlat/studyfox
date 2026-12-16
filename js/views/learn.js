@@ -203,9 +203,15 @@ export function lessonView(root, { course, lesson }) {
     });
   };
   // Mechanics lessons end with a final check. Its questions come from the question bank, which loads only here.
-  const start = () => (!mech ? mount() : import('../content/em/similar.js').then((m) => {
+  const seedNow = () => store.data().lessonState?.[key]?.seed ?? Math.floor(Math.random() * 1e6);
+  const start = () => (l.satCheck ? import('../content/sat/check.js').then((m) => {
+    // SAT Math lessons end with 5 new questions from the skill's question generator.
     if (gone) return;
-    const seed = store.data().lessonState?.[key]?.seed ?? Math.floor(Math.random() * 1e6);
+    const seed = seedNow();
+    mount({ seed, blocks: m.satCheck(l.satCheck, seed) });
+  }, (e) => { console.warn(e); if (!gone) mount(); }) : !mech ? mount() : import('../content/em/similar.js').then((m) => {
+    if (gone) return;
+    const seed = seedNow();
     mount({ seed, blocks: m.finalCheck(blocks, seed) }, m.fullBlocks(blocks));
   }, (e) => { console.warn(e); if (!gone) mount(); }));
   start();

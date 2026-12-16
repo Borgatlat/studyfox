@@ -1,0 +1,11 @@
+[
+"Một trò chơi giá $100. Giá của nó tăng 20%.",
+"20% của 100 là 20. Vậy giá mới là $120.",
+"Tăng 20% nghĩa là nhân với 1.2. Bạn giữ nguyên 100% và cộng thêm 20%.",
+"Bây giờ giá mới giảm 20%. Nó có quay lại $100 không?",
+"Không. 20% này được tính từ $120, không phải từ $100. Và 20% của 120 là 24.",
+"Bớt đi 24, giá còn $96. Đó là 120 nhân 0.8.",
+"Lần thay đổi thứ hai bớt đi nhiều hơn lần đầu đã cộng thêm, vì nó bắt đầu từ một số lớn hơn.",
+"Các thay đổi liên tiếp thì nhân với nhau. 1.2 nhân 0.8 bằng 0.96, nên giá cuối cùng thấp hơn lúc đầu 4%.",
+"Hãy nhớ: tăng p% là nhân với 1 + p/100. Giảm p% là nhân với 1 − p/100."
+]

@@ -8,6 +8,7 @@
     .venv/Scripts/python render.py --subs     (rewrite subtitles only, from the last render's cues)
     .venv/Scripts/python render.py --reading  (the Reading traps videos -> assets/reading/t1..t7)
     .venv/Scripts/python render.py --em       (the AP Physics C: E&M videos -> assets/em/<scene>)
+    .venv/Scripts/python render.py --sat      (the SAT Math videos -> assets/sat/<scene>)
 """
 import json
 import shutil
@@ -18,17 +19,18 @@ import av
 import desmos_videos
 import em_videos
 import reading_videos
+import sat_videos
 
 HERE = Path(__file__).parent
-SET = "reading" if "--reading" in sys.argv else "em" if "--em" in sys.argv else "desmos"
+SET = "reading" if "--reading" in sys.argv else "em" if "--em" in sys.argv else "sat" if "--sat" in sys.argv else "desmos"
 MODULE = f"{SET}_videos.py"
-ORDER = {"reading": reading_videos, "em": em_videos, "desmos": desmos_videos}[SET].ORDER
+ORDER = {"reading": reading_videos, "em": em_videos, "sat": sat_videos, "desmos": desmos_videos}[SET].ORDER
 OUT = HERE.parent / "assets" / SET
 OUT.mkdir(parents=True, exist_ok=True)
 manim = HERE / ".venv" / "Scripts" / "manim"
 LANGS = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in sorted((HERE / "captions").glob("*.json"))}
-# Reading and E&M captions are lists in the same order as their _en.json.
-for d in ("reading", "em"):
+# Reading, E&M and SAT captions are lists in the same order as their _en.json.
+for d in ("reading", "em", "sat"):
     _en = json.loads((HERE / "captions" / d / "_en.json").read_text(encoding="utf8"))
     for p in (HERE / "captions" / d).glob("[!_]*.json"):
         tr = json.loads(p.read_text(encoding="utf8"))

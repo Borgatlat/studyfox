@@ -2,6 +2,7 @@
 // { stem, mc:{choices,answer}, spr?:{accept:[...], display}, expl, figure? }
 import { buildMC, numMC, W as Wx, fracTex, frac, poly, money, num, tnum, T, gcd } from '../util.js';
 import { svgScatter, svgRightTri } from '../figures.js';
+import { PERCENT } from './percent.js';
 
 export const mathGens = [];
 const add = (g) => mathGens.push({ section: 'math', ...g });
@@ -497,43 +498,7 @@ add({
 });
 
 // ======================= PROBLEM-SOLVING & DATA ANALYSIS =======================
-add({
-  key: 'psda.percent',
-  sat: { domain: 'Problem-Solving and Data Analysis', skill: 'Percentages' },
-  act: { domain: 'Integrating Essential Skills', skill: 'Percentages' },
-  gen(r, d) {
-    if (d === 1) {
-      let N, p, v;
-      do { N = r.pick([40, 60, 80, 120, 150, 200, 250, 300, 400, 500, 640, 800]); p = r.pick([5, 10, 12, 15, 20, 25, 30, 35, 40, 60, 75]); v = (p * N) / 100; } while (!Number.isInteger(v));
-      return {
-        stem: `What is ${p}% of ${N}?`,
-        mc: numMC(r, v, [Wx(N / p, 'This divides by the percent. Multiply by it as a decimal instead.'), Wx(N - v, "That's what's left after taking the percent away."), Wx(p * N / 10, 'The decimal point is in the wrong place. A percent means divide by 100, not 10.'), Wx(v * 2, "That's double the answer.")]),
-        spr: spr(v),
-        expl: `${p}% of ${N} is ${T(`\\frac{${p}}{100} \\times ${N} = ${v}`)}.`,
-      };
-    }
-    if (d === 2) {
-      const combos = [[20, 25], [25, 20], [50, 20], [10, 10], [40, 25], [20, 10], [25, 40], [30, 10], [60, 50]];
-      const [p, q] = r.pick(combos);
-      const P = r.pick([40, 60, 80, 120, 200, 240]);
-      const fin = Math.round(P * (1 + p / 100) * (1 - q / 100) * 100) / 100;
-      return {
-        stem: `The price of a jacket was ${money(P)}. The price was increased by ${p}%, and then the new price was decreased by ${q}%. What is the final price of the jacket, in dollars?`,
-        mc: numMC(r, fin, [Wx(P * (1 + (p - q) / 100), 'You can\'t just combine the percents. The decrease applies to the new, higher price.'), Wx(P, 'An increase then a decrease of different sizes does not cancel out.'), Wx(P * (1 + p / 100), 'This stops after the increase. Apply the decrease too.'), Wx(P * (1 - q / 100), 'This skips the increase and only applies the decrease.')], { fmt: (v) => money(v, Number.isInteger(v) ? 0 : 2), step: 2 }),
-        spr: spr(fin),
-        expl: `Multiply by the factors in order: ${T(`${P} \\times ${(1 + p / 100).toFixed(2)} \\times ${(1 - q / 100).toFixed(2)} = ${fin}`)}. You can't simply add ${T(`+${p}\\%`)} and ${T(`-${q}\\%`)}, because the second change applies to a different base.`,
-      };
-    }
-    const combos = [[25, 20, 100], [50, 20, 120], [20, 25, 90], [40, 50, 70], [60, 25, 120], [30, 50, 65], [10, 50, 55]];
-    const [p, q, ans] = r.pick(combos);
-    return {
-      stem: `The number ${T('x')} is ${p}% greater than the number ${T('y')}. The number ${T('y')} is ${q}% less than the number ${T('z')}. The value of ${T('x')} is what percent of the value of ${T('z')}?`,
-      mc: numMC(r, ans, [Wx(100 + p - q, 'Percent changes multiply, they don\'t add. Multiply the two factors.'), Wx(100 - p + q, 'This adds and subtracts the percents with the signs reversed. Multiply the factors instead.'), Wx(p + q, 'This adds the two percents. Multiply the factors (1 + p%)(1 − q%).'), Wx(ans + 5, 'An arithmetic slip. Try it with z = 100.')], { step: 5 }),
-      spr: spr(ans), preferSpr: true,
-      expl: `${T(`x = ${(1 + p / 100).toFixed(2)}y`)} and ${T(`y = ${(1 - q / 100).toFixed(2)}z`)}. So ${T(`x = ${(1 + p / 100).toFixed(2)}(${(1 - q / 100).toFixed(2)})z = ${(ans / 100).toFixed(2)}z`)}, which is ${ans}% of ${T('z')}.`,
-    };
-  },
-});
+add(PERCENT); // js/gen/percent.js: 6 kinds of question at each level
 
 add({
   key: 'psda.ratio',
@@ -727,7 +692,7 @@ add({
       const rad = r.int(2, 9), h = r.int(3, 12);
       return {
         stem: `A right circular cylinder has a radius of ${rad} centimeters and a height of ${h} centimeters. What is the volume, in cubic centimeters, of the cylinder?`,
-        mc: buildMC(r, T(piTex(rad * rad * h)), [Wx(T(piTex(2 * rad * h)), "That's the side (lateral) area, 2πrh, not the volume."), Wx(T(piTex(rad * h * h)), 'This squares the height instead of the radius.'), Wx(T(piTex(2 * rad * rad * h)), 'Volume is πr²h. There is no 2.'), Wx(T(piTex(rad * h)), 'This forgets to square the radius.')]),
+        mc: buildMC(r, T(piTex(rad * rad * h)), [Wx(T(piTex(2 * rad * h)), "That's the side (lateral) area, 2πrh, not the volume."), Wx(T(piTex(rad * h * h)), 'This squares the height instead of the radius.'), Wx(T(piTex(2 * rad * rad * h)), 'Volume is πr²h. There is no 2.'), Wx(T(piTex(rad * h)), 'This forgets to square the radius.'), Wx(T(piTex(4 * rad ** 3, 3)), 'That is the volume of a sphere with this radius, not a cylinder.')]),
         expl: `${T(`V = \\pi r^2 h = \\pi(${rad})^2(${h}) = ${piTex(rad * rad * h)}`)}. (This formula is on the reference sheet.)`,
       };
     }
