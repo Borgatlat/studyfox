@@ -67,6 +67,28 @@ export function skillList(d, prefix) {
 /** Skills to work on (Weak or Shaky), lowest first. */
 export const weakSkills = (d, prefix) => skillList(d, prefix).filter((s) => s.level.id === 'weak' || s.level.id === 'shaky');
 
+// ---------- Skill ratings (like chess Elo; Pelánek 2016) ----------
+// One number per skill for the hardest questions the student can handle. A question's difficulty (1 to 4, or
+// easy/medium/hard) is its rating too. Hard questions answered right move it a lot, easy ones barely do, and the change
+// gets smaller as answers add up. data.skillElo[key] = { r, n }.
+const HARD = { easy: -1, medium: 0, hard: 1 };
+export const difficultyOf = (q) => (typeof q === 'number' ? (q - 2.5) * 0.8 : HARD[String(q || '').toLowerCase()] ?? 0);
+/** p = the chance of getting a question of this difficulty right. */
+export const chanceRight = (r, diff) => 1 / (1 + Math.exp(-(r - diff)));
+export function rate(d, key, right, difficulty) {
+  const s = ((d.skillElo ||= {})[key] ||= { r: 0, n: 0 }), b = difficultyOf(difficulty);
+  const k = 1.2 / (1 + 0.08 * s.n);
+  s.r = +(s.r + k * ((right ? 1 : 0) - chanceRight(s.r, b))).toFixed(3); s.n++;
+  return s;
+}
+/** The rating as a word: which questions they'd get right about 7 times in 10. */
+export function ratingWord(r) { return r >= 1.6 ? 'hard' : r >= 0.6 ? 'medium-hard' : r >= -0.4 ? 'medium' : r >= -1.4 ? 'easy-medium' : 'easy'; }
+/** For the fox: "Percents: handles medium (12 answers)". */
+export function ratingText(d, prefix) {
+  return Object.entries(d.skillElo || {}).filter(([k, v]) => k.startsWith(`${prefix}|`) && v.n >= 3).sort((a, b) => a[1].r - b[1].r).slice(0, 8)
+    .map(([k, v]) => `${k.split('|').slice(2).join('|')}: handles ${ratingWord(v.r - 0.85)} questions (${v.n} answers)`).join('; ');
+}
+
 // ---------- Practice test scores ----------
 /** Full practice tests with a real total, oldest first: [{ ts, score, title, id }]. */
 export const testScores = (d, test) => (d.attempts || []).filter((a) => a.kind === 'exam' && a.test === test && a.headline != null && /Total|Composite/.test(a.headlineLabel || ''))

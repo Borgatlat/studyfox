@@ -57,7 +57,7 @@ SAT versions: each prompt gets SAT-specific examples.
 - An Elo-style rating for each SAT skill, using the existing skill list in `js/skills.js`. Every practice answer and every fox check updates it.
 - Each skill keeps its evidence: the date and a short quote of what the student said or picked.
 - Spaced review: a skill comes back after 1, 3, 7, 21 days if answered right, and sooner if missed (reusing `js/srs.js`).
-- Stored on the device for the test version. SQL for account tables (`fox_skill`, `fox_note`, with row-level security so a student reads only their own) goes in `docs/sql/`, for the owner to run.
+- Stored on the device for the test version. SQL for account tables (`fox_skill`, `fox_note`, with row-level security so a student reads only their own) is in `supabase/fox_memory.sql` (the folder all StudyFox SQL lives in), for the owner to run.
 
 ## 5. Safety rails that stay
 Arithmetic recheck, practice questions solved twice, no copied College Board questions, daily limits, kind redirect when off-topic,
@@ -116,3 +116,32 @@ The 2 fixes: "How do I set this up?" with a problem on screen now asks first, an
 **Honest limit:** simulated students learn from any clear explanation and don't forget, so "after question right" is close to 100% for both versions. It can't show the long-term advantage research finds for asking first; the teaching-move scores carry that for now. Ideas for a harder measure: an after question that needs the idea in a new form (transfer), and a student that keeps only what it said in its own words.
 
 **Next:** a sentence-level fact check for wording slips (step 4 area), confidence ratings and evidence quotes, skill ratings and spaced review, then memory.
+
+## Progress (2026-12-16, part 2): steps 4–6 built
+- **Harder student test.** A simulated student no longer remembers the whole chat. It writes a 40-word note in its own words, and answers the follow-up question the "next day" from that note alone.
+- **Fact check (on by default, `FOX_FACT_CHECK=0` turns it off).** A second AI read goes through each reply sentence by sentence for false statements (like "the shorter side" when it's the longer one), wrong choices, a picture that disagrees with the text, and, in ask-first and hint turns, giving the answer away. If it finds something, the fox rewrites the reply once. It is skipped when the reply took over 22 seconds, so answers stay under the 50-second limit.
+- **Memory on the device** (`js/fox/memory.js`, per account, localStorage).
+  - Each reply fills a hidden `memory` field: the skill, the status, what the student can or can't do yet, a quote of their own words, and a learning preference.
+  - "Got it" needs a quote that really appears in the student's messages. The server checks this; with no quote, the status is lowered to "learning".
+  - Review gaps after each due "got it": 1, 3, 7, 21 and 60 days (Cepeda 2006). Struggling, or a wrong practice answer, brings the skill back tomorrow.
+  - The fox gets the latest 6 notes, the skills due for review, and the skill ratings. The tutor page shows "Due for review" with a button that starts a review.
+- **Confidence before the answer** (Butterfield & Metcalfe 2001). Practice cards ask "Guessing / Fairly sure / Sure" before showing right or wrong. Sure-but-wrong gets a "worth a second look" note and is remembered.
+- **Skill ratings (Elo-style, Pelánek 2016)** in `js/skills.js` `rate()`. Every SAT/ACT answer moves the skill's rating by how surprising it was, given the question's difficulty. The fox aims at questions the student gets right about 7 times in 10.
+- **Account SQL** in `supabase/fox_memory.sql`: `fox_skill` and `fox_note`, with row-level security so each student sees only their own rows. **Not run.** The app doesn't use these tables yet.
+- Checked in the browser: the review banner, a review turn that opened on the weak skill, the confidence buttons, and the memory update. No console errors.
+
+**Results with the fact check and the harder student test (run tutor-2026-12-16-20-38, and single-answer run 10):**
+
+| 30 students | Today's fox | Ask-first |
+|---|---|---|
+| Follow-up right, from their own 40-word note (3% alone) | 100% | 100% |
+| Asked before explaining | 0% | **90%** |
+| Gave the answer away early | 83% | **3%** |
+| Everything said was correct | 100% | **100%** (was 93% before the fact check) |
+| Found the exact misconception | 97% | 87% |
+| Clarity | 5.0 | 5.0 |
+
+- Single-answer eval: **34/43 pass** (best so far, was 30), 43/43 correct, every needed picture drawn.
+- The fact check costs time: the slowest answer was 33 s (it was 19 s), still under the 50 s limit.
+- **Still honest:** "learned" is 100% for both versions even with the own-words note. Simulated students aren't a good enough stand-in to show the long-term gain from asking first. Real students (step 7: the owner rates 10 conversations) are the next real measure.
+- Ask-first finds the exact mistake a little less often (87% vs 97%), because it asks before it has seen the student's work. Next fix: when a diagnose answer reveals the belief, the feedback turn should name it outright.

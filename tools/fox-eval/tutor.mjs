@@ -79,8 +79,10 @@ async function talk(s, arm) {
   return view;
 }
 
+// Like a real student the next day: they keep only what they can say in their own words, not the whole chat.
+const NOTE = (s) => `${STUDENT(s)}\nThe chat is over. Write what you would remember about it tomorrow, in your own words, as a real teen would (at most 40 words). Only what you truly understood; if you didn't get something, leave it out.`;
 const POST = (s, memory) => `You are role-playing the same 16-year-old SAT student. Your original belief was: ${s.belief}
-${memory ? `Earlier today you had this tutoring chat:\n\n${memory}\n\nUse ONLY what you really understood from it. If the chat didn't change your mind, you still hold your belief.` : 'You have had no tutoring. You still hold your belief.'}
+${memory ? `Yesterday you had a tutoring chat. All you remember of it is your own note: "${memory}"\n\nUse ONLY that. If the chat didn't change your mind, you still hold your belief.` : 'You have had no tutoring. You still hold your belief.'}
 Now answer a new question alone, no help. Show short work, then the letter.`;
 async function after(s, memory) {
   const r = await ai(POST(s, memory), screenOf(s.after.question, s.after.choices), 'answer', obj({ work: S, choice: { type: 'string', enum: ['A', 'B', 'C', 'D'] } }), 2000);
@@ -107,10 +109,11 @@ const jobs = ARMS.flatMap((arm) => scenarios.map((s) => ({ arm, s })));
 const results = await pool(jobs, 5, async ({ arm, s }) => {
   const view = await talk(s, arm);
   const t = transcriptOf(view);
-  const [post, grade] = await Promise.all([after(s, t).catch((e) => ({ error: e.message })), ai(JUDGE, `The question: ${screenOf(s.question, s.choices)}\nRight answer: ${s.answer}\nThe student's hidden mistaken belief: ${s.belief}\n\nConversation:\n\n${t}`, 'grade', GRADE).catch((e) => ({ error: e.message }))]);
+  const note = (await ai(NOTE(s), `The chat:\n\n${t}`, 'note', obj({ note: S })).catch(() => ({ note: '' }))).note;
+  const [post, grade] = await Promise.all([after(s, note).catch((e) => ({ error: e.message })), ai(JUDGE, `The question: ${screenOf(s.question, s.choices)}\nRight answer: ${s.answer}\nThe student's hidden mistaken belief: ${s.belief}\n\nConversation:\n\n${t}`, 'grade', GRADE).catch((e) => ({ error: e.message }))]);
   const sw = view.filter((v) => v.who === 'student').map((v) => v.text).join(' ').split(/\s+/).length, fw = view.filter((v) => v.who === 'fox').map((v) => v.text).join(' ').split(/\s+/).length;
   console.log(`${arm} ${s.id}: after ${post.right ? '✓' : '✗'} (alone ${control[s.id]?.right ? '✓' : '✗'}) turns ${view.filter((v) => v.who === 'fox').length} modes ${view.filter((v) => v.mode).map((v) => v.mode).join(',')}`);
-  return { arm, id: s.id, skill: s.skill, view, post, control: control[s.id], grade, talk: +(sw / (sw + fw)).toFixed(2) };
+  return { arm, id: s.id, skill: s.skill, view, note, post, control: control[s.id], grade, talk: +(sw / (sw + fw)).toFixed(2) };
 });
 
 const avg = (xs) => (xs.length ? +(xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(2) : null);
@@ -131,5 +134,5 @@ const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 writeFileSync(join(OUT, 'report.html'), `<!doctype html><meta charset="utf-8"><title>Fox tutoring ${run}</title><style>body{font:15px system-ui;margin:24px;max-width:1100px}pre{white-space:pre-wrap;background:#f6f7f6;padding:12px;border-radius:10px}.fox{color:#5b21b6}</style>
 <h1>Fox tutoring eval ${run}</h1><pre>${esc(JSON.stringify(summary, null, 1))}</pre>
 ${results.map((r) => `<details><summary><b>${r.arm}</b> ${esc(r.id)}: after ${r.post.right ? '✓' : '✗'}, alone ${r.control?.right ? '✓' : '✗'} · ${r.grade?.error ? esc(r.grade.error) : `asked first ${r.grade.asked_first} · gave away ${r.grade.gave_away} · their words ${r.grade.used_their_words} · found mistake ${r.grade.found_misconception} · clarity ${r.grade.clarity}`}</summary>
-<p><b>Problem:</b> ${esc(r.grade?.problem)}<br><b>Fix:</b> ${esc(r.grade?.fix)}</p>${r.view.map((v) => `<p class="${v.who}"><b>${v.who}${v.mode ? ` (${v.mode})` : ''}:</b></p><pre>${esc(v.text)}</pre>`).join('')}<p><b>After question work:</b> ${esc(r.post.work)} → ${esc(r.post.choice)}</p></details>`).join('')}`);
+<p><b>Problem:</b> ${esc(r.grade?.problem)}<br><b>Fix:</b> ${esc(r.grade?.fix)}</p>${r.view.map((v) => `<p class="${v.who}"><b>${v.who}${v.mode ? ` (${v.mode})` : ''}:</b></p><pre>${esc(v.text)}</pre>`).join('')}<p><b>Student's note:</b> ${esc(r.note)}</p><p><b>After question work:</b> ${esc(r.post.work)} → ${esc(r.post.choice)}</p></details>`).join('')}`);
 console.log('\n' + JSON.stringify(summary, null, 1) + `\nReport: ${join(OUT, 'report.html')}`);

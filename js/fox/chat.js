@@ -2,7 +2,7 @@
 import { esc } from '../util.js';
 import { foxSVG } from '../avatar.js';
 import { data } from '../data/index.js';
-import { askFox, leftToday, saveChat, DAILY } from './api.js';
+import { askFox, leftToday, saveChat, notePractice, DAILY } from './api.js';
 import { renderAnswer, followupsHTML, md } from './render.js';
 import { writeOut } from './write.js';
 
@@ -48,7 +48,7 @@ export function mountChat(el, opts = {}) {
     const body = d.querySelector('.ft-body');
     if (m.error) { body.innerHTML = `<p class="ft-err">${esc(m.error)}</p>`; return; }
     let ans; try { ans = JSON.parse(m.content); } catch { ans = { blocks: [{ type: 'text', md: m.content }] }; }
-    stops.push(renderAnswer(body, ans, { onFollow: send }));
+    stops.push(renderAnswer(body, ans, { onFollow: send, onPractice: (ok, sure, b) => notePractice(b.tag, ok, sure) }));
     if (ans.followups?.length && m === chat.msgs[chat.msgs.length - 1]) {
       const f = document.createElement('div');
       f.className = 'ft-follow'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Follow-up questions');

@@ -46,5 +46,35 @@
    "studentTalk": 3,
    "turns": 3.37
   }
+ },
+ {
+  "run": "tutor-2026-12-16-20-38",
+  "students": 30,
+  "calls": 699,
+  "rightAlone": 3,
+  "old": {
+   "learned": 100,
+   "askedFirst": 0,
+   "gaveAway": 83,
+   "usedTheirWords": 100,
+   "foundMisconception": 97,
+   "stuck": 0,
+   "correct": 100,
+   "clarity": 5,
+   "studentTalk": 0,
+   "turns": 2.17
+  },
+  "new": {
+   "learned": 100,
+   "askedFirst": 90,
+   "gaveAway": 3,
+   "usedTheirWords": 100,
+   "foundMisconception": 87,
+   "stuck": 0,
+   "correct": 100,
+   "clarity": 5,
+   "studentTalk": 7,
+   "turns": 3.23
+  }
  }
 ]

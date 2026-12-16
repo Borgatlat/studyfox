@@ -3,8 +3,10 @@
 import { store } from '../store.js';
 import { weakSkills as weakest } from '../skills.js';
 import { DATA_MODE } from '../data/mode.js';
+import { blankMemory, remember, checked, dueSkills, memoryText } from './memory.js';
+import { ratingText } from '../skills.js';
 
-const ID = 'sf_fox_id', CHATS = 'sf_fox_chats', LEFT = 'sf_fox_left';
+const MEM = 'sf_fox_mem', ID = 'sf_fox_id', CHATS = 'sf_fox_chats', LEFT = 'sf_fox_left';
 export const DAILY = 20;
 
 function foxId() {
@@ -24,6 +26,12 @@ export function weakSkills() {
   const d = store.data();
   return ['SAT', 'ACT'].flatMap((t) => weakest(d, t)).sort((a, b) => a.c / a.t - b.c / b.t).slice(0, 5).map((s) => s.skill);
 }
+// What the fox remembers (js/fox/memory.js), per account on this device.
+export const memory = () => Object.assign(blankMemory(), store.readLocal(MEM, {}));
+const keep = (m) => store.writeLocal(MEM, m);
+export const dueForReview = () => dueSkills(memory());
+/** A practice question in the chat was answered: right or wrong and how sure (1 to 3). */
+export function notePractice(tag, right, sure) { const skill = String(tag || '').split('·').pop().trim(); keep(checked(memory(), skill, right, sure)); }
 export const foxName = () => store.data().settings.foxName || '';
 export function setFoxName(name) { store.data().settings.foxName = name.trim().slice(0, 30); store.save(); }
 
@@ -33,7 +41,8 @@ export function setFoxName(name) { store.data().settings.foxName = name.trim().s
  * Resolves to { lead, blocks, followups, left } or throws Error(message for the student).
  */
 export async function askFox(messages, context = {}) {
-  const body = { messages, context: { ...context, foxName: foxName(), weak: weakSkills() } };
+  const m = memory();
+  const body = { messages, context: { ...context, foxName: foxName(), weak: weakSkills(), memory: memoryText(m), due: dueSkills(m).slice(0, 5), ratings: ratingText(store.data(), 'SAT') } };
   let r;
   try {
     r = await fetch('/api/fox', { method: 'POST', headers: { 'content-type': 'application/json', 'x-fox-id': foxId() }, body: JSON.stringify(body) });
@@ -43,6 +52,7 @@ export async function askFox(messages, context = {}) {
   const data = await r.json().catch(() => ({}));
   if (data.left != null) setLeft(data.left);
   if (!r.ok) throw new Error(data.error || 'Your fox had a problem. Try again.');
+  if (data.memory) keep(remember(memory(), data.memory));
   return data;
 }
 

@@ -2,7 +2,7 @@
 // Chats are kept on this device; answers come from netlify/functions/fox.mjs.
 import { esc, timeAgo } from '../util.js';
 import { sfIcon } from '../ui/icon.js';
-import { chats, deleteChat, foxName, setFoxName, weakSkills } from '../fox/api.js';
+import { chats, deleteChat, foxName, setFoxName, weakSkills, dueForReview } from '../fox/api.js';
 import { mountChat, foxFace } from '../fox/chat.js';
 import { shortTitle, typeInto } from '../fox/write.js';
 
@@ -31,7 +31,7 @@ export function foxView(root, params = {}) {
         <button type="button" class="go green ft-new" id="ftNew">New chat</button>
         <div class="ft-k">YOUR CHATS</div>
         <div class="ft-list">${list.length ? list.map(rowHTML).join('') : '<p class="ft-none">Your chats show up here.</p>'}</div>
-        <div class="ft-see"><b>What your fox sees:</b> your messages, the page and question you ask from, the skills you miss most, and your fox’s name. StudyFox sends these to OpenAI, the AI company that writes the answers. Don’t share your name, school or anything private. Your chat list is saved on this device.</div>
+        <div class="ft-see"><b>What your fox sees:</b> your messages, the page and question you ask from, the skills you miss most, short notes on what you’ve learned with it (kept on this device), and your fox’s name. StudyFox sends these to OpenAI, the AI company that writes the answers. Don’t share your name, school or anything private. Your chat list is saved on this device.</div>
       </nav>
       <section class="ft-main" aria-label="Chat">
         <div class="ft-head">
@@ -42,7 +42,8 @@ export function foxView(root, params = {}) {
         <div id="ftChat"></div>
       </section>
     </div>`;
-    const intro = `<div class="ft-starters">${starters().map(([ic, t, s, prompt]) => `<button type="button" class="ft-start" data-follow="${esc(prompt)}">${sfIcon(ic, 32)}<span><b>${esc(t)}</b><span>${esc(s)}</span></span></button>`).join('')}</div>`;
+    const due = dueForReview();
+    const intro = `${due.length ? `<div class="ft-review"><span><b>Due for review:</b> ${esc(due.slice(0, 3).join(', '))}${due.length > 3 ? ` and ${due.length - 3} more` : ''}</span><button type="button" class="go green sm" data-follow="Start my review">Review with your fox</button></div>` : ''}<div class="ft-starters">${starters().map(([ic, t, s, prompt]) => `<button type="button" class="ft-start" data-follow="${esc(prompt)}">${sfIcon(ic, 32)}<span><b>${esc(t)}</b><span>${esc(s)}</span></span></button>`).join('')}</div>`;
     cur?.destroy();
     cur = mountChat(root.querySelector('#ftChat'), {
       chat, intro, context: { page: 'Ask your fox (the tutor page)' },

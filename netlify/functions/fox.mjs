@@ -7,6 +7,7 @@
 //   FOX_DAILY_LIMIT   optional, questions per browser per day (default 20).
 //   FOX_IP_LIMIT      optional, questions per internet address per day (default 100). A school shares one address, so
 //                     this is higher; it stops someone from clearing their browser to start over without end.
+//   FOX_FACT_CHECK    optional, "0" turns off the second read that catches false statements (on by default).
 //   FOX_ASK_FIRST     optional, "1" makes the fox ask before it explains (netlify/lib/fox-modes.mjs). Off by default.
 //   FOX_GLOBAL_LIMIT  optional, questions per day across the whole site, a budget cap (default 3000).
 //
@@ -60,6 +61,8 @@ Stay on schoolwork, test prep, study skills and college-prep questions. If a stu
 StudyFox simulations you can place with a "sim" block (use these exact kinds and setting names):
 ${simMenu}
 
+Also fill "memory", which StudyFox saves for next time (the student doesn't see it): "skill" is the SAT-style skill name this turn was about (like "Percents" or "Linear equations"), or "" if none. "status": "got it" ONLY when the student themselves did it right in this chat, and then "quote" is their exact words (a few words copied from their message) as evidence; no quote, no "got it". "learning" while they work on it, "struggling" if they're stuck on the same idea again, "" when there's no skill. "what": what they can or can't do yet, at most 15 words ("mixes up percent of and percent off"). "preference": how they like to learn if they showed it ("likes Desmos"), else "". Never store personal details.
+
 Reply with JSON that matches the schema: a short bold "lead" (one sentence, or empty), then "blocks", then 2 or 3 short "followups" the student might tap next (like "Give me a hint", "Why not C?", "Make a similar problem", "Check my answer").`;
 
 // ---------- Structured output schema (strict) ----------
@@ -84,9 +87,23 @@ const SCHEMA = obj({
     },
   },
   checks: { type: 'array', items: obj({ expression: str, result: num }) },
+  memory: obj({ skill: str, status: { type: 'string', enum: ['', 'learning', 'got it', 'struggling'] }, what: str, quote: str, preference: str }),
   followups: { type: 'array', items: str },
 });
 const SOLVE = obj({ working: str, answer: { type: 'integer' } });
+const VERIFY = obj({ errors: { type: 'array', items: str } });
+const FACT_CHECK = () => process.env.FOX_FACT_CHECK !== '0';
+// A second read of the reply, sentence by sentence: the calculator only checks numbers, this catches false statements.
+async function factCheck(doFetch, input, ans, mode, until) {
+  try {
+    const shown = JSON.stringify({ lead: ans.lead, blocks: ans.blocks });
+    const r = await ask(doFetch, [
+      { role: 'system', content: `You check a math and science tutor's reply before a student sees it. List only DEFINITE errors: a false statement about the problem (like calling the longer side "shorter"), wrong math or units, a wrong or misleading description of a choice, a diagram that contradicts the text${mode === 'diagnose' || mode === 'hint' ? ', or giving away the final answer (this reply was supposed to only ask or hint)' : ''}. Style and missing extras are not errors. Return an empty list if there are none.` },
+      { role: 'user', content: `The conversation and page:\n${input.slice(1).map((m) => `${m.role}: ${String(m.content).slice(0, 3000)}`).join('\n\n')}\n\nThe tutor's reply to check:\n${shown.slice(0, 12000)}` },
+    ], 'verify', VERIFY, 3000, until);
+    return r.refusal ? [] : (r.errors || []).filter(Boolean).slice(0, 5);
+  } catch (e) { console.error('fact check', e.message); return []; }
+}
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const clip = (s, n) => String(s ?? '').slice(0, n);
@@ -166,6 +183,9 @@ export async function handle(req, ctx, deps = {}) {
     c.picked != null ? `The student picked: ${letter(c.picked)}.` : '',
     c.explanation ? `StudyFox's explanation for it: ${clip(c.explanation, 2000)}` : '',
     c.screen ? `What is on the student's screen right now (math in LaTeX; [selected] marks what they picked):\n${clip(c.screen, 4000)}` : '',
+    c.memory ? `What you remember about this student from earlier chats (use it; don't recite it):\n${clip(c.memory, 1500)}` : '',
+    list(c.due).length ? `Skills due for review today (spaced practice): ${list(c.due).slice(0, 5).map((x) => clip(x, 60)).join(', ')}.` : '',
+    c.ratings ? `Skill ratings from their practice: ${clip(c.ratings, 800)}. Aim questions at a level they'd get right about 7 times in 10.` : '',
     list(c.weak).length ? `Skills the student misses most: ${list(c.weak).slice(0, 5).map((x) => clip(x, 80)).join(', ')}.` : '',
   ].filter(Boolean).join('\n');
   const mode = MODES[body.mode] && body.mode !== 'memory' ? body.mode : route(msgs, c, { askFirst: deps.askFirst ?? ASK_FIRST() });
@@ -186,6 +206,15 @@ export async function handle(req, ctx, deps = {}) {
       ans = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A calculator disagrees with your answer: ${math.bad.join('; ')}. Fix the math everywhere it appears and send the whole answer again. Write it fresh, as your first reply: don't mention a correction, a calculator or an earlier answer.` }], 'fox_answer', SCHEMA, 6000, until);
       math = ans.refusal ? { ok: 0, bad: ['refused'] } : recompute(ans.checks);
     }
+    if (!math.bad.length && FACT_CHECK() && Date.now() - start < 22000) {
+      const errors = await factCheck(doFetch, input, ans, mode, until);
+      if (errors.length && Date.now() - start < 32000) {
+        const fixed = await ask(doFetch, [...input, { role: 'assistant', content: JSON.stringify(ans) }, { role: 'user', content: `A checker found these problems in your reply: ${errors.join('; ')}. Fix them and send the whole reply again, still doing the same job. Write it fresh, as your first reply: don't mention a checker or a correction.` }], 'fox_answer', SCHEMA, 6000, until);
+        const m2 = fixed.refusal ? { bad: ['refused'] } : recompute(fixed.checks);
+        if (!m2.bad.length) { ans = fixed; math = m2; }
+        console.error('fact check fixed', errors.join('; '));
+      }
+    }
   } catch (e) { console.error('fox', e.message); return giveBack('Your fox had a problem. Try again in a minute.'); }
   if (math.bad.length) { console.error('math', math.bad.join('; ')); return giveBack('Your fox’s math didn’t check out, so it isn’t shown. Try asking another way.'); }
 
@@ -200,7 +229,10 @@ export async function handle(req, ctx, deps = {}) {
   // "Just show me" is always one tap away while the fox is asking instead of telling.
   let followups = (ans.followups || []).filter((f) => !/^just show me\b/i.test(f));
   if (mode !== 'explain') followups = [...followups.slice(0, 3), 'Just show me'];
-  return json(200, { mode, lead: ans.lead, blocks, followups, checked: { calcs: math.ok, practice }, left });
+  const said = msgs.filter((m) => m?.role === 'user').map((m) => String(m.content).toLowerCase().replace(/\s+/g, ' ')).join(' ');
+  const mem = ans.memory || {};
+  if (mem.status === 'got it' && !(mem.quote && said.includes(String(mem.quote).toLowerCase().replace(/\s+/g, ' ').trim()))) mem.status = 'learning'; // no quote, no check
+  return json(200, { mode, memory: mem, lead: ans.lead, blocks, followups, checked: { calcs: math.ok, practice }, left });
 }
 
 export default (req, ctx) => handle(req, ctx);

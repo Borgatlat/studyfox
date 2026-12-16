@@ -75,5 +75,14 @@ test('scores come only from full practice tests, and nothing is estimated', () =
   assert.deepEqual([scoreStory(s, 15, 1400).start.score, scoreStory(s, 50, 1400).start.score, scoreStory(s, 50, 1400).change], [1200, 1300, null]);
   assert.equal(scoreStory([], 0, 1400).start, null); assert.equal(scoreStory(s, 0, 1250).left, 0);
 });
+await test('ratings: hard right moves it a lot, easy right barely; it settles as answers add up', async () => {
+  const { rate, ratingText } = await import('../js/skills.js');
+  const a = {}, b = {};
+  rate(a, 'SAT|math|Percents', true, 4); rate(b, 'SAT|math|Percents', true, 1);
+  assert.ok(a.skillElo['SAT|math|Percents'].r > 2 * b.skillElo['SAT|math|Percents'].r);
+  const d = {}; for (let i = 0; i < 40; i++) rate(d, 'SAT|math|Slope', i % 2 === 0, 'medium');
+  assert.ok(Math.abs(d.skillElo['SAT|math|Slope'].r) < 0.5, 'half right on medium stays near medium');
+  assert.match(ratingText(d, 'SAT'), /^Slope: handles .* questions \(40 answers\)$/);
+});
 if (fails.length) { console.log(`\n${fails.length} failed`); process.exit(1); }
 console.log('Skill history OK.');

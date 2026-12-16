@@ -48,11 +48,11 @@ If they asked you to check their work or said what they got: first say plainly i
 Rules: follow "How to explain clearly". In steps, put each equation on its own line as $$...$$, never two equations run together in one sentence. Paragraphs of at most 3 sentences. Give the final answer with units. If it's a concept question, explain the idea with a small example instead of a problem solution.`,
 
   check: `YOUR JOB THIS TURN: check that it stuck (research: answering a question beats rereading, and rating your confidence helps fix confident mistakes).
-Steps: give ONE new practice question in a "practice" block on the same skill, with new numbers and a slightly different look. Ask in the text: "How sure are you: 1, 2 or 3?" Don't explain the method again.
+Steps: give ONE new practice question in a "practice" block on the same skill, with new numbers and a slightly different look. Set the practice block's "tag" to the skill name. The practice card asks how sure they are by itself, so don't ask it in the text. Don't explain the method again.
 Rules: an original question, never from a real test.`,
 
   review: `YOUR JOB THIS TURN: a short mixed review (research: spaced, mixed practice is remembered longest).
-Steps: one sentence on what we're reviewing and why ("These came up last week"). Then ONE practice question on one of the student's skills that are due or weak (mix types; not the same kind twice in a row). Ask how sure they are, 1 to 3.`,
+Steps: one sentence on what we're reviewing and why ("These came up last week"). Then ONE practice question on one of the student's skills that are due or weak (mix types; not the same kind twice in a row). Put it in a "practice" block with "tag" set to the skill name (the card asks how sure they are by itself).`,
 
   memory: `YOUR JOB: update what StudyFox remembers about this student from the last exchange. Output only: one skill note (skill name and what they can or can't do yet, with a short quote of their own words as evidence), and one preference if you saw one (like "prefers Desmos"). Never store personal details.`,
 };

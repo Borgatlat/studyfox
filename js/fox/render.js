@@ -110,16 +110,27 @@ export function renderAnswer(el, ans, { onFollow, onPractice } = {}) {
     }).catch(() => { h.innerHTML = `<p class="sim-loading">The graph couldn’t load. Try these in Desmos: ${(b.expressions || []).map(esc).join(', ')}</p>`; });
   });
   // Practice questions it checks right here
+  // Practice questions it checks right here. Before the answer shows, the student says how sure they were: confident
+  // mistakes are the ones fixed best once pointed out (Butterfield & Metcalfe 2001).
   el.querySelectorAll('[data-q]').forEach((q) => {
     const b = blocks[+q.dataset.q];
-    q.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-pick]');
-      if (!btn || q.classList.contains('done')) return;
-      const k = +btn.dataset.pick, ok = k === b.answer;
+    let k = null;
+    const reveal = (sure) => {
+      const ok = k === b.answer;
       q.classList.add('done');
       q.querySelectorAll('[data-pick]').forEach((x) => { const j = +x.dataset.pick; x.disabled = true; x.classList.toggle('right', j === b.answer); x.classList.toggle('wrong', j === k && !ok); });
-      q.querySelector('.ft-q-fb').innerHTML = `<b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : `Not quite: it’s ${'ABCDE'[b.answer]}.`}</b> ${!ok && b.why_wrong?.[k] ? `${inline(b.why_wrong[k])} ` : ''}${inline(b.explanation)}`;
-      onPractice?.(ok);
+      const note = !ok && sure === 3 ? 'You were sure, so this one is worth a second look. ' : ok && sure === 1 ? 'Right, even though you were guessing: make sure you know why. ' : '';
+      q.querySelector('.ft-q-fb').innerHTML = `<b class="${ok ? 'ok' : 'no'}">${ok ? 'Right.' : `Not quite: it’s ${'ABCDE'[b.answer]}.`}</b> ${note}${!ok && b.why_wrong?.[k] ? `${inline(b.why_wrong[k])} ` : ''}${inline(b.explanation)}`;
+      onPractice?.(ok, sure, b);
+    };
+    q.addEventListener('click', (e) => {
+      const sure = e.target.closest('[data-sure]');
+      if (sure && k != null && !q.classList.contains('done')) return reveal(+sure.dataset.sure);
+      const btn = e.target.closest('[data-pick]');
+      if (!btn || q.classList.contains('done')) return;
+      k = +btn.dataset.pick;
+      q.querySelectorAll('[data-pick]').forEach((x) => x.classList.toggle('picked', x === btn));
+      q.querySelector('.ft-q-fb').innerHTML = `<span class="ft-sure" role="group" aria-label="How sure are you?"><b>How sure are you?</b> <button type="button" data-sure="1">Guessing</button><button type="button" data-sure="2">Fairly sure</button><button type="button" data-sure="3">Sure</button></span>`;
     });
   });
   return () => stops.forEach((s) => { try { s(); } catch { /* gone */ } });

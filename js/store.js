@@ -2,7 +2,7 @@
 // Swap this module for a real backend (e.g. Supabase) to sync across devices.
 import { betterSpeed } from './speed-best.js';
 import { dayKey, streakOf } from './days.js';
-import { logAnswer, mergeSkillLog } from './skills.js';
+import { logAnswer, mergeSkillLog, rate } from './skills.js';
 import { mergeRuns } from './paused.js';
 import { mergePlan } from './plan.js';
 import { mergeFinals } from './finals.js';
@@ -223,7 +223,7 @@ export const store = {
     for (const [obj, k] of [[d.stats, k1], [d.skillStats, k2]]) {
       const s = (obj[k] ||= { c: 0, t: 0 }); s.t++; if (correct) s.c++;
     }
-    if (q.test && q.skill) logAnswer(d, k2, correct); // the last 10 answers per skill (js/skills.js)
+    if (q.test && q.skill) { logAnswer(d, k2, correct); rate(d, k2, correct, q.difficulty); } // last 10 answers and a rating per skill (js/skills.js)
     d.activity[today()] = (d.activity[today()] || 0) + 1;
     // Numbered bank questions remember their latest result so the bank can show what's done
     if (bankNo(q.id)) d.bank[q.id] = { c: correct ? 1 : 0, ts: Date.now() };

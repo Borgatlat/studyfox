@@ -5,7 +5,8 @@ import { take } from '../netlify/lib/limits.mjs';
 import { handle } from '../netlify/functions/fox.mjs';
 import { shortTitle } from '../js/fox/write.js';
 
-console.error = () => {}; // the function logs problems; keep test output short
+console.error = () => {};
+process.env.FOX_FACT_CHECK = '0'; // tested on its own below // the function logs problems; keep test output short
 const fails = [];
 async function test(name, fn) { try { await fn(); console.log(`  ok   ${name}`); } catch (e) { fails.push(name); console.log(`  FAIL ${name}: ${e.message.split('\n')[0]}`); } }
 
@@ -120,6 +121,50 @@ await test('a practice question stays when a second solve agrees', async () => {
 await test('a practice question is dropped when they disagree or the answer is out of range', async () => {
   assert.equal((await send(fakeStore(), fakeAI(answer({ blocks: [practice(1)] }), { working: '', answer: 2 }))).blocks[0].type, 'text');
   assert.equal((await send(fakeStore(), fakeAI(answer({ blocks: [practice(4)] }), { working: '', answer: 4 }))).blocks[0].type, 'text');
+});
+
+console.log('Fact check and memory');
+await test('a false statement found by the second read is fixed before the student sees it', async () => {
+  process.env.FOX_FACT_CHECK = '1';
+  const ai = fakeAI(answer({ lead: 'The shorter side' }), { errors: ['calls the longer side shorter'] }, answer({ lead: 'The longer side' }));
+  const r = await send(fakeStore(), ai, { id: 'fc1' });
+  process.env.FOX_FACT_CHECK = '0';
+  assert.equal(r.lead, 'The longer side'); assert.equal(ai.sent.length, 3);
+});
+await test('no errors: one read, the answer stays', async () => {
+  process.env.FOX_FACT_CHECK = '1';
+  const ai = fakeAI(answer({ lead: 'Fine' }), { errors: [] });
+  const r = await send(fakeStore(), ai, { id: 'fc2' });
+  process.env.FOX_FACT_CHECK = '0';
+  assert.equal(r.lead, 'Fine'); assert.equal(ai.sent.length, 2);
+});
+await test('"got it" needs a quote of the student’s own words', async () => {
+  const mem = (quote) => answer({ memory: { skill: 'Percents', status: 'got it', what: 'w', quote, preference: '' } });
+  const body = { messages: [{ role: 'user', content: 'So it ends at 96 dollars, not 100' }] };
+  assert.equal((await send(fakeStore(), fakeAI(mem('ends at 96 dollars')), { id: 'm1', body })).memory.status, 'got it');
+  assert.equal((await send(fakeStore(), fakeAI(mem('I understand percents now')), { id: 'm2', body })).memory.status, 'learning');
+});
+
+console.log('Memory');
+const M = await import('../js/fox/memory.js');
+await test('"got it" with a quote schedules a review: 1, 3, 7 days', () => {
+  const day = 86400000, t0 = 1e12, m = M.blankMemory();
+  M.remember(m, { skill: 'Percents', status: 'got it', what: 'chains of percents', quote: 'ends at 96', preference: 'likes Desmos' }, t0);
+  assert.equal(m.skills.Percents.due, t0 + day); assert.deepEqual(m.prefs, ['likes Desmos']);
+  M.remember(m, { skill: 'Percents', status: 'got it', quote: 'again 96', what: '' }, t0 + 1000); // not due yet: no jump
+  assert.equal(m.skills.Percents.streak, 1);
+  M.remember(m, { skill: 'Percents', status: 'got it', quote: 'yes 96', what: '' }, t0 + day);
+  assert.equal(m.skills.Percents.due, t0 + day + 3 * day);
+  assert.deepEqual(M.dueSkills(m, t0 + 5 * day), ['Percents']); assert.deepEqual(M.dueSkills(m, t0 + day), []);
+  assert.match(M.memoryText(m, t0 + 5 * day), /Percents: got it.*"yes 96".*due for review/);
+});
+await test('struggling or a wrong check brings it back tomorrow; sure-but-wrong is noted', () => {
+  const day = 86400000, m = M.blankMemory();
+  M.remember(m, { skill: 'Slope', status: 'struggling', what: 'flips rise and run', quote: '' }, 0);
+  assert.equal(m.skills.Slope.due, day);
+  M.checked(m, 'Slope', false, 3, 10);
+  assert.equal(m.skills.Slope.streak, 0); assert.match(m.skills.Slope.what, /sure but wrong/);
+  M.checked(m, 'Slope', true, 2, 20); assert.equal(m.skills.Slope.due, 20 + day);
 });
 
 console.log('Router');
