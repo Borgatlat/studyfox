@@ -15,6 +15,7 @@ import { BUILTIN_DECKS } from '../content/decks.js';
 import { sfIcon, uiIcon } from '../ui/icon.js';
 import { UNIT_COURSES, unitOfLesson } from '../content/physics-units.js';
 import { FRQ_UNITS } from '../content/frq.js';
+import { toggleCalculator, openReference } from '../tools.js';
 
 const learned = () => store.data().learned;
 const doneCount = (c) => c.lessons.filter((l) => learned()[`${c.id}/${l.id}`]).length;
@@ -183,6 +184,7 @@ export function lessonView(root, { course, lesson }) {
       <div class="ls-t"><span>${esc(c.title)} <span aria-hidden="true">·</span> Lesson ${idx + 1} of ${c.lessons.length}</span><b>${esc(l.title)}</b></div>
       <div class="ls-prog" id="lsProg" role="progressbar" aria-label="Lesson progress"></div>
       <span class="ls-step" id="lsStep"></span>
+      ${l.calculator ? `<div class="ls-tools" role="group" aria-label="Test tools"><button type="button" class="ls-tool" data-tool="calc" aria-pressed="false">${sfIcon('desmos', 24)}<span>Desmos</span></button><button type="button" class="ls-tool" data-tool="ref">${sfIcon('formulas', 24)}<span>Reference</span></button></div>` : ''}
     </div></header>
     <main class="ls-main">
       <div id="player"></div>
@@ -228,11 +230,18 @@ export function lessonView(root, { course, lesson }) {
     mount({ seed, blocks: m.finalCheck(blocks, seed) }, m.fullBlocks(blocks));
   }, (e) => { console.warn(e); if (!gone) mount(); }));
   start();
+  // SAT Math lessons: Desmos and the formula sheet sit at the top right, as on the real test.
+  const calcBtn = $('[data-tool="calc"]', root);
+  const onCalcClosed = () => calcBtn?.setAttribute('aria-pressed', 'false');
+  document.addEventListener('calc-closed', onCalcClosed);
   const onClick = (e) => {
+    const tool = e.target.closest('[data-tool]')?.dataset.tool;
+    if (tool === 'calc') return calcBtn.setAttribute('aria-pressed', String(toggleCalculator('graphing', { dock: true })));
+    if (tool === 'ref') return openReference();
     if (!e.target.closest('[data-practice]')) return;
     const p = l.practice;
     launchPractice({ test: p.test, section: p.section, keys: keysFor(p.test, p.section, null, p.skills), count: 10, title: l.title });
   };
   root.addEventListener('click', onClick);
-  return () => { gone = true; stop(); root.removeEventListener('click', onClick); document.body.classList.remove('focus-page'); };
+  return () => { gone = true; stop(); root.removeEventListener('click', onClick); document.removeEventListener('calc-closed', onCalcClosed); document.body.classList.remove('focus-page'); };
 }

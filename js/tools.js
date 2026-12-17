@@ -27,10 +27,12 @@ export async function mountCalculator(el, kind = 'graphing') {
 
 // ---------- Floating calculator ----------
 let floatCalc = null;
-export function toggleCalculator(defaultKind = 'graphing') {
-  if (floatCalc) { floatCalc.el.classList.toggle('hidden'); return; }
+// dock: open beside the lesson, under its top bar (lessons). Moving it by the bar makes it float again.
+const syncDock = () => document.body.classList.toggle('calc-docked', !!floatCalc && floatCalc.el.classList.contains('dock') && !floatCalc.el.classList.contains('hidden'));
+export function toggleCalculator(defaultKind = 'graphing', { dock = false } = {}) {
+  if (floatCalc) { floatCalc.el.classList.toggle('hidden'); syncDock(); setTimeout(() => Object.values(floatCalc?.calcs || {}).forEach((c) => c.calc.resize?.()), 50); return !floatCalc.el.classList.contains('hidden'); }
   const el = document.createElement('div');
-  el.className = 'calc-float';
+  el.className = 'calc-float' + (dock ? ' dock' : '');
   el.innerHTML = `
     <div class="calc-head">
       <span class="grip" aria-hidden="true">${icon('grip')}</span><b>Calculator</b>
@@ -59,13 +61,18 @@ export function toggleCalculator(defaultKind = 'graphing') {
     const k = e.target.closest('[data-k]')?.dataset.k;
     if (k) show(k);
     const act = e.target.closest('[data-act]')?.dataset.act;
-    if (act === 'close') el.classList.add('hidden');
+    if (act === 'close') { el.classList.add('hidden'); syncDock(); document.dispatchEvent(new CustomEvent('calc-closed')); }
     if (act === 'wide') { el.classList.toggle('wide'); setTimeout(() => Object.values(floatCalc.calcs).forEach((c) => c.calc.resize?.()), 50); }
   });
   // drag
   const head = $('.calc-head', el);
   head.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
+    if (el.classList.contains('dock')) {
+      const d = el.getBoundingClientRect();
+      el.classList.remove('dock'); syncDock();
+      Object.assign(el.style, { left: d.left + 'px', top: d.top + 'px', width: Math.min(d.width, 420) + 'px', height: Math.min(d.height, 560) + 'px', right: 'auto', bottom: 'auto' });
+    }
     const r = el.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
     const mv = (ev) => { el.style.left = Math.max(0, Math.min(innerWidth - 80, ev.clientX - ox)) + 'px'; el.style.top = Math.max(0, Math.min(innerHeight - 40, ev.clientY - oy)) + 'px'; el.style.right = 'auto'; };
     const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
@@ -73,12 +80,14 @@ export function toggleCalculator(defaultKind = 'graphing') {
   });
   new ResizeObserver(() => Object.values(floatCalc.calcs).forEach((c) => c.calc.resize?.())).observe(el);
   show(defaultKind);
+  syncDock();
+  return true;
 }
-export function hideCalculator() { floatCalc?.el.classList.add('hidden'); }
+export function hideCalculator() { floatCalc?.el.classList.add('hidden'); syncDock(); }
 export function destroyCalculator() {
   if (!floatCalc) return;
   Object.values(floatCalc.calcs).forEach((c) => c.calc.destroy?.());
-  floatCalc.el.remove(); floatCalc = null;
+  floatCalc.el.remove(); floatCalc = null; syncDock();
 }
 
 // ---------- Modal ----------

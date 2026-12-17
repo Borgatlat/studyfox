@@ -130,7 +130,10 @@ one-variable data 2 / 1 / 1, scatterplots 1 / 1 / 1, area and volume 1 / 1 / 2, 
 **Desmos everywhere (owner's request, 2026-12-16).** Desmos is the most important tool for SAT Math, so:
 - Both SAT Math course pages open with "How the SAT Math section works" and "Desmos is built into the test. Use it."
   (`overview` in `js/content/courses-test-prep.js`), with a link to the Desmos for the SAT course.
-- Every SAT Math lesson, old and new, has the Desmos button (`calculator: true`).
+- Every SAT Math lesson, old and new, has the Desmos button (`calculator: true`). Since 2026-12-17 it sits at the top
+  right of the lesson's top bar with a Reference button, as on the real test, so it is always in reach in both study
+  styles. Desmos opens docked beside the questions (computer) or in the bottom half (phone), and keeps the student's
+  work when closed and opened again.
 - The lesson list marks lessons that teach a Desmos way. Each rebuilt skill must show the Desmos way wherever it's a
   real shortcut, with a live Desmos graph and, where it helps, a Desmos video.
 

@@ -176,7 +176,6 @@ body.look-digital .fq textarea, body.look-act .fq textarea { border: 1px solid #
 .lp-style { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px; margin-bottom: 14px; font-size: 14px; }
 .lp-style > span { margin-right: 6px; color: var(--muted); }
 .lp-style-btns { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.lp-style .lp-calc { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; }
 .lp-style button { font: inherit; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; }
 .lp-style button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
 .lp-reopen { font: inherit; font-weight: 600; color: var(--green); background: none; border: 0; padding: 10px 4px; cursor: pointer; text-decoration: underline; }
