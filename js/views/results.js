@@ -6,6 +6,7 @@ import { isCorrect } from '../exams.js';
 import { reviewHTML, answerText, correctText } from '../qview.js';
 import { launchPractice } from './practice.js';
 import { codeFor } from './exams.js';
+import { openShare } from '../share.js';
 
 export function resultsView(root, { id }) {
   const a = store.getAttempt(id);
@@ -30,6 +31,13 @@ export function resultsView(root, { id }) {
   // The very first set a student finishes (usually the warm-up right after sign-up): point to a next step.
   const firstRun = a.kind !== 'exam' && store.data().attempts.length <= 1;
 
+  // After a good set (70% or better), offer to share StudyFox, when students are happiest with it. At most once a
+  // week, and never on the first set, which already has its own next step.
+  const SHARE_ASK = 'sf_share_ask';
+  let lastAsk = 0; try { lastAsk = +localStorage.getItem(SHARE_ASK) || 0; } catch {}
+  let askShare = !firstRun && pctv >= 70 && Date.now() - lastAsk > 7 * 864e5;
+  if (askShare) try { localStorage.setItem(SHARE_ASK, String(Date.now())); } catch {}
+
   function draw() {
     const list = rows.filter((r) => st.filter === 'all' || (st.filter === 'wrong' && !r.ok) || (st.filter === 'marked' && r.marked));
     root.innerHTML = `
@@ -41,6 +49,10 @@ export function resultsView(root, { id }) {
         <h2 class="h3">${icon('flame')} Nice start. Your streak begins today.</h2>
         <p class="muted">Students who come back the next day improve the most. Answer at least one question tomorrow to keep your streak going.</p>
         <div class="row wrap gap"><button class="btn primary" id="nextSet">Do 10 more ${esc(a.test)} questions</button><a class="btn" href="#/learn">Browse lessons</a><a class="btn" href="#/dashboard">Go to my dashboard</a></div>
+      </div>` : ''}
+      ${askShare ? `<div class="card row between wrap gap share-ask">
+        <div><b>${pctv >= 90 ? 'Great set!' : 'Nice work!'}</b> <span class="muted">Know someone studying for the ${esc(a.test)}? StudyFox is free for them too.</span></div>
+        <div class="row gap"><button class="btn primary sm" id="shareAsk">${icon('upload')} Share StudyFox</button><button class="btn ghost sm" id="shareSkip">Not now</button></div>
       </div>` : ''}
       <div class="grid2">
         <div class="card"><h2 class="h3">By domain</h2>${Object.values(byDomain).map((d) => `<div class="mastery"><div class="m-top"><span>${esc(d.dom)} <span class="muted small">(${secNames[d.sec] || d.sec})</span></span><span class="small">${d.c}/${d.t}</span></div><div class="bar"><i class="${d.c / d.t >= 0.8 ? 'good' : d.c / d.t >= 0.6 ? 'mid' : 'low'}" style="width:${(100 * d.c) / d.t}%"></i></div></div>`).join('')}</div>
@@ -56,6 +68,8 @@ export function resultsView(root, { id }) {
   }
   root.addEventListener('click', (e) => {
     if (e.target.dataset.f) { st.filter = e.target.dataset.f; return draw(); }
+    if (e.target.closest('#shareAsk')) { askShare = false; openShare('site'); return draw(); }
+    if (e.target.closest('#shareSkip')) { askShare = false; return draw(); }
     if (e.target.closest('#nextSet')) {
       const sec = rows[0]?.q.section || 'math';
       return launchPractice({ test: a.test, section: sec, keys: keysFor(a.test, sec), count: 10, difficulty: 'mixed', feedback: true, title: `${a.test} practice` });
