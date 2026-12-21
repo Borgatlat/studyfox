@@ -12,7 +12,8 @@ import { setting } from '../content/settings.js';
 import { classesBar, myStudying } from '../studying.js';
 import { myUnit, setMyUnit, unitBest, unitTestQuestions, scoreUnitTest, saveUnitBest, READY_TEXT, SECONDS_PER_Q } from '../unit-test.js';
 import { HS_BANK } from '../content/hs-bank-ids.js';
-import { HARDEST, HARDEST_ID, apCounts as bankCounts, apQuestions as bankQuestions, apUnits, apDone, pickAP, recordAP, apStats } from '../content/ap-bank.js';
+import { pastExams, courseGrades } from '../content/past-exams.js';
+import { HARDEST, HARDEST_ID, apCounts as bankCounts, apQuestions as bankQuestions, apUnits, apDone, pickAP, recordAP, apStats, shuffled } from '../content/ap-bank.js';
 
 const client = () => (cloudEnabled ? db() : null);
 export const apCounts = () => bankCounts(client());
@@ -28,10 +29,11 @@ const unitOrder = apUnits;
 
 // AP classes plus regular high school classes with a question bank (the hub hides any with no questions).
 const apCourses = () => COURSES.filter((c) => c.ap || HS_BANK.includes(c.id));
+const gradeText = (c) => { const [lo, hi] = courseGrades(c); return lo === hi ? `Grade ${lo}` : `Grades ${lo} to ${hi}`; };
 const tone = (s) => `tone-${Math.max(0, SUBJECTS.indexOf(s)) % 10}`;
 
 export function apHubView(root) {
-  const st = { q: '', subj: 'All' };
+  const st = { q: '', subj: 'All', grade: 0 };
   root.innerHTML = `<div class="page aph">${classesBar('ap')}<header class="pq-head"><div><h1>Class practice</h1>
     <p class="muted">Practice questions and unit tests for every AP class and core high school class, by unit. Every answer explained.</p></div>
     <div class="row gap wrap"><a class="btn sm" href="#/hardest">${icon('flame')} Hardest questions</a><a class="btn sm" href="#/formulas?s=calc">${icon('integral')} Formula sheets</a></div></header>
@@ -52,28 +54,34 @@ export function apHubView(root) {
       const d = doneBy[c.id] || 0, pct = Math.min(100, Math.round((100 * d) / n));
       return `<a class="aph-row ${tone(c.subject)}" href="#/ap/${c.id}">
         <span class="aph-ic">${icon(courseIcon(c))}</span>
-        <span class="aph-main"><b>${esc(name(c))}</b><span class="muted small">${n} questions · ${units} units</span></span>
+        <span class="aph-main"><b>${esc(name(c))}</b><span class="muted small">${n} questions · ${units} units · ${gradeText(c)}</span></span>
         <span class="aph-prog">${d ? `<span class="aph-bar"><i style="width:${pct}%"></i></span><span class="small">${pct}%</span>` : `<span class="muted small">Start</span>`}</span>
         <span class="aph-go">${icon('right')}</span></a>`;
     };
     const draw = () => {
       const q = st.q.trim().toLowerCase();
-      const hit = (x) => (st.subj === 'All' || x.c.subject === st.subj) && (!q || name(x.c).toLowerCase().includes(q) || x.c.subject.toLowerCase().includes(q));
+      const inGrade = (c) => { if (!st.grade) return true; const [lo, hi] = courseGrades(c); return st.grade >= lo && st.grade <= hi; };
+      const hit = (x) => (st.subj === 'All' || x.c.subject === st.subj) && inGrade(x.c) && (!q || name(x.c).toLowerCase().includes(q) || x.c.subject.toLowerCase().includes(q));
       const mine = list.filter((x) => mineIds.includes(x.c.id) && hit(x));
       const groups = subjects.map((sj) => [sj, list.filter((x) => x.c.subject === sj && hit(x))]).filter(([, l]) => l.length);
-      $('#aphBody', root).innerHTML = (mine.length && !q && st.subj === 'All' ? `<section class="aph-sec"><h2>Your classes</h2><div class="aph-list">${mine.map(row).join('')}</div></section>` : '')
+      $('#aphBody', root).innerHTML = (mine.length && !q && st.subj === 'All' && !st.grade ? `<section class="aph-sec"><h2>Your classes</h2><div class="aph-list">${mine.map(row).join('')}</div></section>` : '')
         + (groups.length ? groups.map(([sj, l]) => `<section class="aph-sec"><h2>${esc(sj)}</h2><div class="aph-list">${l.map(row).join('')}</div></section>`).join('')
-          : `<p class="muted">No AP class matches "${esc(st.q)}".</p>`);
+          : `<p class="muted">No class matches${st.q ? ` "${esc(st.q)}"` : ''}${st.grade ? ` in ${st.grade}th grade` : ''}.</p>`);
       root.querySelectorAll('[data-subj]').forEach((b) => b.classList.toggle('on', b.dataset.subj === st.subj));
+      root.querySelectorAll('[data-grade]').forEach((b) => { const on = +b.dataset.grade === st.grade; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     };
     el.innerHTML = `<div class="aph-tools">
         <label class="aph-search">${icon('search')}<input id="aphQ" type="search" placeholder="Search ${list.length} classes" aria-label="Search classes"></label>
         <div class="aph-chips">${['All', ...subjects].map((sj) => `<button class="chip" data-subj="${esc(sj)}">${esc(sj)}</button>`).join('')}</div>
+        <div class="aph-chips" role="group" aria-label="Grade">${[[0, 'Any grade'], [9, '9th'], [10, '10th'], [11, '11th'], [12, '12th']].map(([g, t]) => `<button class="chip" data-grade="${g}">${t}</button>`).join('')}</div>
       </div>
       <p class="muted small">${total.toLocaleString()} questions across ${list.length} classes.</p>
       <div id="aphBody"></div>`;
     $('#aphQ', root).addEventListener('input', (e) => { st.q = e.target.value; draw(); });
-    el.addEventListener('click', (e) => { const b = e.target.closest('[data-subj]'); if (b) { st.subj = b.dataset.subj; draw(); } });
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-subj]'); if (b) { st.subj = b.dataset.subj; draw(); }
+      const g = e.target.closest('[data-grade]'); if (g) { st.grade = +g.dataset.grade; draw(); }
+    });
     draw();
   });
 }
@@ -84,7 +92,10 @@ export function apCourseView(main, { course: cid }) {
   const root = main.appendChild(document.createElement('div'));
   const course = cid === HARDEST_ID ? HARDEST : apCourses().find((c) => c.id === cid);
   if (!course) { root.innerHTML = `<div class="page narrow"><h1>Course not found</h1><a class="btn" href="#/ap">All classes</a></div>`; return; }
-  const st = { count: 10, mode: 'smart', open: null, qs: [], session: null };
+  const st = { count: 10, mode: 'smart', diff: 0, open: null, browse: null, qs: [], session: null };
+  // Difficulty filter for unit and concept practice (0 = any). Unit tests and Quick 10 ignore it.
+  const byDiff = (pool) => (st.diff ? pool.filter((q) => q.difficulty === st.diff) : pool);
+  const diffCounts = (pool) => [1, 2, 3].map((d) => pool.filter((q) => q.difficulty === d).length);
   root.innerHTML = `<div class="page narrow-wide" id="apRoot"><p class="muted">Loading questions...</p></div>`;
   const host = () => $('#apRoot', root);
 
@@ -115,25 +126,59 @@ export function apCourseView(main, { course: cid }) {
         ['hard', 'flame', 'Hard 10', `${st.qs.filter((q) => q.difficulty === 3 && !apData()[q.id]).length} hard ones you haven't tried`],
         ['miss', 'target', 'Retry missed', all.did - all.right ? `${all.did - all.right} to get right this time` : 'Nothing missed yet'],
       ].filter(([k]) => !(k === 'hard' && course.id === HARDEST_ID)).map(([k, ic, t, d]) => `<button class="pq-card" data-quick="${k}" ${k === 'miss' && !(all.did - all.right) ? 'disabled' : ''}><span class="pq-ic">${icon(ic)}</span><b>${t}</b><span class="muted small">${esc(d)}</span></button>`).join('')}</div>
+      ${pastHTML()}
       <h2 class="pq-h">Practice by unit</h2>
       <div class="card row between wrap gap ap-opts">
         <div class="row gap wrap"><b>Questions</b><div class="seg sm">${[10, 20, 40].map((n) => `<button data-count="${n}" class="${st.count === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
         <div class="row gap wrap"><b>Which</b><div class="seg sm">${[['smart', 'New first'], ['new', 'Only new'], ['missed', 'Only missed']].map(([k, t]) => `<button data-mode="${k}" class="${st.mode === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        ${course.id === HARDEST_ID ? '' : `<div class="row gap wrap"><b>Difficulty</b><div class="seg sm">${[[0, 'Any'], [1, 'Easy'], [2, 'Medium'], [3, 'Hard']].map(([k, t]) => `<button data-diff="${k}" class="${st.diff === k ? 'on' : ''}" aria-pressed="${st.diff === k}">${t}${k ? ` <span class="muted">${diffCounts(st.qs)[k - 1]}</span>` : ''}</button>`).join('')}</div></div>`}
       </div>
       <div class="stack ap-units">${units.map((u, i) => {
-        const pool = st.qs.filter((q) => q.unit === u);
+        const unitPool = st.qs.filter((q) => q.unit === u);
+        const pool = byDiff(unitPool);
         const s = stats(pool);
+        const [e1, e2, e3] = diffCounts(unitPool);
         const concepts = [...new Set(pool.map((q) => q.concept).filter(Boolean))];
+        const browsing = st.browse === u;
         const open = st.open === u;
         return `<div class="card ap-unit${open ? ' open' : ''}">
-          <div class="row between gap wrap"><button class="link ap-unit-name" data-open="${i}"><b>${esc(u)}</b>${myUnit(cid) === u ? ' <span class="tag mu-tag">Your unit</span>' : ''}<span class="muted small"> ${s.did}/${s.n} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${unitBest(cid, u) ? ` · test best ${unitBest(cid, u).pct}%` : ''}</span></button>
-          <span class="row gap">${course.id === HARDEST_ID ? '' : `<button class="btn sm ghost" data-utest="${i}">Unit test</button>`}<button class="btn sm primary" data-start="${i}">Practice</button></span></div>
+          <div class="row between gap wrap"><button class="link ap-unit-name" data-open="${i}"><b>${esc(u)}</b>${myUnit(cid) === u ? ' <span class="tag mu-tag">Your unit</span>' : ''}<span class="muted small"> ${s.did}/${s.n}${st.diff ? ` ${DIFF_LABEL[st.diff].toLowerCase()}` : ''} done${s.did ? `, ${Math.round((100 * s.right) / s.did)}% right` : ''}${unitBest(cid, u) ? ` · test best ${unitBest(cid, u).pct}%` : ''}</span></button>
+          <span class="row gap">${course.id === HARDEST_ID ? '' : `<button class="btn sm ghost" data-utest="${i}">Unit test</button>`}<button class="btn sm ghost" data-browse="${i}" aria-expanded="${browsing}">${browsing ? 'Hide questions' : 'Browse'}</button><button class="btn sm primary" data-start="${i}" ${s.n ? '' : 'disabled'}>Practice</button></span></div>
+          ${course.id === HARDEST_ID ? '' : `<p class="muted small ap-diffs">${e1} easy · ${e2} medium · ${e3} hard</p>`}
           <div class="bar thin"><i class="good" style="width:${s.n ? (100 * s.did) / s.n : 0}%"></i></div>
           ${open && concepts.length ? `<div class="ap-concepts">${concepts.map((c) => { const cs = stats(pool.filter((q) => q.concept === c)); return `<button class="chip" data-concept="${i}|${esc(c)}">${esc(c)} <span class="muted">${cs.did}/${cs.n}</span></button>`; }).join('')}</div>`
             : concepts.length ? `<button class="link sm" data-open="${i}">${concepts.length} concepts ${icon('down')}</button>` : ''}
+          ${browsing ? browseHTML(pool, i) : ''}
         </div>`;
       }).join('')}</div>`;
     host()._units = units;
+  }
+
+  // Real AP free-response questions by exam year, linked to College Board (StudyFox doesn't copy them).
+  function pastHTML() {
+    const p = pastExams(cid);
+    if (!p || !p.years.length) return '';
+    const y = p.years.find((x) => x.year === st.year) || p.years[0];
+    return `<h2 class="pq-h">Real past exams</h2>
+      <div class="card ap-past">
+        <p class="muted small">Free-response questions from the real ${esc(p.exam)} exam, posted free by College Board. They cover the whole course, not one unit. Do them on paper, then check the scoring guidelines.</p>
+        <div class="row gap wrap"><b>Exam year</b><div class="seg sm">${p.years.map((x) => `<button data-year="${x.year}" class="${x.year === y.year ? 'on' : ''}" aria-pressed="${x.year === y.year}">${x.year}</button>`).join('')}</div></div>
+        <div class="row gap wrap">${y.links.map((l) => `<a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('clipboard')} ${y.year} ${esc(l.label === 'Questions' ? 'free-response questions' : l.label)}</a>`).join('')}</div>
+        <a class="small" href="${esc(p.page)}" target="_blank" rel="noopener">Scoring guidelines and sample answers on AP Central ${icon('right')}</a>
+      </div>`;
+  }
+
+  // Question list for one unit, filtered by difficulty: every question with its concept, level and your result.
+  function browseHTML(pool, i) {
+    if (!pool.length) return `<p class="muted small">No ${st.diff ? DIFF_LABEL[st.diff].toLowerCase() + ' ' : ''}questions in this unit yet.</p>`;
+    const done = apData();
+    const status = (q) => (!done[q.id] ? ['new', 'New'] : done[q.id].c ? ['right', 'Right'] : ['missed', 'Missed']);
+    const plain = (x) => x.replace(/\$([^$]+)\$/g, '$1').replace(/\s+/g, ' ').trim();
+    const cut = (x) => (x.length > 140 ? x.slice(0, 137).replace(/\s+\S*$/, '') + '...' : x);
+    return `<ol class="ap-browse">${pool.map((q) => { const [k, t] = status(q); return `<li><button class="ap-bq" data-one="${i}|${q.id}">
+        <span class="ap-bq-stem">${esc(cut(plain(q.stem)))}</span>
+        <span class="ap-bq-meta small">${q.concept ? `<span class="tag subtle">${esc(q.concept)}</span>` : ''}<span class="tag subtle d${q.difficulty}">${DIFF_LABEL[q.difficulty] || ''}</span><span class="ap-bq-st ${k}">${t}</span></span></button></li>`; }).join('')}</ol>
+      <div class="row end"><button class="btn sm primary" data-start="${i}">Practice these ${Math.min(st.count, pool.length)}</button></div>`;
   }
 
   // Lesson for a unit: questions are tagged with the lesson title.
@@ -316,7 +361,7 @@ export function apCourseView(main, { course: cid }) {
     if (e.target.closest('#apHint')) { st.session.hint = true; return drawQ(); }
     const pk = e.target.closest('[data-apeek]');
     if (pk) { const i = +pk.dataset.apeek; st.session.peek = st.session.peek === i ? null : i; return drawQ(); }
-    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack');
+    const t = e.target.closest('[data-quick],[data-count],[data-mode],[data-diff],[data-year],[data-browse],[data-one],[data-start],[data-open],[data-concept],[data-pick],#apNext,#apQuit,#apAgain,#apBack');
     if (!t) return;
     const units = host()?._units || [];
     if (t.dataset.quick) {
@@ -328,18 +373,34 @@ export function apCourseView(main, { course: cid }) {
     }
     if (t.dataset.count) { st.count = +t.dataset.count; return drawIndex(); }
     if (t.dataset.mode) { st.mode = t.dataset.mode; return drawIndex(); }
+    if (t.dataset.diff != null) { st.diff = +t.dataset.diff; return drawIndex(); }
+    if (t.dataset.year) { st.year = +t.dataset.year; return drawIndex(); }
+    if (t.dataset.browse) { const u = units[+t.dataset.browse]; st.browse = st.browse === u ? null : u; return drawIndex(); }
+    if (t.dataset.one) {
+      // One question from the list: practice it on its own, then the rest of the filtered unit.
+      const [ui, id] = t.dataset.one.split('|');
+      const u = units[+ui], q = st.qs.find((x) => String(x.id) === id);
+      if (!q) return;
+      st.lastPool = byDiff(st.qs.filter((x) => x.unit === u)); st.lastTitle = u;
+      const keep = st.mode; st.mode = 'smart';
+      start(st.lastPool, u); st.mode = keep;
+      if (!st.session) return;
+      const rest = st.session.qs.filter((x) => x.id !== q.id);
+      st.session.qs = [shuffled(q), ...rest].slice(0, Math.max(st.count, 1));
+      return drawQ();
+    }
     if (t.dataset.open) { const u = units[+t.dataset.open]; st.open = st.open === u ? null : u; return drawIndex(); }
     if (t.dataset.start) {
       const all = t.dataset.start === '*';
       const u = units[+t.dataset.start];
-      st.lastPool = all ? st.qs : st.qs.filter((q) => q.unit === u); st.lastTitle = all ? 'Mixed review' : u;
+      st.lastPool = byDiff(all ? st.qs : st.qs.filter((q) => q.unit === u)); st.lastTitle = (all ? 'Mixed review' : u) + (st.diff ? ` · ${DIFF_LABEL[st.diff]}` : '');
       return start(st.lastPool, st.lastTitle);
     }
     if (t.dataset.concept) {
       const [ui, c] = [t.dataset.concept.slice(0, t.dataset.concept.indexOf('|')), t.dataset.concept.slice(t.dataset.concept.indexOf('|') + 1)];
       const u = units[+ui];
-      st.lastPool = st.qs.filter((q) => q.unit === u && q.concept === c); st.lastTitle = c;
-      return start(st.lastPool, c);
+      st.lastPool = byDiff(st.qs.filter((q) => q.unit === u && q.concept === c)); st.lastTitle = c + (st.diff ? ` · ${DIFF_LABEL[st.diff]}` : '');
+      return start(st.lastPool, st.lastTitle);
     }
     if (t.dataset.pick) return pick(+t.dataset.pick);
     if (t.id === 'apNext') return next();

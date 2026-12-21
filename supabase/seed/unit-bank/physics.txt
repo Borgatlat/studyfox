@@ -1,0 +1,327 @@
+# physics | Motion and kinematics
+## Speed | 1
+? A runner covers 400 m in 80 s. What is her average speed?
+* 5 m/s ~ Right: $400 \div 80$.
+- 32,000 m/s ~ This multiplies instead of dividing.
+- 0.2 m/s ~ This divides time by distance.
+- 480 m/s ~ This adds the numbers.
+= Average speed $= \frac{\text{distance}}{\text{time}} = \frac{400}{80} = 5$ m/s.
+
+## Graphs | 2
+? On a velocity-time graph, a flat horizontal line above the axis means the object is:
+* Moving at a constant velocity ~ Right: velocity isn't changing.
+- At rest ~ At rest would be a flat line at zero velocity.
+- Speeding up ~ Speeding up would slope away from zero.
+- Slowing down ~ Slowing down would slope toward zero.
+= On a velocity-time graph, the slope is acceleration. A flat line has zero slope, so velocity stays the same.
+
+## Kinematic equations | 2
+? A car moving at 20 m/s brakes at $4$ m/s² until it stops. How long does it take?
+* 5 s ~ Right: $0 = 20 - 4t$.
+- 80 s ~ This multiplies the speed by the acceleration.
+- 0.2 s ~ This divides 4 by 20.
+- 16 s ~ This subtracts 4 from 20.
+= $v = v_0 + at$: $0 = 20 + (-4)t$, so $t = 5$ s.
+
+## Kinematic equations | 3
+? A car moving at 20 m/s brakes at $4$ m/s² until it stops. How far does it travel while braking?
+* 50 m ~ Right: $0 = 20^2 - 2(4)d$ gives $d = 50$.
+- 100 m ~ This multiplies speed by time (20 × 5) without averaging.
+- 25 m ~ This uses $\frac{20^2}{4 \cdot 4}$.
+- 80 m ~ This multiplies 20 by 4.
+= $v^2 = v_0^2 + 2ad$: $0 = 400 - 8d$, so $d = 50$ m. Check: the average speed is 10 m/s for 5 s.
+
+## Free fall | 3
+? A ball is thrown straight up at 14.7 m/s. How long until it reaches its highest point? ($g = 9.8$ m/s²)
+* 1.5 s ~ Right: it slows by 9.8 m/s each second until $v = 0$.
+- 3.0 s ~ That is the total time up and back down.
+- 0.67 s ~ This divides 9.8 by 14.7.
+- 144 s ~ This multiplies the two numbers.
+= At the top, $v = 0$: $0 = 14.7 - 9.8t$, so $t = 1.5$ s.
+
+# physics | Vectors and projectile motion
+## Vectors | 1
+? Which of these is a scalar?
+* Mass ~ Right: mass has size but no direction.
+- Velocity ~ Velocity has a direction.
+- Force ~ Force has a direction.
+- Displacement ~ Displacement has a direction.
+= A scalar has only magnitude. Mass, time, speed, and energy are scalars; velocity, force, and displacement are vectors.
+
+## Adding vectors | 2
+? A plane flies north at 200 km/h with a wind blowing east at 50 km/h. What is its speed over the ground?
+* About 206 km/h ~ Right: $\sqrt{200^2 + 50^2} \approx 206$.
+- 250 km/h ~ This adds the speeds as if they pointed the same way.
+- 150 km/h ~ This subtracts the speeds.
+- 200 km/h ~ The sideways wind adds to the total speed.
+= The velocities are at right angles, so use the Pythagorean theorem: $\sqrt{40{,}000 + 2{,}500} \approx 206$ km/h.
+
+## Projectiles | 2
+? A ball is thrown horizontally at 8 m/s and lands 2 s later. How far does it travel horizontally? (No air.)
+* 16 m ~ Right: horizontal velocity stays 8 m/s.
+- 4 m ~ This divides speed by time.
+- 19.6 m ~ That is the vertical drop.
+- 35.6 m ~ This adds the horizontal and vertical distances.
+= With no air, horizontal velocity is constant: $x = 8 \times 2 = 16$ m.
+
+## Components | 3
+? A ball is kicked at 20 m/s, $30^\circ$ above the ground. How long is it in the air? ($g = 9.8$ m/s², flat ground)
+* About 2.0 s ~ Right: vertical speed is $10$ m/s, so $t = \frac{2 \times 10}{9.8}$.
+- About 1.0 s ~ That is only the time to the top.
+- About 3.5 s ~ This uses the horizontal component, $20\cos 30^\circ$.
+- About 4.1 s ~ This uses the full 20 m/s as the vertical speed.
+= Vertical component: $20\sin 30^\circ = 10$ m/s. Time up is $\frac{10}{9.8} \approx 1.02$ s; total time is about 2.0 s.
+
+## Projectiles | 3
+? Two balls leave a table at the same moment. Ball A rolls off at 2 m/s; ball B at 6 m/s. Which lands first? (No air.)
+* They land at the same time ~ Right: horizontal speed doesn't change fall time.
+- Ball A ~ Both fall the same height with the same gravity.
+- Ball B ~ Faster sideways doesn't mean faster down.
+- It depends on their masses ~ Without air, mass doesn't change fall time.
+= Vertical motion is independent of horizontal motion. Both start with zero vertical velocity and fall the same height.
+
+# physics | Forces and Newton's laws
+## Newton's second law | 1
+? What net force gives a 1,000 kg car an acceleration of 3 m/s²?
+* 3,000 N ~ Right: $F = ma$.
+- 333 N ~ This divides mass by acceleration.
+- 1,003 N ~ This adds the numbers.
+- 0.003 N ~ This divides acceleration by mass.
+= $F = ma = 1000 \times 3 = 3000$ N.
+
+## Newton's third law | 2
+? A big truck and a small car collide. Which is true about the forces?
+* Each pushes on the other with the same size force ~ Right: Newton's third law.
+- The truck pushes harder ~ The forces are a pair and always equal.
+- The car pushes harder ~ The forces are equal; the car just accelerates more.
+- Only the truck exerts a force ~ Forces always come in pairs.
+= Action-reaction forces are equal and opposite. The car feels a bigger acceleration because it has less mass.
+
+## Friction | 2
+? A 20 kg crate slides across a floor with friction coefficient 0.25. What is the friction force? ($g = 9.8$ m/s²)
+* 49 N ~ Right: $f = \mu mg = 0.25 \times 196$.
+- 5 N ~ This uses mass instead of weight: $0.25 \times 20$.
+- 196 N ~ That is the weight, not friction.
+- 784 N ~ This divides by 0.25 instead of multiplying.
+= Normal force $= mg = 196$ N. Friction $= \mu N = 0.25 \times 196 = 49$ N.
+
+## Net force | 3
+? A 5 kg box is pulled with 40 N to the right. Friction is 15 N. What is its acceleration?
+* 5 m/s² ~ Right: net force 25 N divided by 5 kg.
+- 8 m/s² ~ This ignores friction.
+- 11 m/s² ~ This adds friction instead of subtracting.
+- 125 m/s² ~ This multiplies instead of dividing.
+= Net force $= 40 - 15 = 25$ N. $a = \frac{F}{m} = \frac{25}{5} = 5$ m/s².
+
+## Inclined planes | 3
+? A block sits on a frictionless ramp at angle $\theta$. What is its acceleration down the ramp?
+* $g\sin\theta$ ~ Right: only the component of gravity along the ramp speeds it up.
+- $g\cos\theta$ ~ That is the component into the ramp, which the normal force balances.
+- $g$ ~ That is free fall, not motion along a ramp.
+- $g\tan\theta$ ~ Tangent doesn't give the force component along the ramp.
+= Gravity's component along the ramp is $mg\sin\theta$, so $a = g\sin\theta$.
+
+# physics | Circular motion and gravity
+## Centripetal acceleration | 1
+? For an object moving in a circle at constant speed, which way does its acceleration point?
+* Toward the center ~ Right: centripetal means center-seeking.
+- Away from the center ~ There is no outward force; that feeling is inertia.
+- Forward along the path ~ Its speed isn't changing.
+- There is no acceleration ~ Its direction keeps changing, so it accelerates.
+= Changing direction is acceleration. In uniform circular motion, it points toward the center.
+
+## Centripetal force | 2
+? A car speeds up from 10 m/s to 20 m/s around the same curve. The centripetal force needed:
+* Becomes 4 times as large ~ Right: $F = \frac{mv^2}{r}$, and $2^2 = 4$.
+- Doubles ~ Force depends on $v^2$, not $v$.
+- Stays the same ~ Faster around the same curve needs more force.
+- Halves ~ Higher speed needs more force, not less.
+= Centripetal force is $\frac{mv^2}{r}$. Doubling $v$ multiplies $v^2$ by 4.
+
+## Gravity | 2
+? If the distance between two objects is cut to one-third, gravity between them becomes:
+* 9 times stronger ~ Right: inverse square, $3^2 = 9$.
+- 3 times stronger ~ Gravity depends on distance squared.
+- One-ninth as strong ~ Closer means stronger, not weaker.
+- The same ~ Gravity changes with distance.
+= $F \propto \frac{1}{r^2}$. Dividing $r$ by 3 multiplies $F$ by 9.
+
+## Period and frequency | 3
+? A merry-go-round turns 12 times in 60 s. Its radius is 2 m. What is the speed of a rider on the edge?
+* About 2.5 m/s ~ Right: period 5 s, so $v = \frac{2\pi(2)}{5}$.
+- About 0.4 m/s ~ This divides the radius by the period.
+- About 12.6 m/s ~ This forgets to divide the circumference by the period.
+- 24 m/s ~ This multiplies the turns by the radius.
+= Period $T = \frac{60}{12} = 5$ s. $v = \frac{2\pi r}{T} = \frac{4\pi}{5} \approx 2.5$ m/s.
+
+## Gravity on other planets | 3
+? A planet has twice Earth's mass and twice Earth's radius. How does gravity at its surface compare to Earth's?
+* Half as strong ~ Right: $g \propto \frac{M}{r^2} = \frac{2}{4}$.
+- Twice as strong ~ This ignores the larger radius.
+- The same ~ Mass doubles but the radius squared quadruples.
+- Four times as strong ~ This multiplies instead of dividing.
+= Surface gravity is $g = \frac{GM}{r^2}$. With $2M$ and $2r$: $\frac{2}{2^2} = \frac12$ of Earth's.
+
+# physics | Work and energy
+## Work | 1
+? You lift a 10 N book 2 m straight up. How much work do you do?
+* 20 J ~ Right: $W = Fd$.
+- 5 J ~ This divides force by distance.
+- 12 J ~ This adds the numbers.
+- 0 J ~ The book moves in the direction of your force, so you do work.
+= Work $= Fd = 10 \times 2 = 20$ J.
+
+## Power | 2
+? A 60 kg student climbs 5 m of stairs in 6 s. About what power does she produce? ($g = 9.8$ m/s²)
+* About 490 W ~ Right: $\frac{mgh}{t} = \frac{2940}{6}$.
+- About 2940 W ~ That is the work, not the power.
+- 50 W ~ This divides $60 \times 5$ by 6 and leaves out $g$.
+- About 17,640 W ~ This multiplies by the time instead of dividing.
+= Work $= mgh = 60 \times 9.8 \times 5 = 2940$ J. Power $= \frac{2940}{6} = 490$ W.
+
+## Conservation | 2
+? A roller coaster car starts at rest 20 m high. Ignoring friction, what is its speed at the bottom? ($g = 9.8$ m/s²)
+* 19.8 m/s ~ Right: $v = \sqrt{2gh} = \sqrt{392}$.
+- 392 m/s ~ That is $v^2$.
+- 196 m/s ~ This leaves out the square root and the 2.
+- 14 m/s ~ This uses $\sqrt{gh}$.
+= $mgh = \frac12 mv^2$, so $v = \sqrt{2gh} = \sqrt{2 \times 9.8 \times 20} = \sqrt{392} \approx 19.8$ m/s.
+
+## Springs | 3
+? A spring with $k = 200$ N/m is stretched 0.1 m. How much energy does it store?
+* 1 J ~ Right: $\frac12 kx^2 = \frac12 (200)(0.01)$.
+- 20 J ~ That is the force, $kx$, in newtons.
+- 2 J ~ This forgets the $\frac12$.
+- 10 J ~ This uses $\frac12 kx$.
+= Spring energy is $\frac12 kx^2 = \frac12 \times 200 \times 0.1^2 = 1$ J.
+
+## Work-energy theorem | 3
+? A 2 kg cart speeds up from 3 m/s to 5 m/s. How much net work was done on it?
+* 16 J ~ Right: $\frac12(2)(25) - \frac12(2)(9) = 25 - 9$.
+- 4 J ~ This uses $\frac12 m (\Delta v)^2 = \frac12(2)(2^2)$.
+- 25 J ~ That is the final kinetic energy only.
+- 34 J ~ This adds the two kinetic energies instead of subtracting.
+= Net work equals the change in kinetic energy: $25 - 9 = 16$ J.
+
+# physics | Momentum and collisions
+## Momentum | 1
+? A 0.15 kg baseball moves at 40 m/s. What is its momentum?
+* 6 kg·m/s ~ Right: $p = mv$.
+- 266.7 kg·m/s ~ This divides velocity by mass.
+- 120 J ~ That is kinetic energy, $\frac12 mv^2$, with the wrong unit.
+- 40.15 kg·m/s ~ This adds mass and velocity.
+= $p = mv = 0.15 \times 40 = 6$ kg·m/s.
+
+## Impulse | 2
+? A 0.4 kg soccer ball goes from rest to 25 m/s when kicked. The kick lasts 0.01 s. What is the average force?
+* 1,000 N ~ Right: impulse $= 10$ kg·m/s, and $F = \frac{10}{0.01}$.
+- 10 N ~ That is the impulse in N·s, not the force.
+- 0.1 N ~ This multiplies the impulse by the time.
+- 2,500 N ~ This leaves out the mass.
+= Impulse $= \Delta p = 0.4 \times 25 = 10$ N·s. $F = \frac{\Delta p}{\Delta t} = \frac{10}{0.01} = 1000$ N.
+
+## Inelastic collisions | 2
+? A 1,000 kg car at 20 m/s rear-ends a 3,000 kg truck at rest. They lock together. What is their speed right after?
+* 5 m/s ~ Right: $\frac{1000 \times 20}{4000}$.
+- 20 m/s ~ The truck's mass slows the pair down.
+- 6.7 m/s ~ This divides by 3,000 instead of the total 4,000.
+- 10 m/s ~ This averages the two speeds.
+= Momentum before $= 1000 \times 20 = 20{,}000$ kg·m/s. After, $4000v = 20{,}000$, so $v = 5$ m/s.
+
+## Elastic vs inelastic | 3
+? In the car and truck collision above, where they stick together, what happens to kinetic energy?
+* Some becomes heat, sound, and bent metal ~ Right: momentum is conserved, but kinetic energy isn't.
+- It is all conserved ~ That is only true in elastic collisions.
+- It all disappears ~ The pair still moves at 5 m/s, so some kinetic energy remains.
+- It increases ~ A collision can't create kinetic energy from nothing.
+= Before: $\frac12(1000)(20^2) = 200{,}000$ J. After: $\frac12(4000)(5^2) = 50{,}000$ J. The other 150,000 J went into other forms.
+
+## Explosions | 3
+? A 4 kg rifle fires a 0.01 kg bullet at 400 m/s. What is the rifle's recoil speed?
+* 1 m/s ~ Right: total momentum stays 0, so $4v = 0.01 \times 400$.
+- 400 m/s ~ The rifle is much heavier, so it moves much slower.
+- 0.1 m/s ~ This uses 0.001 kg for the bullet.
+- 16 m/s ~ This multiplies by the rifle's mass instead of dividing.
+= Before firing, total momentum is 0. After: $0.01(400) = 4v$, so $v = 1$ m/s backward.
+
+# physics | Heat and thermodynamics
+## Heat transfer | 1
+? A metal pan handle gets hot on the stove. This is heat transfer by:
+* Conduction ~ Right: heat moves through the solid by direct contact.
+- Convection ~ Convection needs a moving fluid.
+- Radiation ~ Radiation is electromagnetic waves through space.
+- Insulation ~ Insulation slows heat transfer.
+= In conduction, faster particles bump into neighbors and pass energy along through the material.
+
+## Specific heat | 2
+? Sand and water get the same sunlight. Why does the sand get hotter?
+* Sand has a lower specific heat ~ Right: it takes less energy to warm each gram.
+- Sand has a higher specific heat ~ A higher specific heat would warm more slowly.
+- Water reflects all the sunlight ~ Water absorbs most of it.
+- Sand is a better insulator ~ Insulation doesn't explain the faster warming.
+= Water's specific heat is about 4.18 J/g·°C, much higher than sand's, so the same energy raises the sand's temperature more.
+
+## Phase changes | 2
+? How much heat melts 2 kg of ice at $0^\circ\text{C}$? (Latent heat of fusion = 334,000 J/kg)
+* 668,000 J ~ Right: $Q = mL$.
+- 167,000 J ~ This divides by 2.
+- 334,000 J ~ That melts only 1 kg.
+- 0 J ~ Melting takes energy even though the temperature stays at $0^\circ\text{C}$.
+= $Q = mL_f = 2 \times 334{,}000 = 668{,}000$ J.
+
+## First law | 3
+? A gas is compressed with 300 J of work and loses 100 J of heat. What is the change in its internal energy?
+* +200 J ~ Right: $\Delta U = Q + W_{\text{on}} = -100 + 300$.
+- +400 J ~ The gas loses heat, so the 100 J is subtracted.
+- −200 J ~ Work done on the gas adds energy.
+- −400 J ~ Both signs are flipped.
+= Work done on the gas adds 300 J; heat lost removes 100 J. $\Delta U = 300 - 100 = +200$ J.
+
+## Thermal expansion | 3
+? Why do bridges have small gaps called expansion joints?
+* Materials expand when heated, so the bridge needs room in summer ~ Right: thermal expansion.
+- To let rain drain off ~ Drains handle water.
+- To make the bridge lighter ~ The gaps remove almost no mass.
+- Because metal shrinks in summer ~ Metal expands when it gets hotter.
+= Particles move more and spread out as temperature rises. Without gaps, expanding sections would push on each other and buckle.
+
+# physics | Circuits and waves
+## Ohm's law | 1
+? A resistor has 6 V across it and 2 A through it. What is its resistance?
+* 3 Ω ~ Right: $R = \frac{V}{I}$.
+- 12 Ω ~ This multiplies instead of dividing.
+- 0.33 Ω ~ This divides current by voltage.
+- 8 Ω ~ This adds the numbers.
+= $R = \frac{V}{I} = \frac{6}{2} = 3$ Ω.
+
+## Series circuits | 2
+? A 12 V battery is connected to 2 Ω and 4 Ω resistors in series. What current flows?
+* 2 A ~ Right: total resistance 6 Ω, and $12 \div 6 = 2$.
+- 9 A ~ This adds the currents through each resistor as if each had the full 12 V.
+- 6 A ~ This uses only the 2 Ω resistor.
+- 72 A ~ This multiplies voltage by total resistance.
+= In series, resistances add: $2 + 4 = 6$ Ω. $I = \frac{V}{R} = \frac{12}{6} = 2$ A.
+
+## Parallel circuits | 2
+? A 3 Ω and a 6 Ω resistor are in parallel. What is the total resistance?
+* 2 Ω ~ Right: $\frac{1}{R} = \frac13 + \frac16 = \frac12$.
+- 9 Ω ~ That is the series total.
+- 4.5 Ω ~ This averages them.
+- $\frac12$ Ω ~ That is $\frac{1}{R}$, not $R$.
+= $\frac{1}{R} = \frac13 + \frac16 = \frac{3}{6} = \frac12$, so $R = 2$ Ω. Parallel totals are always smaller than the smallest resistor.
+
+## Wave speed | 3
+? Sound travels about 340 m/s in air. What is the wavelength of a 680 Hz note?
+* 0.5 m ~ Right: $\lambda = \frac{v}{f} = \frac{340}{680}$.
+- 2 m ~ This divides frequency by speed.
+- 231,200 m ~ This multiplies speed by frequency.
+- 340 m ~ The wavelength depends on frequency too.
+= $v = f\lambda$, so $\lambda = \frac{340}{680} = 0.5$ m.
+
+## Electric power | 3
+? A 1,200 W hair dryer runs on 120 V for 0.5 hours. How much energy does it use?
+* 0.6 kWh ~ Right: $1.2 \text{ kW} \times 0.5 \text{ h}$.
+- 600 kWh ~ This uses watts as kilowatts.
+- 10 A ~ That is the current, not energy.
+- 2.4 kWh ~ This divides by 0.5 instead of multiplying.
+= Energy $= P \times t = 1.2 \text{ kW} \times 0.5 \text{ h} = 0.6$ kWh. (The current is $\frac{1200}{120} = 10$ A.)

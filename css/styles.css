@@ -860,6 +860,16 @@ h3 { font-weight: 650; }
 .ap-concepts { display: flex; flex-wrap: wrap; gap: .4rem; }
 .ap-concepts .chip { font: inherit; font-size: .85rem; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: .3rem .75rem; }
 .ap-concepts .chip:hover { border-color: var(--brand); }
+.ap-diffs { margin: -.2rem 0 0; }
+.ap-past { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1rem; }
+.ap-past p { margin: 0; }
+.ap-browse { list-style: none; margin: .2rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; max-height: 28rem; overflow-y: auto; }
+.ap-bq { width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: .6rem .8rem; cursor: pointer; display: flex; flex-direction: column; gap: .35rem; }
+.ap-bq:hover, .ap-bq:focus-visible { border-color: var(--brand); }
+.ap-bq-meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ap-bq-meta .d1 { color: var(--good); } .ap-bq-meta .d2 { color: var(--mid); } .ap-bq-meta .d3 { color: var(--bad); }
+.ap-bq-st { margin-left: auto; font-weight: 600; color: var(--muted); }
+.ap-bq-st.right { color: var(--good); } .ap-bq-st.missed { color: var(--bad); }
 .ap-prog { display: flex; align-items: center; gap: .8rem; margin: .8rem 0; } .ap-prog .bar { flex: 1; }
 .ap-q .stem { margin: .8rem 0; font-size: 1.05rem; }
 .ap-q .banner { margin-top: .8rem; }
