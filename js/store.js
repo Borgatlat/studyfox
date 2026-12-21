@@ -1,7 +1,10 @@
 // Local persistence + accounts. Everything lives in this browser's localStorage.
 // Swap this module for a real backend (e.g. Supabase) to sync across devices.
 import { uid, hashStr, passwordProblem } from './util.js';
-import { bankNo } from './gen/bank.js';
+// The numbered SAT/ACT bank (js/gen/bank.js) builds thousands of questions, so the store doesn't import it. It registers
+// its lookup here when it loads; until then recordAnswer loads it on demand.
+let bankLookup = null;
+export const setBankLookup = (f) => { bankLookup = f; };
 
 const K_USERS = 'fm_users', K_SESSION = 'fm_session', K_CLOUD = 'fm_cloud_users';
 const read = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
@@ -188,7 +191,9 @@ export const store = {
     }
     d.activity[today()] = (d.activity[today()] || 0) + 1;
     // Numbered bank questions remember their latest result so the bank can show what's done
-    if (bankNo(q.id)) d.bank[q.id] = { c: correct ? 1 : 0, ts: Date.now() };
+    const mark = (no) => { if (no) d.bank[q.id] = { c: correct ? 1 : 0, ts: Date.now() }; };
+    if (bankLookup) mark(bankLookup(q.id));
+    else if (['SAT', 'ACT'].includes(String(q.id).split('|')[1])) import('./gen/bank.js').then((m) => { mark(m.bankNo(q.id)); this.save(); }).catch(() => {});
     if (correct) delete d.mistakes[q.id];
     else { d.mistakes[q.id] = { ts: Date.now(), test: q.test, section: q.section, domain: q.domain, skill: q.skill, difficulty: q.difficulty }; this.missed(q.id); }
   },

@@ -3,15 +3,15 @@
 import { esc } from './util.js';
 import { icon, courseIcon } from './icons.js';
 import { store } from './store.js';
-import { COURSES } from './content/courses.js';
+import { courses, contentReady } from './content/live.js';
 import { modal } from './tools.js';
 import { HS_BANK } from './content/hs-bank-ids.js';
 
 export const studyOptions = () => [
   { id: 'SAT', label: 'SAT', icon: 'sat', kind: 'test' },
   { id: 'ACT', label: 'ACT', icon: 'act', kind: 'test' },
-  ...COURSES.filter((c) => c.ap).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'ap' })),
-  ...COURSES.filter((c) => HS_BANK.includes(c.id)).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'class' })),
+  ...courses().filter((c) => c.ap).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'ap' })),
+  ...courses().filter((c) => HS_BANK.includes(c.id)).map((c) => ({ id: c.id, label: c.title, icon: courseIcon(c), kind: 'class' })),
 ];
 const byId = (id) => studyOptions().find((o) => o.id === id);
 
@@ -49,6 +49,8 @@ export function studyPicker(el, ids, onChange) {
     if (rm) { sel = sel.filter((x) => x !== rm.dataset.rm); change(); }
   });
   input.addEventListener('input', () => { q = input.value; draw(); });
+  // Classes come from the course content, which may still be loading (js/content/live.js).
+  contentReady().then(() => { if (el.isConnected) draw(); }).catch(() => {});
   input.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     e.preventDefault();

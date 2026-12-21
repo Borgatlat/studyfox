@@ -4,13 +4,27 @@
 // The files in js/content/ are the built-in copy: used on a first visit with no connection, and the
 // source that seeded the database. Content is cached in localStorage and only re-downloaded when the
 // server's content_version() changes.
-import { COURSES } from './courses.js';
-import { BUILTIN_DECKS } from './decks.js';
+//
+// The built-in courses and decks are most of the site's JavaScript, so they load on demand (loadBuiltIns) instead
+// of with the home page. Pages that show content wait for contentReady(), which also applies the saved copy.
 import { applySettings } from './settings.js';
 import { applyPeople } from './people.js';
 
 const CACHE = 'sf_content_v1';
-const BUILT_IN = { courses: COURSES.slice(), decks: BUILTIN_DECKS.slice() };
+let COURSES = null, BUILTIN_DECKS = null, BUILT_IN = null, builtins = null, primed = null;
+
+/** The course list (empty until loadBuiltIns finishes). Live content updates this same array in place. */
+export const courses = () => COURSES || [];
+
+/** Load the built-in courses and decks (once). Resolves when COURSES and BUILTIN_DECKS can be read. */
+export function loadBuiltIns() {
+  return builtins ||= Promise.all([import('./courses.js'), import('./decks.js')]).then(([c, d]) => {
+    if (!BUILT_IN) {
+      COURSES = c.COURSES; BUILTIN_DECKS = d.BUILTIN_DECKS;
+      BUILT_IN = { courses: COURSES.slice(), decks: BUILTIN_DECKS.slice() };
+    }
+  });
+}
 
 // Custom (hand-written) questions and hidden generated questions, read by js/gen.
 export const live = { version: '', questions: [], hidden: new Set(), loaded: false };
@@ -26,7 +40,7 @@ const lessonFrom = (r) => ({
 
 /** Replace the in-memory content with a downloaded copy. Arrays are updated in place so every importer sees it. */
 export function applyContent(c) {
-  if (!c || !Array.isArray(c.courses) || !c.courses.length) return false;
+  if (!COURSES || !c || !Array.isArray(c.courses) || !c.courses.length) return false;
   const byCourse = {};
   for (const l of c.lessons || []) if (!l.hidden) (byCourse[l.course_id] ||= []).push(l);
   const courses = c.courses.filter((x) => !x.hidden).sort((a, b) => a.sort - b.sort).map((x) => ({
@@ -52,11 +66,23 @@ export function applyContent(c) {
 
 /** Go back to the built-in content (used if the server copy is unusable). */
 export function useBuiltIn() {
+  if (!BUILT_IN) return;
   COURSES.splice(0, COURSES.length, ...BUILT_IN.courses);
   BUILTIN_DECKS.splice(0, BUILTIN_DECKS.length, ...BUILT_IN.decks);
 }
 
 function readCache() { try { return JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch { return null; } }
+
+// Built-ins loaded and the saved copy (if any) applied. Resolves with the saved copy.
+function prime() {
+  return primed ||= loadBuiltIns().then(() => {
+    const cached = readCache();
+    if (cached && !live.loaded) applyContent(cached);
+    return cached;
+  });
+}
+/** Resolves once course and deck content can be used: built-ins loaded and the saved copy applied. */
+export const contentReady = () => prime().then(() => undefined);
 function writeCache(c) { try { localStorage.setItem(CACHE, JSON.stringify(c)); } catch {} }
 
 async function all(sb, table, order) {
@@ -76,8 +102,7 @@ async function all(sb, table, order) {
  * `client` is a Supabase client (or a promise of one). Resolves true if content changed.
  */
 export async function initContent(client) {
-  const cached = readCache();
-  if (cached && !live.loaded) applyContent(cached);
+  const cached = await prime();
   const sb = await client;
   if (!sb) return false;
   try {

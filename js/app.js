@@ -11,7 +11,7 @@ import { welcomeView, ageBlockedView, ageBlockedUntil, needsOnboarding } from '.
 import { CREATOR, KOFI, SUPPORT_EMAIL, IOS_APP_URL } from './config.js';
 import { newsView, adminView, contactView, maintenanceHTML, fetchStatus } from './views/news.js';
 import { isAdmin, db, cloudEnabled } from './cloud.js';
-import { initContent, onContent } from './content/live.js';
+import { initContent, onContent, contentReady } from './content/live.js';
 import { creditLine } from './content/people.js';
 import { socials } from './content/socials.js';
 import { checkAnnouncements } from './announce.js';
@@ -23,11 +23,12 @@ import { applyAppearance } from './appearance.js';
 import { openShare } from './share.js';
 
 // Pages other than the home page load on first visit, so the home page downloads and runs less code.
+// They also wait for course content (js/content/live.js), which the home page doesn't need up front.
 function lazy(load, name) {
   return (main, params) => {
     let done = null, gone = false;
     main.innerHTML = '<div class="page"><p class="muted">Loading…</p></div>';
-    load().then((m) => {
+    Promise.all([load(), contentReady()]).then(([m]) => {
       if (gone) return;
       done = m[name](main, params) || null;
       if (main.id === 'dashBody') main.querySelector('.page')?.classList.add('in-dash');
@@ -276,11 +277,12 @@ function boot() {
   addEventListener('hashchange', router);
   // Courses, lessons, decks, and custom questions come from Supabase (editable in the admin console).
   // The saved copy shows immediately; if the server has newer content, redraw pages that show it.
-  initContent(db()).then((changed) => {
+  // Started after the first paint: it loads the built-in courses, which the home page doesn't need to draw.
+  (window.requestIdleCallback || setTimeout)(() => initContent(db()).then((changed) => {
     const p = (location.hash.slice(1) || '/').split('?')[0];
     // The signed-out home page only lists courses, which match the built-in copy; skip redrawing it.
     if (changed && /^\/($|learn|flashcards$|practice|dashboard)/.test(p) && !(p === '/' && !store.user())) router();
-  });
+  }), { timeout: 2000 });
   router();
   const refresh =() => Promise.all([fetchStatus().catch(() => null), isAdmin()]).then(([st, a]) => {
     const changed = !!st?.maintenance !== !!status?.maintenance || a !== admin;

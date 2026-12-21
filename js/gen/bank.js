@@ -4,6 +4,7 @@
 import { hashStr } from '../util.js';
 import { taxonomy, makeQuestion } from './index.js';
 import { live, onContent } from '../content/live.js';
+import { setBankLookup } from '../store.js';
 
 const PER_DIFF = 25; // target questions per skill generator per difficulty
 const TRIES = 150;   // seeds to try per slot; hand-written banks run out sooner and simply stop
@@ -60,3 +61,6 @@ export function bankNo(id) {
   bank(test);
   return cache[test + ':ids'].get(id) ?? null;
 }
+
+// Let the store look up bank numbers without importing this module (js/store.js).
+setBankLookup(bankNo);

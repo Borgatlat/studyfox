@@ -4,7 +4,7 @@
 // Same calls are used by the iOS app (through mobile/src/lib/shared.ts).
 import { store } from './store.js';
 import { qotdBoardName } from './qotd.js';
-import { COURSES } from './content/courses.js';
+import { courses } from './content/live.js';
 
 // client: the Supabase client (or a promise of one): db() on the website, contentClient() in the app.
 const rpc = async (client, fn, args) => {
@@ -19,7 +19,7 @@ const me = (name) => qotdBoardName(name || store.user()?.name);
 
 export const cleanCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 // Topics a class can focus on: the SAT, the ACT, and every AP course (same list as "What are you studying for?").
-export const classTopics = () => [['SAT', 'SAT'], ['ACT', 'ACT'], ...COURSES.filter((c) => c.ap).map((c) => [c.id, c.title])];
+export const classTopics = () => [['SAT', 'SAT'], ['ACT', 'ACT'], ...courses().filter((c) => c.ap).map((c) => [c.id, c.title])];
 export const topicLabel = (id) => (id ? classTopics().find(([k]) => k === id)?.[1] || id : 'All subjects');
 export const kindLabel = (k) => (k === 'group' ? 'Study group' : 'Class');
 
