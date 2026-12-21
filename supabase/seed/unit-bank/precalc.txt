@@ -1,0 +1,327 @@
+# precalc | Quadratics and complex numbers
+## Powers of i | 1
+? What is $i^3$?
+* $-i$ ~ Right: $i^3 = i^2 \cdot i = -i$.
+- $i$ ~ That is $i^1$ (or $i^5$).
+- $-1$ ~ That is $i^2$.
+- $1$ ~ That is $i^4$.
+= $i^3 = i^2 \cdot i = (-1)i = -i$.
+
+## Complex arithmetic | 2
+? Simplify $(3 - 2i)^2$.
+* $5 - 12i$ ~ Right: $9 - 12i + 4i^2 = 9 - 12i - 4$.
+- $9 - 4i^2$ ~ This squares each part separately; the middle term is missing.
+- $13 - 12i$ ~ This treats $i^2$ as $+1$.
+- $9 + 4$ ~ This squares each part and drops the middle term.
+= $(3 - 2i)^2 = 9 - 12i + 4i^2 = 9 - 12i - 4 = 5 - 12i$.
+
+## Quadratic formula | 2
+? Solve $x^2 - 2x + 5 = 0$.
+* $x = 1 \pm 2i$ ~ Right: $\frac{2 \pm \sqrt{4 - 20}}{2} = \frac{2 \pm 4i}{2}$.
+- $x = -1 \pm 2i$ ~ This uses $+b$ instead of $-b$ on top.
+- $x = 1 \pm 4i$ ~ This forgets to divide the $4i$ by 2.
+- No solutions ~ There are no real solutions, but there are two complex ones.
+= Discriminant: $4 - 20 = -16$, and $\sqrt{-16} = 4i$. So $x = \frac{2 \pm 4i}{2} = 1 \pm 2i$.
+
+## Vertex | 3
+? A parabola has vertex $(2, -3)$ and passes through $(4, 5)$. What is $a$ in $y = a(x - 2)^2 - 3$?
+* $2$ ~ Right: $5 = a(2)^2 - 3$ gives $4a = 8$.
+- $4$ ~ This forgets to square the 2.
+- $\frac12$ ~ This subtracts 3 instead of adding it: $4a = 2$.
+- $-2$ ~ This gets the sign wrong: $4a = -8$.
+= Plug in $(4, 5)$: $5 = a(4 - 2)^2 - 3$, so $8 = 4a$ and $a = 2$.
+
+## Complex conjugates | 3
+? Simplify $\frac{3 + i}{1 - i}$.
+* $1 + 2i$ ~ Right: multiply by $\frac{1 + i}{1 + i}$ to get $\frac{2 + 4i}{2}$.
+- $3 - i$ ~ This divides each part separately.
+- $2 + 4i$ ~ This forgets to divide by $1^2 + 1^2 = 2$.
+- $\frac32 + 2i$ ~ This forgets that $i^2 = -1$ in the top.
+= Multiply top and bottom by $1 + i$: top $= 3 + 3i + i + i^2 = 2 + 4i$, bottom $= 1 - i^2 = 2$. So the answer is $1 + 2i$.
+
+# precalc | Radicals and rational exponents
+## Simplifying radicals | 1
+? Simplify $\sqrt{72}$.
+* $6\sqrt2$ ~ Right: $72 = 36 \cdot 2$.
+- $2\sqrt{18}$ ~ True but not fully simplified: $\sqrt{18} = 3\sqrt2$.
+- $8\sqrt{9}$ ~ This misreads $72$ as $8 \cdot 9$ under one root.
+- $36\sqrt2$ ~ This forgets to take the square root of 36.
+= Pull out the largest perfect square: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt2$.
+
+## Rational exponents | 2
+? Simplify $(x^{3/4})^{8}$.
+* $x^6$ ~ Right: $\frac34 \cdot 8 = 6$.
+- $x^{35/4}$ ~ This adds 8 to $\frac34$.
+- $x^{3/32}$ ~ This divides by 8.
+- $x^{24}$ ~ This multiplies by 8 and forgets the denominator.
+= A power of a power multiplies the exponents: $\frac34 \cdot 8 = 6$.
+
+## Combining radicals | 2
+? Simplify $\sqrt{3}(\sqrt{12} - \sqrt{3})$.
+* $3$ ~ Right: $\sqrt{36} - \sqrt9 = 6 - 3$.
+- $\sqrt{27}$ ~ This subtracts under the root first: $\sqrt{3}\sqrt{9}$.
+- $9$ ~ This adds instead of subtracting.
+- $6$ ~ This only multiplies the first term.
+= Distribute: $\sqrt{36} - \sqrt{9} = 6 - 3 = 3$.
+
+## Radical equations | 3
+? Solve $\sqrt{x + 7} = x + 1$.
+* $x = 2$ ~ Right: $x = -3$ also comes out of the algebra but doesn't check.
+- $x = 2$ or $x = -3$ ~ $x = -3$ gives $\sqrt4 = -2$, which is false.
+- $x = -3$ ~ This keeps the extraneous root and drops the real one.
+- $x = 3$ ~ This squares $x + 1$ as $x^2 + 1$; $x = 3$ gives $\sqrt{10} \ne 4$.
+= Square: $x + 7 = x^2 + 2x + 1$, so $x^2 + x - 6 = 0$ and $x = 2$ or $-3$. Check: $x = -3$ gives $2 = -2$, so only $x = 2$ works.
+
+## Negative exponents | 3
+? What is $\left(\frac{4}{9}\right)^{-3/2}$?
+* $\frac{27}{8}$ ~ Right: flip to $\left(\frac94\right)^{3/2} = \left(\frac32\right)^3$.
+- $\frac{8}{27}$ ~ This forgets that the negative exponent flips the fraction.
+- $-\frac{8}{27}$ ~ A negative exponent doesn't make the answer negative.
+- $\frac{9}{4}$ ~ This only flips and stops.
+= Negative exponent flips: $\left(\frac94\right)^{3/2}$. Square root: $\frac32$. Cube: $\frac{27}{8}$.
+
+# precalc | Functions and transformations
+## Shifts | 1
+? How does $g(x) = f(x) + 4$ compare to $f(x)$?
+* Shifted up 4 ~ Right: adding outside the function moves the graph up.
+- Shifted down 4 ~ $+4$ outside moves up, not down.
+- Shifted left 4 ~ That would be $f(x + 4)$.
+- Shifted right 4 ~ That would be $f(x - 4)$.
+= Adding a number to the output moves every point up by that amount.
+
+## Inverses | 2
+? What is the inverse of $f(x) = \frac{x - 1}{2}$?
+* $f^{-1}(x) = 2x + 1$ ~ Right: swap and solve: $x = \frac{y - 1}{2}$.
+- $f^{-1}(x) = 2x - 1$ ~ This undoes the steps but with the wrong sign.
+- $f^{-1}(x) = \frac{2}{x - 1}$ ~ An inverse undoes the function; it isn't the reciprocal.
+- $f^{-1}(x) = \frac{x + 1}{2}$ ~ This undoes the subtraction but not the division.
+= Swap $x$ and $y$: $x = \frac{y - 1}{2}$. Multiply by 2: $2x = y - 1$. Add 1: $y = 2x + 1$.
+
+## Composition | 2
+? If $f(x) = x^2 + 1$ and $g(x) = 2x$, what is $g(f(x))$?
+* $2x^2 + 2$ ~ Right: $g(x^2 + 1) = 2(x^2 + 1)$.
+- $4x^2 + 1$ ~ That is $f(g(x))$.
+- $2x^3 + 2x$ ~ That is $f(x) \cdot g(x)$.
+- $2x^2 + 1$ ~ This only doubles the $x^2$.
+= Put $f(x)$ into $g$: $g(f(x)) = 2(x^2 + 1) = 2x^2 + 2$.
+
+## Even and odd | 3
+? Which function is odd?
+* $f(x) = x^3 - x$ ~ Right: $f(-x) = -x^3 + x = -f(x)$.
+- $f(x) = x^2 + 1$ ~ This one is even.
+- $f(x) = x^3 + 1$ ~ The $+1$ breaks the symmetry; it is neither.
+- $f(x) = |x|$ ~ This one is even.
+= A function is odd when $f(-x) = -f(x)$. For $x^3 - x$: $f(-x) = -x^3 + x = -(x^3 - x)$.
+
+## Transformations | 3
+? The graph of $y = \sqrt{x}$ is reflected over the x-axis, then shifted right 2 and up 3. What is the new equation?
+* $y = -\sqrt{x - 2} + 3$ ~ Right: reflect with a minus outside, shift with $x - 2$ and $+3$.
+- $y = \sqrt{-x - 2} + 3$ ~ A minus inside reflects over the y-axis.
+- $y = -\sqrt{x + 2} + 3$ ~ $x + 2$ shifts left.
+- $y = -\sqrt{x - 2} - 3$ ~ $-3$ shifts down.
+= Reflect over the x-axis: $-\sqrt{x}$. Right 2: $-\sqrt{x - 2}$. Up 3: $-\sqrt{x - 2} + 3$.
+
+# precalc | Exponentials and logarithms
+## Log definition | 1
+? What is $\log_{10} 1000$?
+* $3$ ~ Right: $10^3 = 1000$.
+- $100$ ~ This divides 1000 by 10.
+- $30$ ~ This multiplies 3 by 10.
+- $4$ ~ This counts the digits in 1000.
+= $\log_{10} 1000$ asks what power of 10 gives 1000. Since $10^3 = 1000$, the answer is 3.
+
+## Log properties | 2
+? Write $2\log x + \log 5$ as one logarithm.
+* $\log(5x^2)$ ~ Right: $2\log x = \log x^2$, then add the logs.
+- $\log(10x)$ ~ This multiplies 2 by 5 instead of using the power rule.
+- $\log(x^2 + 5)$ ~ Adding logs multiplies the insides.
+- $\log(2x + 5)$ ~ This keeps the 2 inside as a coefficient.
+= Power rule: $2\log x = \log x^2$. Product rule: $\log x^2 + \log 5 = \log(5x^2)$.
+
+## Solving exponential equations | 2
+? Solve $4^{x} = 8$.
+* $x = \frac32$ ~ Right: $2^{2x} = 2^3$.
+- $x = 2$ ~ $4^2 = 16$, not 8.
+- $x = \frac23$ ~ This flips the fraction.
+- $x = 4$ ~ This subtracts the bases.
+= Write both sides as powers of 2: $2^{2x} = 2^3$, so $2x = 3$ and $x = \frac32$.
+
+## Compound interest | 3
+? 2,000 dollars earns 6% a year, compounded monthly. Which expression gives the balance after 5 years?
+* $2000\left(1 + \frac{0.06}{12}\right)^{60}$ ~ Right: monthly rate $\frac{0.06}{12}$ for 60 months.
+- $2000(1.06)^{5}$ ~ That compounds once a year.
+- $2000\left(1 + \frac{0.06}{12}\right)^{5}$ ~ The exponent counts months, so it should be 60.
+- $2000(1 + 0.06 \cdot 5)$ ~ That is simple interest.
+= $A = P\left(1 + \frac{r}{n}\right)^{nt}$ with $r = 0.06$, $n = 12$, $t = 5$.
+
+## Solving log equations | 3
+? Solve $\log_2 x + \log_2(x - 2) = 3$.
+* $x = 4$ ~ Right: $x(x - 2) = 8$ gives $x = 4$; $x = -2$ is rejected.
+- $x = 4$ or $x = -2$ ~ You can't take the log of a negative number, so $-2$ is out.
+- $x = 5$ ~ This sets $2x - 2 = 8$, adding the insides instead of multiplying.
+- $x = -2$ ~ This keeps only the rejected root.
+= Combine: $\log_2[x(x - 2)] = 3$, so $x^2 - 2x = 8$ and $(x - 4)(x + 2) = 0$. Only $x = 4$ keeps both logs defined.
+
+# precalc | Polynomials and rational functions
+## Zeros and multiplicity | 1
+? What are the zeros of $f(x) = x(x - 4)(x + 1)$?
+* $0, 4, -1$ ~ Right: set each factor to zero.
+- $4, -1$ ~ The factor $x$ gives a zero at 0.
+- $0, -4, 1$ ~ This flips the signs.
+- $-4, 1$ ~ This flips signs and misses 0.
+= Each factor gives a zero: $x = 0$, $x - 4 = 0$, $x + 1 = 0$.
+
+## End behavior | 2
+? As $x \to -\infty$, what does $f(x) = 3x^4 - 5x^3$ do?
+* $f(x) \to \infty$ ~ Right: even degree with a positive lead goes up on both ends.
+- $f(x) \to -\infty$ ~ The $x^4$ term wins and $(-\infty)^4$ is positive.
+- $f(x) \to 0$ ~ Polynomials don't level off.
+- $f(x) \to 3$ ~ The leading coefficient isn't a limit.
+= The leading term $3x^4$ controls end behavior. Even degree and positive coefficient means both ends go up.
+
+## Horizontal asymptotes | 2
+? What is the horizontal asymptote of $f(x) = \frac{5x}{x^2 + 1}$?
+* $y = 0$ ~ Right: the bottom has the higher degree.
+- $y = 5$ ~ That would need equal degrees on top and bottom.
+- $x = -1$ ~ That's not an asymptote; the bottom is never zero.
+- None ~ When the bottom's degree is higher, the asymptote is $y = 0$.
+= When the denominator's degree is higher than the numerator's, $f(x) \to 0$, so the asymptote is $y = 0$.
+
+## Polynomial division | 3
+? Divide $x^3 - 4x^2 + x + 6$ by $x - 2$.
+* $x^2 - 2x - 3$ ~ Right: synthetic division with 2 gives $1, -2, -3$, remainder 0.
+- $x^2 - 6x + 13$ ~ This uses $-2$ in synthetic division.
+- $x^2 - 2x - 3 + \frac{12}{x - 2}$ ~ The remainder is 0, so there's no extra term.
+- $x^2 - 4x + 1$ ~ This drops the last coefficient without dividing.
+= Synthetic division: bring down 1; $1 \cdot 2 - 4 = -2$; $-2 \cdot 2 + 1 = -3$; $-3 \cdot 2 + 6 = 0$. The quotient is $x^2 - 2x - 3$.
+
+## Holes and asymptotes | 3
+? For $f(x) = \frac{x^2 - x - 6}{x^2 - 9}$, which is true?
+* Hole at $x = 3$, vertical asymptote at $x = -3$ ~ Right: $\frac{(x - 3)(x + 2)}{(x - 3)(x + 3)}$.
+- Vertical asymptotes at $x = 3$ and $x = -3$ ~ The $(x - 3)$ cancels, so $x = 3$ is a hole.
+- Hole at $x = -3$, vertical asymptote at $x = 3$ ~ This swaps which factor cancels.
+- Hole at $x = -2$ ~ $x = -2$ is a zero of the function.
+= Factor: $\frac{(x - 3)(x + 2)}{(x - 3)(x + 3)}$. The canceled factor gives a hole at $x = 3$; the leftover bottom factor gives an asymptote at $x = -3$.
+
+# precalc | Sequences and series
+## Arithmetic nth term | 1
+? What is the common difference of 20, 14, 8, 2, ...?
+* $-6$ ~ Right: each term is 6 less than the one before.
+- $6$ ~ The terms go down, so the difference is negative.
+- $-\frac{7}{10}$ ~ That is a ratio, not a difference.
+- $-18$ ~ That is the change over three steps.
+= Subtract any term from the next one: $14 - 20 = -6$.
+
+## Geometric nth term | 2
+? What is the 5th term of 81, 27, 9, ...?
+* $1$ ~ Right: the ratio is $\frac13$, so $81\left(\frac13\right)^4 = 1$.
+- $3$ ~ That is the 4th term.
+- $\frac13$ ~ That is the 6th term.
+- $\frac{81}{5}$ ~ This divides 81 by the term number.
+= Each term is $\frac13$ of the one before: 81, 27, 9, 3, 1. So $a_5 = 1$.
+
+## Arithmetic series | 2
+? What is the sum of the first 20 terms of 3, 7, 11, ...?
+* $820$ ~ Right: $a_{20} = 79$ and $S = \frac{20(3 + 79)}{2}$.
+- $1640$ ~ This forgets to divide by 2.
+- $79$ ~ That is the 20th term, not the sum.
+- $800$ ~ This uses $a_{20} = 77$.
+= $a_{20} = 3 + 19(4) = 79$. $S_{20} = \frac{20}{2}(3 + 79) = 10 \cdot 82 = 820$.
+
+## Infinite series | 3
+? What is $\sum_{n=1}^{\infty} 6\left(\frac{2}{3}\right)^{n-1}$?
+* $18$ ~ Right: $\frac{6}{1 - \frac23} = \frac{6}{1/3}$.
+- $9$ ~ This divides by $r$ instead of by $1 - r$.
+- $12$ ~ This doubles the first term.
+- It has no sum ~ The ratio $\frac23$ is less than 1, so it converges.
+= An infinite geometric series with $|r| < 1$ sums to $\frac{a}{1 - r} = \frac{6}{1/3} = 18$.
+
+## Geometric nth term | 3
+? A geometric sequence has $a_2 = 12$ and $a_5 = 96$. What is $a_1$?
+* $6$ ~ Right: $r^3 = 8$ so $r = 2$, and $a_1 = \frac{12}{2}$.
+- $3$ ~ This uses $r = 4$.
+- $24$ ~ This multiplies by $r$ instead of dividing.
+- $-16$ ~ This treats it as arithmetic with difference 28.
+= From $a_2$ to $a_5$ is three steps: $12r^3 = 96$, so $r^3 = 8$ and $r = 2$. Then $a_1 = \frac{12}{2} = 6$.
+
+# precalc | Probability and statistics
+## Basic probability | 1
+? A fair die is rolled once. What is the probability of an even number?
+* $\frac12$ ~ Right: 3 of the 6 faces are even.
+- $\frac13$ ~ This counts 2 even faces instead of 3.
+- $\frac16$ ~ That is the chance of one exact number.
+- $\frac23$ ~ This counts 4 faces.
+= The even faces are 2, 4, 6: three out of six, so $\frac36 = \frac12$.
+
+## Combinations | 2
+? A club of 8 picks a 3-person committee. How many committees are possible?
+* $56$ ~ Right: $\binom83 = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1}$.
+- $336$ ~ That counts ordered choices (permutations).
+- $24$ ~ This multiplies 8 by 3.
+- $512$ ~ That is $8^3$, which allows repeats.
+= Order doesn't matter, so use combinations: $\binom83 = \frac{336}{6} = 56$.
+
+## Independent events | 2
+? A coin is flipped 3 times. What is the probability of getting at least one head?
+* $\frac78$ ~ Right: $1 - P(\text{no heads}) = 1 - \frac18$.
+- $\frac38$ ~ That is the chance of exactly one head.
+- $\frac12$ ~ That is the chance on one flip.
+- $\frac18$ ~ That is the chance of no heads.
+= The only outcome with no heads is TTT, with probability $\left(\frac12\right)^3 = \frac18$. So at least one head is $1 - \frac18 = \frac78$.
+
+## Standard deviation | 3
+? Every score on a test is raised by 5 points. What happens to the mean and standard deviation?
+* The mean goes up 5; the standard deviation stays the same ~ Right: shifting every value doesn't change the spread.
+- Both go up 5 ~ Spread measures distance between scores, which doesn't change.
+- The mean stays the same; the standard deviation goes up 5 ~ Adding 5 to every score raises the mean.
+- Both stay the same ~ The mean moves with every score.
+= Adding a constant shifts the whole data set. The center moves by 5, but the distances between scores, and so the spread, stay the same.
+
+## Conditional probability | 3
+? Of 200 students, 120 take Spanish, and 45 of those also take art. A Spanish student is picked at random. What is $P(\text{art} \mid \text{Spanish})$?
+* $0.375$ ~ Right: $\frac{45}{120}$.
+- $0.225$ ~ That is $\frac{45}{200}$, the chance of both.
+- $0.6$ ~ That is $P(\text{Spanish})$.
+- $0.45$ ~ This divides 45 by 100.
+= Given Spanish, the group is the 120 Spanish students. Of those, 45 take art: $\frac{45}{120} = 0.375$.
+
+# precalc | Trigonometry and the unit circle
+## Unit circle | 1
+? What is $\cos 0^\circ$?
+* $1$ ~ Right: the point at $0^\circ$ is $(1, 0)$.
+- $0$ ~ That is $\sin 0^\circ$.
+- $-1$ ~ That is $\cos 180^\circ$.
+- Undefined ~ Cosine is defined for every angle.
+= On the unit circle, $0^\circ$ lands on $(1, 0)$, and cosine is the x-coordinate.
+
+## Radians | 2
+? Convert $\frac{7\pi}{4}$ to degrees.
+* $315^\circ$ ~ Right: $\frac{7\pi}{4} \cdot \frac{180}{\pi} = 315$.
+- $225^\circ$ ~ That is $\frac{5\pi}{4}$.
+- $157.5^\circ$ ~ This uses $90$ in place of $180$.
+- $630^\circ$ ~ This multiplies by 360 instead of 180.
+= Multiply by $\frac{180^\circ}{\pi}$: $\frac{7 \cdot 180}{4} = 315^\circ$.
+
+## Reference angles | 2
+? What is $\tan 135^\circ$?
+* $-1$ ~ Right: the reference angle is $45^\circ$ and tangent is negative in quadrant II.
+- $1$ ~ Tangent is negative in quadrant II.
+- $-\frac{\sqrt2}{2}$ ~ That is $-\sin 45^\circ$, not a tangent.
+- Undefined ~ Tangent is undefined at $90^\circ$ and $270^\circ$, not $135^\circ$.
+= $135^\circ$ has reference angle $45^\circ$. In quadrant II, sine is positive and cosine is negative, so tangent is $-1$.
+
+## Graphs | 3
+? What is the period of $y = 3\sin\left(\frac{\pi}{2}x\right)$?
+* $4$ ~ Right: $\frac{2\pi}{\pi/2} = 4$.
+- $\pi$ ~ This divides $2\pi$ by 2 instead of $\frac{\pi}{2}$.
+- $3$ ~ That is the amplitude.
+- $\frac{\pi^2}{4}$ ~ This multiplies $\frac\pi2$ by $\frac\pi2$.
+= The period of $\sin(bx)$ is $\frac{2\pi}{b} = \frac{2\pi}{\pi/2} = 4$.
+
+## Identities | 3
+? Simplify $\frac{1 - \cos^2\theta}{\sin\theta}$ (where $\sin\theta \ne 0$).
+* $\sin\theta$ ~ Right: $1 - \cos^2\theta = \sin^2\theta$.
+- $\cos\theta$ ~ This mixes up the identity: $1 - \cos^2\theta$ is $\sin^2\theta$.
+- $1$ ~ This cancels the top and bottom completely.
+- $\tan\theta$ ~ This divides $\sin$ by $\cos$ from nowhere.
+= By $\sin^2\theta + \cos^2\theta = 1$, the top is $\sin^2\theta$. Then $\frac{\sin^2\theta}{\sin\theta} = \sin\theta$.

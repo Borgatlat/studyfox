@@ -1,0 +1,327 @@
+# biology | The chemistry of life
+## Macromolecules | 1
+? Which macromolecule stores the most energy per gram and makes up fats and oils?
+* Lipids ~ Right: fats store about twice the energy per gram of carbohydrates.
+- Carbohydrates ~ They give quick energy, but less per gram than fats.
+- Proteins ~ Proteins build and run the cell; they aren't the main energy store.
+- Nucleic acids ~ Nucleic acids store genetic information, not energy.
+= Lipids such as fats and oils are long-term energy storage and hold about 9 Calories per gram, compared with about 4 for carbohydrates.
+
+## Monomers and polymers | 2
+? Which pair matches a polymer with its monomer?
+* Starch and glucose ~ Right: starch is a chain of glucose units.
+- Protein and nucleotide ~ Proteins are built from amino acids.
+- DNA and amino acid ~ DNA is built from nucleotides.
+- Fat and glucose ~ Fats are built from glycerol and fatty acids.
+= Starch is a polysaccharide made of many glucose monomers joined together.
+
+## Enzymes | 2
+? Heating an enzyme far above body temperature usually stops it from working because:
+* Its shape changes, so the substrate no longer fits the active site ~ Right: the enzyme is denatured.
+- The substrate is used up faster ~ Heat doesn't remove substrate.
+- It turns into a different enzyme ~ Denatured enzymes don't become new enzymes.
+- Reactions can't happen at high temperatures ~ Many reactions speed up with heat; the enzyme is what fails.
+= High heat breaks the bonds holding an enzyme's 3D shape. Once the active site changes shape, it can't bind its substrate.
+
+## Water | 3
+? Sweating cools the body mainly because water:
+* Absorbs a lot of heat as it evaporates ~ Right: water has a high heat of vaporization.
+- Is a good insulator ~ Insulation keeps heat in; sweat removes heat.
+- Is less dense as a solid ~ That is why ice floats, not why sweat cools.
+- Is nonpolar ~ Water is polar.
+= Breaking water's hydrogen bonds to evaporate it takes a lot of energy, and that energy comes from the skin as heat.
+
+## Dehydration synthesis | 3
+? When two amino acids join to form a peptide bond, what else is produced?
+* A water molecule ~ Right: this is dehydration synthesis.
+- An oxygen molecule ~ No $\text{O}_2$ is released.
+- A glucose molecule ~ Glucose has nothing to do with joining amino acids.
+- A molecule of ATP ~ Building bonds uses energy; it doesn't make ATP.
+= Monomers are joined by removing an $-\text{OH}$ from one and an $-\text{H}$ from the other, which leaves as $\text{H}_2\text{O}$.
+
+# biology | Cells and organelles
+## Organelles | 1
+? Which organelle contains the cell's DNA in a eukaryotic cell?
+* Nucleus ~ Right: the nucleus holds the chromosomes.
+- Ribosome ~ Ribosomes make proteins.
+- Vacuole ~ Vacuoles store water and other materials.
+- Cell membrane ~ The membrane controls what enters and leaves.
+= In eukaryotes, almost all of the DNA is inside the nucleus, wrapped into chromosomes.
+
+## Organelles | 2
+? A cell that makes and exports lots of protein, like a pancreas cell, would have a lot of:
+* Rough endoplasmic reticulum ~ Right: its ribosomes make proteins to send out.
+- Smooth endoplasmic reticulum ~ Smooth ER makes lipids and breaks down toxins.
+- Chloroplasts ~ Animal cells have no chloroplasts.
+- Lysosomes ~ Lysosomes break down materials; they don't make proteins.
+= Rough ER is covered in ribosomes and makes proteins that the Golgi then packages for export.
+
+## Transport | 2
+? A cell takes in a large particle by wrapping its membrane around it. This is:
+* Endocytosis ~ Right: the membrane folds in to form a vesicle.
+- Exocytosis ~ Exocytosis sends material out of the cell.
+- Diffusion ~ Diffusion moves small molecules without the membrane changing shape.
+- Osmosis ~ Osmosis is the diffusion of water.
+= Endocytosis brings large particles in by folding the membrane into a pocket that pinches off as a vesicle.
+
+## Surface area to volume | 3
+? Why are cells small?
+* A small cell has more membrane surface for its volume, so materials move in and out fast enough ~ Right: surface area grows slower than volume.
+- Small cells need no energy ~ Every cell uses energy.
+- DNA can only fit in a small space ~ Cell size isn't limited by DNA size.
+- Large cells would pop from osmosis ~ Size limits come from exchange, not bursting.
+= As a cell grows, its volume increases faster than its surface area. Past a point, the membrane can't move nutrients in and wastes out fast enough.
+
+## Tonicity | 3
+? A plant cell is placed in pure water. What happens?
+* It swells, but the cell wall keeps it from bursting ~ Right: water moves in until the wall pushes back.
+- It shrinks as water leaves ~ That happens in salty (hypertonic) water.
+- It bursts like a red blood cell ~ The cell wall prevents bursting.
+- Nothing, because plant cells block water ~ Water crosses the membrane by osmosis.
+= Pure water is hypotonic to the cell, so water moves in. The cell wall resists and the cell becomes firm (turgid).
+
+# biology | Photosynthesis and cellular respiration
+## Photosynthesis | 1
+? Which pigment absorbs light for photosynthesis?
+* Chlorophyll ~ Right: chlorophyll captures light energy.
+- Hemoglobin ~ Hemoglobin carries oxygen in blood.
+- Melanin ~ Melanin colors skin and hair.
+- Keratin ~ Keratin is a protein in hair and nails.
+= Chlorophyll in the chloroplasts absorbs mostly red and blue light, and reflects green.
+
+## Cellular respiration | 2
+? Where does glycolysis take place?
+* Cytoplasm ~ Right: glycolysis happens outside the mitochondria.
+- Mitochondrial matrix ~ The Krebs cycle happens there.
+- Inner mitochondrial membrane ~ The electron transport chain is there.
+- Chloroplast ~ Chloroplasts are for photosynthesis.
+= Glycolysis splits glucose into two pyruvate molecules in the cytoplasm, and it doesn't need oxygen.
+
+## Photosynthesis | 2
+? The oxygen released by photosynthesis comes from:
+* Water ~ Right: water is split in the light reactions.
+- Carbon dioxide ~ The carbon and oxygen in $\text{CO}_2$ end up in sugar.
+- Glucose ~ Glucose is a product, not a source of oxygen.
+- Chlorophyll ~ Chlorophyll isn't used up.
+= In the light-dependent reactions, water molecules are split, releasing $\text{O}_2$ and providing electrons.
+
+## Fermentation | 3
+? Yeast making bread rise without oxygen produce:
+* Ethanol and carbon dioxide ~ Right: this is alcoholic fermentation.
+- Lactic acid only ~ That is what muscle cells make.
+- Oxygen and glucose ~ Those are products of photosynthesis.
+- Water and lots of ATP ~ That is aerobic respiration.
+= Without oxygen, yeast turn pyruvate into ethanol and $\text{CO}_2$. The $\text{CO}_2$ bubbles make bread rise.
+
+## Calvin cycle | 3
+? What do the light-dependent reactions provide to the Calvin cycle?
+* ATP and NADPH ~ Right: these power the building of sugar.
+- Oxygen and water ~ Oxygen is released as waste.
+- Glucose and carbon dioxide ~ The Calvin cycle uses $\text{CO}_2$ from the air and makes sugar.
+- Chlorophyll and light ~ The Calvin cycle doesn't use light directly.
+= The light reactions make ATP and NADPH. The Calvin cycle uses them to turn $\text{CO}_2$ into sugar.
+
+# biology | DNA, RNA, and protein synthesis
+## DNA structure | 1
+? The sides of the DNA ladder are made of:
+* Sugar and phosphate ~ Right: the backbone alternates deoxyribose and phosphate.
+- Base pairs ~ Base pairs are the rungs.
+- Amino acids ~ Amino acids make proteins.
+- Hydrogen bonds ~ Hydrogen bonds hold the base pairs together.
+= Each strand's backbone is alternating deoxyribose sugar and phosphate groups. The bases stick inward to form the rungs.
+
+## Translation | 2
+? Which molecule carries amino acids to the ribosome?
+* tRNA ~ Right: each tRNA has an anticodon and carries one amino acid.
+- mRNA ~ mRNA carries the code from DNA.
+- rRNA ~ rRNA is part of the ribosome itself.
+- DNA ~ DNA stays in the nucleus.
+= Transfer RNA (tRNA) matches its anticodon to a codon on the mRNA and brings the right amino acid.
+
+## Codons | 2
+? An mRNA strand has 30 bases after the start codon, with no stop codon among them. How many amino acids can they code for?
+* $10$ ~ Right: each codon is 3 bases.
+- $30$ ~ Each amino acid needs 3 bases, not 1.
+- $15$ ~ This uses 2 bases per codon.
+- $90$ ~ This multiplies instead of dividing.
+= Codons are 3 bases long, so 30 bases make $30 \div 3 = 10$ codons, each for one amino acid.
+
+## Mutations | 3
+? Which mutation usually changes a protein the most?
+* Inserting one base near the start of a gene ~ Right: it shifts the reading frame for every codon after it.
+- Substituting one base in the third position of a codon ~ That often codes the same amino acid.
+- Substituting one base near the end of a gene ~ This changes at most one amino acid.
+- Inserting three bases near the end of a gene ~ This adds one amino acid without shifting the frame.
+= An insertion of one base shifts every codon after it (a frameshift), so almost every amino acid after that point changes.
+
+## Gene expression | 3
+? Muscle cells and nerve cells in your body have the same DNA. Why do they look and act different?
+* They express different genes ~ Right: each cell turns on a different set of genes.
+- They have different DNA ~ Body cells from the same person have the same DNA.
+- Nerve cells lost some chromosomes ~ They have the full set.
+- Muscle cells make extra DNA ~ Different cell types don't change their DNA to specialize.
+= Cell types differ because they transcribe different genes into mRNA and so make different proteins.
+
+# biology | Mitosis and meiosis
+## Cell cycle | 1
+? Most of a cell's life is spent in which phase?
+* Interphase ~ Right: the cell grows and copies DNA here.
+- Prophase ~ Prophase is short.
+- Metaphase ~ Metaphase is short.
+- Cytokinesis ~ Cytokinesis is the final split.
+= Interphase (G1, S, G2) takes up most of the cell cycle; mitosis is relatively quick.
+
+## Mitosis phases | 2
+? During which phase does the nuclear membrane re-form around two sets of chromosomes?
+* Telophase ~ Right: two new nuclei form.
+- Prophase ~ The nuclear membrane breaks down in prophase.
+- Metaphase ~ Chromosomes line up in the middle.
+- Anaphase ~ Chromatids are pulled apart.
+= In telophase, the chromosomes reach the poles, unwind, and a nuclear membrane forms around each set.
+
+## Chromosome number | 2
+? A cat body cell has 38 chromosomes. How many are in a cat egg cell?
+* $19$ ~ Right: gametes have half the chromosomes.
+- $38$ ~ That is the number in a body cell.
+- $76$ ~ This doubles instead of halving.
+- $23$ ~ That is the number in a human gamete.
+= Meiosis halves the chromosome number, so a cat egg cell has $38 \div 2 = 19$.
+
+## Meiosis | 3
+? Which event happens in meiosis but NOT in mitosis?
+* Homologous chromosomes pair up and separate ~ Right: this happens in meiosis I.
+- DNA is copied before division ~ Both copy DNA first.
+- Sister chromatids separate ~ This happens in both (meiosis II and mitosis).
+- Spindle fibers form ~ Both use spindle fibers.
+= Only in meiosis I do homologous pairs line up together, cross over, and get pulled to opposite poles.
+
+## Nondisjunction | 3
+? If chromosomes fail to separate during meiosis, the result can be:
+* A gamete with an extra or missing chromosome ~ Right: this is nondisjunction.
+- A gamete with exactly half the chromosomes ~ That is normal meiosis.
+- Identical twins ~ Twins come from an embryo splitting, not meiosis errors.
+- Extra mitochondria ~ Mitochondria aren't part of chromosome separation.
+= When homologs or sister chromatids don't separate, one gamete gets an extra copy and another gets none. Down syndrome (three copies of chromosome 21) can result.
+
+# biology | Genetics and Punnett squares
+## Vocabulary | 1
+? An organism with two identical alleles for a trait, like BB, is:
+* Homozygous ~ Right: "homo" means same.
+- Heterozygous ~ Heterozygous means two different alleles, like Bb.
+- Recessive ~ Recessive describes an allele, and BB is dominant.
+- Codominant ~ Codominance is a pattern of inheritance.
+= Homozygous means both alleles are the same (BB or bb). Heterozygous means they differ (Bb).
+
+## Punnett squares | 2
+? A Bb parent crosses with a bb parent. What percent of offspring show the recessive trait?
+* $50\%$ ~ Right: half are Bb and half are bb.
+- $25\%$ ~ That is for Bb × Bb.
+- $75\%$ ~ That is the dominant share in Bb × Bb.
+- $0\%$ ~ The bb parent always passes b, so bb is possible.
+= The Punnett square gives Bb, Bb, bb, bb. Two of four are bb, which is $50\%$.
+
+## Dihybrid crosses | 2
+? In a cross of AaBb × AaBb, what fraction of offspring show both dominant traits?
+* $\frac{9}{16}$ ~ Right: the dihybrid ratio is 9:3:3:1.
+- $\frac{3}{16}$ ~ That is one dominant and one recessive trait.
+- $\frac{1}{16}$ ~ That is both recessive.
+- $\frac34$ ~ That is one trait alone.
+= Each trait is dominant $\frac34$ of the time, and the genes sort independently: $\frac34 \cdot \frac34 = \frac{9}{16}$.
+
+## Sex-linked traits | 3
+? A colorblind man ($\text{X}^c\text{Y}$) and a woman who is not a carrier ($\text{X}^C\text{X}^C$) have a daughter. What is true?
+* She is a carrier but not colorblind ~ Right: she gets $\text{X}^c$ from her father and $\text{X}^C$ from her mother.
+- She is colorblind ~ She'd need two $\text{X}^c$ alleles.
+- She can't carry the allele ~ Every daughter gets her father's only X.
+- She has a 50% chance of being colorblind ~ The mother has no $\text{X}^c$ to give.
+= A father gives his X to every daughter, so she is $\text{X}^C\text{X}^c$: a carrier with normal vision.
+
+## Multiple alleles | 3
+? A mother has type A blood (genotype $I^Ai$) and a father has type B (genotype $I^Bi$). Which blood type is possible for their children?
+* All four: A, B, AB, and O ~ Right: the Punnett square gives $I^AI^B$, $I^Ai$, $I^Bi$, and $ii$.
+- Only A or B ~ They can also pass $I^A$ and $I^B$ together, or $i$ and $i$.
+- Only AB ~ Each parent can also pass $i$.
+- Only O ~ O is one of four possible types.
+= Each parent passes one allele with equal chance. The four combinations are AB, A, B, and O, each with probability $\frac14$.
+
+# biology | Evolution and ecology
+## Natural selection | 1
+? In natural selection, which individuals pass on their genes most?
+* Those best suited to their environment ~ Right: they survive and reproduce more.
+- The largest individuals ~ Size helps only when it fits the environment.
+- Those that try hardest to change ~ Individuals can't change their genes by trying.
+- The oldest individuals ~ Age alone doesn't decide reproduction.
+= Individuals with traits that help them survive and reproduce leave more offspring, so those traits become more common.
+
+## Evidence | 2
+? Whales have tiny hip bones that do nothing. These are an example of:
+* Vestigial structures ~ Right: leftovers from ancestors that used them.
+- Analogous structures ~ Analogous structures have similar jobs but different origins.
+- Mutations ~ They are inherited structures, not new changes.
+- Adaptations for swimming ~ They don't help the whale swim.
+= Vestigial structures are reduced parts that had a use in ancestors, here land mammals that walked.
+
+## Energy pyramid | 2
+? Producers in an ecosystem hold 50,000 kcal of energy. About how much reaches the secondary consumers?
+* 500 kcal ~ Right: about 10% passes at each step, and there are two steps.
+- 5,000 kcal ~ That is the primary consumers.
+- 50 kcal ~ That is the tertiary consumers.
+- 25,000 kcal ~ Only about 10%, not half, passes up each level.
+= About 10% of energy passes to each level: $50{,}000 \to 5{,}000 \to 500$.
+
+## Population growth | 3
+? A population grows quickly, then levels off near the carrying capacity. What kind of curve is this?
+* Logistic (S-shaped) ~ Right: growth slows as resources run short.
+- Exponential (J-shaped) ~ Exponential growth doesn't level off.
+- Linear ~ Linear growth adds the same amount each time and doesn't level off.
+- Decay ~ The population increases, then stabilizes.
+= Logistic growth starts fast, slows as competition rises, and flattens at the carrying capacity.
+
+## Symbiosis | 3
+? Bees get nectar from flowers and carry pollen between them. This relationship is:
+* Mutualism ~ Right: both the bee and the plant benefit.
+- Commensalism ~ In commensalism, only one benefits and the other is unaffected.
+- Parasitism ~ In parasitism, one is harmed.
+- Competition ~ They aren't fighting over a resource.
+= The bee gets food and the plant gets pollinated, so both benefit.
+
+# biology | Human body systems
+## Skeletal and muscular | 1
+? Which tissue connects muscles to bones?
+* Tendons ~ Right: tendons attach muscle to bone.
+- Ligaments ~ Ligaments connect bone to bone.
+- Cartilage ~ Cartilage cushions joints.
+- Nerves ~ Nerves carry signals.
+= Tendons are tough cords that attach muscles to bones so that muscle contraction moves the skeleton.
+
+## Circulatory | 2
+? Which chamber of the heart pumps oxygen-rich blood to the body?
+* Left ventricle ~ Right: it has the thickest wall and pumps to the whole body.
+- Right ventricle ~ It pumps blood to the lungs.
+- Right atrium ~ It receives oxygen-poor blood from the body.
+- Left atrium ~ It receives blood from the lungs and passes it to the left ventricle.
+= Oxygen-rich blood from the lungs enters the left atrium, then the left ventricle pumps it out through the aorta.
+
+## Nervous | 2
+? Which part of the brain controls balance and coordination?
+* Cerebellum ~ Right: it fine-tunes movement and balance.
+- Cerebrum ~ The cerebrum handles thinking, senses, and voluntary movement.
+- Medulla oblongata ~ It controls breathing and heart rate.
+- Hypothalamus ~ It controls body temperature, hunger, and hormones.
+= The cerebellum, at the back of the brain, coordinates movement and keeps you balanced.
+
+## Homeostasis | 3
+? After a big meal, blood sugar rises. How does the body respond?
+* The pancreas releases insulin, which helps cells take in glucose ~ Right: this lowers blood sugar.
+- The pancreas releases glucagon to raise blood sugar more ~ Glucagon raises blood sugar when it's low.
+- The kidneys stop filtering blood ~ The kidneys keep filtering.
+- The liver releases more glucose ~ That would raise blood sugar further.
+= Insulin signals cells and the liver to take in glucose, bringing blood sugar back down. This is negative feedback.
+
+## Immune | 3
+? Why don't antibiotics work against a cold?
+* Colds are caused by viruses, and antibiotics target bacteria ~ Right: viruses lack the parts antibiotics attack.
+- Colds are caused by bacteria that are always resistant ~ Colds are viral.
+- Antibiotics only work on the skin ~ Many antibiotics work throughout the body.
+- The immune system blocks antibiotics ~ It doesn't.
+= Antibiotics attack structures like bacterial cell walls and ribosomes. Viruses don't have these, so antibiotics have nothing to hit.

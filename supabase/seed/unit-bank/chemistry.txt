@@ -1,0 +1,327 @@
+# chemistry | Atoms and the periodic table
+## Subatomic particles | 1
+? Which particle has a negative charge?
+* Electron ~ Right: electrons carry a $-1$ charge.
+- Proton ~ Protons are positive.
+- Neutron ~ Neutrons have no charge.
+- Nucleus ~ The nucleus is positive overall because of its protons.
+= Protons are positive, neutrons are neutral, and electrons are negative.
+
+## Ions | 2
+? How many electrons does $\text{Mg}^{2+}$ have? (Mg has atomic number 12.)
+* $10$ ~ Right: the 2+ charge means it lost 2 electrons.
+- $12$ ~ That is a neutral Mg atom.
+- $14$ ~ A positive ion lost electrons; it didn't gain them.
+- $24$ ~ That is the mass number of the common isotope.
+= Neutral Mg has 12 electrons. A 2+ ion has lost 2, leaving 10.
+
+## Trends | 2
+? Which element has the largest atomic radius?
+* Potassium (K) ~ Right: it is lowest and farthest left of these.
+- Sodium (Na) ~ Na is one row above K, so it's smaller.
+- Chlorine (Cl) ~ Atoms get smaller across a period, and Cl is far right.
+- Fluorine (F) ~ F is near the top right, among the smallest atoms.
+= Radius grows down a group (more electron shells) and shrinks left to right. K is lowest and left-most here.
+
+## Electron configuration | 3
+? Which is the electron configuration of sodium (atomic number 11)?
+* $1s^2 2s^2 2p^6 3s^1$ ~ Right: 2 + 2 + 6 + 1 = 11 electrons.
+- $1s^2 2s^2 2p^7$ ~ A p sublevel holds at most 6 electrons.
+- $1s^2 2s^2 2p^6 3s^2$ ~ That has 12 electrons (magnesium).
+- $1s^2 2s^2 2p^6 3p^1$ ~ 3s fills before 3p.
+= Fill in order: $1s^2$, $2s^2$, $2p^6$, then the last electron goes into $3s$.
+
+## Ionization energy | 3
+? Which element needs the most energy to remove one electron?
+* Neon ~ Right: noble gases have full shells and the highest ionization energies in their rows.
+- Sodium ~ Sodium loses its one outer electron easily.
+- Magnesium ~ Magnesium is on the left side and loses electrons fairly easily.
+- Aluminum ~ Aluminum is lower and further left than neon.
+= Ionization energy rises left to right and falls down a group. Neon is top right of these, with a full, stable shell.
+
+# chemistry | Chemical bonding and formulas
+## Naming | 1
+? What is the name of $\text{NaCl}$?
+* Sodium chloride ~ Right: metal name, then the nonmetal with "-ide".
+- Sodium chlorine ~ The nonmetal ending changes to "-ide".
+- Monosodium monochloride ~ Prefixes are only for compounds of two nonmetals.
+- Sodium chlorate ~ Chlorate is the ion $\text{ClO}_3^-$.
+= Ionic compounds name the metal first, then the nonmetal with the ending changed to "-ide".
+
+## Naming | 2
+? What is the name of $\text{N}_2\text{O}_5$?
+* Dinitrogen pentoxide ~ Right: two nonmetals use prefixes.
+- Nitrogen oxide ~ The prefixes give the number of each atom.
+- Nitrogen(V) oxide ~ Roman numerals are for metals with more than one charge.
+- Pentanitrogen dioxide ~ This swaps the prefixes.
+= Molecular compounds use prefixes: di- for 2 nitrogens and pent(a)- for 5 oxygens.
+
+## Formulas | 2
+? What is the formula for magnesium nitride? ($\text{Mg}^{2+}$, $\text{N}^{3-}$)
+* $\text{Mg}_3\text{N}_2$ ~ Right: $3(+2) + 2(-3) = 0$.
+- $\text{MgN}$ ~ $+2$ and $-3$ don't cancel.
+- $\text{Mg}_2\text{N}_3$ ~ This puts the charges on the wrong elements.
+- $\text{MgN}_2$ ~ $+2 + 2(-3) = -4$, not zero.
+= Cross the charges: Mg gets subscript 3 and N gets subscript 2, giving a total charge of $+6 - 6 = 0$.
+
+## Molecular shape | 3
+? What is the shape of a methane molecule ($\text{CH}_4$)?
+* Tetrahedral ~ Right: four bonds and no lone pairs spread out at about $109.5^\circ$.
+- Square planar ~ That needs lone pairs on a larger central atom.
+- Trigonal planar ~ That has three groups around the center.
+- Bent ~ Bent shapes need lone pairs, like water.
+= Carbon has four bonding pairs and no lone pairs. VSEPR puts them as far apart as possible: a tetrahedron.
+
+## Polarity | 3
+? Carbon dioxide has polar bonds, but the molecule is nonpolar. Why?
+* It is linear, so the two bond dipoles cancel ~ Right: they point in opposite directions.
+- Carbon and oxygen have equal electronegativity ~ Oxygen is more electronegative.
+- It has no electrons to share ~ It has double bonds.
+- It is an ionic compound ~ $\text{CO}_2$ is molecular.
+= Each C=O bond is polar, but the molecule is straight (O=C=O), so the pulls cancel and there is no net dipole.
+
+# chemistry | Balancing chemical equations
+## Balancing | 1
+? Balance: $\_\text{Na} + \_\text{Cl}_2 \to \_\text{NaCl}$
+* $2, 1, 2$ ~ Right: 2 Na and 2 Cl on each side.
+- $1, 1, 1$ ~ That leaves 2 Cl on the left and 1 on the right.
+- $1, 1, 2$ ~ That leaves 1 Na on the left and 2 on the right.
+- $2, 2, 2$ ~ That gives 4 Cl on the left.
+= $\text{Cl}_2$ has 2 chlorine atoms, so you need 2 NaCl, which needs 2 Na.
+
+## Balancing | 2
+? Balance: $\_\text{C}_3\text{H}_8 + \_\text{O}_2 \to \_\text{CO}_2 + \_\text{H}_2\text{O}$
+* $1, 5, 3, 4$ ~ Right: 3 C, 8 H, and 10 O on each side.
+- $1, 3, 3, 4$ ~ The right side has $6 + 4 = 10$ oxygens.
+- $1, 5, 3, 8$ ~ 8 water molecules would have 16 hydrogens.
+- $2, 7, 6, 8$ ~ The right side then has 20 oxygens, but the left has 14.
+= Carbon: 3 $\text{CO}_2$. Hydrogen: 4 $\text{H}_2\text{O}$. Oxygen on the right: $6 + 4 = 10$, so 5 $\text{O}_2$.
+
+## Reaction types | 2
+? $\text{CaCO}_3 \to \text{CaO} + \text{CO}_2$ is a:
+* Decomposition reaction ~ Right: one compound breaks into simpler ones.
+- Synthesis reaction ~ Synthesis combines substances into one.
+- Single replacement reaction ~ No element replaces another.
+- Combustion reaction ~ Combustion needs oxygen as a reactant.
+= One reactant splitting into two or more products is decomposition.
+
+## Activity series | 3
+? Which reaction happens? (Activity series, most to least active: Mg > Zn > Cu > Ag)
+* $\text{Zn} + \text{CuSO}_4 \to \text{ZnSO}_4 + \text{Cu}$ ~ Right: zinc is more active than copper.
+- $\text{Cu} + \text{ZnSO}_4 \to \text{CuSO}_4 + \text{Zn}$ ~ Copper is less active than zinc.
+- $\text{Ag} + \text{MgCl}_2 \to \text{AgCl} + \text{Mg}$ ~ Silver is the least active here.
+- $\text{Cu} + \text{MgSO}_4 \to \text{CuSO}_4 + \text{Mg}$ ~ Copper can't replace magnesium.
+= A metal can replace another metal in a compound only if it is higher on the activity series. Zinc is above copper.
+
+## Precipitates | 3
+? Mixing solutions of lead(II) nitrate and potassium iodide forms a yellow solid. The solid is:
+* $\text{PbI}_2$ ~ Right: lead iodide is insoluble.
+- $\text{KNO}_3$ ~ Potassium and nitrate compounds are soluble.
+- $\text{PbK}$ ~ Two metals don't form an ionic precipitate.
+- $\text{NO}_3\text{I}$ ~ Two negative ions don't combine.
+= In double replacement, the ions swap partners: $\text{Pb(NO}_3)_2 + 2\text{KI} \to \text{PbI}_2 + 2\text{KNO}_3$. Lead iodide is the yellow precipitate.
+
+# chemistry | Moles and stoichiometry
+## Molar mass | 1
+? What is the molar mass of $\text{O}_2$? (O = 16)
+* 32 g/mol ~ Right: two oxygen atoms.
+- 16 g/mol ~ That is one oxygen atom.
+- 8 g/mol ~ That is the atomic number of oxygen.
+- 64 g/mol ~ This counts four oxygen atoms.
+= $\text{O}_2$ has two atoms of 16 g/mol each: $2 \times 16 = 32$ g/mol.
+
+## Grams to moles | 2
+? How many moles are in 18 g of water? ($\text{H}_2\text{O}$ = 18 g/mol)
+* 1 mol ~ Right: $18 \div 18$.
+- 18 mol ~ This forgets to divide by molar mass.
+- 0.5 mol ~ This uses 36 g/mol.
+- $6.02 \times 10^{23}$ mol ~ That is the number of molecules, not moles.
+= Moles $= \frac{\text{mass}}{\text{molar mass}} = \frac{18}{18} = 1$ mol.
+
+## Percent composition | 2
+? What percent of $\text{H}_2\text{O}$ is hydrogen by mass? (H = 1, O = 16)
+* About 11% ~ Right: $\frac{2}{18} \approx 0.111$.
+- About 67% ~ That is the share of atoms, 2 of 3, not mass.
+- About 6% ~ This uses one hydrogen: $\frac{1}{18}$.
+- About 89% ~ That is oxygen's share.
+= Hydrogen mass is $2 \times 1 = 2$ out of 18 total: $\frac{2}{18} \approx 11\%$.
+
+## Stoichiometry | 3
+? How many grams of water form when 2 mol of $\text{H}_2$ burns completely? ($2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$; water = 18 g/mol)
+* 36 g ~ Right: 2 mol $\text{H}_2$ makes 2 mol water.
+- 18 g ~ This makes only 1 mol of water.
+- 72 g ~ This doubles the moles twice.
+- 4 g ~ That is the mass of the hydrogen.
+= The ratio of $\text{H}_2$ to water is $2 : 2$, so 2 mol water forms: $2 \times 18 = 36$ g.
+
+## Empirical formula | 3
+? A compound is 40% carbon, 6.7% hydrogen, and 53.3% oxygen by mass. What is its empirical formula? (C = 12, H = 1, O = 16)
+* $\text{CH}_2\text{O}$ ~ Right: in 100 g, about 3.33 mol C, 6.7 mol H, and 3.33 mol O.
+- $\text{C}_2\text{H}_4\text{O}_2$ ~ That is a multiple; empirical formulas use the smallest ratio.
+- $\text{CHO}$ ~ This misses that there are twice as many H as C.
+- $\text{C}_4\text{HO}_5$ ~ This uses the percents as atom counts.
+= Moles in 100 g: C $= 40 \div 12 \approx 3.33$, H $= 6.7 \div 1 = 6.7$, O $= 53.3 \div 16 \approx 3.33$. Divide by 3.33: $1 : 2 : 1$.
+
+# chemistry | Gas laws
+## Kelvin | 1
+? What is 0 K in degrees Celsius?
+* $-273^\circ\text{C}$ ~ Right: subtract 273.
+- $0^\circ\text{C}$ ~ Water freezes at 273 K, not 0 K.
+- $273^\circ\text{C}$ ~ This adds instead of subtracting.
+- $-100^\circ\text{C}$ ~ Absolute zero is much colder than that.
+= $^\circ\text{C} = \text{K} - 273$, so $0 - 273 = -273^\circ\text{C}$, which is absolute zero.
+
+## Charles's law | 2
+? A balloon holds 2.0 L at 300 K. At constant pressure, what is its volume at 450 K?
+* 3.0 L ~ Right: $V$ is proportional to $T$, and $450 \div 300 = 1.5$.
+- 1.3 L ~ This divides instead of multiplying.
+- 2.0 L ~ Volume changes with temperature at constant pressure.
+- 4.5 L ~ This uses the temperature change in place of the ratio.
+= Charles's law: $\frac{V_1}{T_1} = \frac{V_2}{T_2}$, so $V_2 = 2.0 \cdot \frac{450}{300} = 3.0$ L.
+
+## Ideal gas law | 2
+? How many moles of gas fill 44.8 L at STP?
+* 2 mol ~ Right: one mole fills 22.4 L at STP.
+- 1 mol ~ That fills 22.4 L.
+- 0.5 mol ~ This divides 22.4 by 44.8.
+- 44.8 mol ~ This forgets to divide by the molar volume.
+= At STP, one mole of an ideal gas takes up 22.4 L: $44.8 \div 22.4 = 2$ mol.
+
+## Ideal gas law | 3
+? What pressure does 1.0 mol of gas exert in a 10.0 L container at 300 K? ($R = 0.0821$ L·atm/mol·K)
+* About 2.5 atm ~ Right: $P = \frac{nRT}{V} = \frac{(1.0)(0.0821)(300)}{10.0}$.
+- About 24.6 atm ~ This forgets to divide by the volume.
+- About 0.25 atm ~ This divides by 100 instead of 10.
+- About 246 atm ~ This multiplies by the volume instead of dividing.
+= $P = \frac{nRT}{V} = \frac{1.0 \times 0.0821 \times 300}{10.0} \approx 2.46$ atm.
+
+## Dalton's law | 3
+? A mix of nitrogen and oxygen has a total pressure of 1.0 atm. Nitrogen's partial pressure is 0.78 atm. What is oxygen's?
+* 0.22 atm ~ Right: partial pressures add to the total.
+- 0.78 atm ~ That is nitrogen's.
+- 1.78 atm ~ This adds instead of subtracting.
+- 0.50 atm ~ The gases don't split the pressure evenly.
+= Dalton's law: $P_{\text{total}} = P_{\text{N}_2} + P_{\text{O}_2}$, so $P_{\text{O}_2} = 1.0 - 0.78 = 0.22$ atm.
+
+# chemistry | Solutions and concentration
+## Molarity | 1
+? A solution is labeled 3 M. What does that mean?
+* 3 moles of solute per liter of solution ~ Right: M stands for molarity.
+- 3 grams of solute per liter ~ Molarity counts moles, not grams.
+- 3 liters of water ~ It describes concentration, not volume.
+- 3 moles of solute per kilogram of water ~ That is molality.
+= Molarity is moles of solute divided by liters of solution.
+
+## Molarity | 2
+? How many moles of NaCl are in 250 mL of a 0.40 M solution?
+* 0.10 mol ~ Right: $0.40 \times 0.250$ L.
+- 100 mol ~ This uses 250 L instead of 0.250 L.
+- 1.6 mol ~ This divides 0.40 by 0.250.
+- 0.40 mol ~ That would be in a full liter.
+= Moles $= M \times V = 0.40 \text{ mol/L} \times 0.250 \text{ L} = 0.10$ mol.
+
+## Dilution | 2
+? How much 12 M HCl do you need to make 600 mL of 2 M HCl?
+* 100 mL ~ Right: $M_1V_1 = M_2V_2$ gives $12V_1 = 1200$.
+- 3600 mL ~ This multiplies by 12 instead of dividing.
+- 50 mL ~ This divides 600 by 12.
+- 200 mL ~ This uses 6 M in place of 12 M.
+= $M_1V_1 = M_2V_2$: $12 \cdot V_1 = 2 \cdot 600$, so $V_1 = 100$ mL. Add it to water to make 600 mL total.
+
+## Solubility curves | 3
+? A solid's solubility is 60 g per 100 g water at $50^\circ\text{C}$ and 30 g at $20^\circ\text{C}$. A saturated solution of 100 g water at $50^\circ\text{C}$ is cooled to $20^\circ\text{C}$. How much solid comes out?
+* 30 g ~ Right: it held 60 g and can now hold only 30 g.
+- 60 g ~ That is all of it, but 30 g stays dissolved.
+- 90 g ~ This adds the two solubilities.
+- 0 g ~ Cooling lowers this solid's solubility.
+= At $20^\circ\text{C}$ the water holds only 30 g, so $60 - 30 = 30$ g crystallizes out.
+
+## Polarity and solubility | 3
+? Why doesn't oil dissolve in water?
+* Oil is nonpolar and water is polar ~ Right: "like dissolves like".
+- Oil is denser than water ~ Oil floats because it's less dense; density doesn't decide dissolving.
+- Water is nonpolar ~ Water is polar.
+- Oil is an ionic compound ~ Oil is made of nonpolar molecules.
+= Polar water molecules attract each other more than they attract nonpolar oil, so the two stay separate.
+
+# chemistry | Energy, reaction rates, and equilibrium
+## Reaction rate | 1
+? Why does powdered sugar dissolve faster than a sugar cube?
+* It has more surface area ~ Right: more particles touch the water at once.
+- It is a different chemical ~ It is the same sucrose.
+- It is warmer ~ Being powdered doesn't change temperature.
+- It has a catalyst in it ~ Powdering doesn't add a catalyst.
+= Breaking a solid into smaller pieces exposes more surface area, so more collisions happen each second.
+
+## Activation energy | 2
+? On an energy diagram, the activation energy is:
+* The energy hill from the reactants up to the top of the curve ~ Right: the energy needed to start the reaction.
+- The difference between reactant and product energy ~ That is $\Delta H$.
+- The energy of the products ~ That is just one level on the diagram.
+- The total energy released ~ For exothermic reactions that is $-\Delta H$.
+= Activation energy is the barrier between the reactants and the transition state at the peak.
+
+## Specific heat | 2
+? 200 J of heat raises 10 g of a metal by $20^\circ\text{C}$. What is its specific heat?
+* 1.0 J/g·°C ~ Right: $c = \frac{q}{m\Delta T} = \frac{200}{10 \cdot 20}$.
+- 400 J/g·°C ~ This multiplies by the temperature change instead of dividing by it.
+- 20 J/g·°C ~ This divides 200 by 10 only.
+- 40,000 J/g·°C ~ This multiplies all three numbers.
+= $q = mc\Delta T$, so $c = \frac{200}{10 \times 20} = 1.0$ J/g·°C.
+
+## Le Chatelier's principle | 3
+? For $2\text{SO}_2(g) + \text{O}_2(g) \rightleftharpoons 2\text{SO}_3(g)$, which change shifts the equilibrium to the right?
+* Increasing the pressure ~ Right: the right side has fewer gas molecules (2 vs 3).
+- Removing $\text{O}_2$ ~ Removing a reactant shifts left.
+- Adding $\text{SO}_3$ ~ Adding a product shifts left.
+- Decreasing the pressure ~ Lower pressure favors the side with more gas molecules.
+= Higher pressure favors the side with fewer moles of gas. The right side has 2 moles; the left has 3.
+
+## Equilibrium constant | 3
+? For $\text{N}_2 + 3\text{H}_2 \rightleftharpoons 2\text{NH}_3$, which is the equilibrium expression?
+* $K = \frac{[\text{NH}_3]^2}{[\text{N}_2][\text{H}_2]^3}$ ~ Right: products over reactants, raised to their coefficients.
+- $K = \frac{[\text{N}_2][\text{H}_2]^3}{[\text{NH}_3]^2}$ ~ This is upside down.
+- $K = \frac{2[\text{NH}_3]}{[\text{N}_2] \cdot 3[\text{H}_2]}$ ~ Coefficients become exponents, not multipliers.
+- $K = \frac{[\text{NH}_3]}{[\text{N}_2][\text{H}_2]}$ ~ This leaves out the coefficients.
+= $K$ is product concentrations over reactant concentrations, each raised to the power of its coefficient.
+
+# chemistry | Acids, bases, and pH
+## pH scale | 1
+? A solution with pH 7 at room temperature is:
+* Neutral ~ Right: pure water has pH 7.
+- Strongly acidic ~ Acids have pH below 7.
+- Strongly basic ~ Bases have pH above 7.
+- Slightly acidic ~ Exactly 7 is neutral.
+= On the pH scale at $25^\circ\text{C}$, 7 is neutral, below 7 is acidic, and above 7 is basic.
+
+## Neutralization | 2
+? What are the products of $\text{HCl} + \text{NaOH}$?
+* $\text{NaCl} + \text{H}_2\text{O}$ ~ Right: an acid plus a base makes a salt and water.
+- $\text{NaH} + \text{HClO}$ ~ The ions don't combine that way.
+- $\text{Na} + \text{Cl}_2 + \text{H}_2\text{O}$ ~ The elements aren't released.
+- $\text{NaCl} + \text{H}_2$ ~ The $\text{H}^+$ and $\text{OH}^-$ form water, not hydrogen gas.
+= $\text{H}^+$ from the acid and $\text{OH}^-$ from the base form water; $\text{Na}^+$ and $\text{Cl}^-$ form the salt.
+
+## pH calculation | 2
+? What is the pH of a solution with $[\text{OH}^-] = 1 \times 10^{-3}$ M?
+* $11$ ~ Right: pOH = 3, so pH = 14 − 3.
+- $3$ ~ That is the pOH.
+- $-3$ ~ pH uses the negative log, so it comes out positive.
+- $10$ ~ This subtracts from 13 instead of 14.
+= pOH $= -\log(1 \times 10^{-3}) = 3$. Then pH $= 14 - 3 = 11$.
+
+## Titration | 3
+? 25 mL of 0.20 M NaOH exactly neutralizes 50 mL of HCl. What is the HCl concentration?
+* 0.10 M ~ Right: moles NaOH $= 0.005$, so $[\text{HCl}] = 0.005 \div 0.050$.
+- 0.40 M ~ This flips the volumes.
+- 0.20 M ~ The volumes differ, so the concentrations differ too.
+- 0.05 M ~ This divides 0.20 by 4.
+= HCl and NaOH react 1 to 1. Moles NaOH $= 0.20 \times 0.025 = 0.005$. $[\text{HCl}] = \frac{0.005}{0.050} = 0.10$ M.
+
+## Conjugate pairs | 3
+? In $\text{NH}_3 + \text{H}_2\text{O} \rightleftharpoons \text{NH}_4^+ + \text{OH}^-$, what is the conjugate acid of $\text{NH}_3$?
+* $\text{NH}_4^+$ ~ Right: $\text{NH}_3$ gains a proton to become $\text{NH}_4^+$.
+- $\text{OH}^-$ ~ That is the conjugate base of water.
+- $\text{H}_2\text{O}$ ~ Water is the acid here, giving up a proton.
+- $\text{NH}_2^-$ ~ That would come from $\text{NH}_3$ losing a proton.
+= A conjugate acid is the base after it accepts a proton. $\text{NH}_3 + \text{H}^+ \to \text{NH}_4^+$.

@@ -1,0 +1,327 @@
+# geometry | Logic and proof
+## Inverse | 1
+? What is the inverse of "If a shape is a square, then it has four sides"?
+* If a shape is not a square, then it does not have four sides. ~ Right: the inverse negates both parts.
+- If a shape has four sides, then it is a square. ~ That is the converse.
+- If a shape does not have four sides, then it is not a square. ~ That is the contrapositive.
+- If a shape is a square, then it does not have four sides. ~ This only negates the conclusion.
+= The inverse negates the hypothesis and the conclusion but keeps their order. Like this one, an inverse can be false even when the original is true.
+
+## Contrapositive | 2
+? Which statement always has the same truth value as "If $p$, then $q$"?
+* If not $q$, then not $p$. ~ Right: the contrapositive is logically equivalent.
+- If $q$, then $p$. ~ The converse can be false when the original is true.
+- If not $p$, then not $q$. ~ The inverse can be false when the original is true.
+- $p$ and $q$. ~ This is a conjunction, not a conditional.
+= A conditional and its contrapositive are always both true or both false.
+
+## Segment addition | 2
+? Point $B$ is between $A$ and $C$. $AB = 2x + 3$, $BC = 4x - 1$, and $AC = 32$. What is $BC$?
+* $19$ ~ Right: $6x + 2 = 32$ gives $x = 5$, so $BC = 19$.
+- $13$ ~ That is $AB$.
+- $5$ ~ That is $x$, not the length.
+- $16$ ~ This splits 32 in half.
+= By segment addition, $AB + BC = AC$: $2x + 3 + 4x - 1 = 32$, so $6x = 30$ and $x = 5$. Then $BC = 4(5) - 1 = 19$.
+
+## Law of detachment | 3
+? Given: "If a number ends in 0, it is divisible by 5" and "140 ends in 0." What can you conclude?
+* 140 is divisible by 5. ~ Right: the hypothesis is true, so the conclusion follows.
+- Every number divisible by 5 ends in 0. ~ This is the converse, and 15 shows it's false.
+- 140 is divisible by 10 only. ~ Nothing in the statements says "only".
+- Nothing can be concluded. ~ The law of detachment lets you conclude the result.
+= Law of detachment: if "If $p$, then $q$" is true and $p$ is true, then $q$ is true.
+
+## Angle relationships | 3
+? Vertical angles measure $(5x - 12)^\circ$ and $(3x + 20)^\circ$. What is the measure of each?
+* $68^\circ$ ~ Right: $5x - 12 = 3x + 20$ gives $x = 16$.
+- $16^\circ$ ~ That is $x$, not the angle.
+- $112^\circ$ ~ That is the supplement of the angle.
+- $80^\circ$ ~ This drops the $-12$: $5(16) = 80$.
+= Vertical angles are equal: $5x - 12 = 3x + 20$, so $2x = 32$ and $x = 16$. Each angle is $5(16) - 12 = 68^\circ$.
+
+# geometry | Angles and parallel lines
+## Parallel lines | 1
+? Two parallel lines are cut by a transversal. Alternate interior angles are:
+* Equal ~ Right: alternate interior angles are congruent.
+- Supplementary ~ Same-side interior angles are supplementary.
+- Complementary ~ Nothing about parallel lines makes angles add to $90^\circ$.
+- Always $90^\circ$ ~ Only a perpendicular transversal makes right angles.
+= When a transversal crosses parallel lines, alternate interior angles are congruent.
+
+## Complementary and supplementary | 2
+? An angle is $24^\circ$ more than its complement. What is the angle?
+* $57^\circ$ ~ Right: $x + (x - 24) = 90$ gives $x = 57$.
+- $33^\circ$ ~ That is the complement.
+- $102^\circ$ ~ This uses supplementary angles.
+- $45^\circ$ ~ This splits $90^\circ$ evenly, but then the angles don't differ by 24.
+= Let the angle be $x$ and its complement $90 - x$. Then $x = (90 - x) + 24$, so $2x = 114$ and $x = 57$.
+
+## Polygon angles | 2
+? What is the sum of the interior angles of a decagon (10 sides)?
+* $1440^\circ$ ~ Right: $(10 - 2) \cdot 180$.
+- $1800^\circ$ ~ This uses $10 \cdot 180$ without subtracting 2.
+- $1080^\circ$ ~ That is the sum for an octagon.
+- $360^\circ$ ~ That is the sum of the exterior angles.
+= The interior angle sum is $(n - 2) \cdot 180^\circ = 8 \cdot 180^\circ = 1440^\circ$.
+
+## Parallel lines | 3
+? A transversal crosses two parallel lines. Corresponding angles are $(4x + 6)^\circ$ and $(6x - 30)^\circ$. What is $x$?
+* $18$ ~ Right: corresponding angles are equal, so $4x + 6 = 6x - 30$.
+- $20.4$ ~ This sets them supplementary: $10x - 24 = 180$.
+- $78$ ~ That is the angle measure, not $x$.
+- $-18$ ~ This makes a sign slip when moving the 30.
+= Corresponding angles are congruent: $4x + 6 = 6x - 30$, so $36 = 2x$ and $x = 18$.
+
+## Polygon angles | 3
+? Each interior angle of a regular polygon is $150^\circ$. How many sides does it have?
+* $12$ ~ Right: each exterior angle is $30^\circ$, and $360 \div 30 = 12$.
+- $10$ ~ A regular decagon has $144^\circ$ angles.
+- $15$ ~ This divides 150 by 10.
+- $6$ ~ A regular hexagon has $120^\circ$ angles.
+= Interior and exterior angles add to $180^\circ$, so each exterior angle is $30^\circ$. Exterior angles add to $360^\circ$: $360 \div 30 = 12$.
+
+# geometry | Triangles and the Pythagorean theorem
+## Triangle classification | 1
+? A triangle has angles $90^\circ$, $45^\circ$, and $45^\circ$. Which name fits best?
+* Isosceles right triangle ~ Right: one right angle and two equal angles.
+- Equilateral triangle ~ An equilateral triangle has three $60^\circ$ angles.
+- Scalene obtuse triangle ~ No angle is over $90^\circ$, and two angles match.
+- Acute triangle ~ An acute triangle has every angle under $90^\circ$.
+= It has a right angle, and two equal angles mean two equal sides, so it is an isosceles right triangle.
+
+## Pythagorean theorem | 2
+? A rectangle is 9 cm by 12 cm. How long is its diagonal?
+* 15 cm ~ Right: $\sqrt{81 + 144} = \sqrt{225}$.
+- 21 cm ~ This adds the sides.
+- $\sqrt{63}$ cm ~ This subtracts the squares.
+- 10.5 cm ~ This averages the sides.
+= The diagonal is the hypotenuse of a right triangle: $\sqrt{9^2 + 12^2} = \sqrt{225} = 15$.
+
+## Triangle inequality | 2
+? Two sides of a triangle are 5 and 11. Which could be the third side?
+* $9$ ~ Right: it is between $11 - 5 = 6$ and $11 + 5 = 16$.
+- $6$ ~ $5 + 6 = 11$ makes a flat line, not a triangle.
+- $16$ ~ $5 + 11 = 16$ makes a flat line, not a triangle.
+- $4$ ~ $4 + 5 < 11$, so the sides can't meet.
+= The third side must be more than the difference ($6$) and less than the sum ($16$).
+
+## Distance formula | 3
+? What is the distance between $(-3, 5)$ and $(2, -7)$?
+* $13$ ~ Right: $\sqrt{5^2 + 12^2} = 13$.
+- $17$ ~ This adds the changes: $5 + 12$.
+- $\sqrt{29}$ ~ This uses $5 - 7 = -2$ for the vertical change.
+- $\sqrt{119}$ ~ This subtracts the squares.
+= The changes are $2 - (-3) = 5$ and $-7 - 5 = -12$. Distance $= \sqrt{25 + 144} = \sqrt{169} = 13$.
+
+## Converse of Pythagoras | 3
+? A triangle has sides 8, 10, and 13. What kind of triangle is it?
+* Obtuse ~ Right: $13^2 = 169$ is greater than $8^2 + 10^2 = 164$.
+- Right ~ A right triangle would need $169 = 164$.
+- Acute ~ Acute needs the longest side squared to be less than 164.
+- It isn't a triangle ~ $8 + 10 > 13$, so the sides do make a triangle.
+= Compare the longest side squared to the sum of the other two squared: $169 > 164$, so the angle across from 13 is obtuse.
+
+# geometry | Congruence and similarity
+## Congruence shortcuts | 1
+? Two triangles have all three pairs of sides equal. Which shortcut proves them congruent?
+* SSS ~ Right: three pairs of equal sides.
+- SAS ~ SAS needs an included angle.
+- AAA ~ Equal angles only prove similarity.
+- SSA ~ SSA is not a valid shortcut.
+= Side-Side-Side (SSS) says three pairs of congruent sides make congruent triangles.
+
+## Similar triangles | 2
+? $\triangle ABC \sim \triangle XYZ$ with $AB = 6$, $XY = 9$, and $BC = 8$. What is $YZ$?
+* $12$ ~ Right: the scale factor is $\frac{9}{6} = 1.5$.
+- $11$ ~ This adds 3 instead of multiplying by 1.5.
+- $\frac{16}{3}$ ~ This uses the scale factor upside down.
+- $13.5$ ~ This multiplies 9 by 1.5.
+= Corresponding sides are proportional: $\frac{YZ}{8} = \frac{9}{6}$, so $YZ = 12$.
+
+## Scale factor and area | 2
+? Two similar rectangles have widths 3 and 6. The small one has area 20. What is the area of the large one?
+* $80$ ~ Right: the scale factor is 2, so area grows by $2^2 = 4$.
+- $40$ ~ Area scales by the square of the scale factor, not the factor.
+- $160$ ~ This uses $2^3$, which is for volume.
+- $23$ ~ This adds 3 to the area.
+= Lengths double, so area multiplies by $2^2 = 4$: $20 \cdot 4 = 80$.
+
+## Angle-Angle similarity | 3
+? In $\triangle PQR$, $m\angle P = 40^\circ$ and $m\angle Q = 75^\circ$. In $\triangle STU$, $m\angle S = 40^\circ$ and $m\angle U = 65^\circ$. Are they similar?
+* Yes, by AA ~ Right: $\angle R = 65^\circ$ and $\angle T = 75^\circ$, so all angles match.
+- No, the angles don't match ~ Find the third angles: both triangles have $40^\circ$, $65^\circ$, $75^\circ$.
+- Yes, by SAS ~ No side lengths are given.
+- You can't tell without side lengths ~ Two pairs of equal angles are enough.
+= Third angles: $\angle R = 180 - 40 - 75 = 65^\circ$ and $\angle T = 180 - 40 - 65 = 75^\circ$. Two pairs of equal angles prove similarity.
+
+## Proportions | 3
+? In a right triangle, the altitude to the hypotenuse splits it into segments 4 and 9. How long is the altitude?
+* $6$ ~ Right: the altitude is the geometric mean, $\sqrt{4 \cdot 9}$.
+- $6.5$ ~ This averages 4 and 9.
+- $13$ ~ That is the length of the hypotenuse.
+- $\sqrt{13}$ ~ This takes the square root of the sum instead of the product.
+= The altitude to the hypotenuse is the geometric mean of the two segments: $h = \sqrt{4 \cdot 9} = 6$.
+
+# geometry | Right triangle trigonometry
+## Trig ratios | 1
+? In right triangle $ABC$ with right angle $C$, which ratio is $\tan A$?
+* $\frac{\text{opposite}}{\text{adjacent}}$ ~ Right: tangent is opposite over adjacent.
+- $\frac{\text{opposite}}{\text{hypotenuse}}$ ~ That is sine.
+- $\frac{\text{adjacent}}{\text{hypotenuse}}$ ~ That is cosine.
+- $\frac{\text{adjacent}}{\text{opposite}}$ ~ That is the reciprocal of tangent.
+= SOH CAH TOA: tangent is opposite over adjacent.
+
+## Special right triangles | 2
+? An equilateral triangle has side 10. What is its height?
+* $5\sqrt3$ ~ Right: the height splits it into two 30-60-90 triangles.
+- $5$ ~ That is half the base.
+- $10\sqrt3$ ~ This forgets to halve before multiplying by $\sqrt3$.
+- $5\sqrt2$ ~ This uses a 45-45-90 triangle.
+= The height makes a 30-60-90 triangle with hypotenuse 10 and short leg 5. The long leg is $5\sqrt3$.
+
+## Finding sides | 2
+? A right triangle has angle $\theta$, adjacent side 8, and hypotenuse 17. What is $\sin\theta$?
+* $\frac{15}{17}$ ~ Right: the opposite side is $\sqrt{289 - 64} = 15$.
+- $\frac{8}{17}$ ~ That is $\cos\theta$.
+- $\frac{15}{8}$ ~ That is $\tan\theta$.
+- $\frac{8}{15}$ ~ That is the reciprocal of $\tan\theta$.
+= Find the opposite side: $\sqrt{17^2 - 8^2} = \sqrt{225} = 15$. Then $\sin\theta = \frac{15}{17}$.
+
+## Angle of depression | 3
+? From the top of a 60 m cliff, the angle of depression to a boat is $25^\circ$. Which expression gives the boat's distance from the base of the cliff?
+* $\frac{60}{\tan 25^\circ}$ ~ Right: $\tan 25^\circ = \frac{60}{d}$.
+- $60\tan 25^\circ$ ~ This puts the distance on top of the ratio.
+- $\frac{60}{\sin 25^\circ}$ ~ That is the straight-line distance to the boat.
+- $60\cos 25^\circ$ ~ Cosine doesn't connect these two sides.
+= The angle of depression equals the angle of elevation from the boat. $\tan 25^\circ = \frac{60}{d}$, so $d = \frac{60}{\tan 25^\circ}$.
+
+## Inverse trig | 3
+? A ladder 20 ft long reaches 16 ft up a wall. About what angle does it make with the ground?
+* $53^\circ$ ~ Right: $\sin^{-1}\left(\frac{16}{20}\right) \approx 53.1^\circ$.
+- $37^\circ$ ~ That is the angle with the wall.
+- $39^\circ$ ~ This uses $\tan^{-1}\left(\frac{16}{20}\right)$.
+- $80^\circ$ ~ This multiplies $0.8$ by 100.
+= The wall height is opposite the angle and the ladder is the hypotenuse: $\sin\theta = \frac{16}{20} = 0.8$, so $\theta \approx 53^\circ$.
+
+# geometry | Transformations and coordinate geometry
+## Rotations | 1
+? Rotate $(3, 2)$ by $90^\circ$ counterclockwise about the origin.
+* $(-2, 3)$ ~ Right: $(x, y) \to (-y, x)$.
+- $(2, -3)$ ~ That is a $90^\circ$ clockwise rotation.
+- $(-3, -2)$ ~ That is a $180^\circ$ rotation.
+- $(2, 3)$ ~ That is a reflection over $y = x$.
+= A $90^\circ$ counterclockwise rotation sends $(x, y)$ to $(-y, x)$, so $(3, 2) \to (-2, 3)$.
+
+## Reflections | 2
+? Reflect $(4, -1)$ over the line $x = 2$.
+* $(0, -1)$ ~ Right: the point is 2 units right of the line, so it lands 2 units left.
+- $(4, 5)$ ~ This reflects over $y = 2$.
+- $(-4, -1)$ ~ This reflects over the y-axis.
+- $(2, -1)$ ~ This lands on the line instead of crossing it.
+= The point is $4 - 2 = 2$ units right of $x = 2$. Its image is 2 units left of the line: $x = 0$. The y-value stays $-1$.
+
+## Slopes of lines | 2
+? Which line is perpendicular to $3x + 4y = 8$ and passes through the origin?
+* $y = \frac{4}{3}x$ ~ Right: the line has slope $-\frac34$, so the perpendicular slope is $\frac43$.
+- $y = -\frac{3}{4}x$ ~ This is parallel, not perpendicular.
+- $y = \frac{3}{4}x$ ~ This only flips the sign.
+- $y = -\frac{4}{3}x$ ~ This only takes the reciprocal.
+= Solve for $y$: $y = -\frac34 x + 2$. The negative reciprocal of $-\frac34$ is $\frac43$.
+
+## Midpoint | 3
+? $M(3, -2)$ is the midpoint of $\overline{AB}$, and $A = (7, 4)$. What is $B$?
+* $(-1, -8)$ ~ Right: go from $A$ to $M$ again: $(-4, -6)$ each time.
+- $(5, 1)$ ~ That is the midpoint of $A$ and $M$.
+- $(10, 2)$ ~ This adds $A$ and $M$.
+- $(-1, 8)$ ~ This makes a sign slip in the y-value.
+= Each coordinate of $M$ is the average: $\frac{7 + x}{2} = 3$ gives $x = -1$, and $\frac{4 + y}{2} = -2$ gives $y = -8$.
+
+## Sequences of transformations | 3
+? Rotate $(1, 4)$ by $180^\circ$ about the origin, then reflect over the x-axis. Where does it end up?
+* $(-1, 4)$ ~ Right: $(1, 4) \to (-1, -4) \to (-1, 4)$.
+- $(1, -4)$ ~ That is only the reflection.
+- $(-1, -4)$ ~ That is only the rotation.
+- $(4, 1)$ ~ That is a reflection over $y = x$.
+= A $180^\circ$ rotation gives $(-1, -4)$. Reflecting over the x-axis flips the y: $(-1, 4)$. Together they act like one reflection over the y-axis.
+
+# geometry | Area and volume
+## Area of polygons | 1
+? What is the area of a rhombus with diagonals 8 and 10?
+* $40$ ~ Right: $\frac{8 \cdot 10}{2}$.
+- $80$ ~ This forgets to divide by 2.
+- $18$ ~ This adds the diagonals.
+- $36$ ~ This adds them and doubles.
+= The area of a rhombus is half the product of the diagonals: $\frac{8 \cdot 10}{2} = 40$.
+
+## Volume of pyramids | 2
+? A pyramid has a square base 6 by 6 and height 10. What is its volume?
+* $120$ ~ Right: $\frac13 \cdot 36 \cdot 10$.
+- $360$ ~ This forgets the $\frac13$.
+- $180$ ~ This uses $\frac12$ instead of $\frac13$.
+- $60$ ~ This uses one side, 6, as the base area.
+= Volume $= \frac13 Bh = \frac13 (6 \cdot 6)(10) = 120$.
+
+## Surface area | 2
+? What is the surface area of a box 2 by 3 by 4?
+* $52$ ~ Right: $2(6 + 8 + 12)$.
+- $24$ ~ That is the volume.
+- $26$ ~ This counts each face once instead of twice.
+- $48$ ~ This uses $2(2 \cdot 3 \cdot 4)$.
+= Surface area $= 2(lw + lh + wh) = 2(6 + 8 + 12) = 52$.
+
+## Volume of cylinders | 3
+? A cylinder holds $72\pi$ cubic units and has height 8. What is its radius?
+* $3$ ~ Right: $\pi r^2 (8) = 72\pi$ gives $r^2 = 9$.
+- $9$ ~ That is $r^2$, not $r$.
+- $\sqrt{8}$ ~ This divides 72 by 9 instead of 8.
+- $4.5$ ~ This solves $2r \cdot 8 = 72$.
+= $V = \pi r^2 h$: $72\pi = \pi r^2 \cdot 8$, so $r^2 = 9$ and $r = 3$.
+
+## Composite figures | 3
+? A square of side 10 has a circle of radius 5 cut out of its center. What area is left?
+* $100 - 25\pi$ ~ Right: square minus circle.
+- $100 - 10\pi$ ~ This subtracts the circumference.
+- $100 - 5\pi$ ~ This uses $\pi r$ for the circle's area.
+- $100 - 100\pi$ ~ This uses the diameter in place of the radius.
+= Square area is $100$. Circle area is $\pi(5)^2 = 25\pi$. What is left is $100 - 25\pi \approx 21.5$.
+
+# geometry | Circles
+## Circumference and area | 1
+? A circle has circumference $18\pi$. What is its radius?
+* $9$ ~ Right: $2\pi r = 18\pi$.
+- $18$ ~ That is the diameter.
+- $3$ ~ This takes the square root of 9.
+- $81$ ~ This squares the radius.
+= $C = 2\pi r$, so $2\pi r = 18\pi$ and $r = 9$.
+
+## Arc length | 2
+? What is the length of a $120^\circ$ arc in a circle with radius 9?
+* $6\pi$ ~ Right: $\frac{120}{360} \cdot 18\pi$.
+- $3\pi$ ~ This uses the radius in place of the diameter.
+- $27\pi$ ~ That is a sector area, not an arc length.
+- $12\pi$ ~ This uses $\frac23$ of the circle.
+= Arc length $= \frac{120}{360} \cdot 2\pi(9) = \frac13 \cdot 18\pi = 6\pi$.
+
+## Equation of a circle | 2
+? What is the equation of a circle with center $(-1, 4)$ and radius 3?
+* $(x + 1)^2 + (y - 4)^2 = 9$ ~ Right: $(x - h)^2 + (y - k)^2 = r^2$.
+- $(x - 1)^2 + (y + 4)^2 = 9$ ~ This flips both signs of the center.
+- $(x + 1)^2 + (y - 4)^2 = 3$ ~ The right side is $r^2$, not $r$.
+- $(x - 1)^2 + (y - 4)^2 = 9$ ~ This flips the sign of the x-coordinate.
+= Plug $h = -1$, $k = 4$, $r = 3$ into $(x - h)^2 + (y - k)^2 = r^2$.
+
+## Tangents | 3
+? From a point outside a circle, two tangent segments are drawn. One has length $3x + 2$ and the other $5x - 6$. What is $x$?
+* $4$ ~ Right: tangents from the same point are equal, so $3x + 2 = 5x - 6$.
+- $14$ ~ That is the tangent length, not $x$.
+- $0.5$ ~ This adds them and sets the sum to 0.
+- $-4$ ~ This makes a sign slip: $2x = 8$ gives 4, not $-4$.
+= Tangent segments from one outside point are congruent: $3x + 2 = 5x - 6$, so $8 = 2x$ and $x = 4$.
+
+## Completing the square | 3
+? What is the radius of the circle $x^2 + y^2 - 6x + 8y = 0$?
+* $5$ ~ Right: $(x - 3)^2 + (y + 4)^2 = 25$.
+- $25$ ~ That is $r^2$.
+- $\sqrt{14}$ ~ This adds the coefficients: $6 + 8$.
+- $10$ ~ That is the diameter.
+= Complete the square: $(x^2 - 6x + 9) + (y^2 + 8y + 16) = 9 + 16$, so $(x - 3)^2 + (y + 4)^2 = 25$ and $r = 5$.
