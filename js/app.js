@@ -223,7 +223,19 @@ function syncMember() {
 // Social accounts from Admin console > Socials (content_settings.socials).
 const footSocials = () => socials().map((l) => `<a class="foot-soc" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.name)}" aria-label="StudyFox on ${esc(l.name)}">${icon(l.icon)}</a>`).join('');
 
+// Links from an app's built-in browser open studyfox.org/?open=signup (or login) in Chrome or Safari,
+// since an intent or Safari link can't carry a #/ page. Only these two pages are accepted.
+function openFromQuery() {
+  try {
+    const u = new URL(location.href), page = u.searchParams.get('open');
+    if (!['signup', 'login'].includes(page)) return;
+    u.searchParams.delete('open');
+    history.replaceState(null, '', u.pathname + u.search + '#/' + page);
+  } catch {}
+}
+
 function boot() {
+  openFromQuery();
   captureRef();
   // Extra fox items added in Supabase (avatar_items). Only the fox page redraws when they arrive,
   // so nothing else (like a test in progress) is interrupted.

@@ -448,6 +448,12 @@ label[hidden] { display: none; }
 /* ---------- social sign-in ---------- */
 .social { gap: .6rem; margin-top: 1rem; }
 .social .btn .ico { width: 20px; height: 20px; }
+.btn.google { font-weight: 700; border-width: 2px; border-color: var(--ink-2); }
+.social-alt { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.social-tip { margin: -.2rem 0 0; }
+.email-toggle { margin-top: .6rem; text-decoration: underline; }
+#authForm[hidden] { display: none; }
+.in-app .btn { margin: .5rem 0 .2rem; }
 .btn.apple { background: #000; border-color: #000; color: #fff; }
 :root[data-theme="dark"] .btn.apple { background: #fff; border-color: #fff; color: #000; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.apple { background: #fff; border-color: #fff; color: #000; } }
