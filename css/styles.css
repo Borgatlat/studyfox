@@ -453,6 +453,7 @@ label[hidden] { display: none; }
 .social-tip { margin: -.2rem 0 0; }
 .email-toggle { margin-top: .6rem; text-decoration: underline; }
 #authForm[hidden] { display: none; }
+.social-alt + .form-gap, .social ~ #authForm { margin-top: .9rem; }
 .in-app .btn { margin: .5rem 0 .2rem; }
 .btn.apple { background: #000; border-color: #000; color: #fff; }
 :root[data-theme="dark"] .btn.apple { background: #fff; border-color: #fff; color: #000; }
