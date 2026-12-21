@@ -9,17 +9,17 @@ import { pendingRef, clearRef, setReferrer, updateMemberProfile, loadMember, ord
 import { recordAgreement, takeAfterLogin } from './account.js';
 import { studyPicker, setStudying } from '../studying.js';
 import { joinClass, cleanCode, pendingClassCode, setPendingClassCode } from '../classes.js';
-import { launchPractice } from './practice.js';
-import { keysFor } from '../gen/index.js';
 
 // A brand-new student goes straight into a few easy questions instead of an empty dashboard: almost nobody who
 // skipped this ever answered a question (Dec 2026). course picks open that course; SAT/ACT get a 3-question warm-up.
-export function firstQuestions(studying, focus) {
+// Practice and the question generators are large, so they load only when the warm-up starts.
+export async function firstQuestions(studying, focus) {
   const d = store.data();
   if (d.attempts.length || Object.keys(d.bank || {}).length) return false;
   const ap = studying.find((id) => id !== 'SAT' && id !== 'ACT');
   if (ap && !studying.includes('SAT') && !studying.includes('ACT')) { location.hash = `#/learn/${ap}`; return true; }
   const test = focus === 'ACT' ? 'ACT' : 'SAT', section = 'math';
+  const [{ keysFor }, { launchPractice }] = await Promise.all([import('../gen/index.js'), import('./practice.js'), import('../content/live.js').then((m) => m.contentReady())]);
   const keys = keysFor(test, section);
   if (!keys.length) return false;
   launchPractice({ test, section, keys, count: 3, difficulty: '1', feedback: true, title: `Your first 3 ${test} questions` });
@@ -188,6 +188,7 @@ export function welcomeView(root) {
       loadMember(db()).then((m) => m && toast(`Welcome to StudyFox, ${f.name.value.trim()}! You're user #${m.no}, the ${ordinal(m.no)} student to join.`, 'good'));
     } else toast(`Welcome to StudyFox, ${f.name.value.trim()}!`, 'good');
     const after = takeAfterLogin();
-    if (after !== '#/dashboard' || !firstQuestions(studying, cur.focus)) location.hash = after;
+    if (after !== '#/dashboard') location.hash = after;
+    else firstQuestions(studying, cur.focus).then((ok) => { if (!ok) location.hash = after; }, () => { location.hash = after; });
   });
 }

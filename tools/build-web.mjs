@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'build');
+// The home page's course summary, refreshed from the built-in courses so the live site never shows stale counts.
+execFileSync(process.execPath, [join(ROOT, 'tools/build-home-summary.mjs')], { stdio: 'inherit' });
 rmSync(OUT, { recursive: true, force: true });
 
 const js = await build({

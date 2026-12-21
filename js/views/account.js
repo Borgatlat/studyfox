@@ -29,13 +29,37 @@ const MICROSOFT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path
 const PROVIDERS = [['google', 'Google', GOOGLE], ['apple', 'Apple', APPLE], ['azure', 'Microsoft', MICROSOFT]];
 const providerName = (id) => (PROVIDERS.find((p) => p[0] === id) || [, 'Google'])[1];
 
-const socialHTML = () => `
+// In-app browsers (Instagram, Facebook, TikTok, Snapchat, LINE, WeChat, and Android WebViews inside other apps)
+// often lose the Google sign-in check between leaving for Google and coming back. Spot them and offer the real browser.
+const UA = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+export const inAppBrowser = (ua = UA) => /FBAN|FBAV|FB_IAB|Instagram|\bLine\/|Snapchat|musical_ly|BytedanceWebview|TikTok|MicroMessenger|; wv\)/i.test(ua);
+// Opens studyfox.org/?open=<page> in Chrome (Android) or Safari (iOS 17+); app.js turns ?open= into the right page.
+export function realBrowserLink(page, ua = UA, host = 'studyfox.org') {
+  const target = `${host}/?open=${page}`;
+  if (/Android/i.test(ua)) return `intent://${target}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent('https://' + target)};end`;
+  if (/iPhone|iPad|iPod/i.test(ua)) return `x-safari-https://${target}`;
+  return `https://${target}`;
+}
+const inAppHTML = (page) => {
+  if (!inAppBrowser()) return '';
+  const ios = /iPhone|iPad|iPod/i.test(UA);
+  return `<div class="banner accent in-app" role="note"><b>You're in an app's built-in browser.</b> Google sign-in works best in ${ios ? 'Safari' : 'Chrome'}.
+    <a class="btn sm" href="${realBrowserLink(page)}">${ios ? 'Open in Safari' : 'Open in Chrome'}</a>
+    <span class="muted small block">If nothing happens, tap the menu (⋯ or ⋮) and choose Open in ${ios ? 'Safari' : 'browser'}.</span></div>`;
+};
+
+// Google is the main way in: no password and no confirmation email to wait for. Email stays available.
+const socialHTML = (signup) => `
+  ${inAppHTML(signup ? 'signup' : 'login')}
   <div class="stack social">
-    <button class="btn block lg" type="button" data-oauth="google">${GOOGLE}Continue with Google</button>
-    <button class="btn block lg apple" type="button" data-oauth="apple">${APPLE}Continue with Apple</button>
-    <button class="btn block lg" type="button" data-oauth="azure">${MICROSOFT}Continue with Microsoft</button>
+    <button class="btn block lg google" type="button" data-oauth="google">${GOOGLE}Continue with Google</button>
+    ${signup ? '<p class="muted small center social-tip">Quickest way to start. No password, no confirmation email.</p>' : ''}
+    <div class="social-alt">
+      <button class="btn apple" type="button" data-oauth="apple" aria-label="Continue with Apple">${APPLE}Apple</button>
+      <button class="btn" type="button" data-oauth="azure" aria-label="Continue with Microsoft">${MICROSOFT}Microsoft</button>
+    </div>
   </div>
-  <div class="or"><span>or use email</span></div>`;
+  ${signup ? '<p class="center"><button class="link-btn small email-toggle" type="button" id="useEmail">Sign up with email instead</button></p>' : '<div class="or"><span>or use email</span></div>'}`;
 const agreeHTML = () => `<p class="muted small center">By continuing, you agree to the <a href="#/terms">Terms of Use</a> and <a href="#/privacy">Privacy Policy</a>.</p>`;
 export const recordAgreement = () => { store.data().settings.legal = { version: TERMS_VERSION, at: new Date().toISOString() }; store.save(); };
 
@@ -54,8 +78,8 @@ function authPage(root, mode) {
       <div class="auth-logo"><svg class="logo" viewBox="-2 2 70 62" aria-hidden="true"><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M8 6l16 14h16l16-14-2 30-22 24-22-24z" fill="#f9a825"/><path d="M10 36l22 24 22-24-12-4-10 9-10-9z" fill="#fff8ec"/><path d="M26.5 54h11L32 60z" fill="#1a1a1a"/><circle cx="23" cy="28" r="3" fill="#1a1a1a"/><circle cx="41" cy="28" r="3" fill="#1a1a1a"/></svg></div>
       <h1>${signup ? 'Create your free account' : 'Sign in'}</h1>
       <p class="muted center">${signup ? 'SAT, ACT, and AP practice for high school students. Save your scores, mistakes, and flashcards.' : 'Welcome back. Pick up where you left off.'}</p>
-      ${socialHTML()}
-      <form id="authForm" class="stack" novalidate>
+      ${socialHTML(signup)}
+      <form id="authForm" class="stack" novalidate${signup ? ' hidden' : ''}>
         ${signup ? `<label>Name<input name="name" autocomplete="given-name" required maxlength="${NAME_MAX}" placeholder="Your first name"></label>` : ''}
         <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Password<input name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="${signup ? 8 : 1}" placeholder="${signup ? PASSWORD_HINT : ''}"></label>
@@ -72,6 +96,10 @@ function authPage(root, mode) {
     const err = $('#err', root); if (err) err.textContent = '';
     try { b.disabled = true; await signInWith(b.dataset.oauth); } catch (ex) { if (err && err.isConnected) err.textContent = ex.message; b.disabled = false; }
   }));
+  $('#useEmail', root)?.addEventListener('click', (e) => {
+    const f = $('#authForm', root); if (!f) return;
+    f.hidden = false; e.target.closest('p')?.remove(); f.querySelector('input')?.focus();
+  });
   $('#authForm', root).addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.target));
@@ -101,6 +129,7 @@ function authPage(root, mode) {
   // Email sign-up kill switch (admin console): hide the email form and point to the other sign-in options.
   if (signup && cloudEnabled) fetchStatus().then((st) => {
     if (st?.email_signup !== false || !$('#authForm', root)) return;
+    $('#useEmail', root)?.closest('p')?.remove();
     $('#authForm', root).outerHTML = `<div class="banner">Email sign-up is paused right now. Create your account with Google, Apple, or Microsoft above. Already have an email account? <a href="#/login">Sign in</a>.</div>`;
   }).catch(() => {});
   $('#forgot', root)?.addEventListener('click', async () => {
