@@ -1,4 +1,5 @@
 // App shell: navigation, theme, and a tiny hash router.
+import './safe-storage.js';
 import { icon } from './icons.js';
 import { $, esc } from './util.js';
 import { store } from './store.js';
