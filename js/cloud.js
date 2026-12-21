@@ -14,13 +14,18 @@ export const cloudSynced = (id) => !cloudEnabled || pulledFor === id;
 // The progress JSON last known to match the cloud copy; pushes that would send the same thing are skipped.
 let lastPushed = null;
 
-// jsdelivr is blocked or flaky on some school and mobile networks (Sentry STUDYFOX-WEB-5/7), so fall back to a second CDN.
+// The production build bundles supabase-js into build/ (served from studyfox.org), so sign-in no longer depends on a
+// third-party CDN. jsdelivr was blocked or flaky on some school and mobile networks (Sentry STUDYFOX-WEB-5/7/E), and
+// data-saving proxy browsers popular in India fetched its internal /npm/... imports from studyfox.org, which 404ed
+// (about 1,500 times per file a week in Netlify logs). The CDNs stay only as a fallback for the unbuilt local site,
+// where the bare import below can't resolve.
 const SUPABASE_CDNS = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm', 'https://esm.sh/@supabase/supabase-js@2'];
 let loading = null;
 async function loadSupabase() {
   let last;
+  try { return await import('@supabase/supabase-js'); } catch (e) { last = e; }
   for (const url of SUPABASE_CDNS) {
-    try { return await import(url); } catch (e) { last = e; }
+    try { return await import(/* @vite-ignore */ url); } catch (e) { last = e; }
   }
   console.warn(last);
   throw new Error('Could not reach the sign-in service. Check your connection and try again.');
@@ -78,7 +83,7 @@ export function isAdmin() {
 }
 
 // Our email sender (Resend, through Supabase) has a daily limit. When it runs out, Supabase says it could not send the email; say so plainly.
-const OUT_OF_QUOTA = 'Sorry, we ran out of our data plan for today. Please try a different sign-in method or try again later.';
+const OUT_OF_QUOTA = 'Email sign-up is busy right now, so we could not send your confirmation email. Continue with Google instead, or try again tomorrow.';
 const overQuota = (e) => e?.status === 429 || /rate limit|over_email_send|too many requests|quota|error sending|sending .*email/i.test(`${e?.code || ''} ${e?.message || ''}`);
 
 // Email and password accounts, stored in Supabase like Google and Apple ones so progress syncs too.
@@ -181,6 +186,16 @@ async function push() {
   if (error) { console.warn('Sync failed', error); clearTimeout(pushTimer); pushTimer = setTimeout(push, 30000); }
 }
 
+// Plain words for the sign-in errors students actually hit (Netlify logs, Dec 2026): bad_oauth_state comes back
+// when Google sign-in starts in one browser (an app's built-in browser, e.g. ChatGPT's) and returns in another,
+// so the saved PKCE check is missing; access_denied is a student pressing Cancel.
+function oauthErrorText(error, code, desc) {
+  if (/already linked|exists/i.test(desc)) return 'That account is already its own StudyFox account. Sign in with it, delete its data in Settings, then connect it here.';
+  if (code === 'bad_oauth_state' || /state not found|expired/i.test(desc)) return 'Sign-in opened in a different browser, so it could not finish. Open studyfox.org in Chrome or Safari and tap Continue with Google again.';
+  if (error === 'access_denied') return 'Sign-in was canceled. Tap Continue with Google whenever you are ready.';
+  return desc;
+}
+
 export function initCloud() {
   if (!cloudEnabled) return;
   ready = (async () => {
@@ -193,7 +208,7 @@ export function initCloud() {
     const hq = /^#(error|access_token)=|[#&]error_description=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
     if (hq?.get('error_description') && !q.get('error_description')) { q.set('error_description', hq.get('error_description')); q.set('error', hq.get('error') || ''); location.hash = ''; }
     // A failed link (e.g. that Apple ID already has its own StudyFox account) comes back as ?error_description=.
-    if (q.get('error_description')) setTimeout(() => toast(/already linked|exists/i.test(q.get('error_description')) ? 'That account is already its own StudyFox account. Sign in with it, delete its data in Settings, then connect it here.' : q.get('error_description'), 'bad'), 300);
+    if (q.get('error_description')) setTimeout(() => toast(oauthErrorText(q.get('error'), q.get('error_code'), q.get('error_description')), q.get('error') === 'access_denied' ? undefined : 'bad'), 300);
     if (q.has('code') || q.has('error')) history.replaceState(null, '', location.pathname + (back || location.hash || '#/dashboard'));
     else if (back) location.hash = back;
     const adopt = (user, fresh) => {
