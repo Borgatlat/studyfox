@@ -20,6 +20,8 @@
     replaysOnErrorSampleRate: 1.0,
     enableLogs: true,
     // Injected by in-app browsers' native bridges (Android WebViews, some iOS apps), not StudyFox code (STUDYFOX-WEB-K/G).
-    ignoreErrors: [/WebViewJavascriptBridge/, /Java bridge method invocation error/],
+    // Also: MBPreDownloadAndroidInterface and MinnalScroll come from Android browsers' own injected scripts, and
+    // "Object Not Found Matching Id" from link-scanning bots (Outlook Safe Links) (STUDYFOX-WEB-S/R/W).
+    ignoreErrors: [/WebViewJavascriptBridge/, /Java bridge method invocation error/, /MBPreDownloadAndroidInterface/, /MinnalScroll/, /Object Not Found Matching Id/],
   });
 })();

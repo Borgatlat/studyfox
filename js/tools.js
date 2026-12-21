@@ -42,25 +42,28 @@ export function toggleCalculator(defaultKind = 'graphing') {
     <div class="calc-body"><div class="calc-loading">Loading Desmos…</div></div>`;
   document.body.appendChild(el);
   const body = $('.calc-body', el);
-  floatCalc = { el, calcs: {}, kind: defaultKind };
+  const fc = floatCalc = { el, calcs: {}, kind: defaultKind };
+  // Use this calculator's own record, not floatCalc: a route change can destroy it (floatCalc = null) while Desmos
+  // is still loading or a resize timer is pending (Sentry STUDYFOX-WEB-Q, "reading 'calcs'").
   async function show(kind) {
-    floatCalc.kind = kind;
+    if (floatCalc !== fc) return;
+    fc.kind = kind;
     el.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.k === kind));
-    Object.values(floatCalc.calcs).forEach((c) => (c.host.style.display = 'none'));
-    if (!floatCalc.calcs[kind]) {
+    Object.values(fc.calcs).forEach((c) => (c.host.style.display = 'none'));
+    if (!fc.calcs[kind]) {
       const host = document.createElement('div'); host.className = 'calc-host'; body.appendChild(host);
-      try { floatCalc.calcs[kind] = { host, calc: await mountCalculator(host, kind) }; $('.calc-loading', el)?.remove(); }
+      try { fc.calcs[kind] = { host, calc: await mountCalculator(host, kind) }; $('.calc-loading', el)?.remove(); }
       catch (e) { body.innerHTML = `<div class="calc-loading">${e.message}</div>`; return; }
     }
-    floatCalc.calcs[kind].host.style.display = '';
-    floatCalc.calcs[kind].calc.resize?.();
+    fc.calcs[kind].host.style.display = '';
+    fc.calcs[kind].calc.resize?.();
   }
   el.addEventListener('click', (e) => {
     const k = e.target.closest('[data-k]')?.dataset.k;
     if (k) show(k);
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'close') el.classList.add('hidden');
-    if (act === 'wide') { el.classList.toggle('wide'); setTimeout(() => Object.values(floatCalc.calcs).forEach((c) => c.calc.resize?.()), 50); }
+    if (act === 'wide') { el.classList.toggle('wide'); setTimeout(() => Object.values(fc.calcs).forEach((c) => c.calc.resize?.()), 50); }
   });
   // drag
   const head = $('.calc-head', el);
