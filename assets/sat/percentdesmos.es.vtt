@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+El problema: un artículo de $100 sube un p% y luego baja un p%. Termina en $96. ¿Cuánto vale p?
+
+2
+00:00:04.370 --> 00:00:08.200
+Paso 1: Usa x en lugar de p. Escribe el precio después de los dos cambios: 100(1 + x/100)(1 − x/100).
+
+3
+00:00:08.200 --> 00:00:12.970
+Esta curva es el precio final para cada porcentaje. Con 0% no cambia nada, así que empieza en 100.
+
+4
+00:00:12.970 --> 00:00:15.400
+Paso 2: Escribe el precio final de la pregunta: y = 96.
+
+5
+00:00:15.400 --> 00:00:17.100
+Paso 3: Haz clic donde se cruzan las dos gráficas.
+
+6
+00:00:17.100 --> 00:00:24.100
+x = 20, así que p = 20. Comprueba: 100 × 1.2 = 120, y 120 × 0.8 = 96.

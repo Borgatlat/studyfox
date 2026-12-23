@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.030
+A game costs $100. Its price goes up 20%.
+
+2
+00:00:04.030 --> 00:00:08.200
+20% of 100 is 20. So the new price is $120.
+
+3
+00:00:08.200 --> 00:00:14.630
+Going up 20% means multiplying by 1.2. You keep the whole 100%, and add 20% more.
+
+4
+00:00:14.630 --> 00:00:19.330
+Now the new price goes down 20%. Is it back to $100?
+
+5
+00:00:19.330 --> 00:00:25.070
+No. This 20% is taken from $120, not from $100. And 20% of 120 is 24.
+
+6
+00:00:25.070 --> 00:00:30.300
+Take the 24 away, and the price is $96. That's 120 times 0.8.
+
+7
+00:00:30.300 --> 00:00:37.830
+The second change took away more than the first one added, because it started from a bigger number.
+
+8
+00:00:37.830 --> 00:00:45.000
+Changes in a row multiply. 1.2 times 0.8 is 0.96, so the price ends 4% lower than it started.
+
+9
+00:00:45.000 --> 00:00:50.970
+Remember: up p% multiplies by 1 + p/100. Down p% multiplies by 1 − p/100.

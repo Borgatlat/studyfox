@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+Đề bài: một món hàng $100 tăng p%, rồi giảm p%. Cuối cùng giá là $96. p bằng bao nhiêu?
+
+2
+00:00:04.370 --> 00:00:08.200
+Bước 1: Dùng x thay cho p. Nhập giá sau cả hai lần thay đổi: 100(1 + x/100)(1 − x/100).
+
+3
+00:00:08.200 --> 00:00:12.970
+Đường cong này là giá cuối cùng ứng với mỗi phần trăm. Ở 0% giá không đổi, nên nó bắt đầu từ 100.
+
+4
+00:00:12.970 --> 00:00:15.400
+Bước 2: Nhập giá cuối cùng trong đề bài: y = 96.
+
+5
+00:00:15.400 --> 00:00:17.100
+Bước 3: Bấm vào chỗ hai đồ thị cắt nhau.
+
+6
+00:00:17.100 --> 00:00:24.100
+x = 20, vậy p = 20. Kiểm tra: 100 × 1.2 = 120, và 120 × 0.8 = 96.

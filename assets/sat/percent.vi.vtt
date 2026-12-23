@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.030
+Một trò chơi giá $100. Giá của nó tăng 20%.
+
+2
+00:00:04.030 --> 00:00:08.200
+20% của 100 là 20. Vậy giá mới là $120.
+
+3
+00:00:08.200 --> 00:00:14.630
+Tăng 20% nghĩa là nhân với 1.2. Bạn giữ nguyên 100% và cộng thêm 20%.
+
+4
+00:00:14.630 --> 00:00:19.330
+Bây giờ giá mới giảm 20%. Nó có quay lại $100 không?
+
+5
+00:00:19.330 --> 00:00:25.070
+Không. 20% này được tính từ $120, không phải từ $100. Và 20% của 120 là 24.
+
+6
+00:00:25.070 --> 00:00:30.300
+Bớt đi 24, giá còn $96. Đó là 120 nhân 0.8.
+
+7
+00:00:30.300 --> 00:00:37.830
+Lần thay đổi thứ hai bớt đi nhiều hơn lần đầu đã cộng thêm, vì nó bắt đầu từ một số lớn hơn.
+
+8
+00:00:37.830 --> 00:00:45.000
+Các thay đổi liên tiếp thì nhân với nhau. 1.2 nhân 0.8 bằng 0.96, nên giá cuối cùng thấp hơn lúc đầu 4%.
+
+9
+00:00:45.000 --> 00:00:50.970
+Hãy nhớ: tăng p% là nhân với 1 + p/100. Giảm p% là nhân với 1 − p/100.

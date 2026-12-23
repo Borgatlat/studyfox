@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.030
+Un videojuego cuesta $100. Su precio sube un 20%.
+
+2
+00:00:04.030 --> 00:00:08.200
+El 20% de 100 es 20. Así que el nuevo precio es $120.
+
+3
+00:00:08.200 --> 00:00:14.630
+Subir un 20% es multiplicar por 1.2. Te quedas con todo el 100% y sumas un 20% más.
+
+4
+00:00:14.630 --> 00:00:19.330
+Ahora el nuevo precio baja un 20%. ¿Vuelve a $100?
+
+5
+00:00:19.330 --> 00:00:25.070
+No. Este 20% se toma de $120, no de $100. Y el 20% de 120 es 24.
+
+6
+00:00:25.070 --> 00:00:30.300
+Quita los 24 y el precio es $96. Eso es 120 por 0.8.
+
+7
+00:00:30.300 --> 00:00:37.830
+El segundo cambio quitó más de lo que sumó el primero, porque empezó desde un número más grande.
+
+8
+00:00:37.830 --> 00:00:45.000
+Los cambios seguidos se multiplican. 1.2 por 0.8 es 0.96, así que el precio termina un 4% más bajo que al principio.
+
+9
+00:00:45.000 --> 00:00:50.970
+Recuerda: subir un p% es multiplicar por 1 + p/100. Bajar un p% es multiplicar por 1 − p/100.

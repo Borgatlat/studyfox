@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.370
+The problem: a $100 item goes up p%, then down p%. It ends at $96. What is p?
+
+2
+00:00:04.370 --> 00:00:08.200
+Step 1: Use x for p. Type the price after both changes: 100(1 + x/100)(1 − x/100).
+
+3
+00:00:08.200 --> 00:00:12.970
+This curve is the final price for every percent. At 0% nothing changes, so it starts at 100.
+
+4
+00:00:12.970 --> 00:00:15.400
+Step 2: Type the final price from the question: y = 96.
+
+5
+00:00:15.400 --> 00:00:17.100
+Step 3: Click where the two graphs cross.
+
+6
+00:00:17.100 --> 00:00:24.100
+x = 20, so p = 20. Check: 100 × 1.2 = 120, and 120 × 0.8 = 96.
